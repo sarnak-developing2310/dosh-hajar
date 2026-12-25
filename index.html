@@ -22,48 +22,25 @@
 #wait i { width: 11rem; height: 2px; margin-top: 1rem; border-radius: 2px; background: linear-gradient(90deg, transparent, #FFC24A, transparent) 0 0 / 45% 100% no-repeat rgba(251, 246, 234, .22); animation: wait 1.8s ease-in-out infinite alternate; }
 @keyframes wait { to { background-position: 100% 0, 0 0; } } @media (prefers-reduced-motion: reduce) { #wait i { animation: none; } }
 </style>
-<link rel="modulepreload" href="game.js">
-<link rel="preload" as="fetch" crossorigin href="data/city-00.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-01.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-02.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-03.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-04.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-05.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-06.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-07.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-08.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-09.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-10.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-11.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-12.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-13.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-14.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-15.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-16.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-17.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-18.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-19.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-20.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-21.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-22.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-23.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-24.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-25.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-26.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-27.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-28.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-29.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-30.json">
-<link rel="preload" as="fetch" crossorigin href="data/city-31.json">
-<link rel="preload" as="fetch" crossorigin href="data/plots.json">
-<link rel="preload" as="fetch" crossorigin href="data/streets.json">
-<link rel="preload" as="fetch" crossorigin href="data/transit.json">
 </head>
 <body>
 <canvas id="view" tabindex="-1" aria-label="The city"></canvas>
 <div id="ui"></div>
 <div id="wait" role="status"><b lang="bn">দশ হাজার</b><span>Dosh Hajar</span><i></i><p>Loading the city. The first time can take a minute.</p></div>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:12vh 8vw;background:#FBF6EA;color:#1B2340;font:20px/1.6 Georgia,serif">Dosh Hajar is a game that runs in the browser. Please switch JavaScript on and reload the page.</p></noscript>
-<script type="module" src="game.js" data-main></script>
+<script type="module">
+const FAR = "https://raw.githubusercontent.com/sarnak-developing2310/dosh-hajar/gh-pages/", SIZE = {"game.js":2636507,"data/city-00.json":356527,"data/city-01.json":356527,"data/city-02.json":356527,"data/city-03.json":356527,"data/city-04.json":356527,"data/city-05.json":356527,"data/city-06.json":356527,"data/city-07.json":356527,"data/city-08.json":356527,"data/city-09.json":356527,"data/city-10.json":356527,"data/city-11.json":356527,"data/city-12.json":356527,"data/city-13.json":356527,"data/city-14.json":356527,"data/city-15.json":356527,"data/city-16.json":356527,"data/city-17.json":356527,"data/city-18.json":356527,"data/city-19.json":356527,"data/city-20.json":356527,"data/city-21.json":356527,"data/city-22.json":356527,"data/city-23.json":356527,"data/city-24.json":356527,"data/city-25.json":356527,"data/city-26.json":356527,"data/city-27.json":356527,"data/city-28.json":356527,"data/city-29.json":356527,"data/city-30.json":356527,"data/city-31.json":355331,"data/plots.json":4035,"data/streets.json":243074,"data/transit.json":889321};
+const line = document.querySelector('#wait p'), all = Object.values(SIZE).reduce((a, b) => a + b, 0), have = new Map(); let got = 0;
+const show = () => { if (line && line.isConnected) line.textContent = 'Loading the city: ' + Math.min(99, Math.round((got / all) * 100)) + ' %'; };
+async function pull(url, n, signal, see) { const r = await fetch(url, { signal }); if (!r.ok) throw new Error(url + ' ' + r.status); const rd = r.body.getReader(), L = []; let k = 0; for (;;) { const q = await rd.read(); if (q.done) break; L.push(q.value); k += q.value.length; see(k); } if (k !== n) throw new Error(url + ': ' + k + ' bytes, not ' + n); return new Blob(L); }
+const bring = (path, late) => new Promise((ok, no) => {
+  const n = SIZE[path], stop = [new AbortController(), new AbortController()]; let best = 0, bad = 0, asked = false, timer = 0; const see = (k) => { if (k > best) { got += k - best; best = k; show(); } };
+  const good = (i, b) => { clearTimeout(timer); stop[1 - i].abort(); see(n); ok(b); }, fail = (e) => { if (++bad > 1) no(e); }, far = () => { if (asked) return; asked = true; pull(FAR + path, n, stop[1].signal, see).then((b) => good(1, b), fail); };
+  pull(path, n, stop[0].signal, see).then((b) => good(0, b), (e) => { fail(e); clearTimeout(timer); far(); }); timer = setTimeout(far, late);
+});
+window.dhFetch = async (url) => { const p = have.get(url) || (SIZE[url] ? bring(url, 1500) : null); have.delete(url); return p ? new Response(await p) : fetch(url); };
+const main = bring('game.js', 1200); let i = 0; for (const f in SIZE) if (f !== 'game.js') { const p = bring(f, 2200 + 40 * i++); p.catch(() => {}); have.set(f, p); }
+try { await import(URL.createObjectURL(new Blob([await main], { type: 'text/javascript' }))); } catch (e) { console.error(e); if (line && line.isConnected) line.textContent = 'The game did not arrive completely. Please reload the page.'; }
+</script>
 </body>
 </html>
