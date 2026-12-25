@@ -1,6 +1,6 @@
-// Dosh Hajar, packed by tools/pack.mjs from 211 modules
+// Dosh Hajar, packed by tools/pack.mjs from 213 modules
 const __root = new URL("./", document.baseURI), __reg = {}, __url = (p) => new URL(p, __root).href, __imp = (u, from) => { const id = new URL(u, 'file:///' + from).pathname.slice(1); return __reg[id] ? Promise.resolve(__reg[id]) : Promise.reject(new Error('Failed to fetch dynamically imported module: ' + id)); };
-let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210;
+let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212;
 // ---- src/ui/dom.js
 {
 
@@ -457,7 +457,7 @@ const pc = (v) => Math.round(v * 100) + '%';
 
 function settingsPanel(ui) {
   const S = ui.settings; const R = [
-    h('h3', 'Reading'), row('Text size', null, seg(S, 'size', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Largest']])), row('Talking speed', 'Hold E or the mouse to hurry a line along', seg(S, 'textSpeed', [[0.6, 'Slow'], [1, 'Normal'], [1.8, 'Fast'], [99, 'At once']])), row('Words over people’s heads', 'What passers-by say, in Bengali and English', toggle(S, 'bubbles')),
+    h('h3', 'Reading'), row('Text size', null, seg(S, 'size', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Largest']])), row('Talking speed', 'Hold E or the mouse to hurry a line along', seg(S, 'textSpeed', [[0.6, 'Slow'], [1, 'Normal'], [1.8, 'Fast'], [99, 'At once']])), row('Words over people’s heads', 'What people in the street say to each other', toggle(S, 'bubbles')),
     h('h3', 'Picture'), row('Quality', 'Change this first if the picture stutters', seg(S, 'quality', [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']])), row('Movement on screen', 'Less movement stills page turns, slides and drifting', seg(S, 'motion', [['auto', 'Same as computer'], ['full', 'Full'], ['less', 'Less']])),
     h('h3', 'Sound'), row('Everything', null, slide(S, 'vol', 0, 1, 0.05, pc)), row('Music', null, slide(S, 'music', 0, 1, 0.05, pc)), row('City', null, slide(S, 'world', 0, 1, 0.05, pc)), row('Voices', 'The murmur of people talking, calling and announcing. Off: you only read them', toggle(S, 'speech')), row('Voices, how loud', null, slide(S, 'voice', 0, 1, 0.05, pc)), row('Phone and paper', null, slide(S, 'uiVol', 0, 1, 0.05, pc)),
     h('h3', 'Controls'), row('Looking around', null, slide(S, 'sens', 0.3, 2.5, 0.05, (v) => v.toFixed(2) + '×')), row('Flip up and down', null, toggle(S, 'invert')), row('Buttons on the screen', 'For tablets and phones', seg(S, 'touch', [['auto', 'Auto'], ['on', 'Always'], ['off', 'Never']])), row('Key hints', null, toggle(S, 'hints')),
@@ -531,7 +531,7 @@ class Hud {
     const t = hm(c.t || 0); if (t !== L.t) { L.t = t; this.clockB.textContent = t; const hr = ((c.t || 0) / 3600) % 24, day = hr > 5.4 && hr < 17.7, q = day ? (hr - 5.4) / 12.3 : ((hr - 17.7 + 24) % 24) / 11.7, A = Math.PI * (1 - clamp(q, 0, 1)); this.orb.setAttribute('transform', `translate(${(20 + 17 * Math.cos(A)).toFixed(1)},${(21 - 17 * Math.sin(A)).toFixed(1)})`); this.orb.children[0].setAttribute('opacity', day ? 1 : 0); this.orb.children[1].setAttribute('opacity', day ? 0 : 1); }
     const d = Math.floor((c.t || 0) / 86400); if (d !== L.d) { L.d = d; const q = dateOf(d); this.dayBn.textContent = q.bn; this.dayEn.textContent = q.short.slice(4); } const lp = !!c.lapse; if (lp !== L.lp) { L.lp = lp; this.time.classList.toggle('fast', lp); }
     if (s.cash !== L.cash) { L.cash === undefined ? this.odo.set(s.cash) : this.odo.to(s.cash); L.cash = s.cash; } if (s.bank !== L.bank) { L.bank = s.bank; this.bank.textContent = s.bank ? 'UPI ' + inr(s.bank) : ''; } this.odo.update(dt, this.ui);
-    this.needTick(dt, s); this.markTick(); this.promptTick(); for (const b of this.bubs) this.place(b);
+    this.needTick(dt, s); this.markTick(); this.promptTick(); if (this.bubs.size) this.bubbles();
   }
   // Needs stay hidden until one is low, jumps, or the player asks.
   needTick(dt, s) {
@@ -560,11 +560,13 @@ class Hud {
     if (!s) return; const p = s.p && this.project(s.p, this._pq || (this._pq = {})), W = innerWidth, H = innerHeight, px = this.ui.rem; const low = !p || p.z < 0.2 || p.x < W * 0.06 || p.x > W * 0.94 || p.y < H * 0.12 || p.y > H * 0.86; if (low !== e.low) { e.low = low; e.classList.toggle('low', low); if (low) e.style.transform = ''; } if (!low) { const l = p.x > W - px * 20; if (l !== e.lf) { e.lf = l; e.classList.toggle('left', l); } e.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; }
   }
   // Speech of people passing by. who: actor {p, h} or a point.
-  bubble(who, text, { bn, ms, lift = 2.05 } = {}) {
-    if (this.bubs.size > 5) { const o = this.bubs.values().next().value; this.drop(o); } const e = h('div.bub', h('div', bn && h('span', { lang: 'bn' }, bn), text && h('span.en', text))); const b = { e, who, lift: who && who.h ? who.h + 0.32 : lift }; this.marks.append(e); this.bubs.add(b); this.place(b); enter(e.firstChild, { ms: 240, y: 6 }).then(() => 0); play(e.firstChild, [{ opacity: 0 }, { opacity: 1 }], { ms: 220 }); const hold = ms || clamp(1400 + ((text || '').length + (bn || '').length * 0.6) * 46, 1900, 6500); const done = sleep(hold).then(() => this.drop(b)); return { done, close: () => this.drop(b) };
+  bubble(who, text, { bn, ms, lift = 2.05, keep } = {}) {
+    if (this.bubs.size > 5) { const o = this.bubs.values().next().value; this.drop(o); } const e = h('div.bub', h('div', bn && h('span', { lang: 'bn' }, bn), text && h('span.en', text))); const b = { e, who, lift: who && who.h ? who.h + 0.32 : lift }; this.marks.append(e); this.bubs.add(b); b.w = e.firstChild.offsetWidth; b.t = e.firstChild.offsetHeight; this.bubbles(); play(e.firstChild, [{ opacity: 0, transform: 'translate(-50%, 6px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { ms: 240 }); const hold = ms || clamp(1400 + ((text || '').length + (bn || '').length * 0.6) * 46, 1900, 6500); const done = keep ? null : sleep(hold).then(() => this.drop(b)); return { done, close: () => this.drop(b), hide: (v) => (b.off = v) };
   }
   drop(b) { if (!this.bubs.delete(b)) return; play(b.e, [{ opacity: 1 }, { opacity: 0 }], { ms: 260 }).then(() => b.e.remove()); }
-  place(b) { const w = b.who, p = Array.isArray(w) ? w : w && (w.head || w.p); if (!p) return; const q = this.project([p[0], p[1] + (Array.isArray(w) ? 0 : b.lift), p[2]], b.q || (b.q = {})); if (!q) return; const vis = q.z > 0.4 && q.d < 34; const k = clamp(9 / q.d, 0.8, 1.1); if (vis !== b.vis) { b.vis = vis; b.e.style.visibility = vis ? '' : 'hidden'; } if (vis) b.e.style.transform = `translate(${clamp(q.x, 60, innerWidth - 60).toFixed(1)}px,${Math.max(this.ui.rem * 5, q.y).toFixed(1)}px) scale(${k.toFixed(3)})`; }
+  place(b) { const w = b.who, p = Array.isArray(w) ? w : w && (w.head || w.p); if (!p) return; const q = this.project([p[0], p[1] + (Array.isArray(w) ? 0 : b.lift), p[2]], b.q || (b.q = {})); if (!q) return; b.on = q.z > 0.4 && q.d < 34 && !b.off; b.k = clamp(9 / q.d, 0.8, 1.1); const m = (b.w * b.k) / 2 + 8; b.x = clamp(q.x, m, Math.max(m, innerWidth - m)); b.y = Math.max(this.ui.rem + b.t * b.k, q.y); }
+  // the nearest speaker keeps his place; whoever would cover him moves up
+  bubbles() { const L = [...this.bubs]; for (const b of L) this.place(b); L.sort((a, b) => ((a.q && a.q.d) || 0) - ((b.q && b.q.d) || 0)); L.forEach((b, i) => { if (b.on) for (const o of L.slice(0, i)) if (o.on && Math.abs(o.x - b.x) < (o.w * o.k + b.w * b.k) / 2 && b.y > o.y - o.t * o.k - 6 && o.y > b.y - b.t * b.k - 6) b.y = o.y - o.t * o.k - 8; if (b.on !== b.vis) { b.vis = b.on; b.e.style.visibility = b.on ? '' : 'hidden'; } if (b.on) b.e.style.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px) scale(${b.k.toFixed(3)})`; }); }
 
   toast(text, { sub, icon: ic, kind, ms, title, bn } = {}) { const e = h('div.toast', { class: (kind || '') + (title ? ' msg' : ''), role: 'status' }, ic && h('span.ico', icon(ic)), h('div', title && h('small.who', bn && h('span', { lang: 'bn' }, bn), title), h('b', text), !title && bn && h('span.tb', { lang: 'bn' }, bn), sub && h('small', sub))); const box = this.ui.at.toasts; box.append(e); while (box.children.length > 4) box.firstChild.remove(); enter(e, { x: 40, y: 0, ms: 420 }); sleep(ms || clamp(2400 + (text.length + (sub || '').length) * 42, 3000, 7500)).then(() => leave(e, { x: 30, y: 0, ms: 380 })); return e; }
 
@@ -591,13 +593,140 @@ class Odometer {
 
 $7 = { Hud: Hud, Odometer: Odometer }; __reg["src/ui/hud.js"] = $7;
 }
+// ---- src/story/parse.js
+{
+
+// The script format. Scenes are written as plain text in the chapter files and turned into flat lists of steps here, so that
+// a scene can stop anywhere and carry on from a save.
+//
+//   == scene_id | Title
+//   : if day=0 & h in 6..9 & near.sealdah        when it may play (see `compile` for the little language)
+//   : on talk:raja                               only as an answer to an event (talk, wake, enter:place, job:end, call:ma ...)
+//   : goal Find a bed | Before dark | mess       what the objective line says while this scene is still to come
+//   raja.grin/wave: What he says.  || বাংলা      speaker . expression / animation : words  || Bengali script
+//   > A thought of Arko's, or the narrator.
+//   ? A question, or nothing
+//   - An answer | small print | cost 10 | if has.umbrella
+//     raja: Lines under an answer are played only after it, then all answers meet again.
+//   if job.tea   /   elif cash<200   /   else    blocks by indentation, two spaces a level
+//   ~ bablu: One of a group of ~ lines is used; the memory picks the one heard longest ago.
+//   @rel raja +4                                 orders to the engine; the list is in run.js
+//   # a remark for the next writer
+
+// ------------------------------------------------------------------ expressions
+// names:  day h dow cash money ...  flag names  near.place  seen.scene  rel.titir  has.item  found.12  ago.flag (hours)
+// tools:  = != < > <= >=  &  |  !  ( )  + -   x in a..b   'text'   near(place,40)
+const TOK = /\s*(\d+(?:\.\d+)?|\.\.|'[^']*'|[A-Za-z_][\w.]*|<=|>=|!=|[-+=<>&|!(),])/y;
+function compile(src, names) {
+  const T = []; TOK.lastIndex = 0; let m; const s = src.trim();
+  while (TOK.lastIndex < s.length && (m = TOK.exec(s))) T.push(m[1]);
+  if (T.join('').replace(/'/g, '').length < s.replace(/[\s']/g, '').length) throw new Error('cannot read condition: ' + src);
+  let i = 0; const peek = () => T[i], eat = (t) => { if (T[i] !== t) throw new Error(`expected ${t} in: ${src}`); i++; };
+  const or = () => { let a = and(); while (peek() === '|') { i++; const l = a, r = and(); a = (c) => l(c) || r(c); } return a; };
+  const and = () => { let a = not(); while (peek() === '&') { i++; const l = a, r = not(); a = (c) => l(c) && r(c); } return a; };
+  const not = () => { if (peek() === '!') { i++; const a = not(); return (c) => !a(c); } return cmp(); };
+  const cmp = () => {
+    const a = sum(), o = peek();
+    if (o === 'in') { i++; const lo = sum(); eat('..'); const hi = sum(); return (c) => { const v = a(c); return v >= lo(c) && v <= hi(c); }; }
+    if (['=', '!=', '<', '>', '<=', '>='].includes(o)) { i++; const b = sum(); return { '=': (c) => a(c) == b(c), '!=': (c) => a(c) != b(c), '<': (c) => a(c) < b(c), '>': (c) => a(c) > b(c), '<=': (c) => a(c) <= b(c), '>=': (c) => a(c) >= b(c) }[o]; } // eslint-disable-line eqeqeq
+    return a;
+  };
+  const sum = () => { let a = atom(); while (peek() === '+' || peek() === '-') { const o = T[i++], l = a, r = atom(); a = o === '+' ? (c) => +l(c) + +r(c) : (c) => l(c) - r(c); } return a; };
+  const atom = () => {
+    const t = T[i++]; if (t === undefined) throw new Error('condition ends too soon: ' + src);
+    if (t === '(') { const a = or(); eat(')'); return a; }
+    if (t === '-') { const a = atom(); return (c) => -a(c); }
+    if (/^\d/.test(t)) { const v = +t; return () => v; }
+    if (t[0] === "'") { const v = t.slice(1, -1); return () => v; }
+    if (peek() === '(') { i++; const A = []; while (peek() !== ')') { A.push(T[i++]); if (peek() === ',') i++; } i++; names && names.add(t + '.' + A[0]); return (c) => c.val(t + '.' + A[0], ...A.slice(1).map(Number)); }
+    names && names.add(t); return (c) => c.val(t);
+  };
+  const f = or(); if (i < T.length) throw new Error(`left over “${T.slice(i).join(' ')}” in: ${src}`);
+  return f;
+}
+
+// ------------------------------------------------------------------ scenes
+const SAY = /^([a-z_]+|"[^"]+")(?:\.([a-z]+))?(?:\/([a-z0-9_]+))?:\s+(.+)$/;
+const splitBar = (s) => s.split(/\s*(?<!\|)\|(?!\|)\s*/).map((x) => x.trim());
+const bn = (t) => { const k = t.indexOf('||'); return k < 0 ? [t.trim(), ''] : [t.slice(0, k).trim(), t.slice(k + 2).trim()]; };
+function parse(src, file = '') {
+  const out = [], names = new Set(); let S = null, L = [];
+  const fail = (n, why) => { throw new Error(`${file}:${n + 1}: ${why}`); };
+  const lines = src.replace(/\r/g, '').split('\n');
+  const close = () => { if (S) { const p = { L, i: 0, code: S.code, S, names, fail }; block(p, 0); S.code.push({ k: 'end' }); S.hash = hash(S.code.map((c) => c.k + (c.t || c.a || '')).join('|')); out.push(S); } };
+  lines.forEach((raw, n) => {
+    const t = raw.trim(); if (!t || t[0] === '#') return;
+    if (t.startsWith('== ')) { close(); const [id, title] = splitBar(t.slice(3)); S = { id, title: title || '', code: [], labels: {}, file, line: n + 1, on: [], prio: 0 }; L = []; return; }
+    if (!S) return;
+    if (t.startsWith(': ') && !L.length) {
+      const k = t.slice(2).match(/^(\w+)\s*(.*)$/), [, key, v] = k; try {
+        if (key === 'if') { S.ifs = (S.ifs ? S.ifs + ' & ' : '') + '(' + v + ')'; S.if = compile(S.ifs, names); }
+        else if (key === 'open') { S.opens = v; S.open = compile(v, names); }
+        else if (key === 'on') S.on.push(...v.split(/\s+/));
+        else if (key === 'goal') { const [a, b, w] = splitBar(v); S.goal = { text: a, sub: b || '', where: w || '' }; }
+        else if (key === 'prio' || key === 'ch' || key === 'again') S[key] = +v;
+        else if (['main', 'cut', 'ride', 'quiet'].includes(key)) S[key] = true;
+        else S[key] = v;
+      } catch (e) { fail(n, e.message); } return;
+    }
+    L.push({ d: (raw.length - raw.trimStart().length) >> 1, t, n });
+  });
+  close(); out.names = names; return out;
+}
+function block(p, d) {
+  const C = p.code; let base = null;
+  while (p.i < p.L.length) {
+    const { d: dd, t, n } = p.L[p.i]; if (dd < d) return; if (base === null) base = dd; if (dd > base) p.fail(n, 'indented without a reason: ' + t); if (dd < base) return;
+    const cond = (s) => { try { return compile(s, p.names); } catch (e) { return p.fail(n, e.message); } };
+    if (t[0] === '>') { const [a, b] = bn(t.slice(1)); C.push({ k: 'say', who: '', t: a, bn: b, n }); p.i++; continue; }
+    if (t[0] === '~') { const G = []; while (p.i < p.L.length && p.L[p.i].d === dd && p.L[p.i].t[0] === '~') { const q = p.L[p.i], x = one(q.t.slice(1).trim()); if (!x) p.fail(q.n, 'a ~ line needs a speaker'); G.push({ ...x, n: q.n }); p.i++; } C.push({ k: 'pick', id: p.S.id + ':' + G[0].n, G }); continue; }
+    if (t[0] === '@') { const m = t.match(/^@(\w+)\s*(.*)$/); if (!m) p.fail(n, 'bad order: ' + t); if (m[1] === 'label') p.S.labels[m[2].trim()] = C.length; C.push({ k: 'do', c: m[1], a: m[2], n }); p.i++; continue; }
+    if (t[0] === '?') {
+      const Q = { k: 'ask', t: t.slice(1).trim(), O: [], n }; C.push(Q); p.i++; const ends = [];
+      while (p.i < p.L.length && p.L[p.i].d === dd && p.L[p.i].t[0] === '-') {
+        const q = p.L[p.i], [text, ...rest] = splitBar(q.t.slice(1).trim()), o = { t: text, sub: '', cost: 0, n: q.n };
+        for (const r of rest) { if (/^cost \d+$/.test(r)) o.cost = +r.slice(5); else if (r.startsWith('if ')) o.if = cond(r.slice(3)); else o.sub = r; }
+        p.i++; o.to = C.length; block(p, dd + 1); ends.push(C.length); C.push({ k: 'jmp', to: -1 }); Q.O.push(o);
+      }
+      if (Q.O.length < 1) p.fail(n, 'a question without answers'); for (const e of ends) C[e].to = C.length; continue;
+    }
+    if (/^if /.test(t)) {
+      const ends = []; let c = t.slice(3); for (;;) {
+        const b = c === null ? null : { k: 'br', e: cond(c), src: c, to: -1, n }; if (b) C.push(b); p.i++; block(p, dd + 1); const nx = p.L[p.i], more = nx && nx.d === dd && /^(elif |else$)/.test(nx.t) && c !== null;
+        if (more) { ends.push(C.length); C.push({ k: 'jmp', to: -1 }); } if (b) b.to = C.length; if (!more) break; c = nx.t === 'else' ? null : nx.t.slice(5);
+      } for (const e of ends) C[e].to = C.length; continue;
+    }
+    const x = one(t); if (!x) p.fail(n, 'not a line I know: ' + t); C.push({ k: 'say', ...x, n }); p.i++;
+  }
+}
+function one(t) { const m = t.match(SAY); if (!m) return null; const [a, b] = bn(m[4]); return { who: m[1].replace(/"/g, ''), face: m[2] || '', anim: m[3] || '', t: a, bn: b }; }
+// how long a line that goes away by itself stays: long enough to be read by somebody who is also walking
+const readSecs = (t) => Math.max(2.4, 1.3 + 0.06 * t.length);
+function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }
+
+// ------------------------------------------------------------------ pools of single lines
+//   * who=conductor where=bus h=7..21 if=rain>0.3      sets what follows
+//   Ei, bhetore choloon!  || এই, ভেতরে চলুন!            one line each
+function pool(src, file = '') {
+  const out = [], names = new Set(); let K = {};
+  src.split('\n').forEach((raw, n) => {
+    const t = raw.trim(); if (!t || t[0] === '#') return;
+    if (t[0] === '*') { K = {}; for (const m of t.slice(1).matchAll(/(\w+)=("[^"]*"|\S+)/g)) K[m[1]] = m[2].replace(/"/g, ''); if (K.h) K.h = K.h.split('..').map(Number); if (K.if) try { K.f = compile(K.if, names); } catch (e) { throw new Error(`${file}:${n + 1}: ${e.message}`); } return; }
+    const [a, b] = bn(t); out.push({ ...K, id: (K.set || K.who || 'l') + '_' + hash(a).toString(36), text: a, bn: b, n: n + 1 });
+  });
+  out.names = names; return out;
+}
+
+$8 = { compile: compile, splitBar: splitBar, parse: parse, readSecs: readSecs, hash: hash, pool: pool }; __reg["src/story/parse.js"] = $8;
+}
 // ---- src/ui/talk.js
 {
-const h = $0.h; const fill = $0.fill; const play = $0.play; const enter = $0.enter; const leave = $0.leave; const clamp = $0.clamp; const inr = $0.inr; const sleep = $0.sleep; const still = $0.still; const wire = $0.wire; const icon = $4.icon;
+const h = $0.h; const fill = $0.fill; const play = $0.play; const enter = $0.enter; const leave = $0.leave; const clamp = $0.clamp; const inr = $0.inr; const sleep = $0.sleep; const still = $0.still; const wire = $0.wire; const icon = $4.icon; const readSecs = $8.readSecs;
 // Conversation: a lower third hung from one fine line. Words arrive with a speaker's rhythm and rest at punctuation;
 // answers hang above the line; everything said is kept for reading back.
 //   await say(who, text, { bn, face, auto, quiet, phone })   who: character id, a plain name, or null for a thought / the narrator
 //   await choose(prompt | null, [{ t, sub, cost, disabled }]) -> index
+
 
 
 
@@ -675,7 +804,7 @@ class Talk {
 
   // ---------------------------------------------------------------- lines that do not stop the game
   quiet(W, text, o) {
-    const box = this.ui.at.talk, old = box.querySelector('.tk-quiet:not(.go)'); if (old) { old.classList.add('go'); leave(old, { y: 0, ms: 160 }); } const e = h('div.tk-quiet', { role: 'status' }, W && h('b', W.name), h('span', text), o.bn && h('span.bn', { lang: 'bn' }, o.bn)); box.append(e); enter(e, { y: 8, ms: 260 }); let s = o.auto || Math.max(1.8, 0.9 + text.length * 0.045); try { const a = this.ui.g.audio; if (a && a.voice && W) s = Math.max(s, +a.voice(W.id, text, { mood: o.face }) || 0); } catch { /* quiet */ } return sleep(s * 1000).then(() => { if (!e.classList.contains('go')) { e.classList.add('go'); setTimeout(() => leave(e, { y: 0, ms: 260 }), 60); } });
+    const box = this.ui.at.talk, old = box.querySelector('.tk-quiet:not(.go)'); if (old) { old.classList.add('go'); leave(old, { y: 0, ms: 160 }); } const e = h('div.tk-quiet', { role: 'status' }, W && h('b', W.name), h('span', text), o.bn && h('span.bn', { lang: 'bn' }, o.bn)); box.append(e); enter(e, { y: 8, ms: 260 }); let s = o.auto || readSecs(text); try { const a = this.ui.g.audio; if (a && a.voice && W) s = Math.max(s, +a.voice(W.id, text, { mood: o.face }) || 0); } catch { /* quiet */ } this.low = (this.low || 0) + 1; return sleep(s * 1000).then(() => { this.low--; if (!e.classList.contains('go')) { e.classList.add('go'); setTimeout(() => leave(e, { y: 0, ms: 260 }), 60); } });
   }
   history() {
     if (this.hist || !this.log.length) return; this.ui.sfx('open', 0.6); let off; const shut = () => { off(); this.hist = null; this.ui.sfx('close', 0.6); leave(p, { x: 24, y: 0 }); }; const body = h('div.body.scroll', { tabindex: '0' }, this.log.map((q) => h('div.hl' + (q.me ? '.me' : q.who ? '' : '.th'), q.who && h('b', q.who), h('p', q.text), q.tbn && h('p.bn', { lang: 'bn' }, q.tbn)))); const p = (this.hist = h('section.tk-hist', { role: 'dialog', 'aria-label': 'Said earlier' }, h('header', h('h2', 'Said earlier', h('span', { lang: 'bn' }, 'আগের কথা')), h('button.cls', { 'aria-label': 'Close', onclick: shut }, icon('x'))), body));
@@ -686,7 +815,7 @@ class Talk {
 const NAMES = { arko: ['Arko', 'অর্ক'], ma: ['Ma', 'মা'], titir: ['Titir', 'তিতির'], kartik: ['Nibaran Pal', 'নিবারণ পাল'], bablu: ['Bablu-da', 'বাবলুদা'], raja: ['Raja', 'রাজা'], nafisa: ['Nafisa', 'নাফিসা'], shibu: ['Shibu-da', 'শিবুদা'], mashima: ['Mashima', 'মাসিমা'], haradhan: ['Haradhan-babu', 'হারাধনবাবু'], bubai: ['Bubai', 'বুবাই'], farhad: ['Farhad-chacha', 'ফরহাদ চাচা'], ramdin: ['Ramdin', 'রামদিন'] };
 void wire;
 
-$8 = { Talk: Talk }; __reg["src/ui/talk.js"] = $8;
+$9 = { Talk: Talk }; __reg["src/ui/talk.js"] = $9;
 }
 // ---- src/ui/title.js
 {
@@ -741,7 +870,7 @@ async function titleScreen(ui, { saves } = {}) {
   el.querySelectorAll('.crow .hop').forEach((c, i) => play(c, [{ transform: 'none', opacity: 1 }, { transform: 'translate(20px,-90px) rotate(-14deg)', opacity: 1, offset: 0.25 }, { transform: `translate(${i ? -900 : 900}px,-1500px) rotate(-8deg)`, opacity: 0 }], { ms: 1500, ease: 'in' })); await sleep(slow * 420); await play(el, [{ opacity: 1 }, { opacity: 0 }], { ms: 1200, ease: 'soft' }); el.remove(); return r;
 }
 
-$9 = { saveLine: saveLine, about: about, pauseScreen: pauseScreen, titleScreen: titleScreen }; __reg["src/ui/title.js"] = $9;
+$10 = { saveLine: saveLine, about: about, pauseScreen: pauseScreen, titleScreen: titleScreen }; __reg["src/ui/title.js"] = $10;
 }
 // ---- src/ui/portrait.js
 {
@@ -833,7 +962,7 @@ function portrait(id, expr = 'calm', { w = 220, h = 264, hint, bg = true, mouth,
   g.globalAlpha = 0.85; K(`M51 84C51 106 56 126 70 143`, mix(lit, '#FFFFFF', 0.35), 1.8); K('M24 226C28 208 44 196 70 187', mix(L.top === 'genji' ? S : T, '#FFFFFF', 0.65), 2); g.globalAlpha = 1; g.restore(); return c;
 }
 
-$10 = { LOOKS: LOOKS, knows: knows, lookOf: lookOf, EXPRESSIONS: EXPRESSIONS, portrait: portrait }; __reg["src/ui/portrait.js"] = $10;
+$11 = { LOOKS: LOOKS, knows: knows, lookOf: lookOf, EXPRESSIONS: EXPRESSIONS, portrait: portrait }; __reg["src/ui/portrait.js"] = $11;
 }
 // ---- src/ui/phone.js
 {
@@ -918,7 +1047,7 @@ class Phone {
   update(dt) { if (this.isOpen) this.tick(dt); }
 }
 
-$11 = { Phone: Phone }; __reg["src/ui/phone.js"] = $11;
+$12 = { Phone: Phone }; __reg["src/ui/phone.js"] = $12;
 }
 // ---- src/ui/apps/msgs.js
 {
@@ -981,11 +1110,11 @@ async function ring(ui, id) {
 }
 void esc;
 
-$12 = { face: face, nameOf: nameOf, messages: messages, calls: calls, ring: ring }; __reg["src/ui/apps/msgs.js"] = $12;
+$13 = { face: face, nameOf: nameOf, messages: messages, calls: calls, ring: ring }; __reg["src/ui/apps/msgs.js"] = $13;
 }
 // ---- src/ui/apps/daily.js
 {
-const h = $0.h; const fill = $0.fill; const node = $0.node; const hm = $0.hm; const dateOf = $0.dateOf; const banglaDate = $0.banglaDate; const bnNum = $0.bnNum; const clamp = $0.clamp; const MONTHS = $0.MONTHS; const icon = $4.icon; const paint = $1.paint; const settingsPanel = $5.settingsPanel; const helpPanel = $5.helpPanel; const about = $9.about; const saveLine = $9.saveLine;
+const h = $0.h; const fill = $0.fill; const node = $0.node; const hm = $0.hm; const dateOf = $0.dateOf; const banglaDate = $0.banglaDate; const bnNum = $0.bnNum; const clamp = $0.clamp; const MONTHS = $0.MONTHS; const icon = $4.icon; const paint = $1.paint; const settingsPanel = $5.settingsPanel; const helpPanel = $5.helpPanel; const about = $10.about; const saveLine = $10.saveLine;
 // Weather, calendar, music and settings.
 
 
@@ -1051,7 +1180,7 @@ const settings = {
   },
 };
 
-$13 = { weather: weather, calendar: calendar, music: music, settings: settings }; __reg["src/ui/apps/daily.js"] = $13;
+$14 = { weather: weather, calendar: calendar, music: music, settings: settings }; __reg["src/ui/apps/daily.js"] = $14;
 }
 // ---- src/ui/qr.js
 {
@@ -1066,11 +1195,11 @@ function qrLook(text = '', { size = 29, ink = '#1B2340', paper = '#FFFFFF', mark
   return node(`<svg class="qr" viewBox="-2 -2 ${N + 4} ${N + 4}" role="img" aria-label="Code to scan"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" rx="2" fill="${paper}"/><g fill="${ink}">${d}${E(0, 0)}${E(N - 7, 0)}${E(0, N - 7)}</g>${F}</svg>`);
 }
 
-$14 = { qrLook: qrLook }; __reg["src/ui/qr.js"] = $14;
+$15 = { qrLook: qrLook }; __reg["src/ui/qr.js"] = $15;
 }
 // ---- src/ui/apps/wallet.js
 {
-const h = $0.h; const fill = $0.fill; const node = $0.node; const inr = $0.inr; const hm = $0.hm; const dateOf = $0.dateOf; const clamp = $0.clamp; const icon = $4.icon; const qrLook = $14.qrLook;
+const h = $0.h; const fill = $0.fill; const node = $0.node; const inr = $0.inr; const hm = $0.hm; const dateOf = $0.dateOf; const clamp = $0.clamp; const icon = $4.icon; const qrLook = $15.qrLook;
 // The wallet: what is in the pocket, what is in the bank, where it went. Two small graphs share one row of days, each on its own scale.
 
 
@@ -1105,7 +1234,7 @@ const wallet = {
 };
 void clamp;
 
-$15 = { byDay: byDay, wallet: wallet }; __reg["src/ui/apps/wallet.js"] = $15;
+$16 = { byDay: byDay, wallet: wallet }; __reg["src/ui/apps/wallet.js"] = $16;
 }
 // ---- src/ui/roompic.js
 {
@@ -1133,11 +1262,11 @@ function roomPic(home, { w = 640, h = 400, hour = 10 } = {}) {
   return c;
 }
 
-$16 = { roomPic: roomPic }; __reg["src/ui/roompic.js"] = $16;
+$17 = { roomPic: roomPic }; __reg["src/ui/roompic.js"] = $17;
 }
 // ---- src/ui/apps/town.js
 {
-const h = $0.h; const fill = $0.fill; const inr = $0.inr; const hm = $0.hm; const dateOf = $0.dateOf; const clamp = $0.clamp; const icon = $4.icon; const roomPic = $16.roomPic;
+const h = $0.h; const fill = $0.fill; const inr = $0.inr; const hm = $0.hm; const dateOf = $0.dateOf; const clamp = $0.clamp; const icon = $4.icon; const roomPic = $17.roomPic;
 // Work and Rooms: adverts, what they ask for, what he has, and how things stand. Everything here only reads the sim and the story, and asks them to act.
 
 
@@ -1199,7 +1328,7 @@ const rooms = {
 };
 void clamp;
 
-$17 = { jobFacts: jobFacts, work: work, rooms: rooms }; __reg["src/ui/apps/town.js"] = $17;
+$18 = { jobFacts: jobFacts, work: work, rooms: rooms }; __reg["src/ui/apps/town.js"] = $18;
 }
 // ---- src/ui/apps/camera.js
 {
@@ -1244,7 +1373,7 @@ const camera = {
   },
 };
 
-$18 = { Photo: Photo, camera: camera }; __reg["src/ui/apps/camera.js"] = $18;
+$19 = { Photo: Photo, camera: camera }; __reg["src/ui/apps/camera.js"] = $19;
 }
 // ---- src/ui/mapnames.js
 {
@@ -1266,11 +1395,11 @@ const SIGHTS = [
   ['College Square', 'কলেজ স্কোয়ার', -1, -1343, 'boat', 3], ['Hedua', 'হেদুয়া', 517, -2812, 'boat', 3], ['Lal Dighi', 'লালদিঘি', -1519, -1035, 'boat', 3], ['Maddox Square', 'ম্যাডক্স স্কোয়ার', -950, 4021, '', 3], ['Kole Market', 'কোলে মার্কেট', 411, -389, '', 3], ['Medical College', 'মেডিক্যাল কলেজ', -225, -1051, '', 3], ['Marble Palace', 'মার্বেল প্যালেস', -383, -2162, 'house', 3], ['Vivekananda’s birthplace', 'স্বামী বিবেকানন্দের বাড়ি', 353, -2629, '', 3], ['Rammohun Roy’s house', 'রামমোহনের বাড়ি', 755, -2283, '', 3], ['Vidyasagar’s house', 'বিদ্যাসাগরের বাড়ি', 816, -2119, '', 3], ['Bagbazar lock gates', 'বাগবাজার লকগেট', 449, -5004, '', 3], ['Shyambazar five points', 'শ্যামবাজার পাঁচমাথা', 905, -4240, '', 3], ['The lane of clay, Kumartuli', 'কুমোরটুলি', -300, -4110, 'clay', 2],
 ];
 
-$19 = { AREAS: AREAS, SIGHTS: SIGHTS }; __reg["src/ui/mapnames.js"] = $19;
+$20 = { AREAS: AREAS, SIGHTS: SIGHTS }; __reg["src/ui/mapnames.js"] = $20;
 }
 // ---- src/ui/mapdata.js
 {
-const AREAS = $19.AREAS; const SIGHTS = $19.SIGHTS;
+const AREAS = $20.AREAS; const SIGHTS = $20.SIGHTS;
 // Everything the paper map draws and finds, made once from the running city: roads cut into blocks, streets joined into whole names, water, parks, lines and stations, places, search.
 
 
@@ -1366,7 +1495,7 @@ class MapData {
   at(x, z, r, onlyStreet) { let best = null, bd = r; const T = (e, w = 1) => { const d = Math.hypot(e.x - x, e.z - z) * w; if (d < bd) { bd = d; best = e; } }; if (!onlyStreet) { this.mine().forEach((e) => T(e, 0.7)); this.stops.forEach((e) => T(e, e.kind === 'metro' ? 0.8 : 1)); this.sights.forEach((e) => T(e, 0.9)); this.town_.forEach((e) => T(e)); if (r < 30) this.bus.forEach((e) => T(e, 1.2)); } if (best) return best; let q = null, qd = r * 0.8; for (const p of this.poly) { if (x < p.bb[0] - qd || x > p.bb[2] + qd || z < p.bb[1] - qd || z > p.bb[3] + qd) continue; for (let k = 0; k < p.x.length - 1; k++) { const ax = p.x[k], az = p.z[k], bx = p.x[k + 1] - ax, bz = p.z[k + 1] - az, t = Math.max(0, Math.min(1, ((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz || 1))), d = Math.hypot(ax + bx * t - x, az + bz * t - z); if (d < qd) { qd = d; q = { kind: 'street', n: p.S.name, bn: p.S.bn, x: ax + bx * t, z: az + bz * t, S: p.S }; } } } return q || { kind: 'point', n: 'A point on the map', bn: '', x, z }; }
 }
 
-$20 = { HALF: HALF, B: B, NB: NB, NEAR: NEAR, WORD: WORD, MapData: MapData }; __reg["src/ui/mapdata.js"] = $20;
+$21 = { HALF: HALF, B: B, NB: NB, NEAR: NEAR, WORD: WORD, MapData: MapData }; __reg["src/ui/mapdata.js"] = $21;
 }
 // ---- src/ui/mapsights.js
 {
@@ -1408,11 +1537,11 @@ function sight(g, name, night) {
   f(g, { fill: (d, t) => { g.fillStyle = T[t]; g.fill(P(g, d)); }, line: (d, w, t) => { g.strokeStyle = T[t || 'k']; g.lineWidth = w; g.stroke(P(g, d)); }, dot: (x, y, r, t) => { g.fillStyle = T[t]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }); g.restore();
 }
 
-$21 = { hasSight: hasSight, sight: sight }; __reg["src/ui/mapsights.js"] = $21;
+$22 = { hasSight: hasSight, sight: sight }; __reg["src/ui/mapsights.js"] = $22;
 }
 // ---- src/ui/mapdraw.js
 {
-const HALF = $20.HALF; const B = $20.B; const NB = $20.NB; const sight = $21.sight;
+const HALF = $21.HALF; const B = $21.B; const NB = $21.NB; const sight = $22.sight;
 // Paints the paper map. The ground (land, water, houses, roads, lines) goes into a picture larger than the window, a few milliseconds at a time;
 // names, marks, the route and the person are drawn fresh over it, so letters never blur or tilt with the zoom.
 
@@ -1512,7 +1641,7 @@ class MapDraw {
   flag(g, x, y, col, kind) { const K = this.k; g.save(); g.translate(x, y); g.scale(K, K); g.shadowColor = 'rgba(14,19,52,.35)'; g.shadowBlur = 5; g.shadowOffsetY = 2; g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-3, -6, -11, -9, -11, -18); g.arc(0, -18, 11, Math.PI, 0); g.bezierCurveTo(11, -9, 3, -6, 0, 0); g.fill(); g.shadowColor = 'transparent'; g.fillStyle = '#FFFEF8'; g.strokeStyle = '#FFFEF8'; g.lineWidth = 1.8; if (kind === 'home') { g.fill(new Path2D('M-6-17.6L0-23.4L6-17.6H4.2V-13H1.4V-16.4H-1.4V-13H-4.2V-17.6z')); } else if (kind === 'work') { g.stroke(new Path2D('M-5-20.6H5V-14H-5zM-2-20.6V-22.6H2V-20.6')); } else if (kind === 'goal') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * 0.6283, r = i % 2 ? 2.5 : 5.8; g.lineTo(Math.cos(a) * r, -18 + Math.sin(a) * r); } g.fill(); } else { g.beginPath(); g.arc(0, -18, 4, 0, 7); g.fill(); } g.restore(); }
 }
 
-$22 = { DAY: DAY, NIGHT: NIGHT, roadW: roadW, MapDraw: MapDraw }; __reg["src/ui/mapdraw.js"] = $22;
+$23 = { DAY: DAY, NIGHT: NIGHT, roadW: roadW, MapDraw: MapDraw }; __reg["src/ui/mapdraw.js"] = $23;
 }
 // ---- src/ui/ways.js
 {
@@ -1564,11 +1693,11 @@ class Ways {
   }
 }
 
-$23 = { KIND: KIND, Ways: Ways }; __reg["src/ui/ways.js"] = $23;
+$24 = { KIND: KIND, Ways: Ways }; __reg["src/ui/ways.js"] = $24;
 }
 // ---- src/ui/apps/map.js
 {
-const h = $0.h; const fill = $0.fill; const enter = $0.enter; const clamp = $0.clamp; const inr = $0.inr; const hm = $0.hm; const mins = $0.mins; const dist = $0.dist; const still = $0.still; const bnNum = $0.bnNum; const icon = $4.icon; const MapData = $20.MapData; const MapDraw = $22.MapDraw; const Ways = $23.Ways; const KIND = $23.KIND;
+const h = $0.h; const fill = $0.fill; const enter = $0.enter; const clamp = $0.clamp; const inr = $0.inr; const hm = $0.hm; const mins = $0.mins; const dist = $0.dist; const still = $0.still; const bnNum = $0.bnNum; const icon = $4.icon; const MapData = $21.MapData; const MapDraw = $23.MapDraw; const Ways = $24.Ways; const KIND = $24.KIND;
 // The map: drag, wheel, pinch, arrows; search; tap anything; ways to get there with their trains and lanes; "show me the way" hands the route to the guide in the picture.
 
 
@@ -1663,11 +1792,11 @@ const map = {
 };
 void bnNum;
 
-$24 = { mapKit: mapKit, map: map }; __reg["src/ui/apps/map.js"] = $24;
+$25 = { mapKit: mapKit, map: map }; __reg["src/ui/apps/map.js"] = $25;
 }
 // ---- src/ui/guide.js
 {
-const h = $0.h; const fill = $0.fill; const node = $0.node; const enter = $0.enter; const play = $0.play; const dist = $0.dist; const hm = $0.hm; const clamp = $0.clamp; const icon = $4.icon; const KIND = $23.KIND;
+const h = $0.h; const fill = $0.fill; const node = $0.node; const enter = $0.enter; const play = $0.play; const dist = $0.dist; const hm = $0.hm; const clamp = $0.clamp; const icon = $4.icon; const KIND = $24.KIND;
 // Shows a chosen way in the picture: one quiet line with the next turn and how far, and a small arrow standing at the corner where you turn.
 //   ui.guide.set(plan, to)   ui.guide.clear()
 
@@ -1693,7 +1822,7 @@ class Guide {
   pos(u) { const d = this.d, P = this.L.pts; let k = 0; while (k < d.length - 2 && d[k + 1] < u) k++; const f = clamp((u - d[k]) / (d[k + 1] - d[k] || 1), 0, 1); return [P[k][0] + (P[k + 1][0] - P[k][0]) * f, P[k][1] + (P[k + 1][1] - P[k][1]) * f]; }
 }
 
-$25 = { Guide: Guide }; __reg["src/ui/guide.js"] = $25;
+$26 = { Guide: Guide }; __reg["src/ui/guide.js"] = $26;
 }
 // ---- src/ui/hand.js
 {
@@ -1802,7 +1931,7 @@ function tone(g, col, kind) {
 const canWrite = (hand, c) => !!glyph(hand, c) || c === ' ';
 void isBn;
 
-$26 = { HANDS: HANDS, widthOf: widthOf, wrap: wrap, Ink: Ink, tone: tone, canWrite: canWrite }; __reg["src/ui/hand.js"] = $26;
+$27 = { HANDS: HANDS, widthOf: widthOf, wrap: wrap, Ink: Ink, tone: tone, canWrite: canWrite }; __reg["src/ui/hand.js"] = $27;
 }
 // ---- src/ui/sketch_1.js
 {
@@ -1865,7 +1994,7 @@ const ONE = {
   54: 'M4 14 Q50 4 96 14;.M8 14 V8 M24 11 V4 M40 9 V2 M60 9 V2 M76 11 V4 M92 14 V8;M10 66 Q8 48 18 42 Q28 38 32 46 L30 50 L33 52 Q32 60 26 62 L28 70;M28 47 l1 .5;*e 31 54 1.600 2;M42 74 Q40 54 50 46 Q60 42 65 50 L63 54 L66 57 Q65 65 58 67 L60 76;*e 64 59 1.600 2;M74 68 Q72 52 82 46 Q90 42 95 49 L93 53 L96 55 Q95 62 89 64 L91 72;*e 94 57 1.600 2;.M20 44 Q14 50 14 58 M52 48 Q46 56 46 64 M84 48 Q78 54 78 62',
 };
 
-$27 = { ONE: ONE }; __reg["src/ui/sketch_1.js"] = $27;
+$28 = { ONE: ONE }; __reg["src/ui/sketch_1.js"] = $28;
 }
 // ---- src/ui/sketch_2.js
 {
@@ -1928,11 +2057,11 @@ const TWO = {
   108: 'M4 60 H96 M10 68 H90 M16 76 H84;m 42 44 1.500;m 58 44 1.500;.w 2 22 4 12;.w 54 22 4 12;.w 20 28 5 12;*o 50 8 5;.M50 16 V20 M46 20 H54;.M30 60 V52 H36 V60 M66 60 V54 H70 V60',
 };
 
-$28 = { TWO: TWO }; __reg["src/ui/sketch_2.js"] = $28;
+$29 = { TWO: TWO }; __reg["src/ui/sketch_2.js"] = $29;
 }
 // ---- src/ui/sketch.js
 {
-const HANDS = $26.HANDS; const ONE = $27.ONE; const TWO = $28.TWO;
+const HANDS = $27.HANDS; const ONE = $28.ONE; const TWO = $29.TWO;
 // The small drawings in the notebook, one for every entry: pencil lines in a box of 100 by 80, drawn with the same pencils as the writing.
 //   sketch(ink, 21, x, y, 110, 'T')      adds drawing 21 (the kettle), 110 px wide, to an Ink        bird(ink, x, y, 18, 'T')   her signature
 // A drawing is a text: strokes divided by ;   first sign  . light  * heavy  #angle,gap hatched inside the outline   then a path (M L H V Q C Z, small letters relative) or
@@ -1982,11 +2111,11 @@ function sketch(ink, n, x, y, w, hand = 'T') { const d = ALL[n]; if (d) put(ink,
 const BIRD = 'M8 30 Q6 12 26 10 Q32 0 42 4 Q48 7 46 13 L54 15 L46 18 Q50 34 34 40 Q14 44 8 30;M41 9.500 l.8 .8;M16 24 Q26 34 36 22;.M20 29 q4 4 9 0;M8 28 L-3 18 M8 30 L-5 25 M9 33 L-3 33;M24 41 L22 50 M22 50 l-4 1 M22 50 l3 2 M32 40 L32 49 M32 49 l-4 1 M32 49 l4 1.500';
 function bird(ink, x, y, w, hand = 'T') { put(ink, strokes('bird', BIRD), x, y - w * 0.92, w / 54, hand, 0.5); }
 
-$29 = { path: path, hasSketch: hasSketch, sketch: sketch, bird: bird }; __reg["src/ui/sketch.js"] = $29;
+$30 = { path: path, hasSketch: hasSketch, sketch: sketch, bird: bird }; __reg["src/ui/sketch.js"] = $30;
 }
 // ---- src/ui/leaf.js
 {
-const rng = $0.rng; const wrap = $26.wrap; const widthOf = $26.widthOf; const bird = $29.bird;
+const rng = $0.rng; const wrap = $27.wrap; const widthOf = $27.widthOf; const bird = $30.bird;
 // Paper to write on, and how handwriting runs down it. Shared by the notebook and by every letter and slip.
 //   leaf(g, w, h, { seed, rule, top, margin, spine })   paints a sheet into a 2D context, in page units
 //   flow(ink, lines, x, y, w, o)                        writes [{ who, text, bird }] from y down; returns the next free line
@@ -2018,11 +2147,11 @@ function flow(ink, lines, x, y, w, { pitch = 24, k = 1, gap = 0, plain = 'K' } =
   } return y;
 }
 
-$30 = { HANDPX: HANDPX, sheetCanvas: sheetCanvas, leaf: leaf, flow: flow }; __reg["src/ui/leaf.js"] = $30;
+$31 = { HANDPX: HANDPX, sheetCanvas: sheetCanvas, leaf: leaf, flow: flow }; __reg["src/ui/leaf.js"] = $31;
 }
 // ---- src/ui/book.js
 {
-const h = $0.h; const fill = $0.fill; const play = $0.play; const enter = $0.enter; const leave = $0.leave; const still = $0.still; const group = $0.group; const Ink = $26.Ink; const wrap = $26.wrap; const sketch = $29.sketch; const hasSketch = $29.hasSketch; const icon = $4.icon; const leaf = $30.leaf; const flow = $30.flow; const sheetCanvas = $30.sheetCanvas; const HANDPX = $30.HANDPX;
+const h = $0.h; const fill = $0.fill; const play = $0.play; const enter = $0.enter; const leave = $0.leave; const still = $0.still; const group = $0.group; const Ink = $27.Ink; const wrap = $27.wrap; const sketch = $30.sketch; const hasSketch = $30.hasSketch; const icon = $4.icon; const leaf = $31.leaf; const flow = $31.flow; const sheetCanvas = $31.sheetCanvas; const HANDPX = $31.HANDPX;
 // The notebook on the screen: a red cloth ledger, open at two facing pages. Everything on them is written with hand.js:
 // Thakuma's numbers and places in black, Titir's blue pencil, Arko's graphite, and a small drawing where something was found.
 //   await openBook(ui, { n })      n = the entry to open at; without it, the newest one
@@ -2099,11 +2228,11 @@ class BookView {
 let now = null;
 async function openBook(ui, o = {}) { if (now) return now; const v = new BookView(ui, o); try { return await (now = v.open()); } finally { now = null; } }
 
-$31 = { openBook: openBook }; __reg["src/ui/book.js"] = $31;
+$32 = { openBook: openBook }; __reg["src/ui/book.js"] = $32;
 }
 // ---- src/ui/sheets.js
 {
-const h = $0.h; const play = $0.play; const enter = $0.enter; const leave = $0.leave; const still = $0.still; const Ink = $26.Ink; const sketch = $29.sketch; const hasSketch = $29.hasSketch; const leaf = $30.leaf; const flow = $30.flow; const sheetCanvas = $30.sheetCanvas;
+const h = $0.h; const play = $0.play; const enter = $0.enter; const leave = $0.leave; const still = $0.still; const Ink = $27.Ink; const sketch = $30.sketch; const hasSketch = $30.hasSketch; const leaf = $31.leaf; const flow = $31.flow; const sheetCanvas = $31.sheetCanvas;
 // Everything read as one piece of paper: letters, notebook pages, forms, notices, receipts, painted boards.
 //   await sheet(ui, { title, bn, body, lines, kind, n, actions: [{ id, t }] }) -> action id     Escape takes the last action, which should be the safe one
 //   kind  'page' (the notebook)  'slip'  'note' (by hand)   'notice' (typed, pinned)   'receipt' (till paper)   'sign' (painted tin)   else a printed form
@@ -2136,7 +2265,7 @@ function sheet(ui, p = {}) {
   });
 }
 
-$32 = { sheet: sheet }; __reg["src/ui/sheets.js"] = $32;
+$33 = { sheet: sheet }; __reg["src/ui/sheets.js"] = $33;
 }
 // ---- src/ui/menus.js
 {
@@ -2169,7 +2298,7 @@ function menu(ui, m = {}) {
   });
 }
 
-$33 = { menu: menu }; __reg["src/ui/menus.js"] = $33;
+$34 = { menu: menu }; __reg["src/ui/menus.js"] = $34;
 }
 // ---- src/ui/widgets.js
 {
@@ -2203,7 +2332,7 @@ function count(ui, { paid = 50, price = 12, who, sec = 0, line } = {}) {
   });
 }
 
-$34 = { Meters: Meters, count: count }; __reg["src/ui/widgets.js"] = $34;
+$35 = { Meters: Meters, count: count }; __reg["src/ui/widgets.js"] = $35;
 }
 // ---- src/ui/touch.js
 {
@@ -2231,11 +2360,11 @@ class Touch {
   update() { const v = this.live; if (v === this.was) return; this.was = v; this.box.hidden = !v; if (!v) { this.f && this.f.clear(); this.rest(); } }
 }
 
-$35 = { Touch: Touch }; __reg["src/ui/touch.js"] = $35;
+$36 = { Touch: Touch }; __reg["src/ui/touch.js"] = $36;
 }
 // ---- src/ui/index.js
 {
-const h = $0.h; const play = $0.play; const clamp = $0.clamp; const sleep = $0.sleep; const Layers = $0.Layers; const boot = $3.default; const Settings = $5.Settings; const Saves = $6.Saves; const Hud = $7.Hud; const Talk = $8.Talk; const titleScreen = $9.titleScreen; const pauseScreen = $9.pauseScreen; const paintFace = $10.portrait; const knows = $10.knows; const Phone = $11.Phone; const messages = $12.messages; const calls = $12.calls; const ring = $12.ring; const weather = $13.weather; const calendar = $13.calendar; const music = $13.music; const settingsApp = $13.settings; const wallet = $15.wallet; const work = $17.work; const rooms = $17.rooms; const camera = $18.camera; const Photo = $18.Photo; const map = $24.map; const mapKit = $24.mapKit; const Guide = $25.Guide; const openBook = $31.openBook; const sheet = $32.sheet; const menu = $33.menu; const Meters = $34.Meters; const count = $34.count; const Touch = $35.Touch;
+const h = $0.h; const play = $0.play; const clamp = $0.clamp; const sleep = $0.sleep; const Layers = $0.Layers; const boot = $3.default; const Settings = $5.Settings; const Saves = $6.Saves; const Hud = $7.Hud; const Talk = $9.Talk; const titleScreen = $10.titleScreen; const pauseScreen = $10.pauseScreen; const paintFace = $11.portrait; const knows = $11.knows; const Phone = $12.Phone; const messages = $13.messages; const calls = $13.calls; const ring = $13.ring; const weather = $14.weather; const calendar = $14.calendar; const music = $14.music; const settingsApp = $14.settings; const wallet = $16.wallet; const work = $18.work; const rooms = $18.rooms; const camera = $19.camera; const Photo = $19.Photo; const map = $25.map; const mapKit = $25.mapKit; const Guide = $26.Guide; const openBook = $32.openBook; const sheet = $33.sheet; const menu = $34.menu; const Meters = $35.Meters; const count = $35.count; const Touch = $36.Touch;
 // Everything drawn over the world. Other modules talk to this class only; see notes/ui.md for the full list with examples.
 
 
@@ -2344,13 +2473,13 @@ class UI {
   money(delta, why) { if (!delta) return; const k = delta + '|' + why, n = performance.now(); if (k === this.lastM && n - this.lastMt < 500) return; this.lastM = k; this.lastMt = n; this.hud.money(delta, why); this.sfx(Math.abs(delta) >= 50 ? 'note' : 'coin', 0.7); }
   objective(o) { this.hud.objective(o); }
   prompt(spot) { this.hud.prompt(spot); }
-  bubble(who, text, o) { return this.settings.get('bubbles') || (o && o.must) ? this.hud.bubble(who, text, o) : { done: Promise.resolve(), close() {} }; }
+  bubble(who, text, o) { return this.settings.get('bubbles') || (o && o.must) ? this.hud.bubble(who, text, o) : { done: Promise.resolve(), close() {}, hide() {} }; }
   use(spot) { if (!spot) return; const S = this.g.spots; try { if (S && S.run) S.run(spot); else spot.fn && spot.fn(this.g, spot); } catch (e) { console.error(e); } }
 }
 const __def = UI;
 
 
-$36 = { default: __def, sleep: $0.sleep }; __reg["src/ui/index.js"] = $36;
+$37 = { default: __def, sleep: $0.sleep }; __reg["src/ui/index.js"] = $37;
 }
 // ---- src/sim/clock.js
 {
@@ -2509,11 +2638,11 @@ class Clock {
 }
 const __def = Clock;
 
-$37 = { HOUR: HOUR, DAY: DAY, BASE_RATE: BASE_RATE, LAPSE_RATE: LAPSE_RATE, START_H: START_H, DAY_NAMES: DAY_NAMES, DAY_NAMES_BN: DAY_NAMES_BN, MONTHS: MONTHS, MONTHS_BN: MONTHS_BN, partsOf: partsOf, dateOf: dateOf, dayOf: dayOf, dowOf: dowOf, dayName: dayName, dayNameBn: dayNameBn, dateShort: dateShort, dateLong: dateLong, bnDigits: bnDigits, dateBn: dateBn, bnMonth: bnMonth, hoursOf: hoursOf, at: at, dayAt: dayAt, hourAt: hourAt, fmtH: fmtH, fmt: fmt, span: span, spoken: spoken, sunOf: sunOf, PARTS_BN: PARTS_BN, partOf: partOf, partPhrase: partPhrase, default: __def }; __reg["src/sim/clock.js"] = $37;
+$38 = { HOUR: HOUR, DAY: DAY, BASE_RATE: BASE_RATE, LAPSE_RATE: LAPSE_RATE, START_H: START_H, DAY_NAMES: DAY_NAMES, DAY_NAMES_BN: DAY_NAMES_BN, MONTHS: MONTHS, MONTHS_BN: MONTHS_BN, partsOf: partsOf, dateOf: dateOf, dayOf: dayOf, dowOf: dowOf, dayName: dayName, dayNameBn: dayNameBn, dateShort: dateShort, dateLong: dateLong, bnDigits: bnDigits, dateBn: dateBn, bnMonth: bnMonth, hoursOf: hoursOf, at: at, dayAt: dayAt, hourAt: hourAt, fmtH: fmtH, fmt: fmt, span: span, spoken: spoken, sunOf: sunOf, PARTS_BN: PARTS_BN, partOf: partOf, partPhrase: partPhrase, default: __def }; __reg["src/sim/clock.js"] = $38;
 }
 // ---- src/sim/calendar.js
 {
-const DAY = $37.DAY; const dowOf = $37.dowOf; const dateOf = $37.dateOf; const dayName = $37.dayName; const dayNameBn = $37.dayNameBn; const partsOf = $37.partsOf; const dayOf = $37.dayOf; const at = $37.at; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const sunOf = $37.sunOf;
+const DAY = $38.DAY; const dowOf = $38.dowOf; const dateOf = $38.dateOf; const dayName = $38.dayName; const dayNameBn = $38.dayNameBn; const partsOf = $38.partsOf; const dayOf = $38.dayOf; const at = $38.at; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const sunOf = $38.sunOf;
 // What kind of day it is: festivals, holidays, who is shut, how far the Puja has got, how full the city is.
 // 14 September to 31 October 2026 is written out day by day from research/rhythm.json. After that the calendar goes on
 // by rule, with the festivals a Kolkata wall calendar would print (those dates are our own, see notes/sim.md).
@@ -2664,7 +2793,7 @@ function upcoming(day, n = 4) { const o = []; for (let d = day; d < day + 60 && 
 const inDays = (n) => (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : n === 7 ? 'in a week' : n === 14 ? 'in two weeks' : `in ${['', '', 'two', 'three', 'four', 'five', 'six', '', 'eight', 'nine', 'ten'][n] || n} days`);
 
 
-$38 = { STORY_DAYS: STORY_DAYS, calDay: calDay, STAGES: STAGES, pujaStage: pujaStage, pujaAt: pujaAt, lightsAt: lightsAt, immersionAt: immersionAt, daysTo: daysTo, LONG: LONG, hasHook: hasHook, findHook: findHook, upcoming: upcoming, inDays: inDays, sunOf: $37.sunOf }; __reg["src/sim/calendar.js"] = $38;
+$39 = { STORY_DAYS: STORY_DAYS, calDay: calDay, STAGES: STAGES, pujaStage: pujaStage, pujaAt: pujaAt, lightsAt: lightsAt, immersionAt: immersionAt, daysTo: daysTo, LONG: LONG, hasHook: hasHook, findHook: findHook, upcoming: upcoming, inDays: inDays, sunOf: $38.sunOf }; __reg["src/sim/calendar.js"] = $39;
 }
 // ---- src/sim/weather_days.js
 {
@@ -2790,11 +2919,11 @@ const NOW = {
   haze: ['Haze', 'White haze'], mist: ['Mist'], drizzle: ['Drizzle', 'Fine rain'], rain: ['Rain'], downpour: ['Heavy rain'], storm: ['Thunderstorm'], washed: ['Clear after rain'], sunshower: ['Sun and rain together'],
 };
 
-$39 = { MOOD: MOOD, CHANNELS: CHANNELS, BEFORE: BEFORE, DAYS: DAYS, MONTH: MONTH, TEMPLATE: TEMPLATE, NOW: NOW }; __reg["src/sim/weather_days.js"] = $39;
+$40 = { MOOD: MOOD, CHANNELS: CHANNELS, BEFORE: BEFORE, DAYS: DAYS, MONTH: MONTH, TEMPLATE: TEMPLATE, NOW: NOW }; __reg["src/sim/weather_days.js"] = $40;
 }
 // ---- src/sim/tide.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const at = $37.at;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const at = $38.at;
 // The moon and the river. The Hooghly is tidal as far as Kolkata: at high water the city's sluices are shut and the drains
 // back up, so the same rain does more harm at noon on a full moon than at six. The phase is approximate (our estimate):
 // high water about 13:00 on full and new moon days, fifty minutes later each day, a quick flood and a slow ebb.
@@ -2817,11 +2946,11 @@ function tideAt(t) {
   return { level, rising, spring, sluice: sat((level - 0.45) / 0.4) };
 }
 
-$40 = { moonAt: moonAt, moonName: moonName, tideAt: tideAt }; __reg["src/sim/tide.js"] = $40;
+$41 = { moonAt: moonAt, moonName: moonName, tideAt: tideAt }; __reg["src/sim/tide.js"] = $41;
 }
 // ---- src/sim/weather.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const sunOf = $37.sunOf; const partsOf = $37.partsOf; const MOOD = $39.MOOD; const DAYS = $39.DAYS; const BEFORE = $39.BEFORE; const MONTH = $39.MONTH; const TEMPLATE = $39.TEMPLATE; const NOW = $39.NOW; const tideAt = $40.tideAt;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const sunOf = $38.sunOf; const partsOf = $38.partsOf; const MOOD = $40.MOOD; const DAYS = $40.DAYS; const BEFORE = $40.BEFORE; const MONTH = $40.MONTH; const TEMPLATE = $40.TEMPLATE; const NOW = $40.NOW; const tideAt = $41.tideAt;
 // Weather as a pure function of the clock. weather_days.js holds the script; this file turns it into smooth values,
 // lets the streets dry and the drains fill, and names what the sky is doing. Same t, same sky, on every machine.
 
@@ -2973,11 +3102,11 @@ const totalMm = (t0, t1) => { let s = 0; for (let t = t0 + 150; t < t1; t += 300
 const nextRain = (t, within = 12 * HOUR) => { for (let q = t; q < t + within; q += 600) if (rainAt(q) > 0.1) return q; return null; };
 const nextDry = (t, within = 18 * HOUR) => { for (let q = t; q < t + within; q += 300) if (rainAt(q) < 0.06) return q; return null; };
 
-$41 = { dayScript: dayScript, rainAt: rainAt, mmPerHour: mmPerHour, waterAt: waterAt, depthOf: depthOf, sunAlt: sunAlt, weatherAt: weatherAt, KINDS: KINDS, boltAt: boltAt, forecast: forecast, nowLine: nowLine, windName: windName, totalMm: totalMm, nextRain: nextRain, nextDry: nextDry }; __reg["src/sim/weather.js"] = $41;
+$42 = { dayScript: dayScript, rainAt: rainAt, mmPerHour: mmPerHour, waterAt: waterAt, depthOf: depthOf, sunAlt: sunAlt, weatherAt: weatherAt, KINDS: KINDS, boltAt: boltAt, forecast: forecast, nowLine: nowLine, windName: windName, totalMm: totalMm, nextRain: nextRain, nextDry: nextDry }; __reg["src/sim/weather.js"] = $42;
 }
 // ---- src/sim/water.js
 {
-const waterAt = $41.waterAt; const depthOf = $41.depthOf;
+const waterAt = $42.waterAt; const depthOf = $42.depthOf;
 // Where the water stands. The spots are the ones the city itself lists or that were reported under water in 2025 and 2026
 // (research/rhythm.json, waterlogging_spots); positions of named streets come from the map. cls 3 floods first and drains last.
 
@@ -3018,7 +3147,7 @@ function floodAt(x, z, t) {
 const floodSpots = (t) => { waterAt(t, w); return SPOTS.map((s) => ({ ...s, depth: Math.min(0.62, depthOf(w, s.cls)) })).filter((s) => s.depth > 0.02); };
 const depthWord = (d) => (d < 0.02 ? '' : d < 0.07 ? 'over the soles' : d < 0.16 ? 'ankle deep' : d < 0.3 ? 'half way up the shin' : d < 0.5 ? 'knee deep' : 'over the knee');
 
-$42 = { SPOTS: SPOTS, floodAt: floodAt, floodSpots: floodSpots, depthWord: depthWord }; __reg["src/sim/water.js"] = $42;
+$43 = { SPOTS: SPOTS, floodAt: floodAt, floodSpots: floodSpots, depthWord: depthWord }; __reg["src/sim/water.js"] = $43;
 }
 // ---- src/sim/crowd_curves.js
 {
@@ -3077,11 +3206,11 @@ const TRAFFIC = {
   sun: [0.15, 0.09, 0.06, 0.04, 0.05, 0.08, 0.14, 0.2, 0.28, 0.36, 0.44, 0.48, 0.48, 0.44, 0.38, 0.4, 0.5, 0.62, 0.72, 0.74, 0.66, 0.5, 0.34, 0.2],
 };
 
-$43 = { PLACES: PLACES, PANDAL: PANDAL, TRAFFIC: TRAFFIC }; __reg["src/sim/crowd_curves.js"] = $43;
+$44 = { PLACES: PLACES, PANDAL: PANDAL, TRAFFIC: TRAFFIC }; __reg["src/sim/crowd_curves.js"] = $44;
 }
 // ---- src/sim/crowd.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const calDay = $38.calDay; const pujaAt = $38.pujaAt; const rainAt = $41.rainAt; const PLACES = $43.PLACES; const PANDAL = $43.PANDAL; const TRAFFIC = $43.TRAFFIC;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const calDay = $39.calDay; const pujaAt = $39.pujaAt; const rainAt = $42.rainAt; const PLACES = $44.PLACES; const PANDAL = $44.PANDAL; const TRAFFIC = $44.TRAFFIC;
 // How full the city is. crowd(place or [x, z], t) and traffic(t, x, z), both 0..1 and smooth in time.
 // The curves are in crowd_curves.js. Around them: the pull of the shopping weeks, Puja nights, rain, and ordinary streets by district.
 
@@ -3148,11 +3277,11 @@ const roadMinutes = (km, t, x, z) => (km / speedKmh(traffic(t, x, z))) * 60;
 function tide(district, t) { const h = hourAt(t), c = calDay(dayAt(t)), k = officeK(c), late = /sector|salt|new_town/.test(district) ? 0.3 : 0; if (/school/.test(district)) return c.school * (smooth(9.7, 10.4, h) * (1 - smooth(10.7, 11, h)) - smooth(16.1, 16.5, h) * (1 - smooth(17, 17.5, h))); return k * (smooth(8.2 + late, 9.4 + late, h) * (1 - smooth(10.2 + late, 11.2 + late, h)) - smooth(16.9 + late, 18 + late, h) * (1 - smooth(19 + late, 20.4 + late, h))); }
 
 
-$44 = { PLACE: PLACE, crowd: crowd, rideCrowd: rideCrowd, traffic: traffic, speedKmh: speedKmh, roadMinutes: roadMinutes, tide: tide, DAY: $37.DAY, HOUR: $37.HOUR }; __reg["src/sim/crowd.js"] = $44;
+$45 = { PLACE: PLACE, crowd: crowd, rideCrowd: rideCrowd, traffic: traffic, speedKmh: speedKmh, roadMinutes: roadMinutes, tide: tide, DAY: $38.DAY, HOUR: $38.HOUR }; __reg["src/sim/crowd.js"] = $45;
 }
 // ---- src/sim/street_types.js
 {
-const dayAt = $37.dayAt; const hourAt = $37.hourAt; const calDay = $38.calDay; const pujaAt = $38.pujaAt; const weatherAt = $41.weatherAt;
+const dayAt = $38.dayAt; const hourAt = $38.hourAt; const calDay = $39.calDay; const pujaAt = $39.pujaAt; const weatherAt = $42.weatherAt;
 // Who is on the pavement: kinds of people with what they wear and carry, and how likely each is at an hour, a place, a festival.
 // For the character builder: who(place, t) -> [{ id, w }] with weights that add up to 1; pick(place, t, r) -> one kind for a random number r.
 
@@ -3204,11 +3333,11 @@ const W = {};
 // Share of people who have an umbrella open, 0..1: most of them in the rain, some women at noon in the sun.
 function umbrellas(t) { weatherAt(t, W); return W.rain0 > 0.04 ? 0.35 + 0.4 * sat(W.rain0 * 3) : 0.1 * win(10, 11.5, 14.5, 16, hourAt(t)) * (1 - W.cloud) * sat((W.tempC - 29) / 4); }
 
-$45 = { TYPES: TYPES, TYPE: TYPE, districtOf: districtOf, who: who, pick: pick, umbrellas: umbrellas }; __reg["src/sim/street_types.js"] = $45;
+$46 = { TYPES: TYPES, TYPE: TYPE, districtOf: districtOf, who: who, pick: pick, umbrellas: umbrellas }; __reg["src/sim/street_types.js"] = $46;
 }
 // ---- src/sim/hours.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const dayName = $37.dayName; const calDay = $38.calDay;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const dayName = $38.dayName; const calDay = $39.calDay;
 // When things are open. Hours from research/rhythm.json (opening_hours); the small trades are our estimates.
 // A kind has weekday hours w, and optionally sat, sun, puja (18 to 21 Oct) and late (shopping weeks before Puja, extra closing hours).
 // 26 means two in the morning. An empty list means shut.
@@ -3265,11 +3394,11 @@ function nextOpenLine(kind, t) {
 function shutters(t) { const c = calDay(dayAt(t)), h = hourAt(t), s = (a, b) => Math.max(0, Math.min(1, (h - a) / (b - a))), base = s(6.5, 11) * (1 - s(20.5, 22.75)), nap = 1 - 0.22 * s(13.2, 14.2) * (1 - s(15.6, 16.8)); let k = c.dow === 0 ? 0.55 : 1; if (c.puja) k = day4(c.day) ? 0.45 : 0.8; return base * nap * k; }
 const day4 = (d) => d >= 34 && d <= 37;
 
-$46 = { KIND: KIND, KIND_NAME: KIND_NAME, KINDS: KINDS, hoursOf: hoursOf, isOpen: isOpen, nextOpen: nextOpen, closesAt: closesAt, sayHour: sayHour, nextOpenLine: nextOpenLine, shutters: shutters }; __reg["src/sim/hours.js"] = $46;
+$47 = { KIND: KIND, KIND_NAME: KIND_NAME, KINDS: KINDS, hoursOf: hoursOf, isOpen: isOpen, nextOpen: nextOpen, closesAt: closesAt, sayHour: sayHour, nextOpenLine: nextOpenLine, shutters: shutters }; __reg["src/sim/hours.js"] = $47;
 }
 // ---- src/sim/fares.js
 {
-const hourAt = $37.hourAt;
+const hourAt = $38.hourAt;
 // What it costs to be carried. Tables from research/road.json, metro.json, tram_ferry.json, rail.json.
 // Distances in km along the route. The planner (sim/planner.js) has its own exact stop-to-stop fares; these are the rules behind them.
 
@@ -3310,7 +3439,7 @@ function taxiAsk(km, { t = 43200, rain = 0, station = false, seed = 0.5 } = {}) 
 // What a second-class monthly season costs: about fifteen single journeys.
 const seasonFare = (km) => 15 * fareFor('rail', km) + 25;
 
-$47 = { FARES: FARES, PLATFORM_TICKET: PLATFORM_TICKET, METRO_CARD: METRO_CARD, fareFor: fareFor, surge: surge, taxiAsk: taxiAsk, seasonFare: seasonFare }; __reg["src/sim/fares.js"] = $47;
+$48 = { FARES: FARES, PLATFORM_TICKET: PLATFORM_TICKET, METRO_CARD: METRO_CARD, fareFor: fareFor, surge: surge, taxiAsk: taxiAsk, seasonFare: seasonFare }; __reg["src/sim/fares.js"] = $48;
 }
 // ---- src/sim/catalog.js
 {
@@ -3327,11 +3456,11 @@ function catalog(rows, alias = {}) {
   return L;
 }
 
-$48 = { catalog: catalog }; __reg["src/sim/catalog.js"] = $48;
+$49 = { catalog: catalog }; __reg["src/sim/catalog.js"] = $49;
 }
 // ---- src/sim/foods.js
 {
-const catalog = $48.catalog;
+const catalog = $49.catalog;
 // What there is to eat, what it costs and what it does for you. Prices, ranges and meal values: research/living.json.
 // meal = how much of an empty stomach it fills (hunger is 0..100). mood, energy: small and honest.
 // puja = price from Puja week on (sweets go up, as they did in 2026). ours = price not in the research, our estimate.
@@ -3410,11 +3539,11 @@ const inHours = (rec, h) => !rec.hours || rec.hours.some(([a, b]) => h >= a && h
 // Is it being made at this hour? (Whether the shop is open is another question: hours.js.)
 const servedAt = (f, day, h) => inHours(f, h) && (!f.days || (day >= f.days[0] && day <= f.days[1]));
 
-$49 = { FOODS: FOODS, PICE_BOARD: PICE_BOARD, PUJA_PRICE_FROM: PUJA_PRICE_FROM, foodPrice: foodPrice, foodsAt: foodsAt, inHours: inHours, servedAt: servedAt }; __reg["src/sim/foods.js"] = $49;
+$50 = { FOODS: FOODS, PICE_BOARD: PICE_BOARD, PUJA_PRICE_FROM: PUJA_PRICE_FROM, foodPrice: foodPrice, foodsAt: foodsAt, inHours: inHours, servedAt: servedAt }; __reg["src/sim/foods.js"] = $50;
 }
 // ---- src/sim/goods.js
 {
-const catalog = $48.catalog;
+const catalog = $49.catalog;
 // Things that are not eaten. Prices from research/living.json; ours = our estimate.
 // kind: wear, kit (for the room), care, phone, paper, gift, medicine, tool, service (used at once, nothing to carry)
 
@@ -3492,11 +3621,11 @@ const goodsAt = (seller) => GOODS.filter((g) => g.where.includes(seller));
 const goodsPrice = (g, day = 0) => (g.puja && day >= 30 ? g.puja : g.price);
 const inSeason = (g, day) => (g.from === undefined || day >= g.from) && (g.to === undefined || day <= g.to);
 
-$50 = { GOODS: GOODS, goodsAt: goodsAt, goodsPrice: goodsPrice, inSeason: inSeason }; __reg["src/sim/goods.js"] = $50;
+$51 = { GOODS: GOODS, goodsAt: goodsAt, goodsPrice: goodsPrice, inSeason: inSeason }; __reg["src/sim/goods.js"] = $51;
 }
 // ---- src/sim/homes.js
 {
-const catalog = $48.catalog;
+const catalog = $49.catalog;
 // Every room from research/living.json. plot = key in data/plots.json (null: listed only; `like` names the interior to borrow).
 // rent per month or night, deposit, broker, gate hours, what is shared, what is included, how you hear of it, who you deal with.
 // comfort, noise, view and owners are ours. comfort 0..1 is the bare room as let; your own things add to it (housing.js).
@@ -3557,11 +3686,11 @@ const EMERGENCY = [
 ];
 const MONTH_HOMES = HOMES.filter((h) => h.per === 'month' && h.open), NIGHT_HOMES = HOMES.filter((h) => h.per === 'night' && h.open);
 
-$51 = { HOMES: HOMES, WAYS: WAYS, EMERGENCY: EMERGENCY, MONTH_HOMES: MONTH_HOMES, NIGHT_HOMES: NIGHT_HOMES }; __reg["src/sim/homes.js"] = $51;
+$52 = { HOMES: HOMES, WAYS: WAYS, EMERGENCY: EMERGENCY, MONTH_HOMES: MONTH_HOMES, NIGHT_HOMES: NIGHT_HOMES }; __reg["src/sim/homes.js"] = $52;
 }
 // ---- src/sim/economy.js
 {
-const DAY = $37.DAY; const dayAt = $37.dayAt; const calDay = $38.calDay;
+const DAY = $38.DAY; const dayAt = $38.dayAt; const calDay = $39.calDay;
 // Money. Two pockets: cash (notes that have to be changed) and the bank, which is also the phone's UPI balance.
 // Everything that costs or pays goes through pay() and earn(), so the ledger always adds up.
 
@@ -3671,11 +3800,11 @@ class Economy {
   daily(n = 7) { const d1 = this.sim.day, L = Array.from({ length: n }, (_, i) => ({ day: d1 - n + 1 + i, in: 0, out: 0 })); for (const [t, a] of this.s.ledger || []) { const q = L[dayAt(t) - (d1 - n + 1)]; if (q) if (a > 0) q.in += a; else q.out -= a; } return L; }
 }
 
-$52 = { rs: rs, takes: takes, FRESH_PURSE: FRESH_PURSE, handOver: handOver, Economy: Economy }; __reg["src/sim/economy.js"] = $52;
+$53 = { rs: rs, takes: takes, FRESH_PURSE: FRESH_PURSE, handOver: handOver, Economy: Economy }; __reg["src/sim/economy.js"] = $53;
 }
 // ---- src/sim/inventory.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const FOODS = $49.FOODS; const foodPrice = $49.foodPrice; const servedAt = $49.servedAt; const GOODS = $50.GOODS; const goodsPrice = $50.goodsPrice; const inSeason = $50.inSeason; const isOpen = $46.isOpen; const KIND_NAME = $46.KIND_NAME; const nextOpenLine = $46.nextOpenLine; const takes = $52.takes; const rs = $52.rs;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const FOODS = $50.FOODS; const foodPrice = $50.foodPrice; const servedAt = $50.servedAt; const GOODS = $51.GOODS; const goodsPrice = $51.goodsPrice; const inSeason = $51.inSeason; const isOpen = $47.isOpen; const KIND_NAME = $47.KIND_NAME; const nextOpenLine = $47.nextOpenLine; const takes = $53.takes; const rs = $53.rs;
 // What he owns: clothes and their state, the umbrella, the phone pack, small medicines, gifts, papers. And buying and using it all.
 
 
@@ -3757,11 +3886,11 @@ class Inventory {
 }
 
 
-$53 = { FRESH_CLOTHES: FRESH_CLOTHES, Inventory: Inventory, takes: $52.takes, KIND_NAME: $46.KIND_NAME, HOUR: $37.HOUR, hourAt: $37.hourAt }; __reg["src/sim/inventory.js"] = $53;
+$54 = { FRESH_CLOTHES: FRESH_CLOTHES, Inventory: Inventory, takes: $53.takes, KIND_NAME: $47.KIND_NAME, HOUR: $38.HOUR, hourAt: $38.hourAt }; __reg["src/sim/inventory.js"] = $54;
 }
 // ---- src/sim/needs.js
 {
-const HOUR = $37.HOUR; const DAY = $37.DAY; const hourAt = $37.hourAt; const calDay = $38.calDay; const pujaAt = $38.pujaAt; const rideCrowd = $44.rideCrowd; const goodsAt = $50.goodsAt;
+const HOUR = $38.HOUR; const DAY = $38.DAY; const hourAt = $38.hourAt; const calDay = $39.calDay; const pujaAt = $39.pujaAt; const rideCrowd = $45.rideCrowd; const goodsAt = $51.goodsAt;
 // Hunger, energy, mood and cleanliness. All 0..100, 100 is best. They give a day its texture; they never kill and never nag.
 // The worst that happens: you nod off, someone feeds you, you get a cold, you have a day you would rather not talk about.
 
@@ -3882,7 +4011,7 @@ class Needs {
 }
 
 
-$54 = { FRESH_NEEDS: FRESH_NEEDS, Needs: Needs, DAY: $37.DAY, goodsAt: $50.goodsAt }; __reg["src/sim/needs.js"] = $54;
+$55 = { FRESH_NEEDS: FRESH_NEEDS, Needs: Needs, DAY: $38.DAY, goodsAt: $51.goodsAt }; __reg["src/sim/needs.js"] = $55;
 }
 // ---- src/sim/homes_talk.js
 {
@@ -3942,11 +4071,11 @@ const KNOCK = {
 // Your things, tied up
 const MOVE = ['One bag, one bundle, one bucket, one auto. The driver charges for the bucket.', 'You carry the mattress on your head like everyone else who has ever moved in this city. It is easier than it looks, and it looks very funny.', 'Everything you own takes four minutes to pack. It is a good feeling, and then it is not, and then it is again.'];
 
-$55 = { COMMON: COMMON, TALK: TALK, LATE: LATE, STAY: STAY, STAY_OVER: STAY_OVER, PUJA_GRACE: PUJA_GRACE, KNOCK: KNOCK, MOVE: MOVE }; __reg["src/sim/homes_talk.js"] = $55;
+$56 = { COMMON: COMMON, TALK: TALK, LATE: LATE, STAY: STAY, STAY_OVER: STAY_OVER, PUJA_GRACE: PUJA_GRACE, KNOCK: KNOCK, MOVE: MOVE }; __reg["src/sim/homes_talk.js"] = $56;
 }
 // ---- src/sim/housing.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const partsOf = $37.partsOf; const dayOf = $37.dayOf; const dateShort = $37.dateShort; const dayName = $37.dayName; const HOMES = $51.HOMES; const WAYS = $51.WAYS; const EMERGENCY = $51.EMERGENCY; const TALK = $55.TALK; const COMMON = $55.COMMON; const LATE = $55.LATE; const PUJA_GRACE = $55.PUJA_GRACE; const KNOCK = $55.KNOCK; const MOVE = $55.MOVE; const STAY = $55.STAY; const STAY_OVER = $55.STAY_OVER; const rs = $52.rs; const sayHour = $46.sayHour; const nextRain = $41.nextRain;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const partsOf = $38.partsOf; const dayOf = $38.dayOf; const dateShort = $38.dateShort; const dayName = $38.dayName; const HOMES = $52.HOMES; const WAYS = $52.WAYS; const EMERGENCY = $52.EMERGENCY; const TALK = $56.TALK; const COMMON = $56.COMMON; const LATE = $56.LATE; const PUJA_GRACE = $56.PUJA_GRACE; const KNOCK = $56.KNOCK; const MOVE = $56.MOVE; const STAY = $56.STAY; const STAY_OVER = $56.STAY_OVER; const rs = $53.rs; const sayHour = $47.sayHour; const nextRain = $42.nextRain;
 // Finding a room, paying for it, getting back into it at night, losing it, and what to do when there is none.
 // s.stay = a bed by the night { id, until }; s.home = a room by the month { id, paidTo, deposit, since }. Times in game seconds.
 
@@ -4041,11 +4170,11 @@ class Housing {
 }
 const s_full = (id, t) => hash(seedOf(id), dayAt(t)) < 0.15;
 
-$56 = { nextMonth: nextMonth, inDaysWord: inDaysWord, Housing: Housing }; __reg["src/sim/housing.js"] = $56;
+$57 = { nextMonth: nextMonth, inDaysWord: inDaysWord, Housing: Housing }; __reg["src/sim/housing.js"] = $57;
 }
 // ---- src/sim/jobs_data.js
 {
-const catalog = $48.catalog;
+const catalog = $49.catalog;
 // Every job as data. Ids, pay, hours, days off, papers and first pay follow research/jobs.json; the two marked `ours` are our estimates.
 // play: 'full' (one of the nine with a place and a game of its own), 'part' (playable, smaller), 'jump' (a day that passes as a time-lapse).
 // parts: shift hours; a part can be worked alone when half is true. off: days of the week (0 Sunday) or a rota day.
@@ -4132,7 +4261,7 @@ const SCAMS = [
   { id: 'fake_metro', title: 'METRO RECRUITMENT 2026. 4,000 posts.', from: 'a forwarded message', pay: '₹35,400', asks: 500, body: 'Pay the ₹500 form fee by UPI within two hours.', tell: 'The metro has said, in public, that it knows nothing about this.', right: 'Look at the operator’s own website.' },
 ];
 
-$57 = { JOBS: JOBS, CHANNELS: CHANNELS, SCAMS: SCAMS }; __reg["src/sim/jobs_data.js"] = $57;
+$58 = { JOBS: JOBS, CHANNELS: CHANNELS, SCAMS: SCAMS }; __reg["src/sim/jobs_data.js"] = $58;
 }
 // ---- src/sim/interviews_a.js
 {
@@ -4209,7 +4338,7 @@ const A = {
   },
 };
 
-$58 = { A: A }; __reg["src/sim/interviews_a.js"] = $58;
+$59 = { A: A }; __reg["src/sim/interviews_a.js"] = $59;
 }
 // ---- src/sim/interviews_b.js
 {
@@ -4290,11 +4419,11 @@ const B = {
   delivery_rider_bicycle: { open: 'The app wants a selfie, your card, your PAN and your bank. Then it wants the selfie again, happier.', ask: [['Map test. “The pin is in the middle of a pond.”', ['Ring the customer and ask what they can see from the window.', 2, '“A blue gate and a goat.” There it is.'], ['Go to the pin and look around.', 1, 'A pond. On the far bank, a man waves with his whole arm.'], ['Mark it as delivered.', -1, 'The app is disappointed in you. It shows this with a colour.']], ['“Rain. Wet road, tram line ahead.”', ['Cross the rail square, slowly, brake before and not on it.', 2, 'CORRECT, with a small burst of confetti.'], ['Get off and walk across.', 1, 'SAFE, it says, a little coldly.'], ['Faster.', -1, 'The animation is brief and does not need describing.']]], yes: 'YOU ARE LIVE. A bag as big as a cupboard arrives on Thursday.', maybe: 'YOU ARE LIVE. You have two stars, to begin with, for being new.', no: 'Please try the test again tomorrow.', terms: 'Paid by the slot, by bank, every Monday. More when it rains, because that is when nobody wants to go.', task: 'none' },
 };
 
-$59 = { B: B }; __reg["src/sim/interviews_b.js"] = $59;
+$60 = { B: B }; __reg["src/sim/interviews_b.js"] = $60;
 }
 // ---- src/sim/jobs_rules.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const dowOf = $37.dowOf; const dayName = $37.dayName; const dateShort = $37.dateShort; const fmtH = $37.fmtH; const partsOf = $37.partsOf; const calDay = $38.calDay; const rainAt = $41.rainAt; const floodAt = $42.floodAt; const JOBS = $57.JOBS; const CHANNELS = $57.CHANNELS; const SCAMS = $57.SCAMS; const A = $58.A; const B = $59.B; const rs = $52.rs; const sayHour = $46.sayHour;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const dowOf = $38.dowOf; const dayName = $38.dayName; const dateShort = $38.dateShort; const fmtH = $38.fmtH; const partsOf = $38.partsOf; const calDay = $39.calDay; const rainAt = $42.rainAt; const floodAt = $43.floodAt; const JOBS = $58.JOBS; const CHANNELS = $58.CHANNELS; const SCAMS = $58.SCAMS; const A = $59.A; const B = $60.B; const rs = $53.rs; const sayHour = $47.sayHour;
 // The rules of work. Heard of it, applied, called, interview, trial, hired, warned, dismissed or left.
 // One steady job at a time (s.job); day work, evening slots and teaching can be done beside it.
 //   work.hear(id, how)            a job becomes known
@@ -4509,11 +4638,11 @@ class Work {
 Work.book = INTERVIEWS;
 
 
-$60 = { INTERVIEWS: INTERVIEWS, PUJA_ENVELOPE: PUJA_ENVELOPE, GRACE: GRACE, Work: Work, JOBS: $57.JOBS, CHANNELS: $57.CHANNELS, SCAMS: $57.SCAMS }; __reg["src/sim/jobs_rules.js"] = $60;
+$61 = { INTERVIEWS: INTERVIEWS, PUJA_ENVELOPE: PUJA_ENVELOPE, GRACE: GRACE, Work: Work, JOBS: $58.JOBS, CHANNELS: $58.CHANNELS, SCAMS: $58.SCAMS }; __reg["src/sim/jobs_rules.js"] = $61;
 }
 // ---- src/sim/milestones.js
 {
-const hourAt = $37.hourAt;
+const hourAt = $38.hourAt;
 // Small things worth remembering. Nothing is unlocked, nothing is counted out loud; a line appears once and goes into the back of the phone.
 //   sim.miles.list() -> [{ id, title, bn, line, t }]  those reached, oldest first        event: milestone { id, title, bn, line }
 
@@ -4567,11 +4696,11 @@ class Milestones {
   get total() { return MILESTONES.length; }
 }
 
-$61 = { MILESTONES: MILESTONES, Milestones: Milestones }; __reg["src/sim/milestones.js"] = $61;
+$62 = { MILESTONES: MILESTONES, Milestones: Milestones }; __reg["src/sim/milestones.js"] = $62;
 }
 // ---- src/sim/chance.js
 {
-const HOUR = $37.HOUR; const hourAt = $37.hourAt;
+const HOUR = $38.HOUR; const hourAt = $38.hourAt;
 // Small accidents, good and bad: a strap breaks, a note turns up in a pocket, somebody shares a tiffin. At most one a day, about four a week,
 // each a line and a small effect. Which ones a life gets depends on its seed, the day and what he is doing, so no two lives match.
 //   event: life { id, line, good, cost }
@@ -4616,11 +4745,11 @@ class Chance {
   run(c) { if (typeof c === 'string') c = CHANCES.find((q) => q.id === c); if (!c) return null; const S = this.sim, L = S.x.luck; L.day = S.day; L[c.id] = S.day; const cost = c.act(S) || 0, o = { id: c.id, good: c.good, cost, line: c.line(S, cost) }; S.emit('life', o); return o; }
 }
 
-$62 = { CHANCES: CHANCES, Chance: Chance }; __reg["src/sim/chance.js"] = $62;
+$63 = { CHANCES: CHANCES, Chance: Chance }; __reg["src/sim/chance.js"] = $63;
 }
 // ---- src/sim/talks.js
 {
-const HOUR = $37.HOUR; const hourAt = $37.hourAt; const fmtH = $37.fmtH; const dayAt = $37.dayAt; const foodsAt = $49.foodsAt; const foodPrice = $49.foodPrice; const servedAt = $49.servedAt; const goodsAt = $50.goodsAt; const goodsPrice = $50.goodsPrice; const inSeason = $50.inSeason; const GOODS = $50.GOODS; const isOpen = $46.isOpen; const KIND_NAME = $46.KIND_NAME; const nextOpenLine = $46.nextOpenLine; const sayHour = $46.sayHour; const closesAt = $46.closesAt; const rs = $52.rs;
+const HOUR = $38.HOUR; const hourAt = $38.hourAt; const fmtH = $38.fmtH; const dayAt = $38.dayAt; const foodsAt = $50.foodsAt; const foodPrice = $50.foodPrice; const servedAt = $50.servedAt; const goodsAt = $51.goodsAt; const goodsPrice = $51.goodsPrice; const inSeason = $51.inSeason; const GOODS = $51.GOODS; const isOpen = $47.isOpen; const KIND_NAME = $47.KIND_NAME; const nextOpenLine = $47.nextOpenLine; const sayHour = $47.sayHour; const closesAt = $47.closesAt; const rs = $53.rs;
 // Ready conversations through g.ui: asking for work, taking a room, a shop counter, a bank machine, a wardrobe, going to bed.
 // Places and jobs can call one line and get the whole exchange; everything also works without them. Nothing here holds rules of its own.
 //   await sim.meetBoss('dtp')        -> { result: 'yes'|'maybe'|'no'|'later'|..., when }
@@ -4703,7 +4832,7 @@ class Talks {
 }
 void dayAt;
 
-$63 = { Talks: Talks }; __reg["src/sim/talks.js"] = $63;
+$64 = { Talks: Talks }; __reg["src/sim/talks.js"] = $64;
 }
 // ---- src/sim/voice.js
 {
@@ -4785,11 +4914,11 @@ class Voice {
   }
 }
 
-$64 = { Voice: Voice }; __reg["src/sim/voice.js"] = $64;
+$65 = { Voice: Voice }; __reg["src/sim/voice.js"] = $65;
 }
 // ---- src/sim/state.js
 {
-const DAY = $37.DAY; const HOUR = $37.HOUR; const FRESH_CLOTHES = $53.FRESH_CLOTHES; const FRESH_NEEDS = $54.FRESH_NEEDS; const FRESH_PURSE = $52.FRESH_PURSE;
+const DAY = $38.DAY; const HOUR = $38.HOUR; const FRESH_CLOTHES = $54.FRESH_CLOTHES; const FRESH_NEEDS = $55.FRESH_NEEDS; const FRESH_PURSE = $53.FRESH_PURSE;
 // A new life. fresh() is g.s as DESIGN section 8 describes it; the sim's own small memory sits beside it in g.s.sim.
 
 
@@ -4821,11 +4950,11 @@ function mend(s, seed) {
   const m = freshMind(seed), x = s.sim || (s.sim = {}); for (const k in m) if (x[k] === undefined) x[k] = m[k]; s.v = VERSION; return s;
 }
 
-$65 = { VERSION: VERSION, START: START, fresh: fresh, freshMind: freshMind, mend: mend }; __reg["src/sim/state.js"] = $65;
+$66 = { VERSION: VERSION, START: START, fresh: fresh, freshMind: freshMind, mend: mend }; __reg["src/sim/state.js"] = $66;
 }
 // ---- src/sim/save.js
 {
-const dateShort = $37.dateShort; const dayAt = $37.dayAt; const fmt = $37.fmt; const mend = $65.mend; const VERSION = $65.VERSION;
+const dateShort = $38.dateShort; const dayAt = $38.dayAt; const fmt = $38.fmt; const mend = $66.mend; const VERSION = $66.VERSION;
 // Saved lives: 'auto' (every sleep and every chapter) and three places of the player's own. Kept in localStorage; where that is
 // blocked, in memory for this visit. The record is the one src/ui/saves.js writes: { v, when, head, s, mods }.
 //   saves.list() -> [{ slot, when, t, cash, bank, place, found, home, job }]   saves.save(slot) -> true | 'visit' | false   saves.load(slot) -> bool
@@ -4865,11 +4994,11 @@ class Saves {
   fromText(text, slot) { try { const q = String(text).replace(/\s+/g, ''); if (!q.startsWith(MARK)) return false; const [c, b] = q.slice(MARK.length).split(':'); if (!b || sum(b) !== c) return false; const d = JSON.parse(unpack(b)); if (!d || !d.s || typeof d.s.t !== 'number') return false; if (slot !== undefined) return this.write(slot, d) !== false; return this.apply(d, 'text'); } catch { return false; } }
 }
 
-$66 = { SLOTS: SLOTS, Saves: Saves }; __reg["src/sim/save.js"] = $66;
+$67 = { SLOTS: SLOTS, Saves: Saves }; __reg["src/sim/save.js"] = $67;
 }
 // ---- src/sim/index.js
 {
-const Clock = $37.default; const HOUR = $37.HOUR; const DAY = $37.DAY; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const hoursOf = $37.hoursOf; const sunOf = $37.sunOf; const calDay = $38.calDay; const pujaAt = $38.pujaAt; const weatherAt = $41.weatherAt; const forecast = $41.forecast; const nextRain = $41.nextRain; const boltAt = $41.boltAt; const floodAt = $42.floodAt; const floodSpots = $42.floodSpots; const tideAt = $40.tideAt; const moonAt = $40.moonAt; const crowd = $44.crowd; const traffic = $44.traffic; const rideCrowd = $44.rideCrowd; const officeTide = $44.tide; const who = $45.who; const umbrellas = $45.umbrellas; const isOpen = $46.isOpen; const shopHours = $46.hoursOf; const nextOpen = $46.nextOpen; const nextOpenLine = $46.nextOpenLine; const fareFor = $47.fareFor; const taxiAsk = $47.taxiAsk; const FOODS = $49.FOODS; const GOODS = $50.GOODS; const HOMES = $51.HOMES; const Economy = $52.Economy; const Inventory = $53.Inventory; const Needs = $54.Needs; const Housing = $56.Housing; const Work = $60.Work; const JOBS = $57.JOBS; const Milestones = $61.Milestones; const Chance = $62.Chance; const Talks = $63.Talks; const Voice = $64.Voice; const Saves = $66.Saves; const fresh = $65.fresh; const freshMind = $65.freshMind; const mend = $65.mend;
+const Clock = $38.default; const HOUR = $38.HOUR; const DAY = $38.DAY; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const hoursOf = $38.hoursOf; const sunOf = $38.sunOf; const calDay = $39.calDay; const pujaAt = $39.pujaAt; const weatherAt = $42.weatherAt; const forecast = $42.forecast; const nextRain = $42.nextRain; const boltAt = $42.boltAt; const floodAt = $43.floodAt; const floodSpots = $43.floodSpots; const tideAt = $41.tideAt; const moonAt = $41.moonAt; const crowd = $45.crowd; const traffic = $45.traffic; const rideCrowd = $45.rideCrowd; const officeTide = $45.tide; const who = $46.who; const umbrellas = $46.umbrellas; const isOpen = $47.isOpen; const shopHours = $47.hoursOf; const nextOpen = $47.nextOpen; const nextOpenLine = $47.nextOpenLine; const fareFor = $48.fareFor; const taxiAsk = $48.taxiAsk; const FOODS = $50.FOODS; const GOODS = $51.GOODS; const HOMES = $52.HOMES; const Economy = $53.Economy; const Inventory = $54.Inventory; const Needs = $55.Needs; const Housing = $57.Housing; const Work = $61.Work; const JOBS = $58.JOBS; const Milestones = $62.Milestones; const Chance = $63.Chance; const Talks = $64.Talks; const Voice = $65.Voice; const Saves = $67.Saves; const fresh = $66.fresh; const freshMind = $66.freshMind; const mend = $66.mend;
 // The rules of daily life, in one object: g.sim. It owns the clock, the money, the four needs, rooms, work, weather and saved lives.
 // Nothing here draws. The same object runs in the game and in Node (lab/sim/test.mjs), with or without a hub around it.
 //
@@ -4996,7 +5125,7 @@ class Sim {
 }
 const __def = Sim;
 
-$67 = { default: __def }; __reg["src/sim/index.js"] = $67;
+$68 = { default: __def }; __reg["src/sim/index.js"] = $68;
 }
 // ---- src/core/gl.js
 {
@@ -5173,7 +5302,7 @@ const state = {
   cull(m) { if (!m) return gl.disable(gl.CULL_FACE); gl.enable(gl.CULL_FACE); gl.cullFace(m === 'front' ? gl.FRONT : gl.BACK); },
 };
 
-$68 = { get gl() { return gl; }, caps: caps, initGL: initGL, bindBlocks: bindBlocks, Program: Program, pendingPrograms: pendingPrograms, bindTex: bindTex, resetTexCache: resetTexCache, texture: texture, genMips: genMips, freeTex: freeTex, framebuffer: framebuffer, target: target, bindTarget: bindTarget, mem: mem, buffer: buffer, freeBuffer: freeBuffer, vao: vao, fullscreen: fullscreen, FS_VS: FS_VS, UBO: UBO, state: state }; __reg["src/core/gl.js"] = $68;
+$69 = { get gl() { return gl; }, caps: caps, initGL: initGL, bindBlocks: bindBlocks, Program: Program, pendingPrograms: pendingPrograms, bindTex: bindTex, resetTexCache: resetTexCache, texture: texture, genMips: genMips, freeTex: freeTex, framebuffer: framebuffer, target: target, bindTarget: bindTarget, mem: mem, buffer: buffer, freeBuffer: freeBuffer, vao: vao, fullscreen: fullscreen, FS_VS: FS_VS, UBO: UBO, state: state }; __reg["src/core/gl.js"] = $69;
 }
 // ---- src/people/rig.js
 {
@@ -5265,11 +5394,11 @@ function fk(rest, q, t, out, o = 0, world = null) {
 }
 const identityPose = () => { const q = new Float32Array(NB * 4); for (let i = 0; i < NB; i++) q[i * 4 + 3] = 1; return { q, t: new Float32Array(NB * 3) }; };
 
-$69 = { NAMES: NAMES, B: B, NB: NB, PARENT: PARENT, ARM_A: ARM_A, BODIES: BODIES, baseOf: baseOf, female: female, restOf: restOf, fk: fk, identityPose: identityPose }; __reg["src/people/rig.js"] = $69;
+$70 = { NAMES: NAMES, B: B, NB: NB, PARENT: PARENT, ARM_A: ARM_A, BODIES: BODIES, baseOf: baseOf, female: female, restOf: restOf, fk: fk, identityPose: identityPose }; __reg["src/people/rig.js"] = $70;
 }
 // ---- src/people/geo/kit.js
 {
-const NB = $69.NB; const B = $69.B;
+const NB = $70.NB; const B = $70.B;
 // Geometry kit for people. Pure JavaScript, runs in the worker and in Node.
 //   Cage: quads with bone weights, smoothed by Catmull-Clark (clothes, limbs, hands, shoes).
 //   Surf: finished triangles in the packed vertex format the shaders read.
@@ -5392,7 +5521,7 @@ function grid(nu, nv, fn, o = {}) {
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * W + i, b = a + 1, c = a + W + 1, d = a + W; if (o.flip) s.I.push(a, c, b, a, d, c); else s.I.push(a, b, c, a, c, d); } return s;
 }
 
-$70 = { STRIDE: STRIDE, PSCALE: PSCALE, USCALE: USCALE, MAT: MAT, PAL: PAL, PAL_HEX: PAL_HEX, pal: pal, lerp: lerp, clamp: clamp, sat: sat, smooth: smooth, gauss: gauss, rng: rng, curve: curve, spline: spline, V: V, mixW: mixW, chainW: chainW, Surf: Surf, Cage: Cage, grid: grid }; __reg["src/people/geo/kit.js"] = $70;
+$71 = { STRIDE: STRIDE, PSCALE: PSCALE, USCALE: USCALE, MAT: MAT, PAL: PAL, PAL_HEX: PAL_HEX, pal: pal, lerp: lerp, clamp: clamp, sat: sat, smooth: smooth, gauss: gauss, rng: rng, curve: curve, spline: spline, V: V, mixW: mixW, chainW: chainW, Surf: Surf, Cage: Cage, grid: grid }; __reg["src/people/geo/kit.js"] = $71;
 }
 // ---- src/people/face_glsl.js
 {
@@ -5477,7 +5606,7 @@ Face face(vec2 q,vec3 skin,vec3 light){ // q: chart, light: key light in head sp
   return f;}
 `;
 
-$71 = { FACE_GLSL: FACE_GLSL }; __reg["src/people/face_glsl.js"] = $71;
+$72 = { FACE_GLSL: FACE_GLSL }; __reg["src/people/face_glsl.js"] = $72;
 }
 // ---- src/people/geo/folds.js
 {
@@ -5543,7 +5672,7 @@ function legFolds(s) { const f = (P, o) => s.fold(P, o);
   f([[0.04, 0.165], [0.13, 0.148], [0.23, 0.168]], { w: 0.013 }); f([[0.27, 0.15], [0.37, 0.132], [0.48, 0.15]], { w: 0.013, side: -1 }); f([[0.0, 0.125], [0.08, 0.108], [0.17, 0.122]], { w: 0.012, side: -1, s: 0.5 }); f([[0.21, 0.115], [0.30, 0.098], [0.40, 0.112]], { w: 0.012, s: 0.5 }); f([[0.42, 0.20], [0.5, 0.185], [0.58, 0.20]], { w: 0.012, s: 0.4 }); }
 function foldPixels(n = FOLD_PX) { const out = new Uint8Array(n * n * 4 * FOLD_N); for (let l = 0; l < FOLD_N; l++) { const s = new Sheet(l, n); if (PAINT[l]) PAINT[l](s); s.pack(out, l * n * n * 4); } return out; }
 
-$72 = { FL: FL, FOLD_N: FOLD_N, FOLD_PX: FOLD_PX, EXT: EXT, foldPixels: foldPixels }; __reg["src/people/geo/folds.js"] = $72;
+$73 = { FL: FL, FOLD_N: FOLD_N, FOLD_PX: FOLD_PX, EXT: EXT, foldPixels: foldPixels }; __reg["src/people/geo/folds.js"] = $73;
 }
 // ---- src/people/prints.js
 {
@@ -5597,11 +5726,11 @@ function printPixels(n = PRINT_PX) {
   return out;
 }
 
-$73 = { PRINT: PRINT, PRINT_N: PRINT_N, PRINT_PX: PRINT_PX, TILE: TILE, printPixels: printPixels }; __reg["src/people/prints.js"] = $73;
+$74 = { PRINT: PRINT, PRINT_N: PRINT_N, PRINT_PX: PRINT_PX, TILE: TILE, printPixels: printPixels }; __reg["src/people/prints.js"] = $74;
 }
 // ---- src/people/cloth_glsl.js
 {
-const EXT = $72.EXT; const FOLD_N = $72.FOLD_N; const TILE = $73.TILE; const PRINT_N = $73.PRINT_N; const PRINT = $73.PRINT;
+const EXT = $73.EXT; const FOLD_N = $73.FOLD_N; const TILE = $74.TILE; const PRINT_N = $74.PRINT_N; const PRINT = $74.PRINT;
 // Cloth: folds bend the normal and add drawn shadow and line; prints use the wearer's own colours; saris know their border and end piece.
 
 
@@ -5627,11 +5756,11 @@ const CLOTH_GLSL = `
   {float ua=vU.x*(l>0?FEXT[l].x:1.)*6.2832;s.col*=.965+.07*pnoise(vec2(cos(ua),sin(ua))*2.4+vU.y*vec2(5.,3.)+vK.w*3.);}s.col=mix(s.col,shadeInk(s.col,.42),f.a*.62);
 `;
 
-$74 = { CLOTH_HEAD: CLOTH_HEAD, CLOTH_GLSL: CLOTH_GLSL }; __reg["src/people/cloth_glsl.js"] = $74;
+$75 = { CLOTH_HEAD: CLOTH_HEAD, CLOTH_GLSL: CLOTH_GLSL }; __reg["src/people/cloth_glsl.js"] = $75;
 }
 // ---- src/people/shade.js
 {
-const NB = $69.NB; const PSCALE = $70.PSCALE; const USCALE = $70.USCALE; const PAL_HEX = $70.PAL_HEX; const FACE_GLSL = $71.FACE_GLSL; const CLOTH_GLSL = $74.CLOTH_GLSL; const CLOTH_HEAD = $74.CLOTH_HEAD;
+const NB = $70.NB; const PSCALE = $71.PSCALE; const USCALE = $71.USCALE; const PAL_HEX = $71.PAL_HEX; const FACE_GLSL = $72.FACE_GLSL; const CLOTH_GLSL = $75.CLOTH_GLSL; const CLOTH_HEAD = $75.CLOTH_HEAD;
 // All GLSL for people. One vertex shader (skinning from the pose texture) and one material function feed three outputs:
 //   MODE_G  the game's G-buffer (putSurf, kind 1)     MODE_S  the studio: cel shading straight to colour (portraits, lab)     MODE_D  depth only
 
@@ -5777,11 +5906,11 @@ void main(){Surf s;vec3 V=normalize(-vP);surface(uSun.xyz,V,s);vec2 v=vNow.xy/vN
 const FRAG = (mode) => COMMON + SMALL + MATERIAL + CEL + (mode === 'S' ? OUT_S : OUT_G);
 const POSE_W = NB * 3;
 
-$75 = { STATE_N: STATE_N, LOOK_N: LOOK_N, VERT: VERT, MATERIAL: MATERIAL, CEL: CEL, FRAG: FRAG, POSE_W: POSE_W }; __reg["src/people/shade.js"] = $75;
+$76 = { STATE_N: STATE_N, LOOK_N: LOOK_N, VERT: VERT, MATERIAL: MATERIAL, CEL: CEL, FRAG: FRAG, POSE_W: POSE_W }; __reg["src/people/shade.js"] = $76;
 }
 // ---- src/people/geo/hair.js
 {
-const Surf = $70.Surf; const MAT = $70.MAT; const V = $70.V; const curve = $70.curve; const gauss = $70.gauss; const lerp = $70.lerp; const smooth = $70.smooth; const clamp = $70.clamp; const rng = $70.rng; const grid = $70.grid; const sat = $70.sat; const BODIES = $69.BODIES;
+const Surf = $71.Surf; const MAT = $71.MAT; const V = $71.V; const curve = $71.curve; const gauss = $71.gauss; const lerp = $71.lerp; const smooth = $71.smooth; const clamp = $71.clamp; const rng = $71.rng; const grid = $71.grid; const sat = $71.sat; const BODIES = $70.BODIES;
 // Hair: thick shaped locks over a cap that hides the scalp. Units are head heights, like head.js.
 // A lock starts on the skull, flows in its own direction, bends towards gravity, never enters the head, and ends in a point.
 
@@ -5839,11 +5968,11 @@ function cap(s, xf, o = {}, lod = 2) {
 // Rows of locks: a compact way to say "from here to there, this many, this long"
 function row(list, o) { const r = rng(o.seed || 1), j = o.jit ?? 0.5; for (let i = 0; i < o.n; i++) { const t = o.n > 1 ? i / (o.n - 1) : 0.5, v = (a) => (Array.isArray(a) ? (a.length === 3 ? (t < 0.5 ? lerp(a[0], a[1], t * 2) : lerp(a[1], a[2], t * 2 - 1)) : lerp(a[0], a[1], t)) : a), k = () => (r() - 0.5) * 2 * j; const step = Math.abs((v(o.az) - (Array.isArray(o.az) ? o.az[0] : o.az)) / Math.max(1, i)) || 0; list.push({ az: v(o.az) + k() * 5, el: v(o.el) + k() * 4, to: [v(o.ta) + k() * 7, v(o.te) + k() * 5], len: v(o.len) * (1 + k() * 0.16), w: v(o.w) * (1 + k() * 0.22), th: o.th ? v(o.th) : undefined, lift: (v(o.lift) ?? 0.03) * (1 + k() * 0.3), g: v(o.g ?? 0.5), bend: (v(o.bend ?? 0)) + k() * (o.wild ?? 0.25), flip: v(o.flip ?? 0) * (1 + k() * 0.5), shade: o.shade, sink: o.sink, soft: o.soft, twist: k() * (o.tw ?? 0.3), id: r(), point: o.point, prof: o.prof, root: o.root, sec: o.sec, waves: o.waves, lodMin: r() < (o.keep ?? 0.6) ? 1 : 2 }); } return list; }
 
-$76 = { skull: skull, ballN: ballN, lockPath: lockPath, lockThrough: lockThrough, lock: lock, cap: cap, row: row }; __reg["src/people/geo/hair.js"] = $76;
+$77 = { skull: skull, ballN: ballN, lockPath: lockPath, lockThrough: lockThrough, lock: lock, cap: cap, row: row }; __reg["src/people/geo/hair.js"] = $77;
 }
 // ---- src/people/geo/styles.js
 {
-const V = $70.V; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const rng = $70.rng; const row = $76.row; const skull = $76.skull;
+const V = $71.V; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const rng = $71.rng; const row = $77.row; const skull = $77.skull;
 // All hair styles except Arko's (hairstyles.js). Units: head heights above the chin, x to their left, z forward.
 
 
@@ -5907,11 +6036,11 @@ const MORE = {
 };
 void skull;
 
-$77 = { MORE: MORE }; __reg["src/people/geo/styles.js"] = $77;
+$78 = { MORE: MORE }; __reg["src/people/geo/styles.js"] = $78;
 }
 // ---- src/people/geo/hairstyles.js
 {
-const Surf = $70.Surf; const lerp = $70.lerp; const smooth = $70.smooth; const rng = $70.rng; const BODIES = $69.BODIES; const lock = $76.lock; const lockPath = $76.lockPath; const lockThrough = $76.lockThrough; const cap = $76.cap; const row = $76.row; const MORE = $77.MORE;
+const Surf = $71.Surf; const lerp = $71.lerp; const smooth = $71.smooth; const rng = $71.rng; const BODIES = $70.BODIES; const lock = $77.lock; const lockPath = $77.lockPath; const lockThrough = $77.lockThrough; const cap = $77.cap; const row = $77.row; const MORE = $78.MORE;
 // Hair styles, drawn as rows of locks. See hair.js for the meaning of the numbers.
 
 
@@ -5966,7 +6095,7 @@ function hairSurf(body, style, lod = 2) {
   const s = new Surf(); if (st.cap) cap(s, xf, st.cap, lod); for (const o of st.make()) { if (lod < 2 && (o.lodMin ?? 1) > lod) continue; const n = lod === 2 ? o.n || 12 : 6; lock(s, o.raw ? (lod === 2 ? o.raw : o.raw.filter((_, i, a) => i % 2 === 0 || i === a.length - 1)) : (o.pts ? lockThrough : lockPath)({ ...o, n }), { ...o, w: o.w * (lod < 2 ? 1.12 : 1) }, xf, lod); } return s;
 }
 
-$78 = { HAIR: HAIR, HS: HS, hairShade: hairShade, hairSurf: hairSurf }; __reg["src/people/geo/hairstyles.js"] = $78;
+$79 = { HAIR: HAIR, HS: HS, hairShade: hairShade, hairSurf: hairSurf }; __reg["src/people/geo/hairstyles.js"] = $79;
 }
 // ---- src/people/faces.js
 {
@@ -6044,11 +6173,11 @@ function faceRow(st, ex = {}, o = {}, out = new Float32Array(FACE_N * 4), at = 0
   put(8, (s.blush ?? 0.4) + g('blush'), s.nose ?? 1, Math.min(1, (s.age || 0) + g('bags') * 0.4), s.stub || 0); put(9, ...rgb(s.iris), g('shine', 1)); put(10, ...rgb(s.ink), 0); put(11, ...rgb(s.lipc), s.lip ?? 0.35); put(12, s.mark || 0, o.hair || 0, s.stubc || 0, s.stud || 0); put(13, ...rgb(s.markc || 0xb01020), 0); return out;
 }
 
-$79 = { FACE_N: FACE_N, rgb: rgb, STYLE: STYLE, EXPR: EXPR, faceRow: faceRow }; __reg["src/people/faces.js"] = $79;
+$80 = { FACE_N: FACE_N, rgb: rgb, STYLE: STYLE, EXPR: EXPR, faceRow: faceRow }; __reg["src/people/faces.js"] = $80;
 }
 // ---- src/people/gpu.js
 {
-const buffer = $68.buffer; const freeBuffer = $68.freeBuffer; const vao = $68.vao; const texture = $68.texture; const bindTex = $68.bindTex; const STRIDE = $70.STRIDE; const NB = $69.NB; const STATE_N = $75.STATE_N; const LOOK_N = $75.LOOK_N; const HS = $78.HS; const foldPixels = $72.foldPixels; const FOLD_N = $72.FOLD_N; const FOLD_PX = $72.FOLD_PX; const printPixels = $73.printPixels; const PRINT_N = $73.PRINT_N; const PRINT_PX = $73.PRINT_PX; const FACE_N = $79.FACE_N;
+const buffer = $69.buffer; const freeBuffer = $69.freeBuffer; const vao = $69.vao; const texture = $69.texture; const bindTex = $69.bindTex; const STRIDE = $71.STRIDE; const NB = $70.NB; const STATE_N = $76.STATE_N; const LOOK_N = $76.LOOK_N; const HS = $79.HS; const foldPixels = $73.foldPixels; const FOLD_N = $73.FOLD_N; const FOLD_PX = $73.FOLD_PX; const printPixels = $74.printPixels; const PRINT_N = $74.PRINT_N; const PRINT_PX = $74.PRINT_PX; const FACE_N = $80.FACE_N;
 // GPU side of people: part meshes, and the data textures every shader reads (poses, state, looks, faces).
 
 
@@ -6061,7 +6190,7 @@ const buffer = $68.buffer; const freeBuffer = $68.freeBuffer; const vao = $68.va
 
 
 const MAXP = 1024, POSE_W = NB * 3;
-const upload = (t, x, y, w, h, data) => { bindTex(15, $68.gl.TEXTURE_2D, t); $68.gl.activeTexture($68.gl.TEXTURE15); $68.gl.texSubImage2D($68.gl.TEXTURE_2D, 0, x, y, w, h, $68.gl.RGBA, $68.gl.FLOAT, data); };
+const upload = (t, x, y, w, h, data) => { bindTex(15, $69.gl.TEXTURE_2D, t); $69.gl.activeTexture($69.gl.TEXTURE15); $69.gl.texSubImage2D($69.gl.TEXTURE_2D, 0, x, y, w, h, $69.gl.RGBA, $69.gl.FLOAT, data); };
 
 class Bank {
   // poseRows: height of the pose texture. The first `live` rows are rewritten every frame, the rest hold baked clips.
@@ -6069,22 +6198,22 @@ class Bank {
     const T = (w, h) => texture({ w, h, fmt: 'rgba32f', filter: 'nearest' });
     this.poseRows = poseRows; this.tPose = T(POSE_W, poseRows); this.tState = T(STATE_N, MAXP); this.tLook = T(LOOK_N, MAXP); this.tFace = T(FACE_N, MAXP);
     this.state = new Float32Array(STATE_N * 4 * MAXP); this.look = new Float32Array(LOOK_N * 4 * MAXP); this.face = new Float32Array(FACE_N * 4 * MAXP);
-    this.meshes = new Map(); this.whoBuf = buffer(new Float32Array(16384), $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.who = new Float32Array(16384); this.whoN = 0;
+    this.meshes = new Map(); this.whoBuf = buffer(new Float32Array(16384), $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.who = new Float32Array(16384); this.whoN = 0;
     this.setHairShade([]); const arr = (n, d, data) => texture({ kind: 'array', w: n, h: n, d, data, mips: true, aniso: 4, wrap: 'repeat' }); this.tFold = arr(FOLD_PX, FOLD_N, o.folds || foldPixels()); this.tPat = arr(PRINT_PX, PRINT_N, o.prints || printPixels());
   }
   // shadow pictures of every hair style, one layer each
-  setHairShade(list) { if (this.tHairSh) $68.gl.deleteTexture(this.tHairSh.tex); this.tHairSh = texture({ kind: 'array', w: HS.w, h: HS.h, d: Math.max(1, list.length), fmt: 'r8', data: (() => { const a = new Uint8Array(HS.w * HS.h * Math.max(1, list.length)); list.forEach((q, i) => a.set(q, i * HS.w * HS.h)); return a; })() }); }
+  setHairShade(list) { if (this.tHairSh) $69.gl.deleteTexture(this.tHairSh.tex); this.tHairSh = texture({ kind: 'array', w: HS.w, h: HS.h, d: Math.max(1, list.length), fmt: 'r8', data: (() => { const a = new Uint8Array(HS.w * HS.h * Math.max(1, list.length)); list.forEach((q, i) => a.set(q, i * HS.w * HS.h)); return a; })() }); }
   textures() { return { tHairSh: this.tHairSh, tPose: this.tPose, tState: this.tState, tLook: this.tLook, tFace: this.tFace, tFold: this.tFold, tPat: this.tPat }; }
   // d: packed Surf. Two vertex arrays: `va` for one person (attribute 7 constant), `vi` for many
   mesh(name, d, o = {}) {
-    if (this.meshes.has(name)) this.drop(name); const vb = buffer(new Uint8Array(d.vb)), ib = buffer(d.ib, $68.gl.ELEMENT_ARRAY_BUFFER), s = STRIDE; const A = [{ b: vb, loc: 0, n: 4, type: $68.gl.SHORT, norm: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 4, type: $68.gl.INT_2_10_10_10_REV, norm: true, stride: s, off: 8 }, { b: vb, loc: 2, n: 4, type: $68.gl.INT_2_10_10_10_REV, norm: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 2, type: $68.gl.SHORT, norm: true, stride: s, off: 16 }, { b: vb, loc: 4, n: 4, type: $68.gl.UNSIGNED_BYTE, int: true, stride: s, off: 20 }, { b: vb, loc: 5, n: 4, type: $68.gl.UNSIGNED_BYTE, norm: true, stride: s, off: 24 }, { b: vb, loc: 6, n: 4, type: $68.gl.UNSIGNED_BYTE, int: true, stride: s, off: 28 }];
-    const m = { name, vb, ib, n: d.n, verts: d.verts, it: d.ib.BYTES_PER_ELEMENT === 2 ? $68.gl.UNSIGNED_SHORT : $68.gl.UNSIGNED_INT, va: vao(A, ib), vi: vao([...A, { b: this.whoBuf, loc: 7, n: 1, type: $68.gl.FLOAT, stride: 4, off: 0, div: 1 }], ib), ...o }; this.meshes.set(name, m); return m;
+    if (this.meshes.has(name)) this.drop(name); const vb = buffer(new Uint8Array(d.vb)), ib = buffer(d.ib, $69.gl.ELEMENT_ARRAY_BUFFER), s = STRIDE; const A = [{ b: vb, loc: 0, n: 4, type: $69.gl.SHORT, norm: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 4, type: $69.gl.INT_2_10_10_10_REV, norm: true, stride: s, off: 8 }, { b: vb, loc: 2, n: 4, type: $69.gl.INT_2_10_10_10_REV, norm: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 2, type: $69.gl.SHORT, norm: true, stride: s, off: 16 }, { b: vb, loc: 4, n: 4, type: $69.gl.UNSIGNED_BYTE, int: true, stride: s, off: 20 }, { b: vb, loc: 5, n: 4, type: $69.gl.UNSIGNED_BYTE, norm: true, stride: s, off: 24 }, { b: vb, loc: 6, n: 4, type: $69.gl.UNSIGNED_BYTE, int: true, stride: s, off: 28 }];
+    const m = { name, vb, ib, n: d.n, verts: d.verts, it: d.ib.BYTES_PER_ELEMENT === 2 ? $69.gl.UNSIGNED_SHORT : $69.gl.UNSIGNED_INT, va: vao(A, ib), vi: vao([...A, { b: this.whoBuf, loc: 7, n: 1, type: $69.gl.FLOAT, stride: 4, off: 0, div: 1 }], ib), ...o }; this.meshes.set(name, m); return m;
   }
-  drop(name) { const m = this.meshes.get(name); if (!m) return; $68.gl.deleteVertexArray(m.va); $68.gl.deleteVertexArray(m.vi); freeBuffer(m.vb); freeBuffer(m.ib); this.meshes.delete(name); }
-  draw(m, who) { $68.gl.bindVertexArray(m.va); $68.gl.vertexAttrib1f(7, who); $68.gl.drawElements($68.gl.TRIANGLES, m.n, m.it, 0); }
+  drop(name) { const m = this.meshes.get(name); if (!m) return; $69.gl.deleteVertexArray(m.va); $69.gl.deleteVertexArray(m.vi); freeBuffer(m.vb); freeBuffer(m.ib); this.meshes.delete(name); }
+  draw(m, who) { $69.gl.bindVertexArray(m.va); $69.gl.vertexAttrib1f(7, who); $69.gl.drawElements($69.gl.TRIANGLES, m.n, m.it, 0); }
   // instanced: `off` and `n` index into the person list uploaded with sendWho()
-  drawMany(m, off, n) { $68.gl.bindVertexArray(m.vi); $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.whoBuf); $68.gl.vertexAttribPointer(7, 1, $68.gl.FLOAT, false, 4, off * 4); $68.gl.drawElementsInstanced($68.gl.TRIANGLES, m.n, m.it, 0, n); }
-  sendWho() { if (!this.whoN) return; $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.whoBuf); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, this.who.subarray(0, this.whoN)); }
+  drawMany(m, off, n) { $69.gl.bindVertexArray(m.vi); $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.whoBuf); $69.gl.vertexAttribPointer(7, 1, $69.gl.FLOAT, false, 4, off * 4); $69.gl.drawElementsInstanced($69.gl.TRIANGLES, m.n, m.it, 0, n); }
+  sendWho() { if (!this.whoN) return; $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.whoBuf); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, this.who.subarray(0, this.whoN)); }
   sendPose(row, data, rows = 1) { upload(this.tPose, 0, row, POSE_W, rows, data); }
   sendState(n) { if (n) upload(this.tState, 0, 0, STATE_N, n, this.state.subarray(0, n * STATE_N * 4)); }
   sendLook(i) { upload(this.tLook, 0, i, LOOK_N, 1, this.look.subarray(i * LOOK_N * 4, (i + 1) * LOOK_N * 4)); }
@@ -6092,7 +6221,7 @@ class Bank {
   setState(i, a) { this.state.set(a, i * STATE_N * 4); }
 }
 
-$80 = { FACE_N: $79.FACE_N, MAXP: MAXP, POSE_W: POSE_W, Bank: Bank }; __reg["src/people/gpu.js"] = $80;
+$81 = { FACE_N: $80.FACE_N, MAXP: MAXP, POSE_W: POSE_W, Bank: Bank }; __reg["src/people/gpu.js"] = $81;
 }
 // ---- src/glsl/common.js
 {
@@ -6294,7 +6423,7 @@ vec3 envBRDF(vec3 f0,float r,float nv){vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=ve
 vec3 specD(vec3 N,vec3 V,vec3 L,float rough,vec3 f0){vec3 H=normalize(V+L);float nl=sat(dot(N,L)),nv=max(dot(N,V),1e-3),nh=sat(dot(N,H)),vh=sat(dot(V,H));float a=max(rough*rough,.0025);float a2=a*a;return D_GGX(a2,nh)*V_Smith(a2,nv,max(nl,1e-3))*F_Sch(f0,vh)*nl;}
 `;
 
-$81 = { FRAME_FIELDS: FRAME_FIELDS, FRAME: FRAME, UTIL: UTIL, SHLOOK: SHLOOK, ROOMS: ROOMS, CUTS: CUTS, VIEW: VIEW, GOUT: GOUT, ATMOS: ATMOS, SKYLOOK: SKYLOOK, CLOUDSHADOW: CLOUDSHADOW, SHADOW: SHADOW, BRDF: BRDF }; __reg["src/glsl/common.js"] = $81;
+$82 = { FRAME_FIELDS: FRAME_FIELDS, FRAME: FRAME, UTIL: UTIL, SHLOOK: SHLOOK, ROOMS: ROOMS, CUTS: CUTS, VIEW: VIEW, GOUT: GOUT, ATMOS: ATMOS, SKYLOOK: SKYLOOK, CLOUDSHADOW: CLOUDSHADOW, SHADOW: SHADOW, BRDF: BRDF }; __reg["src/glsl/common.js"] = $82;
 }
 // ---- src/street/palette.js
 {
@@ -6304,11 +6433,11 @@ const PAL = [0xE3B565, 0xD9A24E, 0xF0E2BE, 0xDBAA9C, 0x9C6052, 0xA9CFDC, 0xC3D6A
   0xF4E3B4, 0xC9DEC8, 0xEBC3B4, 0xA8CDB5, 0xEFEAE0, 0xCFC4CC, 0xE0BE6C, 0xBDBAB2, 0xF0D5C4, 0xA57C68];
 const TRM = [0x2F7A57, 0x8A3A2C, 0x6B4A32, 0xEDE4D2, 0x3B6FA0, 0x3C8C7E, 0xA98C62, 0x55606A];
 
-$82 = { PAL: PAL, TRM: TRM }; __reg["src/street/palette.js"] = $82;
+$83 = { PAL: PAL, TRM: TRM }; __reg["src/street/palette.js"] = $83;
 }
 // ---- src/world/surfaces_build.js
 {
-const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT; const PAL = $82.PAL; const TRM = $82.TRM;
+const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT; const PAL = $83.PAL; const TRM = $83.TRM;
 // Building shaders: painted walls, windows, shutters, roofs. They write the shared G-buffer.
 
 
@@ -6407,11 +6536,11 @@ void main(){
   putSurf(al,Nn,ro,me,ao,em,0.,0.,vec2(100.));}`;
 
 
-$83 = { IH: IH, BLD_VS: BLD_VS, DEPTH_HEAD: DEPTH_HEAD, DEPTH_FS: DEPTH_FS, WEAR: WEAR, BLD_FS: BLD_FS }; __reg["src/world/surfaces_build.js"] = $83;
+$84 = { IH: IH, BLD_VS: BLD_VS, DEPTH_HEAD: DEPTH_HEAD, DEPTH_FS: DEPTH_FS, WEAR: WEAR, BLD_FS: BLD_FS }; __reg["src/world/surfaces_build.js"] = $84;
 }
 // ---- src/world/surfaces_ground.js
 {
-const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT; const CUTS = $81.CUTS; const IH = $83.IH;
+const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT; const CUTS = $82.CUTS; const IH = $84.IH;
 // Street, park, bank and river shaders. They write the shared G-buffer.
 
 
@@ -6529,7 +6658,7 @@ void main(){vec3 wp=vP+uCam.xyz;vec2 p=wp.xz;float dist=length(vP);vec2 su=(p+16
   float big=texture(tM0,vec3(p/310.,12.),TB).r;vec3 a=mix(vec3(.150,.122,.075),vec3(.115,.110,.072),big);a=mix(a,vec3(.62,.60,.54),sat(foam));float rn=uWeather.w;if(rn>.02){vec2 q=p*2.2;vec2 i=floor(q);vec2 h=hash22(i);float t=fract(uCam.w*1.4+h.x);float r=length(fract(q)-.5-(h-.5)*.4);float rg=smoothstep(.05,.0,abs(r-t*.45))*(1.-t);N=normalize(N+vec3(rg*.5*rn*(1.-smoothstep(20.,70.,dist)),0,0));}
   float ro=mix(.045,.20,smoothstep(150.,5000.,dist));putSurf(a,N,mix(ro,.7,sat(foam)),0.,1.,0.,2.,0.,vec2(100.));}`;
 
-$84 = { GND_VS: GND_VS, WAVES: WAVES, GND_FS: GND_FS, RIV_VS: RIV_VS, RIV_FS: RIV_FS }; __reg["src/world/surfaces_ground.js"] = $84;
+$85 = { GND_VS: GND_VS, WAVES: WAVES, GND_FS: GND_FS, RIV_VS: RIV_VS, RIV_FS: RIV_FS }; __reg["src/world/surfaces_ground.js"] = $85;
 }
 // ---- src/world/surfaces.js
 {
@@ -6538,11 +6667,11 @@ $84 = { GND_VS: GND_VS, WAVES: WAVES, GND_FS: GND_FS, RIV_VS: RIV_VS, RIV_FS: RI
 
 
 
-$85 = { IH: $83.IH, BLD_VS: $83.BLD_VS, DEPTH_HEAD: $83.DEPTH_HEAD, DEPTH_FS: $83.DEPTH_FS, WEAR: $83.WEAR, BLD_FS: $83.BLD_FS, GND_VS: $84.GND_VS, WAVES: $84.WAVES, GND_FS: $84.GND_FS, RIV_VS: $84.RIV_VS, RIV_FS: $84.RIV_FS }; __reg["src/world/surfaces.js"] = $85;
+$86 = { IH: $84.IH, BLD_VS: $84.BLD_VS, DEPTH_HEAD: $84.DEPTH_HEAD, DEPTH_FS: $84.DEPTH_FS, WEAR: $84.WEAR, BLD_FS: $84.BLD_FS, GND_VS: $85.GND_VS, WAVES: $85.WAVES, GND_FS: $85.GND_FS, RIV_VS: $85.RIV_VS, RIV_FS: $85.RIV_FS }; __reg["src/world/surfaces.js"] = $86;
 }
 // ---- src/people/draw.js
 {
-const Program = $68.Program; const state = $68.state; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT; const VIEW = $81.VIEW; const DEPTH_HEAD = $83.DEPTH_HEAD; const DEPTH_FS = $83.DEPTH_FS; const VERT = $75.VERT; const FRAG = $75.FRAG;
+const Program = $69.Program; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT; const VIEW = $82.VIEW; const DEPTH_HEAD = $84.DEPTH_HEAD; const DEPTH_FS = $84.DEPTH_FS; const VERT = $76.VERT; const FRAG = $76.FRAG;
 // Programs and draw calls. Near people own two pose rows (this frame and the last); the crowd shares baked rows; far people skip the blend of rows.
 
 
@@ -6558,7 +6687,7 @@ class Painter {
   constructor(bank) {
     this.bank = bank; const vs = FRAME + UTIL + VERT('G'), fs = FRAME + UTIL + GOUT + FRAG('G'), L = { MODE_G: 1, LINEMIN: '0.55', LINEMAX: '2.6' }, dv = DEPTH_HEAD + VERT('D'), D = { DEPTH: 1, MODE_D: 1 };
     this.near = new Program('manNear', vs, fs, { ...L, NEAR: 1 }); this.nearL = new Program('manNearLine', vs, fs, { ...L, NEAR: 1, HULL: 1 }); this.mid = new Program('man', vs, fs, L); this.midL = new Program('manLine', vs, fs, { ...L, HULL: 1 }); this.farP = new Program('manFar', vs, fs, { ...L, FAR: 1 }); this.sh = new Program('manShadow', dv, DEPTH_FS, { ...D, SHADOWP: 1, FAR: 1 });
-    this.blob = new Program('manFoot', FRAME + UTIL + BLOB_VS, FRAME + UTIL + VIEW + BLOB_FS); this.none = $68.gl.createVertexArray();
+    this.blob = new Program('manFoot', FRAME + UTIL + BLOB_VS, FRAME + UTIL + VIEW + BLOB_FS); this.none = $69.gl.createVertexArray();
   }
   begin(p) { p.use(this.bank.textures()); }
   // lists: near [{ mesh, who, line }], groups [{ mesh, off, n, line, far }]
@@ -6567,14 +6696,14 @@ class Painter {
     let any = 0; for (const q of groups) if (!q.far && q.n) { if (!any++) this.begin(this.mid); B.drawMany(q.mesh, q.off, q.n); } any = 0; for (const q of groups) if (q.far && q.n) { if (!any++) this.begin(this.farP); B.drawMany(q.mesh, q.off, q.n); } any = 0; for (const q of groups) if (q.line && q.n) { if (!any++) { state.cull('front'); this.begin(this.midL); } B.drawMany(q.mesh, q.off, q.n); } if (any) state.cull('back');
   }
   shadow(ctx, near, groups) { this.sh.use({ uLVP: ctx.vp, ...this.bank.textures() }); for (const q of near) this.bank.draw(q.shadow || q.mesh, q.who); for (const q of groups) if (q.n) this.bank.drawMany(q.mesh, q.off, q.n); }
-  feet(ctx, n) { state.blend('mul'); state.depth(false, false); state.cull(null); this.blob.use({ tState: this.bank.tState, tDepth: ctx.depth }); $68.gl.bindVertexArray(this.none); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, n); state.blend(null); }
+  feet(ctx, n) { state.blend('mul'); state.depth(false, false); state.cull(null); this.blob.use({ tState: this.bank.tState, tDepth: ctx.depth }); $69.gl.bindVertexArray(this.none); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, n); state.blend(null); }
 }
 
-$86 = { Painter: Painter }; __reg["src/people/draw.js"] = $86;
+$87 = { Painter: Painter }; __reg["src/people/draw.js"] = $87;
 }
 // ---- src/people/anim/pose.js
 {
-const B = $69.B; const NB = $69.NB; const ARM_A = $69.ARM_A; const BODIES = $69.BODIES; const restOf = $69.restOf;
+const B = $70.B; const NB = $70.NB; const ARM_A = $70.ARM_A; const BODIES = $70.BODIES; const restOf = $70.restOf;
 // A pose in the animator's terms, and the solver that turns it into bone rotations.
 //
 // K is a Float32Array. Angles in radians, distances in metres of the 1.73 m man (other bodies scale them).
@@ -6679,11 +6808,11 @@ function solve(K, rest, scale, q, t, gl = 0, gr = 0) {
 }
 const newPoseBuffers = () => { const q = new Float32Array(NB * 4); for (let i = 0; i < NB; i++) q[i * 4 + 3] = 1; return { q, t: new Float32Array(NB * 3) }; };
 
-$87 = { HX: HX, HP: HP, SP: SP, CH: CH, NK: NK, HD: HD, FL: FL, FR: FR, KN: KN, CL: CL, FG: FG, PLANT: PLANT, SKF: SKF, SKB: SKB, LOAD: LOAD, BAG: BAG, QA: QA, KSIZE: KSIZE, qmul: qmul, qcmul: qcmul, qrot: qrot, qeul: qeul, qaxis: qaxis, Pose: Pose, thumbTurn: thumbTurn, FIST: FIST, solve: solve, newPoseBuffers: newPoseBuffers }; __reg["src/people/anim/pose.js"] = $87;
+$88 = { HX: HX, HP: HP, SP: SP, CH: CH, NK: NK, HD: HD, FL: FL, FR: FR, KN: KN, CL: CL, FG: FG, PLANT: PLANT, SKF: SKF, SKB: SKB, LOAD: LOAD, BAG: BAG, QA: QA, KSIZE: KSIZE, qmul: qmul, qcmul: qcmul, qrot: qrot, qeul: qeul, qaxis: qaxis, Pose: Pose, thumbTurn: thumbTurn, FIST: FIST, solve: solve, newPoseBuffers: newPoseBuffers }; __reg["src/people/anim/pose.js"] = $88;
 }
 // ---- src/people/anim/move.js
 {
-const CL = $87.CL; const LOAD = $87.LOAD;
+const CL = $88.CL; const LOAD = $88.LOAD;
 // Walking, running, stairs, cycling. One gait function covers everything from an old man's shuffle to a sprint, so speeds blend without a seam.
 
 const PI2 = Math.PI * 2, sin = Math.sin, cos = Math.cos, sat = (x) => (x < 0 ? 0 : x > 1 ? 1 : x), lerp = (a, b, t) => a + (b - a) * t, sm = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -6735,11 +6864,11 @@ function stairs(K, ph, dir) {
 function pedal(K, ph, o = {}) { const cy = PI2 * ph, r = 0.165, sx = -0.045; K.hips(0.012 * sin(cy), 0.03 + (o.seat || 0), -0.12, 0.24, 0.02 * sin(cy), 0.03 * sin(cy)); K.spine(0.2, 0, -0.02 * sin(cy), 0.12, 0, -0.012 * sin(cy)); K.head(-0.42, 0, 0); for (let s = 0; s < 2; s++) { const a = cy + s * Math.PI; K.foot(s, sx, 0.285 - r * cos(a), 0.09 + r * sin(a) - 0.02, -0.18 - 0.16 * sin(a + 0.6), 0.02); K.ik(s, 0.25, 1.02, 0.44, { elbow: [0.8, -0.7, -0.4], fing: [-0.25, -0.35, 1], palm: [-0.15, -1, 0.1] }); K.fingers(s, 1.25, 1.1, 0.7); } return K; }
 void LOAD;
 
-$88 = { strideOf: strideOf, WALKS: WALKS, gait: gait, stairs: stairs, pedal: pedal }; __reg["src/people/anim/move.js"] = $88;
+$89 = { strideOf: strideOf, WALKS: WALKS, gait: gait, stairs: stairs, pedal: pedal }; __reg["src/people/anim/move.js"] = $89;
 }
 // ---- src/people/anim/act.js
 {
-const gait = $88.gait; const stairs = $88.stairs; const pedal = $88.pedal; const WALKS = $88.WALKS; const PLANT = $87.PLANT;
+const gait = $89.gait; const stairs = $89.stairs; const pedal = $89.pedal; const WALKS = $89.WALKS; const PLANT = $88.PLANT;
 // Everything people do without going anywhere. t runs 0..1 over `dur` seconds. Loops return to their start.
 //   up: only the body above the hips moves, so the legs may go on walking        once: plays one time, then the person goes back to what they did
 
@@ -6833,11 +6962,11 @@ const MOVE = {
 const CW = { arms: 0, still: 0.6, bounce: 0.7, stride: 0.88, lean: -0.07 }, RK = { lean: 0.18, still: 0.8, arms: 0, bounce: 0.8 };
 const UP = new Set(Object.keys(ACT).filter((k) => ACT[k].up));
 
-$89 = { ACT: ACT, MOVE: MOVE, UP: UP }; __reg["src/people/anim/act.js"] = $89;
+$90 = { ACT: ACT, MOVE: MOVE, UP: UP }; __reg["src/people/anim/act.js"] = $90;
 }
 // ---- src/people/springs.js
 {
-const B = $69.B; const NB = $69.NB; const PARENT = $69.PARENT; const qmul = $87.qmul; const qcmul = $87.qcmul; const qrot = $87.qrot;
+const B = $70.B; const NB = $70.NB; const PARENT = $70.PARENT; const qmul = $88.qmul; const qcmul = $88.qcmul; const qrot = $88.qrot;
 // Loose things: hair, shirt fronts, bag, skirts, the end of a sari. Each is a damped pendulum hung on its parent bone, driven by how the
 // parent moves through the world and by wind. Positions are followed in world directions, so running, stopping and turning all show.
 
@@ -6871,7 +7000,7 @@ class Springs {
 }
 void NB; void qmul; void qcmul; void DN;
 
-$90 = { SPR_N: SPR_N, Springs: Springs }; __reg["src/people/springs.js"] = $90;
+$91 = { SPR_N: SPR_N, Springs: Springs }; __reg["src/people/springs.js"] = $91;
 }
 // ---- src/core/math.js
 {
@@ -6991,11 +7120,11 @@ const KY = 110744.0, KX = 111320 * Math.cos(GEO.lat0 * DEG);
 const fromLL = (lat, lon) => [(lon - GEO.lon0) * KX, -(lat - GEO.lat0) * KY];
 const toLL = (x, z) => [GEO.lat0 - z / KY, GEO.lon0 + x / KX];
 
-$91 = { TAU: TAU, DEG: DEG, clamp: clamp, sat: sat, lerp: lerp, smooth: smooth, damp: damp, wrapPi: wrapPi, v3: v3, add: add, sub: sub, mul: mul, mad: mad, dot: dot, cross: cross, len: len, dist: dist, norm: norm, mix3: mix3, damp3: damp3, qIdent: qIdent, qAxis: qAxis, qMul: qMul, qNorm: qNorm, qConj: qConj, qRot: qRot, qSlerp: qSlerp, qEuler: qEuler, qLook: qLook, qFromAxes: qFromAxes, m4: m4, m4Mul: m4Mul, m4Invert: m4Invert, m4TRS: m4TRS, m4Point: m4Point, m4Dir: m4Dir, m4Vec4: m4Vec4, viewFromBasis: viewFromBasis, rng: rng, hash2: hash2, GEO: GEO, fromLL: fromLL, toLL: toLL }; __reg["src/core/math.js"] = $91;
+$92 = { TAU: TAU, DEG: DEG, clamp: clamp, sat: sat, lerp: lerp, smooth: smooth, damp: damp, wrapPi: wrapPi, v3: v3, add: add, sub: sub, mul: mul, mad: mad, dot: dot, cross: cross, len: len, dist: dist, norm: norm, mix3: mix3, damp3: damp3, qIdent: qIdent, qAxis: qAxis, qMul: qMul, qNorm: qNorm, qConj: qConj, qRot: qRot, qSlerp: qSlerp, qEuler: qEuler, qLook: qLook, qFromAxes: qFromAxes, m4: m4, m4Mul: m4Mul, m4Invert: m4Invert, m4TRS: m4TRS, m4Point: m4Point, m4Dir: m4Dir, m4Vec4: m4Vec4, viewFromBasis: viewFromBasis, rng: rng, hash2: hash2, GEO: GEO, fromLL: fromLL, toLL: toLL }; __reg["src/core/math.js"] = $92;
 }
 // ---- src/people/actor.js
 {
-const Pose = $87.Pose; const solve = $87.solve; const newPoseBuffers = $87.newPoseBuffers; const KN = $87.KN; const QA = $87.QA; const FL = $87.FL; const FR = $87.FR; const gait = $88.gait; const WALKS = $88.WALKS; const strideOf = $88.strideOf; const ACT = $89.ACT; const MOVE = $89.MOVE; const UP = $89.UP; const BODIES = $69.BODIES; const restOf = $69.restOf; const fk = $69.fk; const NB = $69.NB; const Springs = $90.Springs; const faceRow = $79.faceRow; const EXPR = $79.EXPR; const FACE_N = $79.FACE_N; const damp = $91.damp; const clamp = $91.clamp; const wrapPi = $91.wrapPi; const smooth = $91.smooth;
+const Pose = $88.Pose; const solve = $88.solve; const newPoseBuffers = $88.newPoseBuffers; const KN = $88.KN; const QA = $88.QA; const FL = $88.FL; const FR = $88.FR; const gait = $89.gait; const WALKS = $89.WALKS; const strideOf = $89.strideOf; const ACT = $90.ACT; const MOVE = $90.MOVE; const UP = $90.UP; const BODIES = $70.BODIES; const restOf = $70.restOf; const fk = $70.fk; const NB = $70.NB; const Springs = $91.Springs; const faceRow = $80.faceRow; const EXPR = $80.EXPR; const FACE_N = $80.FACE_N; const damp = $92.damp; const clamp = $92.clamp; const wrapPi = $92.wrapPi; const smooth = $92.smooth;
 // One person with a life of their own: chooses and blends animations, looks at things, blinks, talks, walks to places, holds things.
 //
 //   a.p, a.yaw            place and heading (metres, radians). With a.frame set (a vehicle) both are inside that vehicle
@@ -7077,7 +7206,7 @@ class Actor {
 }
 const O = {}; void KN; void QA; void FL; void FR;
 
-$92 = { restFor: restFor, Actor: Actor }; __reg["src/people/actor.js"] = $92;
+$93 = { restFor: restFor, Actor: Actor }; __reg["src/people/actor.js"] = $93;
 }
 // ---- src/people/cast.js
 {
@@ -7127,11 +7256,11 @@ const CAST = {
 };
 CAST.girl = CAST.titir; for (const n in CAST) CAST[n].name = CAST[n].name || n;
 
-$93 = { SKINS: S, CAST: CAST }; __reg["src/people/cast.js"] = $93;
+$94 = { SKINS: S, CAST: CAST }; __reg["src/people/cast.js"] = $94;
 }
 // ---- src/people/looks.js
 {
-const PRINT = $73.PRINT; const BODIES = $69.BODIES; const rgb = $79.rgb; const LOOK_N = $75.LOOK_N; const CAST = $93.CAST;
+const PRINT = $74.PRINT; const BODIES = $70.BODIES; const rgb = $80.rgb; const LOOK_N = $76.LOOK_N; const CAST = $94.CAST;
 // Who wears what. A look = recipe for the mesh (body, face, hair, wear) + colours + face style.
 //   slots: a, b, c, d = the four cloths [colour, second colour, print, fold strength]; own = colour of small own things
 
@@ -7149,11 +7278,11 @@ function lookRow(L, out, at, face) {
   const b = BODIES[L.body || 'man']; out[k + 36] = b.chin; out[k + 37] = b.headZ; out[k + 38] = b.hd; out[k + 39] = 0;
 }
 
-$94 = { LOOKS: LOOKS, lookRow: lookRow }; __reg["src/people/looks.js"] = $94;
+$95 = { LOOKS: LOOKS, lookRow: lookRow }; __reg["src/people/looks.js"] = $95;
 }
 // ---- src/people/geo/head.js
 {
-const Surf = $70.Surf; const MAT = $70.MAT; const V = $70.V; const curve = $70.curve; const gauss = $70.gauss; const lerp = $70.lerp; const smooth = $70.smooth; const clamp = $70.clamp; const grid = $70.grid; const mixW = $70.mixW; const BODIES = $69.BODIES;
+const Surf = $71.Surf; const MAT = $71.MAT; const V = $71.V; const curve = $71.curve; const gauss = $71.gauss; const lerp = $71.lerp; const smooth = $71.smooth; const clamp = $71.clamp; const grid = $71.grid; const mixW = $71.mixW; const BODIES = $70.BODIES;
 // Heads: a loft of horizontal contours. All curves are in head heights (chin 0, crown 1, front +z), so the numbers read like a drawing.
 
 
@@ -7227,11 +7356,11 @@ function neck(b, H, f, lod) {
   return grid(nt, Rw.length - 1, (i, j) => { const a = -(i / nt) * Math.PI * 2, [y, w, zf, zb, hw, ao] = Rw[j]; const s = Math.sin(a), c = Math.cos(a), e = 0.92; const x = w * Math.sign(s) * Math.pow(Math.abs(s), e), z0 = (zf + zb) / 2, z = z0 + ((zf - zb) / 2) * Math.sign(c) * Math.pow(Math.abs(c), e); const drop = j > 3 ? (j - 3) * 0.006 * k * c : 0; const mus = j > 0 && j < 5 ? 0.0035 * gauss(Math.abs(a % (Math.PI * 2)) - 5.6, 0.18) + 0.0035 * gauss(Math.abs(a) - 0.68, 0.18) : 0; const w2 = hw > 0 ? { head: hw, neck: 1 - hw } : j < 5 ? { neck: 0.75, chest: 0.25 } : { chest: 1 }; return { p: [x * (1 + mus * 8), y - drop, z + mus + b.neckZ * 0.35], u: [2.6 + i / nt, (y - sh) / H], w: w2, m: [MAT.SKIN, 0, ao < 0.9 && c < -0.3 ? 0.9 : ao], l: 0.9, n0: [s, 0, c] }; }, { wrap: true, flip: false });
 }
 
-$95 = { FACES: FACES, headShape: headShape, headSurf: headSurf }; __reg["src/people/geo/head.js"] = $95;
+$96 = { FACES: FACES, headShape: headShape, headSurf: headSurf }; __reg["src/people/geo/head.js"] = $96;
 }
 // ---- src/people/geo/body.js
 {
-const Cage = $70.Cage; const MAT = $70.MAT; const pal = $70.pal; const V = $70.V; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const gauss = $70.gauss; const clamp = $70.clamp; const chainW = $70.chainW; const sat = $70.sat; const BODIES = $69.BODIES; const ARM_A = $69.ARM_A; const female = $69.female;
+const Cage = $71.Cage; const MAT = $71.MAT; const pal = $71.pal; const V = $71.V; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const gauss = $71.gauss; const clamp = $71.clamp; const chainW = $71.chainW; const sat = $71.sat; const BODIES = $70.BODIES; const ARM_A = $70.ARM_A; const female = $70.female;
 // The body under the clothes: measures by height, arms with hands, legs, feet. Clothes are built from the same measures plus ease.
 // Rings run counter-clockwise seen from the far end (from above for the trunk), so Cage.bridge gives outward faces.
 
@@ -7321,11 +7450,11 @@ function foot(c, b, s, kind = 'sneaker', o = {}) {
 // Y-shaped strap of a rubber sandal
 function strap(c, b, s, q, lift, col) { const k = b.foot, cx = s * (b.legX + 0.008 * k), W = footW(b, s), m = [MAT.LEATHER, pal(col || 'blue'), 1, 0]; const P = [[cx - s * 0.012 * k, lift * k + 0.03 * k, 0.138 * k], [cx + q * 0.014 * k, 0.066 * k, 0.1 * k], [cx + q * 0.036 * k, 0.05 * k, 0.05 * k], [cx + q * 0.044 * k, 0.018 * k, 0.012 * k]]; let prev = null; P.forEach((p, i) => { const w = 0.009 * k, t = 0.0045 * k; const R = c.ring([[p[0], p[1] + t, p[2] + w], [p[0] + q * t, p[1] + t, p[2] - w], [p[0], p[1] - t, p[2] - w], [p[0] - q * t, p[1] - t, p[2] + w]], W, { l: 0.6 }); if (prev) for (let j = 0; j < 4; j++) { const j2 = (j + 1) % 4; const f = [prev[j], prev[j2], R[j2], R[j]]; c.quad(...(q > 0 ? f : f.reverse()), null, m); } prev = R; }); }
 
-$96 = { trunk: trunk, trunkW: trunkW, armFrame: armFrame, armAt: armAt, armW: armW, RN: RN, armRing: armRing, armRadius: armRadius, arm: arm, legRadius: legRadius, legAxis: legAxis, legW: legW, legRing: legRing, leg: leg, footW: footW, foot: foot }; __reg["src/people/geo/body.js"] = $96;
+$97 = { trunk: trunk, trunkW: trunkW, armFrame: armFrame, armAt: armAt, armW: armW, RN: RN, armRing: armRing, armRadius: armRadius, arm: arm, legRadius: legRadius, legAxis: legAxis, legW: legW, legRing: legRing, leg: leg, footW: footW, foot: foot }; __reg["src/people/geo/body.js"] = $97;
 }
 // ---- src/people/geo/clothes.js
 {
-const Cage = $70.Cage; const MAT = $70.MAT; const V = $70.V; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const gauss = $70.gauss; const clamp = $70.clamp; const mixW = $70.mixW; const sat = $70.sat; const BODIES = $69.BODIES; const trunk = $96.trunk; const trunkW = $96.trunkW; const armFrame = $96.armFrame; const armAt = $96.armAt; const armRing = $96.armRing; const armW = $96.armW; const armRadius = $96.armRadius; const legRing = $96.legRing; const legW = $96.legW; const legAxis = $96.legAxis; const legRadius = $96.legRadius; const RN = $96.RN; const FL = $72.FL;
+const Cage = $71.Cage; const MAT = $71.MAT; const V = $71.V; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const gauss = $71.gauss; const clamp = $71.clamp; const mixW = $71.mixW; const sat = $71.sat; const BODIES = $70.BODIES; const trunk = $97.trunk; const trunkW = $97.trunkW; const armFrame = $97.armFrame; const armAt = $97.armAt; const armRing = $97.armRing; const armW = $97.armW; const armRadius = $97.armRadius; const legRing = $97.legRing; const legW = $97.legW; const legAxis = $97.legAxis; const legRadius = $97.legRadius; const RN = $97.RN; const FL = $73.FL;
 // Garments as cages. UVs are in metres (scaled to a 1.73 m body), so prints and folds keep their size: trunk u runs once round (0..1 m), v is height.
 
 
@@ -7418,11 +7547,11 @@ function trousers(c, body, o = {}) {
   return { rows, legs };
 }
 
-$97 = { top: top, neckBand: neckBand, collar: collar, trousers: trousers }; __reg["src/people/geo/clothes.js"] = $97;
+$98 = { top: top, neckBand: neckBand, collar: collar, trousers: trousers }; __reg["src/people/geo/clothes.js"] = $98;
 }
 // ---- src/people/geo/drape.js
 {
-const V = $70.V; const lerp = $70.lerp; const smooth = $70.smooth; const mixW = $70.mixW; const clamp = $70.clamp; const B = $69.B; const trunkW = $96.trunkW;
+const V = $71.V; const lerp = $71.lerp; const smooth = $71.smooth; const mixW = $71.mixW; const clamp = $71.clamp; const B = $70.B; const trunkW = $97.trunkW;
 // Things that lie on finished clothes: straps, belts, sashes. The clothes made so far (a Surf) are cut with a plane; the band follows
 // the convex outline of the cut, just as a tight strap does, so it never sinks into a fold or a collar.
 
@@ -7511,11 +7640,11 @@ function wind(M, path, n, off) {
 // Moves the points of a new garment (a Surf) out of whatever is worn underneath. M: round(x) taken before the garment was added
 function press(q, M, gap) { for (let i = 0; i < q.count; i++) { let w = 0; for (let k = 0; k < 4; k++) if (TR.has(q.J[i * 4 + k])) w += q.W[i * 4 + k]; if (w < 140) continue; const o = i * 3, y = q.P[o + 1]; if (y < M.ya || y > M.yb) continue; const x = q.P[o], z = q.P[o + 2] - M.z0, r = Math.hypot(x, z) || 1e-3, R = M.get(Math.atan2(x, z), y) + gap; if (r < R && r > R * 0.6) { const f = R / r; q.P[o] = x * f; q.P[o + 2] = M.z0 + z * f; } } return q; }
 
-$98 = { cut: cut, hull: hull, even: even, hipSide: hipSide, ribbon: ribbon, strap: strap, belt: belt, shoulderTop: shoulderTop, chain: chain, sheet: sheet, round: round, wind: wind, press: press }; __reg["src/people/geo/drape.js"] = $98;
+$99 = { cut: cut, hull: hull, even: even, hipSide: hipSide, ribbon: ribbon, strap: strap, belt: belt, shoulderTop: shoulderTop, chain: chain, sheet: sheet, round: round, wind: wind, press: press }; __reg["src/people/geo/drape.js"] = $99;
 }
 // ---- src/people/geo/wear.js
 {
-const Cage = $70.Cage; const MAT = $70.MAT; const pal = $70.pal; const V = $70.V; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const clamp = $70.clamp; const mixW = $70.mixW; const spline = $70.spline; const BODIES = $69.BODIES; const trunk = $96.trunk; const trunkW = $96.trunkW; const armFrame = $96.armFrame; const armAt = $96.armAt; const armRing = $96.armRing; const armW = $96.armW; const armRadius = $96.armRadius; const RN = $96.RN; const FL = $72.FL; const strap = $98.strap; const hipSide = $98.hipSide;
+const Cage = $71.Cage; const MAT = $71.MAT; const pal = $71.pal; const V = $71.V; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const clamp = $71.clamp; const mixW = $71.mixW; const spline = $71.spline; const BODIES = $70.BODIES; const trunk = $97.trunk; const trunkW = $97.trunkW; const armFrame = $97.armFrame; const armAt = $97.armAt; const armRing = $97.armRing; const armW = $97.armW; const armRadius = $97.armRadius; const RN = $97.RN; const FL = $73.FL; const strap = $99.strap; const hipSide = $99.hipSide;
 // Things people wear or carry on the body: watch, cloth side bag, glasses, garlands, lanyards. Built in the rest pose of a body.
 
 
@@ -7541,11 +7670,11 @@ function pouch(c, k, s, hx, hy, o) {
   const L = 0.15 * k, H = 0.27 * k, D = 0.036 * k, cx = hx + s * 0.012 * k, row = (y, l, d, dz = 0, ao = 1) => c.ring([[s * d, l * 0.55], [s * d * 0.8, l], [0, l * 1.06], [-s * d * 0.7, l], [-s * d * 0.8, 0], [-s * d * 0.7, -l], [0, -l * 1.06], [s * d * 0.8, -l], [s * d, -l * 0.55], [s * d * 1.18, 0]].map(([x, z]) => [cx + x, y - (y > hy - 0.05 * k ? 0.022 * k * (1 - (z / L) ** 2) : 0) + (y < hy - 0.2 * k ? 0.012 * k * (z / L) ** 2 : 0), z + dz - 0.005 * k]), { bag: 1 }, { ao }); const top0 = hy + 0.012 * k; const rs = [row(top0 - H, L * 0.86, D * 0.7), row(top0 - H * 0.92, L * 0.98, D * 1.25), row(top0 - H * 0.6, L * 1.0, D * 1.45), row(top0 - H * 0.25, L * 0.97, D * 1.0), row(top0, L * 0.94, D * 0.55), row(top0 - 0.004, L * 0.9, D * 0.3, 0, 0.5), row(top0 - 0.03 * k, L * 0.88, D * 0.25, 0, 0.3)]; const f = s < 0; const br = (a, d, v0, v1) => (f ? c.bridge(a, d, v0, v1, { mat: mb, u: (i) => (i / 10) * 0.66 }) : c.bridge(d, a, v1, v0, { mat: mb, u: (i) => (i / 10) * 0.66 })); for (let i = 0; i < rs.length - 1; i++) br(rs[i], rs[i + 1], 0.3 + i * 0.055, 0.3 + (i + 1) * 0.055); c.cap(rs[0], { flip: f, mat: mb });
 }
 
-$99 = { watch: watch, onTrunk: onTrunk, jhola: jhola }; __reg["src/people/geo/wear.js"] = $99;
+$100 = { watch: watch, onTrunk: onTrunk, jhola: jhola }; __reg["src/people/geo/wear.js"] = $100;
 }
 // ---- src/people/geo/wraps.js
 {
-const MAT = $70.MAT; const V = $70.V; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const gauss = $70.gauss; const sat = $70.sat; const trunk = $96.trunk; const legRing = $96.legRing; const trousers = $97.trousers; const sheet = $98.sheet; const chain = $98.chain; const FL = $72.FL;
+const MAT = $71.MAT; const V = $71.V; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const gauss = $71.gauss; const sat = $71.sat; const trunk = $97.trunk; const legRing = $97.legRing; const trousers = $98.trousers; const sheet = $99.sheet; const chain = $99.chain; const FL = $73.FL;
 // Cloth worn round both legs: the skirt of a sari, lungi, school skirt, robe, dhuti. All are tubes whose cloth follows both legs at once.
 
 
@@ -7589,11 +7718,11 @@ function dhuti(x, o = {}) {
 }
 void V; void curve; void sat; void legRing; void chain;
 
-$100 = { legCloth: legCloth, tube: tube, sariSkirt: sariSkirt, lungi: lungi, skirt: skirt, dhuti: dhuti }; __reg["src/people/geo/wraps.js"] = $100;
+$101 = { legCloth: legCloth, tube: tube, sariSkirt: sariSkirt, lungi: lungi, skirt: skirt, dhuti: dhuti }; __reg["src/people/geo/wraps.js"] = $101;
 }
 // ---- src/people/geo/sheets.js
 {
-const MAT = $70.MAT; const V = $70.V; const chainW = $70.chainW; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const mixW = $70.mixW; const trunkW = $96.trunkW; const chain = $98.chain; const sheet = $98.sheet; const shoulderTop = $98.shoulderTop; const round = $98.round; const wind = $98.wind; const FL = $72.FL;
+const MAT = $71.MAT; const V = $71.V; const chainW = $71.chainW; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const mixW = $71.mixW; const trunkW = $97.trunkW; const chain = $99.chain; const sheet = $99.sheet; const shoulderTop = $99.shoulderTop; const round = $99.round; const wind = $99.wind; const FL = $73.FL;
 // Loose cloth laid over finished clothes: the end of a sari in several drapes, dupatta, gamchha, shawl. Every sheet is a set of threads;
 // each thread takes the line a taut cloth would take over the body (see drape.js: chain).
 
@@ -7634,11 +7763,11 @@ function scarf(x, o = {}) {
   const nj = G[0].length, len = o.len ?? (mode === 'both' ? 2 : 0.95), wd = o.cloth ?? 0.5; const C = s > 0 ? 'clavL' : 'clavR'; const LW = loose(b, s); x.cage((c) => sheet(c, G, { mat: m, th: 0.005 * k, single: !x.lod, out: (p) => [p[0] * 0.3, p[1] > b.shY - 0.02 * k ? 0.8 : 0, p[2]], uv: (i, j) => [(j / (nj - 1)) * len, (i / (n - 1)) * wd], w: (p) => { const sho = smooth(b.shY - 0.06 * k, b.shY + 0.015, p[1]), base = p[2] < 0 && mode !== 'tight' && p[0] * s > 0 ? LW(p[1]) : p[2] > 0 && mode === 'one' ? mixW(W(p[1]), { [s > 0 ? 'tailL' : 'tailR']: 1 }, 0.5 * smooth(b.shY - 0.1 * k, b.shY - 0.3 * k, p[1])) : W(p[1]); return mixW(base, { chest: 0.55, [mode === 'both' ? (p[0] > 0 ? 'clavL' : 'clavR') : C]: 0.45 }, sho); } }), Math.min(1, x.lod)); return G;
 }
 
-$101 = { pallu: pallu, around: around, tucked: tucked, scarf: scarf }; __reg["src/people/geo/sheets.js"] = $101;
+$102 = { pallu: pallu, around: around, tucked: tucked, scarf: scarf }; __reg["src/people/geo/sheets.js"] = $102;
 }
 // ---- src/people/geo/heads.js
 {
-const MAT = $70.MAT; const pal = $70.pal; const V = $70.V; const curve = $70.curve; const lerp = $70.lerp; const smooth = $70.smooth; const grid = $70.grid; const Surf = $70.Surf; const skull = $76.skull; const lock = $76.lock; const ballN = $76.ballN; const trunk = $96.trunk; const trunkW = $96.trunkW; const FL = $72.FL;
+const MAT = $71.MAT; const pal = $71.pal; const V = $71.V; const curve = $71.curve; const lerp = $71.lerp; const smooth = $71.smooth; const grid = $71.grid; const Surf = $71.Surf; const skull = $77.skull; const lock = $77.lock; const ballN = $77.ballN; const trunk = $97.trunk; const trunkW = $97.trunkW; const FL = $73.FL;
 // Things on the head: glasses, moustache and beard, caps, helmets, scarves, the sari drawn over the hair, the porter's ring of cloth.
 // Positions are in head heights above the chin (like head.js and hair.js); `at` turns them into metres.
 
@@ -7716,11 +7845,11 @@ function hood(x, o = {}) {
 // Flowers: a garland as a row of small balls along a path (metres); used round necks, buns, wrists and in hands
 function beads(x, pts, r, mats, w, o = {}) { const S = new Surf(), nu = x.lod > 1 ? 7 : 5, nv = x.lod > 1 ? 5 : 3; pts.forEach((p, i) => { const m = mats[i % mats.length], q = o.jit ? r * (0.9 + 0.2 * Math.abs(Math.sin(i * 7.3))) : r; S.add(grid(nu, nv, (a, j) => { const f = (a / nu) * Math.PI * 2, t = (j / nv) * Math.PI, n = [Math.sin(t) * Math.sin(f), Math.cos(t), Math.sin(t) * Math.cos(f)]; return { p: V.mad(p, n, q), n, u: [0, 0], w: typeof w === 'function' ? w(p, i) : w, m: [m[0], m[1], j === nv ? 0.6 : 1, 0], l: 0.5, n0: n }; }, { wrap: true, flip: true })); }); x.s.add(S); }
 
-$102 = { rod: rod, glasses: glasses, moustache: moustache, beard: beard, topi: topi, cap: cap, helmet: helmet, headpad: headpad, turban: turban, monkeycap: monkeycap, hood: hood, beads: beads }; __reg["src/people/geo/heads.js"] = $102;
+$103 = { rod: rod, glasses: glasses, moustache: moustache, beard: beard, topi: topi, cap: cap, helmet: helmet, headpad: headpad, turban: turban, monkeycap: monkeycap, hood: hood, beads: beads }; __reg["src/people/geo/heads.js"] = $103;
 }
 // ---- src/people/geo/wardrobe.js
 {
-const MAT = $70.MAT; const pal = $70.pal; const V = $70.V; const lerp = $70.lerp; const smooth = $70.smooth; const arm = $96.arm; const trunk = $96.trunk; const trunkW = $96.trunkW; const armFrame = $96.armFrame; const armRing = $96.armRing; const armW = $96.armW; const armRadius = $96.armRadius; const top = $97.top; const trousers = $97.trousers; const collar = $97.collar; const neckBand = $97.neckBand; const legCloth = $100.legCloth; const tube = $100.tube; const sariSkirt = $100.sariSkirt; const lungi = $100.lungi; const skirt = $100.skirt; const dhuti = $100.dhuti; const pallu = $101.pallu; const around = $101.around; const tucked = $101.tucked; const scarf = $101.scarf; const chain = $98.chain; const sheet = $98.sheet; const ribbon = $98.ribbon; const belt = $98.belt; const cut = $98.cut; const hull = $98.hull; const hood = $102.hood; const FL = $72.FL;
+const MAT = $71.MAT; const pal = $71.pal; const V = $71.V; const lerp = $71.lerp; const smooth = $71.smooth; const arm = $97.arm; const trunk = $97.trunk; const trunkW = $97.trunkW; const armFrame = $97.armFrame; const armRing = $97.armRing; const armW = $97.armW; const armRadius = $97.armRadius; const top = $98.top; const trousers = $98.trousers; const collar = $98.collar; const neckBand = $98.neckBand; const legCloth = $101.legCloth; const tube = $101.tube; const sariSkirt = $101.sariSkirt; const lungi = $101.lungi; const skirt = $101.skirt; const dhuti = $101.dhuti; const pallu = $102.pallu; const around = $102.around; const tucked = $102.tucked; const scarf = $102.scarf; const chain = $99.chain; const sheet = $99.sheet; const ribbon = $99.ribbon; const belt = $99.belt; const cut = $99.cut; const hull = $99.hull; const hood = $103.hood; const FL = $73.FL;
 // Garments made from the cutters in clothes.js, wraps.js and sheets.js. Each takes (x, o); see parts.js.
 // Order matters: put on what lies underneath first, since belts, straps and saris lie on whatever is already there.
 
@@ -7785,11 +7914,11 @@ function pocket(x, o) { const { b, k } = x, W = trunkW(b), y1 = b.shY - 0.115 * 
 function epaulettes(x, o) { const { b, k } = x; if (!x.lod) return; both((s) => { const G = [-0.045, -0.005].map((z) => [0.075, 0.105, 0.135].map((q) => { let m = b.shY; for (const [a, y] of cut(x.s, [0, 0, z * k], [0, 0, 1], [1, 0, 0], [0, 1, 0])) if (Math.abs(a - s * q * k) < 0.008) m = Math.max(m, y); return [s * q * k, m + 0.004 * k, z * k]; })); x.cage((c) => sheet(c, G, { mat: mat(o.slot, 0), th: 0.003 * k, single: true, out: () => [0, 1, 0], uv: () => [0.1, 0.1], w: () => ({ chest: 0.5, [s > 0 ? 'clavL' : 'clavR']: 0.5 }) }), 1); }); }
 void tube; void ribbon; void belt; void hull; void arm; void armFrame; void armRing; void armW; void armRadius; void smooth; void trunk;
 
-$103 = { mat: mat, WARD: WARD }; __reg["src/people/geo/wardrobe.js"] = $103;
+$104 = { mat: mat, WARD: WARD }; __reg["src/people/geo/wardrobe.js"] = $104;
 }
 // ---- src/people/geo/bits.js
 {
-const Cage = $70.Cage; const MAT = $70.MAT; const pal = $70.pal; const V = $70.V; const lerp = $70.lerp; const smooth = $70.smooth; const mixW = $70.mixW; const rng = $70.rng; const trunkW = $96.trunkW; const armFrame = $96.armFrame; const armRing = $96.armRing; const armW = $96.armW; const armRadius = $96.armRadius; const chain = $98.chain; const ribbon = $98.ribbon; const strap = $98.strap; const belt = $98.belt; const hipSide = $98.hipSide; const shoulderTop = $98.shoulderTop; const cut = $98.cut; const hull = $98.hull; const even = $98.even; const sheet = $98.sheet; const rod = $102.rod; const beads = $102.beads; const FL = $72.FL;
+const Cage = $71.Cage; const MAT = $71.MAT; const pal = $71.pal; const V = $71.V; const lerp = $71.lerp; const smooth = $71.smooth; const mixW = $71.mixW; const rng = $71.rng; const trunkW = $97.trunkW; const armFrame = $97.armFrame; const armRing = $97.armRing; const armW = $97.armW; const armRadius = $97.armRadius; const chain = $99.chain; const ribbon = $99.ribbon; const strap = $99.strap; const belt = $99.belt; const hipSide = $99.hipSide; const shoulderTop = $99.shoulderTop; const cut = $99.cut; const hull = $99.hull; const even = $99.even; const sheet = $99.sheet; const rod = $103.rod; const beads = $103.beads; const FL = $73.FL;
 // Small things worn on the body: belts, ties, lanyards, bags, bangles, keys at the end of a sari, a pencil behind the ear, and so on.
 // Lengths are metres of the 1.73 m man times k; head things use head heights above the chin (see heads.js).
 
@@ -7857,11 +7986,11 @@ const BITS = {
 };
 void Cage; void hull; void sheet; void rng;
 
-$104 = { box: box, BITS: BITS }; __reg["src/people/geo/bits.js"] = $104;
+$105 = { box: box, BITS: BITS }; __reg["src/people/geo/bits.js"] = $105;
 }
 // ---- src/people/geo/parts.js
 {
-const MAT = $70.MAT; const pal = $70.pal; const lerp = $70.lerp; const smooth = $70.smooth; const arm = $96.arm; const leg = $96.leg; const foot = $96.foot; const top = $97.top; const trousers = $97.trousers; const collar = $97.collar; const neckBand = $97.neckBand; const watch = $99.watch; const jhola = $99.jhola; const FL = $72.FL; const WARD = $103.WARD; const H = $102; const BITS = $104.BITS;
+const MAT = $71.MAT; const pal = $71.pal; const lerp = $71.lerp; const smooth = $71.smooth; const arm = $97.arm; const leg = $97.leg; const foot = $97.foot; const top = $98.top; const trousers = $98.trousers; const collar = $98.collar; const neckBand = $98.neckBand; const watch = $100.watch; const jhola = $100.jhola; const FL = $73.FL; const WARD = $104.WARD; const H = $103; const BITS = $105.BITS;
 // The wardrobe: every garment and carried thing as a function that adds its cages to a person.
 //   x: { body, b (measures), k (scale to the 1.73 m man), lod, info (shared facts such as the shape of the outer garment), cage(fn, level) }
 
@@ -7891,11 +8020,11 @@ const PARTS = {
 };
 void lerp; void smooth; void pal;
 
-$105 = { PARTS: PARTS }; __reg["src/people/geo/parts.js"] = $105;
+$106 = { PARTS: PARTS }; __reg["src/people/geo/parts.js"] = $106;
 }
 // ---- src/people/geo/props.js
 {
-const MAT = $70.MAT; const pal = $70.pal; const V = $70.V; const lerp = $70.lerp; const smooth = $70.smooth; const grid = $70.grid; const Surf = $70.Surf; const armFrame = $96.armFrame; const rod = $102.rod; const beads = $102.beads; const box = $104.box; const FL = $72.FL;
+const MAT = $71.MAT; const pal = $71.pal; const V = $71.V; const lerp = $71.lerp; const smooth = $71.smooth; const grid = $71.grid; const Surf = $71.Surf; const armFrame = $97.armFrame; const rod = $103.rod; const beads = $103.beads; const box = $105.box; const FL = $73.FL;
 // Things in people's hands, on their heads and in their arms. Each prop is a small mesh on one bone, so any pose carries it along.
 //   PROPS[name] = { on: 'R' | 'L' | 'two' | 'head' | 'body', arm: clip that shows how it is held, f(x, G) }
 // Hand props use the grip frame: a towards the finger tips, u out of the back of the hand, f towards the thumb; origin in the middle of the fist.
@@ -7985,11 +8114,11 @@ function trunkBox(x, o, k, w) { x.cage((c) => { box(c, o, [0.24 * k, 0.12 * k, 0
 function addProp(x, name) { const n = propName(name), p = n && PROPS[n]; if (!p) return null; p.f(x, p.on === 'L' ? grip(x, 1) : grip(x, -1)); return p; }
 void FL;
 
-$106 = { lathe: lathe, grip: grip, PROPS: PROPS, ALIAS: ALIAS, propName: propName, addProp: addProp }; __reg["src/people/geo/props.js"] = $106;
+$107 = { lathe: lathe, grip: grip, PROPS: PROPS, ALIAS: ALIAS, propName: propName, addProp: addProp }; __reg["src/people/geo/props.js"] = $107;
 }
 // ---- src/people/geo/forge.js
 {
-const Surf = $70.Surf; const Cage = $70.Cage; const BODIES = $69.BODIES; const headSurf = $95.headSurf; const hairSurf = $78.hairSurf; const hairShade = $78.hairShade; const PARTS = $105.PARTS; const round = $98.round; const press = $98.press; const addProp = $106.addProp;
+const Surf = $71.Surf; const Cage = $71.Cage; const BODIES = $70.BODIES; const headSurf = $96.headSurf; const hairSurf = $79.hairSurf; const hairShade = $79.hairShade; const PARTS = $106.PARTS; const round = $99.round; const press = $99.press; const addProp = $107.addProp;
 // Turns a recipe (body, face, hair, list of garments) into one finished mesh at a level of detail.
 //   lod 2: close-ups and the hero, 1: up to about 25 m, 0: the crowd in the distance
 
@@ -8010,11 +8139,11 @@ function forge(r, lod) {
 // a prop alone, in the rest pose of a body
 function forgeProp(name, body = 'man', lod = 2) { const s = new Surf(), b = BODIES[body], x = { body, b, k: b.h / 1.73, lod, info: {}, r: {}, s, cage(f, level = lod) { const c = new Cage(); f(c); s.add(c.surf(Math.max(0, level))); } }; const p = addProp(x, name); return p ? { pack: s.pack(), prop: p } : null; }
 
-$107 = { forge: forge, forgeProp: forgeProp }; __reg["src/people/geo/forge.js"] = $107;
+$108 = { forge: forge, forgeProp: forgeProp }; __reg["src/people/geo/forge.js"] = $108;
 }
 // ---- src/people/forge_work.js
 {
-const forge = $107.forge; const forgeProp = $107.forgeProp; const hairSurf = $78.hairSurf; const hairShade = $78.hairShade; const STRIDE = $70.STRIDE; const PSCALE = $70.PSCALE;
+const forge = $108.forge; const forgeProp = $108.forgeProp; const hairSurf = $79.hairSurf; const hairShade = $79.hairShade; const STRIDE = $71.STRIDE; const PSCALE = $71.PSCALE;
 // Sculpts people away from the main thread, so that a new face in the street never stops the picture.
 //   in  { id, kind: 'look' | 'prop' | 'shade', L, name, body, hair, lod }     out { id, pack } or { id, shade }
 // lod -1 is the crowd in the distance: the lod 0 mesh with neighbouring points melted together.
@@ -8039,11 +8168,11 @@ function work(q) {
 }
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) self.onmessage = (e) => { let r; try { r = work(e.data); } catch (err) { r = { id: e.data.id, err: String(err) }; } const T = []; if (r.pack) T.push(r.pack.vb, r.pack.ib.buffer); if (r.shade) T.push(r.shade.buffer); self.postMessage(r, T); };
 
-$108 = { melt: melt, work: work }; __reg["src/people/forge_work.js"] = $108;
+$109 = { melt: melt, work: work }; __reg["src/people/forge_work.js"] = $109;
 }
 // ---- src/people/kits.js
 {
-const work = $108.work;
+const work = $109.work;
 // Meshes of looks and props, sculpted in a worker and kept while somebody near wears them.
 //   kit.lod[0] far, [1] low, [2] middle, [3] close-up. pick(kit, level) gives the best one that is ready and orders the right one.
 
@@ -8078,11 +8207,11 @@ class Kits {
   get idle() { return !this.queue.length && !this.jobs.size && !this.inbox.length; }
 }
 
-$109 = { Kits: Kits }; __reg["src/people/kits.js"] = $109;
+$110 = { Kits: Kits }; __reg["src/people/kits.js"] = $110;
 }
 // ---- src/people/clips.js
 {
-const Pose = $87.Pose; const solve = $87.solve; const newPoseBuffers = $87.newPoseBuffers; const WALKS = $88.WALKS; const strideOf = $88.strideOf; const ACT = $89.ACT; const MOVE = $89.MOVE; const UP = $89.UP; const BODIES = $69.BODIES; const fk = $69.fk; const NB = $69.NB; const Springs = $90.Springs; const restFor = $92.restFor; const POSE_W = $80.POSE_W;
+const Pose = $88.Pose; const solve = $88.solve; const newPoseBuffers = $88.newPoseBuffers; const WALKS = $89.WALKS; const strideOf = $89.strideOf; const ACT = $90.ACT; const MOVE = $90.MOVE; const UP = $90.UP; const BODIES = $70.BODIES; const fk = $70.fk; const NB = $70.NB; const Springs = $91.Springs; const restFor = $93.restFor; const POSE_W = $81.POSE_W;
 // Baked movement for the crowd: a clip is a strip of pose rows made once per body and way of walking, cloth and hair swinging included.
 // Names: 'walk', 'brisk', 'jog', 'load_walk', 'idle', 'sit', any act; with '+' a second act for the arms: 'walk+umbrella', 'sit+drink'.
 
@@ -8116,11 +8245,11 @@ class Clips {
   }
 }
 
-$110 = { cleanAnim: cleanAnim, Clips: Clips }; __reg["src/people/clips.js"] = $110;
+$111 = { cleanAnim: cleanAnim, Clips: Clips }; __reg["src/people/clips.js"] = $111;
 }
 // ---- src/people/crowd_looks.js
 {
-const CAST = $93.CAST; const S = $93.SKINS;
+const CAST = $94.CAST; const S = $94.SKINS;
 // The people of the street: recipes that share meshes, and the colours that make each person different.
 //   dress(look, r) -> a full look with colours drawn from r()       looksFor(type, r) -> name of a recipe for a kind from sim/street_types.js
 
@@ -8199,7 +8328,7 @@ function dress(name, r) {
   L.scale = (R.scale || 1) * (R.body === 'child' ? 0.92 + 0.24 * r() : 0.95 + 0.09 * r()); L.own = pickOf([0x7a4a2c, 0x2f3340, 0xb0413e, 0x3a6a8a, 0xc99a4a, 0x4a6a4a], r); L.held = r() < 0.62 ? [0x23262e, 0x3a3e48] : pickOf([[0xc2305a, 0xf6d8e0], [0x2f5a9a, 0xdfe8f4], [0x2f7a5a, 0xe8f0c8], [0xe0a030, 0xfbeec0], [0x7a3a8a, 0xe8d0f0], [0xd9483b, 0xf6e2c8]], r); return L;
 }
 
-$111 = { CROWD: CROWD, KIND: KIND, kindOf: kindOf, known: known, dress: dress }; __reg["src/people/crowd_looks.js"] = $111;
+$112 = { CROWD: CROWD, KIND: KIND, kindOf: kindOf, known: known, dress: dress }; __reg["src/people/crowd_looks.js"] = $112;
 }
 // ---- src/people/lanes.js
 {
@@ -8259,11 +8388,11 @@ class Lanes {
 }
 const C = new Array(24), CD = new Int8Array(24), CW = new Float32Array(24);
 
-$112 = { Lanes: Lanes }; __reg["src/people/lanes.js"] = $112;
+$113 = { Lanes: Lanes }; __reg["src/people/lanes.js"] = $113;
 }
 // ---- src/people/crowd.js
 {
-const PLACES = $43.PLACES; const TYPE = $45.TYPE; const STATE_N = $75.STATE_N; const FACE_N = $79.FACE_N; const faceRow = $79.faceRow; const lookRow = $94.lookRow; const PROPS = $106.PROPS; const propName = $106.propName; const dress = $111.dress; const kindOf = $111.kindOf; const known = $111.known; const CROWD = $111.CROWD; const cleanAnim = $110.cleanAnim; const Lanes = $112.Lanes; const wrapPi = $91.wrapPi; const clamp = $91.clamp;
+const PLACES = $44.PLACES; const TYPE = $46.TYPE; const STATE_N = $76.STATE_N; const FACE_N = $80.FACE_N; const faceRow = $80.faceRow; const lookRow = $95.lookRow; const PROPS = $107.PROPS; const propName = $107.propName; const dress = $112.dress; const kindOf = $112.kindOf; const known = $112.known; const CROWD = $112.CROWD; const cleanAnim = $111.cleanAnim; const Lanes = $113.Lanes; const wrapPi = $92.wrapPi; const clamp = $92.clamp;
 // The people in the street around the player: who they are, where they go, what they do. Poses are baked (clips.js), so one person costs a few numbers a frame.
 // Everybody lives in a numbered slot; slot + base is the row in the data textures. Staff of stalls (g.street.posts) use the same slots.
 
@@ -8292,7 +8421,7 @@ class Crowd {
   get count() { return this.live.length; }
   // ---- making and removing people
   add(look, r, x, y, z, yaw) {
-    const p = this.all.find((q) => !q.on); if (!p) return null; const L = typeof look === 'string' ? dress(look, r) : look; if (!L) return null; p.on = true; p.L = L; p.look = L.name; p.kit = this.P.kits.look(CROWD[L.name] ? 'c:' + L.name : L.name, L); p.body = L.body || 'man'; p.gait = L.gait || 'man'; p.scale = L.scale || 1; p.x = x; p.y = y; p.z = z; p.yaw = yaw; p.px = x; p.py = y; p.pz = z; p.age = 0; p.v = 0; p.v0 = 1.3; p.j = r() * 1.6 - 0.8; p.av = 0; p.ph = r(); p.base = 'idle'; p.arm = ''; p.clip = null; p.old = null; p.mix = 1; p.state = 'stand'; p.t = 5; p.lead = null; p.members.length = 0; p.prop = null; p.propName = ''; p.load = false; p.uR = r(); p.post = null; p.slow = 1; p.far = false; p.talk = false; p.blink = 1 + r() * 4; p.expr = r() < 0.25 ? 'smile' : r() < 0.12 ? 'tired' : 'calm'; p.shown = 0; p.wait = 0; p.tuck = false; p.lane = null; p.hair = -1;
+    const p = this.all.find((q) => !q.on); if (!p) return null; const L = typeof look === 'string' ? dress(look, r) : look; if (!L) return null; p.on = true; p.uid = this.uid = (this.uid || 0) + 1; p.kind = ''; p.an = null; p.hush = 0; p.L = L; p.look = L.name; p.kit = this.P.kits.look(CROWD[L.name] ? 'c:' + L.name : L.name, L); p.body = L.body || 'man'; p.gait = L.gait || 'man'; p.scale = L.scale || 1; p.x = x; p.y = y; p.z = z; p.yaw = yaw; p.px = x; p.py = y; p.pz = z; p.age = 0; p.v = 0; p.v0 = 1.3; p.j = r() * 1.6 - 0.8; p.av = 0; p.ph = r(); p.base = 'idle'; p.arm = ''; p.clip = null; p.old = null; p.mix = 1; p.state = 'stand'; p.t = 5; p.lead = null; p.members.length = 0; p.prop = null; p.propName = ''; p.load = false; p.uR = r(); p.post = null; p.slow = 1; p.far = false; p.talk = false; p.blink = 1 + r() * 4; p.expr = r() < 0.25 ? 'smile' : r() < 0.12 ? 'tired' : 'calm'; p.shown = 0; p.wait = 0; p.tuck = false; p.lane = null; p.hair = -1;
     const k = this.base + p.slot, B = this.P.bank; lookRow(L, B.look, k, k); B.sendLook(k); this.setFace(p); this.live.push(p); return p;
   }
   setFace(p) { FO.hair = p.kit.sh.i; p.hair = FO.hair; faceRow(p.L.style || 'man', p.talk ? 'smile' : p.expr, FO, p.face, 0); this.P.bank.face.set(p.face, (this.base + p.slot) * FACE_N * 4); }
@@ -8307,7 +8436,7 @@ class Crowd {
     const r = this.rnd, type = this.type(), K = kindOf(type.id), dir = r() < 0.5 ? 1 : -1, n = Math.min(4, type.group ? 1 + Math.floor(r() * type.group * (r() < 0.6 ? 1 : 0.4)) : r() < 0.10 ? 2 : 1), stand = type.job ? 0.04 : n > 1 ? 0.24 : 0.12, still = r() < stand; const w = l.w[i], j = r() * 1.7 - 0.85; let lead = null;
     for (let m = 0; m < n; m++) {
       const look = K.looks[(m && type.id !== 'student' ? m : Math.floor(r() * K.looks.length)) % K.looks.length], x = l.x[i] + l.nx[i] * j * w, z = l.z[i] + l.nz[i] * j * w, i2 = clamp(i + dir, 0, l.n - 1), a = i2 === i ? i - dir : i, b = i2 === i ? i : i2, yaw = Math.atan2(l.x[b] - l.x[a], l.z[b] - l.z[a]); let L = dress(look, r); for (let k = 0; k < 3 && lead && L.a && lead.L.a && L.a[0] === lead.L.a[0] && !L.school; k++) L = dress(look, r); /* friends do not wear the same cloth */ const p = this.add(L, r, x, l.y[i], z, yaw); if (!p) return;
-      p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); for (const [h, s] of K.hold) { if ((q -= s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
+      p.kind = type.id; p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); for (const [h, s] of K.hold) { if ((q -= s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
       if (m) { p.lead = lead; lead.members.push(p); p.side = m === 1 ? 0.62 : m === 2 ? -0.62 : 0.1; p.back = m === 3 ? 0.85 : 0.1 + r() * 0.2; p.v0 = lead.v0; const o = this.slotOf(p); p.x = o[0]; p.z = o[2]; if (this.lanes.blocked(p.x, p.y, p.z, 0.3)) { p.x = lead.x - Math.sin(yaw) * 0.8; p.z = lead.z - Math.cos(yaw) * 0.8; } } else lead = p;
       p.state = 'walk'; p.d = 0; this.umbrella(p); this.anim(p, 'walk'); p.v = p.v0;
     }
@@ -8318,7 +8447,7 @@ class Crowd {
   // stop: alone with the phone or looking about, in company talking
   halt(p, t) {
     const r = this.rnd, all = [p, ...p.members], n = all.length; p.state = 'stand'; p.t = t; const ln = p.lane, off = r() < 0.65 ? 1 : -1; p.tx = null;
-    if (n > 1) { const s = Math.sin(p.yaw), c = Math.cos(p.yaw), cx = p.x + s * 0.42, cz = p.z + c * 0.42; all.forEach((q, i) => { const a = p.yaw + Math.PI + (i / n) * Math.PI * 2, R = 0.42 + 0.06 * n; const x = cx + Math.sin(a) * R, z = cz + Math.cos(a) * R; q.state = 'stand'; q.t = t; if (!this.lanes.blocked(x, q.y, z, 0.28)) { q.tx = x; q.tz = z; } else q.tx = null; q.yw = Math.atan2(cx - x, cz - z); q.talk = i === 0 || r() < 0.4; this.anim(q, 'idle', q.umbOn ? 'umbrella' : q.load ? '' : q.talk ? ['talk1', 'talk2', 'talk3', 'laugh'][Math.floor(r() * 3.3)] : r() < 0.3 ? 'nod' : q.arm); this.setFace(q); }); return; }
+    if (n > 1) { const s = Math.sin(p.yaw), c = Math.cos(p.yaw), cx = p.x + s * 0.42, cz = p.z + c * 0.42; all.forEach((q, i) => { const a = p.yaw + Math.PI + (i / n) * Math.PI * 2, R = 0.42 + 0.06 * n; const x = cx + Math.sin(a) * R, z = cz + Math.cos(a) * R; q.state = 'stand'; q.t = t; if (!this.lanes.blocked(x, q.y, z, 0.28)) { q.tx = x; q.tz = z; } else q.tx = null; q.yw = Math.atan2(cx - x, cz - z); const says = i === 0 || r() < 0.4; this.anim(q, 'idle', q.umbOn ? 'umbrella' : q.load ? '' : says ? ['talk1', 'talk2', 'talk3', 'laugh'][Math.floor(r() * 3.3)] : r() < 0.3 ? 'nod' : q.arm); }); return; } // from afar only the hands are seen; close by chats.js gives them words
     if (ln) { const i = p.i, x = ln.x[i] + ln.nx[i] * ln.w[i] * off, z = ln.z[i] + ln.nz[i] * ln.w[i] * off; if (Math.hypot(x - p.x, z - p.z) < 5) { p.tx = x; p.tz = z; } p.yw = Math.atan2(-ln.nx[i] * off, -ln.nz[i] * off) + (r() - 0.5) * 1.6; } else p.yw = p.yaw;
     if (!p.prop && !p.umbOn && r() < 0.6) { this.hold(p, 'phone'); p.tmp = true; } this.anim(p, 'idle');
   }
@@ -8340,7 +8469,7 @@ class Crowd {
     const L = this.g.street && this.g.street.posts; if (!L) { for (const p of [...this.staff.values()]) this.remove(p); return; } this.pn = (this.pn || 0) + 1; let left = 3; const S = this.pn;
     for (const o of L) {
       if (!o || !o.p) continue; const d = Math.hypot(o.p[0] - this.cx, o.p[2] - this.cz), p = this.staff.get(o.id); if (p) { if (d < 66) p.seen = S; continue; } if (d > 58 || (left <= 0 && !this.fresh) || this.staff.size > 52) continue; if (this.live.length >= CROWD_MAX - 2) { const w = this.live.find((q) => !q.post && !q.lead && !this.seen(q.x, q.z)); if (!w) continue; this.remove(w); }
-      const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const n = this.add(look, r, o.p[0], o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; this.anim(n, b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')); this.staff.set(o.id, n);
+      const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const n = this.add(look, r, o.p[0], o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; n.role = o.role; n.trade = o.trade || o.look; n.an = [b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')]; this.anim(n, n.an[0], n.an[1]); this.staff.set(o.id, n);
     }
     for (const [id, p] of this.staff) if (p.seen !== S) { this.remove(p); this.staff.delete(id); }
   }
@@ -8402,12 +8531,704 @@ class Crowd {
 }
 const SL = [0, 0, 0], KINDS = (id, r) => { const k = TYPE.get(id) ? kindOf(id).looks : null; return k && k[Math.floor(r() * k.length)]; }; void SKIP_BAG;
 
-$113 = { CROWD_MAX: CROWD_MAX, Crowd: Crowd }; __reg["src/people/crowd.js"] = $113;
+$114 = { CROWD_MAX: CROWD_MAX, Crowd: Crowd }; __reg["src/people/crowd.js"] = $114;
+}
+// ---- src/story/street_talk.js
+{
+
+// What strangers say to each other on the pavement, two to four lines at a time. Read and acted by people/chats.js.
+//   * who=student,young h=9..20 day=1..33 where=college_street if=rain>0.15     sets what follows; the kinds are in SETS of chats.js
+//   A: one of them   B: the next   C: a third   K: a child        ^ at the end of a line: the others laugh
+// An empty line ends a conversation. Nobody here has a name, and nobody says more than fits over a head (64 letters).
+const __def = `
+# ------------------------------------------------------------------ students
+* who=student
+A: Did you finish the practical copy?
+B: I finished the cover.
+A: Same. I’ve drawn a margin too. ^
+
+A: Did he take attendance today?
+B: He took mine yesterday, and I wasn’t there.
+A: Then who said “present”?
+B: I have good friends. ^
+
+A: What are you reading?
+B: Economics.
+A: You’re holding it upside down.
+B: So is the economy. ^
+
+A: My mother thinks I’m in the library.
+B: You’re near the library.
+A: That’s what I told her. Near. ^
+
+A: The notes are on the group.
+B: Which group?
+A: The other one. The one without Sir in it.
+
+A: How much for your old Physics book?
+B: I’m very attached to it.
+A: Fifty rupees.
+B: Take it. ^
+
+A: Phuchka or a roll?
+B: I’ve got thirty rupees.
+A: Phuchka. And we both drink the tamarind water.
+
+A: The form closes today.
+B: Which form?
+A: The one you told me about last week!
+
+* who=student where=college_street
+A: One cold coffee, three straws?
+B: Four. He’s bringing his cousin.
+C: She doesn’t drink coffee. She only argues. ^
+
+A: Is this the right edition?
+B: It’s the seventh. We need the ninth.
+A: What did they change?
+B: The cover. And the price. ^
+
+A: He says it’s out of print.
+B: They all say that.
+A: There are six of them behind him.
+
+* who=student,young if=rain>0.15
+A: You’ve got an umbrella, and you’re soaked!
+B: It’s new. I didn’t want to spoil it. ^
+
+* who=student,young day=14..32
+A: What are you wearing on Ashtami?
+B: Yellow.
+A: I’m wearing yellow!
+B: Then we’re a pair of taxis. ^
+
+# ------------------------------------------------------------------ young people
+* who=young
+A: I’m on a diet.
+B: Since when?
+A: Since I finish this roll. ^
+
+A: You said five minutes.
+B: Five minutes from when I leave.
+A: And when did you leave?
+B: Just now. ^
+
+A: He hasn’t replied.
+B: Since when?
+A: Eleven minutes.
+B: Put the phone in the bag. Now give me the bag.
+
+A: I’ve got an interview tomorrow.
+B: What will you say?
+A: Yes. To everything.
+
+A: The rent’s gone up.
+B: And the water?
+A: The water still comes down. One drop at a time.
+
+A: New haircut?
+B: The barber was telling a story. I couldn’t stop him. ^
+
+A: Where are we eating?
+B: Where did we eat last time?
+A: Where we fought about where to eat.
+
+* who=young h=16..22
+A: Are you coming to see the match?
+B: Where?
+A: The house with the big television, and the angry uncle.
+
+# ------------------------------------------------------------------ offices
+* who=office
+A: How was the bus?
+B: I stood on one foot from Shyambazar.
+A: And the other foot?
+B: It’s coming on the next bus. ^
+
+A: Has the file moved?
+B: From his table to hers.
+A: That’s quick. Last year it took till the rains.
+
+A: The lift’s working today.
+B: Did you take it?
+A: No. I don’t trust it in a good mood. ^
+
+A: The boss came at nine.
+B: Nine! Why?
+A: His clock’s wrong. Nobody has told him. ^
+
+* who=office h=12..15
+A: What’s in the tiffin?
+B: Potol.
+A: Again?
+B: We got a good price on potol. For the whole week.
+
+* who=office h=16.5..21
+A: Going home?
+B: Tea first. Then I’ll think about home.
+
+* who=office h=8..12
+A: Did you get a seat this morning?
+B: I got a window.
+A: Very good!
+B: There was a man sitting in it. ^
+
+* who=office day=8..32
+A: I’ve asked for Ashtami off.
+B: Everybody has asked for Ashtami.
+A: I asked in March.
+
+* who=office day=20..24
+A: Has the salary come?
+B: The bank says by evening.
+A: Which evening? ^
+
+* who=office if=rain>0.15
+A: Half the office hasn’t come.
+B: Where are they?
+A: Under the flyover. With the other half.
+
+* who=it
+A: Is the server back?
+B: The server’s fine. The man with the password is on leave.
+
+A: I’ve fixed it.
+B: How?
+A: I switched it off, and I prayed. ^
+
+A: Which floor has the good coffee?
+B: Not ours.
+A: I know it’s not ours. I’ve had ours.
+
+# ------------------------------------------------------------------ shopping
+* who=shop
+A: Six hundred, he said!
+B: And you?
+A: I said two hundred, and walked away.
+B: Slowly, I hope. ^
+
+A: Is it the same blue?
+B: In the shop it was.
+A: In the shop everything is the same blue.
+
+A: We came for one blouse piece.
+B: And a bucket.
+A: It was a very good bucket.
+
+A: Who’s this sari for?
+B: My sister-in-law.
+A: The one you like?
+B: No. That’s why it’s beige. ^
+
+A: Have you got the list?
+B: I’ve got the bag.
+A: I said the list. You said yes.
+
+* who=shop,home day=8..30
+A: Onions are forty!
+B: They were thirty-six yesterday.
+A: Then yesterday was the day to cry.
+
+* who=shop,family day=8..32
+A: These shoes are tight.
+B: They’ll open up.
+A: When?
+B: Just after the Pujas. ^
+
+A: One for you, one for him, one for his mother.
+B: And for yourself?
+A: I’ll come again on Sunday. Alone.
+
+* who=shop if=rain>0.15
+A: We’ll stand here till it stops.
+B: It’s a sari shop.
+A: I know what it is. ^
+
+# ------------------------------------------------------------------ the para
+* who=home h=6..12.5
+A: What fish did you get?
+B: One that looked me in the eye.
+A: How much?
+B: Eat first. Then I’ll tell you. ^
+
+A: Did the water come this morning?
+B: At five. For ten minutes.
+A: And you?
+B: I came at eleven minutes past.
+
+* who=home
+A: No current since ten.
+B: The whole para?
+A: Only our side. The other side is waving at us.
+
+A: They’re painting the house opposite.
+B: What colour?
+A: Loud.
+
+A: My son’s learning the guitar.
+B: How nice. And you?
+A: I’m learning to take long walks. ^
+
+A: Your plants are doing well.
+B: It’s the neighbour’s water.
+A: Does he know?
+B: He says his plants are thirsty. ^
+
+* who=home,old dow=0 h=7..13
+A: Mutton today?
+B: It’s Sunday. What else is Sunday for?
+
+* who=home,old day=26
+A: Did you wake up at four?
+B: The radio did. I only listened.
+
+# ------------------------------------------------------------------ the old ones
+* who=old
+A: How’s the knee?
+B: It says it’ll rain.
+A: Mine says tomorrow.
+B: Yours was always late. ^
+
+A: What does the paper say?
+B: The same as yesterday. They’ve changed the date.
+
+A: The tram was ten paise in our time.
+B: And you didn’t pay that either. ^
+
+A: Sugar?
+B: A hundred and forty.
+A: And in the tea?
+B: Two spoons. Don’t tell my daughter. ^
+
+A: My grandson has taught me the phone.
+B: And?
+A: I’ve sent my photograph to the milkman. ^
+
+* who=old day=1..32
+A: Is your son coming for the Pujas?
+B: He says so.
+A: He said so last year.
+B: I’ve aired the bed. One airs the bed.
+
+* who=walker h=5..9.5
+A: Six rounds today.
+B: I counted four.
+A: You had your back to me for two. ^
+
+A: The doctor said, walk every day.
+B: And do you?
+A: To the kochuri shop. Every day. ^
+
+# ------------------------------------------------------------------ children, families
+* who=child
+A: If you swallow a seed, a tree grows in you.
+B: I swallowed two!
+A: Then you’ll be a garden.
+
+A: Did you do the sums?
+B: Only the easy ones.
+A: Which ones were easy?
+B: None. ^
+
+A: My water bottle’s a rocket.
+B: Mine’s a water bottle.
+
+A: You be the tram.
+B: I was the tram yesterday!
+A: Then be the conductor. You can shout.
+
+* who=child day=1..31
+A: I can hold my breath till that bus goes.
+B: It’s parked. ^
+
+A: How many days till the Pujas?
+B: {pujas}. And the rest of today.
+
+* who=child if=rain>0.15
+A: Look! A boat!
+B: That’s my shoe! ^
+
+* who=field
+A: That was a goal!
+B: The bag moved.
+A: The bag is the goalpost!
+B: That’s what I’m saying. ^
+
+A: Who’s in goal?
+B: Whoever came last.
+A: But I came first!
+B: Then you’re captain. And in goal. ^
+
+* who=family
+A: First we eat, then we shop.
+B: Last time we ate twice.
+A: We shopped twice as well.
+
+K: I want that one.
+A: Which one?
+K: The one that’s flying away. ^
+
+A: Hold my hand.
+K: You’re holding two bags!
+A: Then hold a bag. ^
+
+A: Did you lock the door?
+B: I thought you did.
+A: Walk faster.
+
+* who=parent
+A: Does yours eat his tiffin?
+B: He says he shares it.
+A: With whom?
+B: I’ve seen the crows. They’re very healthy. ^
+
+A: What did yours get in Maths?
+B: A headache.
+A: Mine too. ^
+
+* who=couple
+A: Say something.
+B: That cloud looks like a cauliflower.
+A: Something else.
+B: … A large cauliflower. ^
+
+A: What did your mother say?
+B: She asked if you eat fish.
+A: And?
+B: I said you’re learning. ^
+
+A: Shall we take the tram?
+B: It’s slow.
+A: Yes.
+
+* who=couple if=rain>0.15
+A: You’re on my side of the umbrella.
+B: It’s a small umbrella.
+A: You bought it.
+B: I chose it very carefully. ^
+
+# ------------------------------------------------------------------ work
+* who=work
+A: Has the lorry come?
+B: It’s coming.
+A: It was coming at six.
+
+A: Have you eaten?
+B: Muri.
+A: Only muri?
+B: And a green chilli. It was a feast.
+
+A: How heavy is it?
+B: He says twenty kilos.
+A: He isn’t lifting it. That’s why it’s twenty. ^
+
+A: My boy has passed. Class eight!
+B: Class eight!
+A: He reads me the bus numbers now.
+
+A: What did he pay?
+B: Two hundred and fifty.
+A: He said three.
+B: He says a lot before the work.
+
+* who=work day=15..32
+A: Going home for the Pujas?
+B: If I get a ticket.
+A: And if you don’t?
+B: Then I’ll go standing.
+
+* who=work if=rain>0.15
+A: Cover the sacks!
+B: And us?
+A: We dry by ourselves. ^
+
+* who=work,any where=burrabazar
+A: Thirty bales for Assam, tonight.
+B: Where’s the cart?
+A: Behind the other cart.
+
+# ------------------------------------------------------------------ at the tea stall, at a counter
+* who=tea
+A: This year we’ll win the league.
+B: You said that last year.
+A: Last year I was early. ^
+
+A: Tram or metro?
+B: If I’m late, the metro.
+A: And if you’re very late?
+B: The tram. By then it doesn’t matter. ^
+
+A: Another cup?
+B: The doctor said two a day.
+A: That was your fourth.
+B: I’m drinking tomorrow’s. ^
+
+A: My neighbour has bought a car.
+B: Where does he keep it?
+A: That’s what he asks everybody. ^
+
+A: In some cities the biryani has no potato.
+B: No potato?
+A: None.
+B: How do those people live? ^
+
+A: They say the trams will stop.
+B: They said that in my father’s time.
+A: And?
+B: I came here on one.
+
+A: It’s going to rain.
+B: Who says so?
+A: That pigeon.
+B: Last week he said sun. ^
+
+A: Do you know that man in the corner?
+B: He’s been on one page since the morning.
+A: It must be a good page.
+
+* who=tea h=6..10.5
+A: What’s the headline?
+B: “Rain likely.”
+A: Every year they find that out. ^
+
+* who=tea day=6..32
+A: What’s the theme of your pandal?
+B: Silence.
+A: How will people know?
+B: We’ve ordered twelve loudspeakers. ^
+
+* who=phuchka
+A: Make it hot.
+B: You said that last time, and then you cried.
+A: That was joy. ^
+
+A: How many have you had?
+B: I’m not counting.
+A: He is. ^
+
+* who=counter
+A: What’s the last price?
+B: For you, eighty.
+A: And for other people?
+B: Seventy. They ask fewer questions. ^
+
+A: Is it good quality?
+B: My brother has the same one.
+A: And is he happy?
+B: He was never happy. The thing is good. ^
+
+A: Have you got change for five hundred?
+B: I haven’t got change for fifty.
+
+A: Will it last?
+B: It’ll be here after both of us.
+A: I only need it till Sunday. ^
+
+# ------------------------------------------------------------------ hospital, visitors
+* who=patient
+A: What did the doctor say?
+B: Rest, soup, and no worry.
+A: And?
+B: He’s taking the soup.
+
+A: Visiting hours are till six.
+B: Did you bring the bananas?
+A: He asked for the crossword.
+B: Then he’s better.
+
+* who=visitor
+A: It says turn right.
+B: That’s a wall.
+A: It says it’s a lane.
+B: … It is a lane. ^
+
+A: Is it far?
+B: He said five minutes.
+A: He said that five minutes ago. ^
+
+# ------------------------------------------------------------------ anybody
+* who=any
+A: Where’s the post office?
+B: Straight, then left.
+A: And then?
+B: Then ask somebody who knows. ^
+
+A: It’s hot today.
+B: It was hot yesterday.
+A: Yesterday we had a fan.
+
+A: You’ve grown thin.
+B: It’s the shirt.
+A: Then the shirt has grown fat. ^
+
+* who=any h=21.5..4
+A: Has the last bus gone?
+B: Long ago.
+A: And the one after the last?
+B: That’s the one I’m waiting for.
+
+* who=any if=rain>0.15
+A: It’ll stop in five minutes.
+B: You said that an hour ago.
+A: I didn’t say which five. ^
+
+* who=any if=flood>0.1 day=0..32
+A: Is the underpass open?
+B: For fish. ^
+
+* who=any day=11..14
+A: How high did the water come?
+B: The second stair.
+A: In our lane the fish were window-shopping. ^
+
+* who=any where=sealdah
+A: Which platform?
+B: They’ll tell us when it starts moving. ^
+
+A: Our train’s late.
+B: How late?
+A: It’s the next train now. ^
+
+* who=any if=near(workshop,150) day=0..31
+A: Don’t lean there. She’s still wet.
+B: Who is?
+A: Lakshmi. ^
+
+# ------------------------------------------------------------------ the five days, and after
+* who=puja day=34..37
+A: How many pandals so far?
+B: Eleven.
+A: And how many rolls?
+B: Also eleven. ^
+
+A: These new shoes bite.
+B: Take them off.
+A: And the photo?
+
+A: Which one has the best eyes this year?
+B: The small one, behind the market.
+A: Nobody told me about that one.
+B: Nobody goes. Come.
+
+* who=drum
+A: My arms are finished.
+B: And your feet?
+A: My feet never stopped. ^
+
+A: My boy played the bell today.
+B: Did he keep time?
+A: He kept his own. ^
+
+A: Eleven hours on the train for this.
+B: And?
+A: Did you see that grandmother dance?
+
+* who=puja,home day=35
+A: Have you fasted since the morning?
+B: Since the second luchi. ^
+
+* who=any,puja day=38..42
+A: Shubho Bijoya!
+B: Shubho Bijoya! Come up, eat something.
+A: I’ve had sweets in four houses.
+B: Then this is the fifth. ^
+`;
+
+$115 = { default: __def }; __reg["src/story/street_talk.js"] = $115;
+}
+// ---- src/people/chats.js
+{
+const TEXT = $115.default; const compile = $8.compile; const hash = $8.hash; const readSecs = $8.readSecs; const BODIES = $70.BODIES;
+// Conversations in the street. Whoever stands together near the player says real sentences (story/street_talk.js): one speaks at a time,
+// only then do lips and hands move, and the words stand over their head (ui.bubble). A group too close to be out of earshot, but without
+// words of its own, stands quietly: nobody near him moves his mouth for nothing.
+
+
+
+
+// kind of people (sim/street_types.js) -> what they talk about
+const S = (s) => s.split(' ');
+const SETS = {
+  student: S('student young'), student_f: S('student young'), young_man: S('young'), young_woman: S('young'), it_staff: S('it office young'), it_staff_f: S('it office young'), night_worker: S('it office'), office_man: S('office'), office_woman: S('office'), nurse: S('office'),
+  shopper: S('shop'), shopper_m: S('shop'), housewife: S('shop home'), householder: S('home old'), grandfather: S('old home'), grandmother: S('old home'), walker: S('walker old'), walker_f: S('walker home'), worshipper: S('home'), parent: S('parent home'),
+  family: S('family'), puja_family: S('family puja'), school_boy: S('child'), school_girl: S('child'), child: S('child'), puja_child: S('child'), footballer: S('field'), couple: S('couple'), patient_family: S('patient home'), visitor: S('visitor'),
+  labourer: S('work'), porter: S('work'), handcart: S('work'), vendor: S('work'), vendor_f: S('work'), domestic_worker: S('work home'), sweeper: S('work'), delivery_rider: S('work'), shopkeeper: S('counter'), puja_girl: S('puja young'), puja_boy: S('puja young'), dhaki: S('drum'),
+};
+const TRADE = { tea: S('tea'), s_tea: S('tea'), phuchka: S('phuchka'), local: S('old home') }, KIDS = /child/;
+const NEAR = 9.5, EAR = 12, FAR = 15, AT_ONCE = 2, AGAIN = 3 * 3600, TALK = ['talk1', 'talk2', 'talk3'];
+
+// -> [{ id, who, h, day, dow, where, f, n, kid, L: [{ w, t, fun }] }]
+function read(src = TEXT) {
+  const out = []; let K = {}, L = [], at = 0; const shut = () => { if (!L.length) return; const W = new Set(L.map((l) => l.w)); out.push({ ...K, id: 'chat_' + hash(L.map((l) => l.t).join('|')).toString(36), n: W.size - (W.has('K') ? 1 : 0), kid: W.has('K'), L, line: at }); L = []; };
+  src.split('\n').forEach((raw, i) => {
+    const t = raw.trim(); if (!t) return shut(); if (t[0] === '#') return;
+    if (t[0] === '*') { shut(); K = {}; for (const m of t.slice(1).matchAll(/(\w+)=("[^"]*"|\S+)/g)) K[m[1]] = m[2].replace(/"/g, ''); K.who = (K.who || 'any').split(','); if (K.h) K.h = K.h.split('..').map(Number); if (K.where) K.where = K.where.split(','); if (K.if) K.f = compile(K.if); return; }
+    const m = t.match(/^([ABCK]):\s+(.+?)(\s*\^)?$/); if (!m) throw new Error(`street_talk:${i + 1}: ${t}`); if (!L.length) at = i + 1; L.push({ w: m[1], t: m[2], fun: !!m[3] });
+  }); shut(); return out;
+}
+// long enough to be read while walking past
+const secs = (t, speed = 1) => readSecs(t) / Math.max(0.7, Math.min(1.35, speed));
+
+class Chats {
+  constructor(P) { this.P = P; this.g = P.g; this.C = P.crowd; this.T = read(); this.L = []; this.t = 0; this.time = 0; }
+  // may anybody be overheard now? Not over a scene, a menu or a film, not indoors, not while the clock runs fast
+  may() {
+    const g = this.g, U = g.ui, c = g.clock, r = g.story && g.story.run, W = U && U.settings; if (g.mode !== 'walk' || !U || !U.bubble || g.s.in || g.under || g.hold || c.lapse || c.why || (r && !(r.sc && r.sc.quiet)) || (U.layers && U.layers.modal) || (U.talk && U.talk.low)) return false;
+    return !W || W.get('bubbles') || !!(g.audio && g.audio.talks);
+  }
+  // everybody who belongs to one circle, the one who begins first
+  circle(p) {
+    if (p.state === 'stand') return p.lead || !p.members.length ? null : { lead: p, all: [p, ...p.members], sets: SETS[p.kind] || [], kids: KIDS.test(p.kind) || /school/.test(p.kind) };
+    if (p.state !== 'post' || !p.an || !/talk/.test(p.an.join())) return null; const by = []; for (const q of this.C.staff.values()) if (q !== p && Math.hypot(q.x - p.x, q.z - p.z) < 2.5 && Math.abs(q.y - p.y) < 1.2 && !by.some((o) => o === q)) by.push(q);
+    const guests = by.filter((q) => q.role !== 'seller').sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)), shop = p.role === 'seller' ? p : by.find((q) => q.role === 'seller');
+    if (p.role !== 'seller' && guests.length) return { lead: p, all: [p, ...guests.slice(0, 2)], sets: this.over(TRADE[p.trade] || TRADE[guests[0].trade] || ['any']) }; const who = p.role === 'seller' ? guests[0] : p; return who && shop ? { lead: p, all: [who, shop], sets: ['counter'], only: true } : { lead: p, all: [p], sets: [] };
+  }
+  // over a cup of tea the office comes along: on weekdays, and the computers in Sector V
+  over(s) { const c = this.g.clock; return s[0] !== 'tea' ? s : [...s, ...(c.dow > 0 && c.dow < 6 && c.h > 8.5 && c.h < 21 ? ['office'] : []), ...(this.C.place === 'sector5' ? ['it'] : [])]; }
+  pick(G) {
+    const st = this.g.story, now = this.g.clock.t, H = st && st.ready ? st.m.heard : this.H || (this.H = {}), kids = G.all.filter((q) => q.body === 'child').length, big = G.kids ? G.all.length : G.all.length - kids, place = this.C.place;
+    const fit = (t) => (t.who.some((w) => G.sets.includes(w)) || (!G.kids && !G.only && t.who.includes('any'))) && t.n <= big && (!t.kid || (kids > 0 && !G.kids)) && (!t.where || t.where.includes(place)) && (H[t.id] === undefined || now - H[t.id] > AGAIN || now < H[t.id]) && (st && st.ready ? st.fits(t) : !t.f && !t.h && !t.day && !t.dow);
+    let P = this.T.filter(fit); if (!P.length) return null; const own = P.filter((t) => t.where || t.f || t.day), mine = P.filter((t) => !t.who.includes('any')); const r = this.C.rnd(); if (own.length && r < 0.4) P = own; else if (mine.length && r < 0.9) P = mine;
+    if (st && st.ready) return st.fresh('chat', P); const t = P[Math.floor(this.C.rnd() * P.length)]; H[t.id] = now; return t;
+  }
+  sees(q) { const c = this.g.cam, W = this.g.world, y = q.y + this.tall(q) - 0.1, d = [q.x - c.p[0], y - c.p[1], q.z - c.p[2]], l = Math.hypot(...d); if (l < 1) return true; const s = this.g.ui.hud.project([q.x, y, q.z], this.o || (this.o = {})); if (!s || s.z < 0.4 || s.x < -0.06 * innerWidth || s.x > 1.06 * innerWidth) return false; try { return !W.ray(c.p, d.map((v) => v / l), l - 0.35); } catch { return true; } }
+  tall(q) { const h = (BODIES[q.body] || BODIES.man).h * q.scale; return q.state === 'post' && /^sit/.test(q.an[0]) ? h * 0.77 : q.state === 'post' && /^squat/.test(q.an[0]) ? h * 0.62 : h; }
+
+  // ---- hands and faces
+  rest(q) { const C = this.C; if (q.talk) { q.talk = false; C.setFace(q); } if (q.state === 'post') { const [b, a] = q.an; C.anim(q, b === 'sit_talk' ? 'sit' : b, /talk|laugh/.test(a) ? '' : a); } else if (q.state === 'stand') C.anim(q, q.base, q.umbOn ? 'umbrella' : q.load ? '' : q.arm); }
+  act(q, arm) { const C = this.C, b = q.state === 'post' ? (q.an[0] === 'sit_talk' ? 'sit' : q.an[0]) : q.base; if (!q.umbOn && !q.load) C.anim(q, b, arm); }
+
+  // ---- a conversation
+  begin(G) {
+    const t = this.pick(G); if (!t) { for (const q of G.all) this.rest(q); G.lead.hush = this.time + 6; return; } const kid = G.kids ? null : G.all.find((q) => q.body === 'child'), big = G.kids ? G.all : G.all.filter((q) => q.body !== 'child'), W = { A: big[0], B: big[1], C: big[2], K: kid };
+    for (const q of G.all) this.rest(q); this.L.push({ G, t, W, uid: G.all.map((q) => q.uid), i: -1, left: 0.25 + this.C.rnd() * 0.5, now: null, at: { p: [0, 0, 0], h: 1.7 }, b: null });
+  }
+  shut(c) { if (c.b) c.b.close(); c.b = null; if (c.now) { const q = c.now; c.now = null; if (q.on) this.rest(q); } }
+  stop(c) { this.shut(c); const i = this.L.indexOf(c); if (i >= 0) this.L.splice(i, 1); c.G.all.forEach((q, k) => { if (q.on && q.uid === c.uid[k]) this.rest(q); }); c.G.lead.hush = this.time + 5 + this.C.rnd() * 7; }
+  end() { while (this.L.length) this.stop(this.L[0]); if (this.g.audio && this.g.audio.talks && this.said) this.g.audio.hold(); this.said = false; }
+  put(c) { const q = c.now; if (!q) return; const p = c.at.p; p[0] = q.x; p[1] = q.y; p[2] = q.z; }
+  run(c, dt) {
+    const G = c.G, l = G.lead, P = this.g.player.p; if (G.all.some((q, k) => !q.on || q.uid !== c.uid[k] || q.state !== l.state) || Math.hypot(l.x - P[0], l.z - P[2]) > FAR) return this.stop(c); if (l.state === 'stand') l.t = Math.max(l.t, 2.5); // nobody walks off in the middle of a sentence
+    this.put(c); if (c.fun && (c.fun -= dt) <= 0) { c.fun = 0; for (const q of G.all) if (q !== c.now) { if (c.merry) this.act(q, 'laugh'); } } if ((c.left -= dt) > 0) return;
+    if (c.now) { this.shut(c); if (c.i >= c.t.L.length - 1) { if (!c.merry) return this.stop(c); c.left = 1.1; c.i = 99; return; } c.left = 0.28; return; } if (c.i >= c.t.L.length - 1) return this.stop(c);
+    const x = c.t.L[++c.i], q = c.W[x.w], g = this.g, st = g.story, text = st && st.ready ? st.fill(x.t) : x.t, S0 = g.ui.settings; if (c.merry) for (const o of G.all) this.rest(o); c.merry = x.fun; c.now = q; q.talk = true; this.C.setFace(q); this.act(q, TALK[Math.floor(this.C.rnd() * 3)]); c.left = secs(text, S0 ? S0.get('textSpeed') : 1); c.fun = x.fun ? c.left * 0.55 : 0;
+    if (g.audio && g.audio.talks && this.L[0] === c) try { this.said = true; c.left = Math.max(c.left, +g.audio.voice(`${/woman|slim|matron/.test(q.body) ? 'woman' : q.body === 'child' ? 'kid' : 'man'}_${q.slot}`, text, { p: [q.x, q.y + 1.5, q.z] }) || 0); } catch { /* silent is fine */ }
+    c.at.h = this.tall(q); this.put(c); c.b = g.ui.bubble(c.at, text, { keep: true });
+  }
+  update(dt) {
+    this.time += dt; const ok = this.may(); if (!ok && this.L.length) this.end(); for (const c of [...this.L]) this.run(c, dt); if ((this.t -= dt) > 0) return; this.t = 0.3; const P = this.g.player && this.g.player.p, C = this.C; if (!P) return;
+    for (const c of this.L) if (c.b && c.now) c.b.hide(!this.sees(c.now)); const N = []; for (const p of C.live) { const d = Math.hypot(p.x - P[0], p.z - P[2]); if (d > EAR || p.lead || (p.state !== 'stand' && p.state !== 'post')) continue; const G = this.circle(p); if (G) N.push({ d, G }); }
+    N.sort((a, b) => a.d - b.d); for (const { d, G } of N) { const l = G.lead; if (this.L.some((c) => c.G.all.some((q) => G.all.includes(q)))) continue; if (ok && this.L.length < AT_ONCE && d < NEAR && !(l.hush > this.time) && G.all.length > 1 && G.all.every((q) => q.tx == null) && this.sees(l)) this.begin(G); else for (const q of G.all) if (/talk|laugh/.test(`${q.base} ${q.nowArm}`)) this.rest(q); }
+  }
+}
+
+$116 = { SETS: SETS, read: read, secs: secs, Chats: Chats }; __reg["src/people/chats.js"] = $116;
 }
 // ---- src/people/index.js
 {
-const Bank = $80.Bank; const POSE_W = $80.POSE_W; const FACE_N = $79.FACE_N; const STATE_N = $75.STATE_N; const Painter = $86.Painter; const Actor = $92.Actor; const LOOKS = $94.LOOKS; const lookRow = $94.lookRow; const fk = $69.fk; const Kits = $109.Kits; const Clips = $110.Clips; const Crowd = $113.Crowd; const CROWD_MAX = $113.CROWD_MAX; const dress = $111.dress; const known = $111.known; const CROWD = $111.CROWD; const kindOf = $111.kindOf; const PROPS = $106.PROPS; const propName = $106.propName;
+const Bank = $81.Bank; const POSE_W = $81.POSE_W; const FACE_N = $80.FACE_N; const STATE_N = $76.STATE_N; const Painter = $87.Painter; const Actor = $93.Actor; const LOOKS = $95.LOOKS; const lookRow = $95.lookRow; const fk = $70.fk; const Kits = $110.Kits; const Clips = $111.Clips; const Crowd = $114.Crowd; const CROWD_MAX = $114.CROWD_MAX; const Chats = $116.Chats; const dress = $112.dress; const known = $112.known; const CROWD = $112.CROWD; const kindOf = $112.kindOf; const PROPS = $107.PROPS; const propName = $107.propName;
 // People of the game: the hero, everyone with a name, and the crowd. See notes/people.md for the API.
+
 
 
 
@@ -8425,7 +9246,7 @@ const CLIP_ROWS = 4000, hash = (s) => { let h = 2166136261; for (let i = 0; i < 
 const clampW = (v) => Math.max(-1.1, Math.min(1.1, (v || 0) * 0.35)); // among houses the wind only stirs a sari end, it does not lift it
 const ANYONE = ['office3', 'sari1', 'lungi1', 'kurti1', 'lad2', 'kurta1', 'old2', 'sari3'];
 class People {
-  constructor(g) { this.g = g; this.time = 0; this.actors = new Set(); this.near = []; this.freeSlots = Array.from({ length: NEAR_MAX }, (_, i) => NEAR_MAX - 1 - i); this.list = []; this.lists = [{ map: new Map(), use: [] }, { map: new Map(), use: [] }]; this.frameN = 0; this.wind = [0, 0]; this.hero = this.make({ id: 'hero', look: 'arko' }); this.hero.world = true; this.crowd = new Crowd(this, NEAR_MAX); }
+  constructor(g) { this.g = g; this.time = 0; this.actors = new Set(); this.near = []; this.freeSlots = Array.from({ length: NEAR_MAX }, (_, i) => NEAR_MAX - 1 - i); this.list = []; this.lists = [{ map: new Map(), use: [] }, { map: new Map(), use: [] }]; this.frameN = 0; this.wind = [0, 0]; this.hero = this.make({ id: 'hero', look: 'arko' }); this.hero.world = true; this.crowd = new Crowd(this, NEAR_MAX); this.chats = new Chats(this); }
   async load(on) {
     this.bank = new Bank(2 * NEAR_MAX + CLIP_ROWS); this.painter = new Painter(this.bank); this.pose = new Float32Array(2 * NEAR_MAX * POSE_W * 4); this.kits = new Kits(this.bank); this.clips = new Clips(this.bank, 2 * NEAR_MAX, CLIP_ROWS); this.kits.now(this.kits.look('arko', LOOKS.arko)); on && on(0.5);
     // the plain walk and stand of the common bodies and two sizes of each crowd look, so that the first street is not empty
@@ -8440,7 +9261,7 @@ class People {
   // what an actor carries: the mesh, and the arm that goes with it
   propOf(a, prop, o = {}) { const n = propName(prop); a.propN = n; a.holdArm = n ? (o && o.arm !== undefined ? o.arm : PROPS[n].arm) : null; if (n && o && o.col) { a.L = { ...a.L, held: [].concat(o.col) }; if (a.slot >= 0) this.look(a); } }
   look(a) { lookRow(a.L, this.bank.look, a.slot, a.slot); this.bank.sendLook(a.slot); }
-  update(dt, g) { this.time += dt; const E = g.env || {}; this.wind[0] = clampW(E.windX) * (0.6 + 0.4 * Math.sin(this.time * 1.7)); this.wind[1] = clampW(E.windZ) * (0.6 + 0.4 * Math.sin(this.time * 1.3 + 1)); for (const a of this.actors) if (a !== this.hero) a.steer(dt); }
+  update(dt, g) { this.time += dt; const E = g.env || {}; this.wind[0] = clampW(E.windX) * (0.6 + 0.4 * Math.sin(this.time * 1.7)); this.wind[1] = clampW(E.windZ) * (0.6 + 0.4 * Math.sin(this.time * 1.3 + 1)); for (const a of this.actors) if (a !== this.hero) a.steer(dt); if (this.ready) this.chats.update(dt); }
   // draw lists by mesh. which: 0 picture, 1 shadow
   put(which, mesh, who, line, far) { const L = this.lists[which]; let q = L.map.get(mesh); if (!q) L.map.set(mesh, (q = { mesh, ids: new Uint16Array(CROWD_MAX), n: 0, off: 0, line: false, far: true })); if (!q.n) { L.use.push(q); q.line = false; q.far = true; } if (line) q.line = true; if (!far) q.far = false; q.ids[q.n++] = who; }
   flush() { const B = this.bank; let at = 0; for (const L of this.lists) for (const q of L.use) { q.off = at; for (let i = 0; i < q.n; i++) B.who[at++] = q.ids[i]; } B.whoN = at; B.sendWho(); }
@@ -8465,7 +9286,7 @@ class People {
 }
 const __def = People;
 
-$114 = { NEAR_MAX: NEAR_MAX, default: __def }; __reg["src/people/index.js"] = $114;
+$117 = { NEAR_MAX: NEAR_MAX, default: __def }; __reg["src/people/index.js"] = $117;
 }
 // ---- src/core/mesh.js
 {
@@ -8642,7 +9463,7 @@ function triangulate(outer, holes) {
 }
 function visible(p, q, v, skip) { for (let k = 0, n = v.length; k < n; k++) { const j = (k + 1) % n; if (k === skip || j === skip) continue; const a = v[k], b = v[j]; const d1 = (q[0] - p[0]) * (a[1] - p[1]) - (q[1] - p[1]) * (a[0] - p[0]), d2 = (q[0] - p[0]) * (b[1] - p[1]) - (q[1] - p[1]) * (b[0] - p[0]), d3 = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), d4 = (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]); if (d1 * d2 < 0 && d3 * d4 < 0) return false; } return true; }
 
-$115 = { STRIDE: STRIDE, hex: hex, Mesh: Mesh, area2: area2, triangulate: triangulate }; __reg["src/core/mesh.js"] = $115;
+$118 = { STRIDE: STRIDE, hex: hex, Mesh: Mesh, area2: area2, triangulate: triangulate }; __reg["src/core/mesh.js"] = $118;
 }
 // ---- src/world/citydata.js
 {
@@ -8702,11 +9523,11 @@ function lineGeo(l) {
   const map = []; { let q = 0; for (let k = 0; k < n; k++) { while (Math.abs(x[q] - C.PX[s + k]) > 1e-4 || Math.abs(z[q] - C.PZ[s + k]) > 1e-4) q++; map.push(q); q++; } } return (l.g = { x, z, y, j, c, v, jd, nx, nz, m, map, len: d });
 }
 
-$116 = { get C() { return C; }, HALF: HALF, TS: TS, NT: NT, un16: un16, unu16: unu16, un32: un32, ihash: ihash, rnd: rnd, decode: decode, sdfAt: sdfAt, Buf: Buf, FLOOR_H: FLOOR_H, BAY_W: BAY_W, heightOf: heightOf, inPoly: inPoly, clip: clip, lineGeo: lineGeo }; __reg["src/world/citydata.js"] = $116;
+$119 = { get C() { return C; }, HALF: HALF, TS: TS, NT: NT, un16: un16, unu16: unu16, un32: un32, ihash: ihash, rnd: rnd, decode: decode, sdfAt: sdfAt, Buf: Buf, FLOOR_H: FLOOR_H, BAY_W: BAY_W, heightOf: heightOf, inPoly: inPoly, clip: clip, lineGeo: lineGeo }; __reg["src/world/citydata.js"] = $119;
 }
 // ---- src/glsl/bake.js
 {
-const UTIL = $81.UTIL;
+const UTIL = $82.UTIL;
 // Procedural texture painting. Everything here runs once at load to fill texture arrays.
 
 const PI = '\n#ifndef PI\n#define PI 3.14159265359\n#endif\n#ifndef sat\n#define sat(x) clamp(x,0.,1.)\n#endif\n';
@@ -8860,11 +9681,11 @@ void main(){vec2 t=1./vec2(textureSize(tA,0));vec4 a=texture(tA,vUv),b=texture(t
   float ns=vnoise(vec2(vUv.x*46.+uSeed*5.,vUv.y*2.2))*.6+vnoise(vec2(vUv.x*120.,vUv.y*3.+7.))*.4;float stain=st*smoothstep(.42,.78,ns)*a.a;ao*=1.-sh*.42;vec3 al=a.rgb*mix(1.,.62,stain);
   o0=vec4(al,a.a);o1=vec4(n*.5+.5,b.g,ao);o2=vec4(c.r,c.g,b.a,b.b);}`;
 
-$117 = { MAT_IDS: MAT_IDS, MAT_SCALE: MAT_SCALE, MAT_FS: MAT_FS, MAT2_FS: MAT2_FS, FAC_STYLES: FAC_STYLES, FAC_ROLES: FAC_ROLES, FACADE_FS: FACADE_FS, FACADE2_FS: FACADE2_FS }; __reg["src/glsl/bake.js"] = $117;
+$120 = { MAT_IDS: MAT_IDS, MAT_SCALE: MAT_SCALE, MAT_FS: MAT_FS, MAT2_FS: MAT2_FS, FAC_STYLES: FAC_STYLES, FAC_ROLES: FAC_ROLES, FACADE_FS: FACADE_FS, FACADE2_FS: FACADE2_FS }; __reg["src/glsl/bake.js"] = $120;
 }
 // ---- src/world/meshes.js
 {
-const Program = $68.Program; const buffer = $68.buffer; const freeBuffer = $68.freeBuffer; const vao = $68.vao; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT; const DEPTH_HEAD = $83.DEPTH_HEAD; const DEPTH_FS = $83.DEPTH_FS; const STRIDE = $115.STRIDE; const MAT_SCALE = $117.MAT_SCALE;
+const Program = $69.Program; const buffer = $69.buffer; const freeBuffer = $69.freeBuffer; const vao = $69.vao; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT; const DEPTH_HEAD = $84.DEPTH_HEAD; const DEPTH_FS = $84.DEPTH_FS; const STRIDE = $118.STRIDE; const MAT_SCALE = $120.MAT_SCALE;
 // Drawing for packed meshes: landmarks, vehicles, props, flyovers. One shader, instanced or single.
 
 
@@ -8924,26 +9745,26 @@ function meshPrograms() {
 const matTextures = { m0: null, m1: null };
 
 const ATTR = (b) => [{ b, loc: 0, n: 3, type: 5126, stride: STRIDE, off: 0 }, { b, loc: 1, n: 4, type: 36255, norm: true, stride: STRIDE, off: 12 }, { b, loc: 2, n: 4, type: 5121, norm: true, stride: STRIDE, off: 16 }, { b, loc: 3, n: 4, type: 5121, int: true, stride: STRIDE, off: 20 }];
-const constInst = (x, y, z, s = 1, q = [0, 0, 0, 1], c = [1, 1, 1, 0]) => { $68.gl.vertexAttrib4f(4, x, y, z, s); $68.gl.vertexAttrib4f(5, ...q); $68.gl.vertexAttrib4f(6, 0, 0, 0, 0); $68.gl.vertexAttrib4f(7, ...c); };
+const constInst = (x, y, z, s = 1, q = [0, 0, 0, 1], c = [1, 1, 1, 0]) => { $69.gl.vertexAttrib4f(4, x, y, z, s); $69.gl.vertexAttrib4f(5, ...q); $69.gl.vertexAttrib4f(6, 0, 0, 0, 0); $69.gl.vertexAttrib4f(7, ...c); };
 
 // A single placed mesh (landmark, tile flyover)
 class StaticMesh {
-  constructor(d, pos = [0, 0, 0], quat = [0, 0, 0, 1]) { this.vb = buffer(new Uint8Array(d.vb)); this.ib = buffer(d.ib, $68.gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? $68.gl.UNSIGNED_SHORT : $68.gl.UNSIGNED_INT; this.va = vao(ATTR(this.vb), this.ib); this.pos = pos; this.q = quat; if (d.min) { this.r = Math.hypot(Math.max(-d.min[0], d.max[0]), Math.max(-d.min[2], d.max[2])); this.y0 = d.min[1]; this.y1 = d.max[1]; } }
-  draw(ctx, fade = 1) { const P = meshPrograms(), sh = ctx.pass === 'shadow', ht = ctx.pass === 'height'; const p = sh ? P.s : ht ? P.h : fade < 1 ? P.gf : P.g; p.use(sh || ht ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: fade }); $68.gl.bindVertexArray(this.va); constInst(...this.pos, 1, this.q); $68.gl.drawElements($68.gl.TRIANGLES, this.n, this.it, 0); }
+  constructor(d, pos = [0, 0, 0], quat = [0, 0, 0, 1]) { this.vb = buffer(new Uint8Array(d.vb)); this.ib = buffer(d.ib, $69.gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? $69.gl.UNSIGNED_SHORT : $69.gl.UNSIGNED_INT; this.va = vao(ATTR(this.vb), this.ib); this.pos = pos; this.q = quat; if (d.min) { this.r = Math.hypot(Math.max(-d.min[0], d.max[0]), Math.max(-d.min[2], d.max[2])); this.y0 = d.min[1]; this.y1 = d.max[1]; } }
+  draw(ctx, fade = 1) { const P = meshPrograms(), sh = ctx.pass === 'shadow', ht = ctx.pass === 'height'; const p = sh ? P.s : ht ? P.h : fade < 1 ? P.gf : P.g; p.use(sh || ht ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: fade }); $69.gl.bindVertexArray(this.va); constInst(...this.pos, 1, this.q); $69.gl.drawElements($69.gl.TRIANGLES, this.n, this.it, 0); }
   visible(ctx) { const c = ctx.cam.p; return ctx.sphere(this.pos[0] - c[0], this.pos[1] + (this.y0 + this.y1) / 2 - c[1], this.pos[2] - c[2], Math.hypot(this.r, (this.y1 - this.y0) / 2)); }
-  free() { $68.gl.deleteVertexArray(this.va); freeBuffer(this.vb); freeBuffer(this.ib); }
+  free() { $69.gl.deleteVertexArray(this.va); freeBuffer(this.vb); freeBuffer(this.ib); }
 }
 
 // Many copies of one mesh with position, rotation, velocity and colour
 class Batch {
-  constructor(d, max, o = {}) { this.max = max; this.vb = buffer(new Uint8Array(d.vb)); this.ib = buffer(d.ib, $68.gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? $68.gl.UNSIGNED_SHORT : $68.gl.UNSIGNED_INT; this.data = new Float32Array(max * 16); this.inst = buffer(this.data, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.va = vao([...ATTR(this.vb), ...[4, 5, 6, 7].map((l, i) => ({ b: this.inst, loc: l, n: 4, stride: 64, off: i * 16, div: 1 }))], this.ib); this.count = 0; this.move = o.move; this.walk = o.walk; this.noShadow = o.noShadow; this.dirty = false; }
+  constructor(d, max, o = {}) { this.max = max; this.vb = buffer(new Uint8Array(d.vb)); this.ib = buffer(d.ib, $69.gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? $69.gl.UNSIGNED_SHORT : $69.gl.UNSIGNED_INT; this.data = new Float32Array(max * 16); this.inst = buffer(this.data, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.va = vao([...ATTR(this.vb), ...[4, 5, 6, 7].map((l, i) => ({ b: this.inst, loc: l, n: 4, stride: 64, off: i * 16, div: 1 }))], this.ib); this.count = 0; this.move = o.move; this.walk = o.walk; this.noShadow = o.noShadow; this.dirty = false; }
   clear() { this.count = 0; this.dirty = true; }
   add(x, y, z, s, q, vx, vy, vz, seed, r, g, b, w) { if (this.count >= this.max) return; const o = this.count++ * 16, d = this.data; d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = s; d[o + 4] = q[0]; d[o + 5] = q[1]; d[o + 6] = q[2]; d[o + 7] = q[3]; d[o + 8] = vx; d[o + 9] = vy; d[o + 10] = vz; d[o + 11] = seed; d[o + 12] = r; d[o + 13] = g; d[o + 14] = b; d[o + 15] = w; this.dirty = true; }
-  upload() { if (!this.dirty) return; $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.inst); if (this.count) $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, this.data.subarray(0, this.count * 16)); this.dirty = false; }
-  draw(ctx) { if (!this.count) return; this.upload(); const P = meshPrograms(), sh = ctx.pass === 'shadow'; if (ctx.pass === 'height' || (sh && (this.noShadow || ctx.cascade === 3))) return; const p = sh ? (this.walk ? P.sw : P.s) : this.walk ? P.gw : this.move ? P.gm : P.g; p.use(sh ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: 1 }); $68.gl.bindVertexArray(this.va); $68.gl.drawElementsInstanced($68.gl.TRIANGLES, this.n, this.it, 0, this.count); }
+  upload() { if (!this.dirty) return; $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.inst); if (this.count) $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, this.data.subarray(0, this.count * 16)); this.dirty = false; }
+  draw(ctx) { if (!this.count) return; this.upload(); const P = meshPrograms(), sh = ctx.pass === 'shadow'; if (ctx.pass === 'height' || (sh && (this.noShadow || ctx.cascade === 3))) return; const p = sh ? (this.walk ? P.sw : P.s) : this.walk ? P.gw : this.move ? P.gm : P.g; p.use(sh ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: 1 }); $69.gl.bindVertexArray(this.va); $69.gl.drawElementsInstanced($69.gl.TRIANGLES, this.n, this.it, 0, this.count); }
 }
 
-$118 = { meshPrograms: meshPrograms, matTextures: matTextures, StaticMesh: StaticMesh, Batch: Batch }; __reg["src/world/meshes.js"] = $118;
+$121 = { meshPrograms: meshPrograms, matTextures: matTextures, StaticMesh: StaticMesh, Batch: Batch }; __reg["src/world/meshes.js"] = $121;
 }
 // ---- src/street/shader_ids.js
 {
@@ -8951,11 +9772,11 @@ $118 = { meshPrograms: meshPrograms, matTextures: matTextures, StaticMesh: Stati
 // Pattern numbers understood by shader.js. In their own file because the worker must not load any GL code.
 const PAT = { LOUVRE: 1, ROLL: 2, TIN: 3, BOOKS: 4, PACKS: 5, FOLDS: 6, CHECK: 7, TILE: 8, STRIPE: 9 };
 
-$119 = { PAT: PAT }; __reg["src/street/shader_ids.js"] = $119;
+$122 = { PAT: PAT }; __reg["src/street/shader_ids.js"] = $122;
 }
 // ---- src/street/shader.js
 {
-const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT; const MAT_SCALE = $117.MAT_SCALE; const IH = $83.IH; const WEAR = $83.WEAR; const DEPTH_HEAD = $83.DEPTH_HEAD; const DEPTH_FS = $83.DEPTH_FS; const Program = $68.Program;
+const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT; const MAT_SCALE = $120.MAT_SCALE; const IH = $84.IH; const WEAR = $84.WEAR; const DEPTH_HEAD = $84.DEPTH_HEAD; const DEPTH_FS = $84.DEPTH_FS; const Program = $69.Program;
 // Shaders for near street blocks. Same light and weathering as the far painted walls, plus a few painted patterns
 // (louvres, rolling shutters, book spines, folded cloth) that would cost far too many triangles as geometry.
 // Vertex, 32 bytes: core/mesh.js layout (24) + u8 group, rand, pattern, wear + u8 seedA, seedB, floors, style.
@@ -9010,7 +9831,7 @@ void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 wp=vP+uCam.xyz;boo
 let P = null;
 function programs() { return P || (P = { g: new Program('street', VS(''), FS), s: new Program('streetshadow', VS(DEPTH_HEAD), DEPTH_FS, { DEPTH: 1, SHADOWP: 1 }) }); }
 
-$120 = { PAT: $119.PAT, programs: programs }; __reg["src/street/shader.js"] = $120;
+$123 = { PAT: $122.PAT, programs: programs }; __reg["src/street/shader.js"] = $123;
 }
 // ---- src/street/names.js
 {
@@ -9103,11 +9924,11 @@ const POSTERS = POST.length;
 const posterArt = (i) => { const [a, b, bg, fg] = POST[i % POST.length]; return { key: 'poster|' + i, px: 128, bg, fg, style: 'paint', lines: [{ t: a, s: 0.17, w: 800, c: fg, y: 0.16, max: 0.86 }, { t: b, s: 0.085, w: 700, c: fg, y: 0.88, max: 0.86 }],
   draw: (x, W, H) => { const c = W / 2, y = H * 0.52; x.fillStyle = fg; x.globalAlpha = 0.92; x.beginPath(); if (i % 4 === 0) { x.arc(c, y, H * 0.17, 0, 7); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(c, y + H * 0.05, H * 0.09, 0, 7); } else if (i % 4 === 1) { x.roundRect(c - W * 0.3, y - H * 0.12, W * 0.6, H * 0.2, 8); x.fill(); x.fillStyle = bg; x.beginPath(); for (let k = 0; k < 4; k++) x.rect(c - W * 0.25 + k * W * 0.13, y - H * 0.08, W * 0.1, H * 0.07); } else if (i % 4 === 2) { x.moveTo(c - W * 0.32, y); x.lineTo(c, y - H * 0.18); x.lineTo(c + W * 0.32, y); x.lineTo(c + W * 0.24, y); x.lineTo(c + W * 0.24, y + H * 0.17); x.lineTo(c - W * 0.24, y + H * 0.17); x.lineTo(c - W * 0.24, y); } else for (let k = 0; k < 10; k++) { const a = k * 0.6283; x.moveTo(c, y); x.arc(c, y, H * 0.19, a, a + 0.32); } x.fill(); x.globalAlpha = 1; } }; };
 
-$121 = { TRADES: TRADES, TRADE_LIST: TRADE_LIST, KINDS: KINDS, groupOf: groupOf, AREAS: AREAS, areaOf: areaOf, pickW: pickW, boardArt: boardArt, POSTERS: POSTERS, posterArt: posterArt }; __reg["src/street/names.js"] = $121;
+$124 = { TRADES: TRADES, TRADE_LIST: TRADE_LIST, KINDS: KINDS, groupOf: groupOf, AREAS: AREAS, areaOf: areaOf, pickW: pickW, boardArt: boardArt, POSTERS: POSTERS, posterArt: posterArt }; __reg["src/street/names.js"] = $124;
 }
 // ---- src/street/index.js
 {
-const buffer = $68.buffer; const freeBuffer = $68.freeBuffer; const vao = $68.vao; const state = $68.state; const STRIDE = $115.STRIDE; const TS = $116.TS; const NT = $116.NT; const HALF = $116.HALF; const matTextures = $118.matTextures; const isOpen = $46.isOpen; const programs = $120.programs; const KINDS = $121.KINDS; const boardArt = $121.boardArt; const posterArt = $121.posterArt;
+const buffer = $69.buffer; const freeBuffer = $69.freeBuffer; const vao = $69.vao; const state = $69.state; const STRIDE = $118.STRIDE; const TS = $119.TS; const NT = $119.NT; const HALF = $119.HALF; const matTextures = $121.matTextures; const isOpen = $47.isOpen; const programs = $123.programs; const KINDS = $124.KINDS; const boardArt = $124.boardArt; const posterArt = $124.posterArt;
 // STREET: detailed street walls, shops and pavement stalls round the player, one 64 m block at a time.
 // Blocks are built in the city worker (block.js); here they are uploaded (one a frame), drawn, lit, opened and closed by the hour.
 
@@ -9147,12 +9968,12 @@ class Street {
   }
   put([k, r]) {
     const g = this.g; if (this.blocks.has(k.key) || !g.city.tiles.get(k.tile)) return; const b = { ...k, x: r.x, z: r.z, lamps: r.lamps, posts: r.posts, steam: r.steam.map((s) => ({ ...s, h: null })), boards: [], mark: null, n: 0, y1: 0 };
-    if (r.vis) { const v = r.vis; b.vb = buffer(new Uint8Array(v.vb)); b.ib = buffer(v.ib, $68.gl.ELEMENT_ARRAY_BUFFER); b.va = vao(ATTR(b.vb), b.ib); b.n = v.n; b.it = v.ib.BYTES_PER_ELEMENT === 2 ? $68.gl.UNSIGNED_SHORT : $68.gl.UNSIGNED_INT; b.min = v.min; b.max = v.max; b.y1 = v.max[1]; }
+    if (r.vis) { const v = r.vis; b.vb = buffer(new Uint8Array(v.vb)); b.ib = buffer(v.ib, $69.gl.ELEMENT_ARRAY_BUFFER); b.va = vao(ATTR(b.vb), b.ib); b.n = v.n; b.it = v.ib.BYTES_PER_ELEMENT === 2 ? $69.gl.UNSIGNED_SHORT : $69.gl.UNSIGNED_INT; b.min = v.min; b.max = v.max; b.y1 = v.max[1]; }
     if (r.col) b.mark = g.world.addMark({ x: r.x, y: 0, z: r.z }, r.col); g.city.setNear(k.tile, k.block, true); this.blocks.set(k.key, b);
     for (const s of r.boards) { const [t, i] = s.key.split('|'); this.paint.push([b, { p: s.p, yaw: s.yaw, w: s.w, h: s.h, range: s.r || 85, glow: s.n || 0, night: true, back: false, art: t === 'poster' ? posterArt(+i) : boardArt(s.key) }]); }
     this.stats.blocks = this.blocks.size; this.stats.ms = r.ms; this.stats.tris = 0; for (const q of this.blocks.values()) this.stats.tris += q.n / 3; this.stale = true;
   }
-  drop(b, keepNear) { const g = this.g; b.dead = true; this.blocks.delete(b.key); if (!keepNear) g.city.setNear(b.tile, b.block, false); if (b.va) { $68.gl.deleteVertexArray(b.va); freeBuffer(b.vb); freeBuffer(b.ib); } this.stats.blocks = this.blocks.size; this.stats.tris -= b.n / 3; if (b.mark) g.world.dropMark(b.mark); for (const h of b.boards) g.boards.drop(h); for (const s of b.steam) if (s.h) s.h.stop(); this.stale = true; }
+  drop(b, keepNear) { const g = this.g; b.dead = true; this.blocks.delete(b.key); if (!keepNear) g.city.setNear(b.tile, b.block, false); if (b.va) { $69.gl.deleteVertexArray(b.va); freeBuffer(b.vb); freeBuffer(b.ib); } this.stats.blocks = this.blocks.size; this.stats.tris -= b.n / 3; if (b.mark) g.world.dropMark(b.mark); for (const h of b.boards) g.boards.drop(h); for (const s of b.steam) if (s.h) s.h.stop(); this.stale = true; }
   dropTile(id) { for (const b of [...this.blocks.values()]) if (b.tile === id && !this.g.city.tiles.get(id)) this.drop(b, true); }
   // people's places and kettles follow the shutters
   relist() { this.stale = false; const P = this.posts, X = this.shut || (this.shut = []); P.length = X.length = 0; const air = this.g.R.air; for (const b of this.blocks.values()) { for (const q of b.posts) if (this.isUp(q.g)) P.push(q); else if (q.role === 'seller') X.push(q); for (const s of b.steam) { const up = this.isUp(s.g); if (up && !s.h && air && air.emit) s.h = air.emit('steam', s.p, { rate: 5 }); else if (!up && s.h) { s.h.stop(); s.h = null; } } } }
@@ -9161,14 +9982,14 @@ class Street {
   draw(ctx) {
     if (ctx.pass === 'height' || this.g.R.under > 0.5 || !this.blocks.size) return; const sh = ctx.pass === 'shadow'; if (sh && ctx.cascade === 3) return; const P = programs(), p = sh ? P.s : P.g, c = ctx.cam.p; let on = false;
     for (const b of this.blocks.values()) { if (!b.n) continue; const y = (b.y1 / 2) - c[1], hx = (b.max[0] - b.min[0]) / 2, hz = (b.max[2] - b.min[2]) / 2; if (!ctx.sphere(b.x + (b.max[0] + b.min[0]) / 2 - c[0], y, b.z + (b.max[2] + b.min[2]) / 2 - c[2], Math.hypot(hx, hz, b.y1 / 2))) continue;
-      if (!on) { on = true; p.use(sh ? { uLVP: ctx.vp, uOpen: this.open } : { tM0: matTextures.m0, tM1: matTextures.m1, uOpen: this.open }); state.cull(null); $68.gl.disable($68.gl.CULL_FACE); if (sh) { $68.gl.enable($68.gl.POLYGON_OFFSET_FILL); $68.gl.polygonOffset(2.5, 4); } } const o = this.off; o[0] = b.x - c[0]; o[1] = -c[1]; o[2] = b.z - c[2]; p.set({ uOff: o }); $68.gl.bindVertexArray(b.va); $68.gl.drawElements($68.gl.TRIANGLES, b.n, b.it, 0); }
-    if (on) { if (sh) { $68.gl.polygonOffset(0, 0); $68.gl.disable($68.gl.POLYGON_OFFSET_FILL); } state.cull($68.gl.BACK); $68.gl.enable($68.gl.CULL_FACE); }
+      if (!on) { on = true; p.use(sh ? { uLVP: ctx.vp, uOpen: this.open } : { tM0: matTextures.m0, tM1: matTextures.m1, uOpen: this.open }); state.cull(null); $69.gl.disable($69.gl.CULL_FACE); if (sh) { $69.gl.enable($69.gl.POLYGON_OFFSET_FILL); $69.gl.polygonOffset(2.5, 4); } } const o = this.off; o[0] = b.x - c[0]; o[1] = -c[1]; o[2] = b.z - c[2]; p.set({ uOff: o }); $69.gl.bindVertexArray(b.va); $69.gl.drawElements($69.gl.TRIANGLES, b.n, b.it, 0); }
+    if (on) { if (sh) { $69.gl.polygonOffset(0, 0); $69.gl.disable($69.gl.POLYGON_OFFSET_FILL); } state.cull($69.gl.BACK); $69.gl.enable($69.gl.CULL_FACE); }
   }
   lamps(r) { const E = this.g.env.lamps; if (!(E > 0.02)) return; for (const l of this.lit) { const k = 5.5 * E * Math.min(1, (62 - l.d) / 12); r.addLamp(l.p[0], l.p[1], l.p[2], l.r, l.c[0] * k, l.c[1] * k, l.c[2] * k); } }
 }
 const __def = Street;
 
-$122 = { default: __def }; __reg["src/street/index.js"] = $122;
+$125 = { default: __def }; __reg["src/street/index.js"] = $125;
 }
 // ---- src/story/cast.js
 {
@@ -9251,7 +10072,7 @@ const RESIDENTS = [
   { id: 'titir', at: 'workshop', dx: 1.2, dz: -1.4, h: [15, 21], days: [39, 99], anim: 'paint', if: 'met & !end_b' }, { id: 'titir', at: 'farhad', dx: 0.6, dz: -1.7, h: [11, 14], days: [39, 99], off: [0], anim: 'stand_hold', if: 'met & !end_b' },
 ];
 
-$123 = { CAST: CAST, RESIDENTS: RESIDENTS }; __reg["src/story/cast.js"] = $123;
+$126 = { CAST: CAST, RESIDENTS: RESIDENTS }; __reg["src/story/cast.js"] = $126;
 }
 // ---- src/story/where.js
 {
@@ -9344,11 +10165,11 @@ const WHERE = {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[a.length - 1] - b[b.length - 1]);
 const at = (id) => { const w = WHERE[id]; return w ? [w.x, w.y || 0, w.z] : null; };
 
-$124 = { WHERE: WHERE, dist: dist, at: at }; __reg["src/story/where.js"] = $124;
+$127 = { WHERE: WHERE, dist: dist, at: at }; __reg["src/story/where.js"] = $127;
 }
 // ---- src/bazaar/pass.js
 {
-const HOUR = $37.HOUR; const DAY = $37.DAY; const dayAt = $37.dayAt; const hourAt = $37.hourAt; const dayName = $37.dayName; const sayHour = $46.sayHour; const RESIDENTS = $123.RESIDENTS; const CAST = $123.CAST; const WHERE = $124.WHERE;
+const HOUR = $38.HOUR; const DAY = $38.DAY; const dayAt = $38.dayAt; const hourAt = $38.hourAt; const dayName = $38.dayName; const sayHour = $47.sayHour; const RESIDENTS = $126.RESIDENTS; const CAST = $126.CAST; const WHERE = $127.WHERE;
 // Letting time go by. A tap on T (on a touch screen the clock button) opens a small board: a quarter of an hour, an hour, till noon,
 // or until the person he is looking for comes. Holding T still lets the day run while he walks. Where somebody is expected later
 // a spot says so and offers to wait, and the stalls do the same at a shut shutter (see index.js).
@@ -9404,11 +10225,11 @@ class Pass {
   }
 }
 
-$125 = { LONG: LONG, when: when, spell: spell, due: due, Pass: Pass }; __reg["src/bazaar/pass.js"] = $125;
+$128 = { LONG: LONG, when: when, spell: spell, due: due, Pass: Pass }; __reg["src/bazaar/pass.js"] = $128;
 }
 // ---- src/bazaar/index.js
 {
-const foodsAt = $49.foodsAt; const servedAt = $49.servedAt; const foodPrice = $49.foodPrice; const GOODS = $50.GOODS; const goodsAt = $50.goodsAt; const goodsPrice = $50.goodsPrice; const inSeason = $50.inSeason; const isOpen = $46.isOpen; const nextOpen = $46.nextOpen; const nextOpenLine = $46.nextOpenLine; const Pass = $125.Pass; const LONG = $125.LONG; const spell = $125.spell; const when = $125.when;
+const foodsAt = $50.foodsAt; const servedAt = $50.servedAt; const foodPrice = $50.foodPrice; const GOODS = $51.GOODS; const goodsAt = $51.goodsAt; const goodsPrice = $51.goodsPrice; const inSeason = $51.inSeason; const isOpen = $47.isOpen; const nextOpen = $47.nextOpen; const nextOpenLine = $47.nextOpenLine; const Pass = $128.Pass; const LONG = $128.LONG; const spell = $128.spell; const when = $128.when;
 // Buying in the street: every open stall and shop near the player can be used. STREET says who sells where (g.street.posts),
 // SIM knows prices, hours and what it does to him, UI shows the painted price board, PEOPLE lets him eat it.
 //   await g.bazaar.trade('tea')            the board of one trade -> what was bought, or null
@@ -9481,11 +10302,11 @@ class Bazaar {
 }
 const __def = Bazaar;
 
-$126 = { TRADES: TRADES, default: __def }; __reg["src/bazaar/index.js"] = $126;
+$129 = { TRADES: TRADES, default: __def }; __reg["src/bazaar/index.js"] = $129;
 }
 // ---- src/traffic/base.js
 {
-const Mesh = $115.Mesh; const M = $117.MAT_IDS;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS;
 // Car bodies taken over from the first game: small car, tall car, auto-rickshaw, lorry, and the tools that shape them.
 
 
@@ -9508,11 +10329,11 @@ function auto() { const m = new Mesh(); m.mat(M.PAINT, 0x1c7a57, { r: 0.8 }); lo
 function truck() { const m = new Mesh(); m.mat(M.PAINT, 0xe05a20, { r: 0.8 }); loft(m, [[1.7, 1.05, 0.6, 2.45, 9], [1.85, 1.08, 0.55, 2.5, 9], [3.0, 1.08, 0.55, 2.42, 8], [3.35, 1.0, 0.6, 1.7, 6]], 20); GLASS(m); m.poly([[-0.92, 1.62, 3.30], [0.92, 1.62, 3.30], [0.9, 2.28, 3.10], [-0.9, 2.28, 3.10]]); for (const s of [-1, 1]) m.box(s * 1.085, 1.55, 2.5, 0.02, 0.6, 0.8); PAINT(m); m.box(0, 1.0, -0.95, 2.3, 1.35, 5.0, { skip: 't' }); m.mat(M.DIRT, 0xc8b08a); m.box(0, 2.0, -0.95, 2.2, 0.2, 4.9); m.mat(M.PAINT, 0xf2c21a); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) m.box(s * 1.16, 1.0, -3.3 + i * 0.78, 0.05, 1.35, 0.1); m.mat(M.STEEL, 0x3a3a3a); m.box(0, 0.62, -0.6, 0.9, 0.3, 6.2); lights(m, 0.78, 0.95, 3.34, -3.45, 0.12); for (const s of [-1, 1]) for (const z of [2.5, -1.9]) wheel(m, s * 0.95, z, 0.46, 0.3); return m; }
 
 
-$127 = { taxiSign: taxiSign, hatch: hatch, suv: suv, auto: auto, truck: truck, loft: loft, wheel: wheel, GLASS: GLASS, CHROME: CHROME, PAINT: PAINT, lights: lights }; __reg["src/traffic/base.js"] = $127;
+$130 = { taxiSign: taxiSign, hatch: hatch, suv: suv, auto: auto, truck: truck, loft: loft, wheel: wheel, GLASS: GLASS, CHROME: CHROME, PAINT: PAINT, lights: lights }; __reg["src/traffic/base.js"] = $130;
 }
 // ---- src/traffic/models.js
 {
-const Mesh = $115.Mesh; const M = $117.MAT_IDS; const loft = $127.loft; const wheel = $127.wheel; const CHROME = $127.CHROME; const PAINT = $127.PAINT; const lights = $127.lights; const GLASS = $127.GLASS; const taxiSign = $127.taxiSign; const hatchBody = $127.hatch; const suvBody = $127.suv; const autoBody = $127.auto; const truck = $127.truck;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS; const loft = $130.loft; const wheel = $130.wheel; const CHROME = $130.CHROME; const PAINT = $130.PAINT; const lights = $130.lights; const GLASS = $130.GLASS; const taxiSign = $130.taxiSign; const hatchBody = $130.hatch; const suvBody = $130.suv; const autoBody = $130.auto; const truck = $130.truck;
 // Kolkata's vehicles as clean painted shapes. +z = front, +x = left (kerb side), y = 0 on the road.
 // tint A = body paint or shirt.
 
@@ -9646,7 +10467,7 @@ function post() { // traffic signal; the lamps look towards -z, at the drivers w
   const m = new Mesh(); for (let i = 0; i < 6; i++) { flat(m, i & 1 ? 0xf2ead2 : 0x22252c); m.cyl(0, i * 0.4, 0, 0.055, 0.055, 0.4, 8); } m.mat(M.STEEL, 0x59616a); m.cyl(0, 2.4, 0, 0.045, 0.045, 1.1, 8); flat(m, 0x1b2028); m.bbox(0, 2.55, -0.03, 0.32, 0.98, 0.2, 0.04); m.mat(M.PAINT, 0x11151b); for (let k = 0; k < 3; k++) m.box(0, 2.84 + k * 0.3, -0.2, 0.24, 0.025, 0.2); return m;
 }
 
-$128 = { pane: pane, person: person, taxiSign: $127.taxiSign, truck: $127.truck, hatch: hatch, suv: suv, sedan: sedan, cabBand: cabBand, taxiMarks: taxiMarks, auto: auto, bus: bus, mini: mini, stateBus: stateBus, bike: bike, scooter: scooter, rider: rider, cycle: cycle, van: van, rickshaw: rickshaw, handcart: handcart, lens: lens, post: post }; __reg["src/traffic/models.js"] = $128;
+$131 = { pane: pane, person: person, taxiSign: $130.taxiSign, truck: $130.truck, hatch: hatch, suv: suv, sedan: sedan, cabBand: cabBand, taxiMarks: taxiMarks, auto: auto, bus: bus, mini: mini, stateBus: stateBus, bike: bike, scooter: scooter, rider: rider, cycle: cycle, van: van, rickshaw: rickshaw, handcart: handcart, lens: lens, post: post }; __reg["src/traffic/models.js"] = $131;
 }
 // ---- src/world/roads.js
 {
@@ -9935,11 +10756,11 @@ function curve(P, x0, y0, z0, dx0, dz0, x1, y1, z1, dx1, dz1, inner) { const l0 
 const BN = {};
 const __def = Roads;
 
-$129 = { CLASS: CLASS, WALK_SPEED: WALK_SPEED, CYCLE_SPEED: CYCLE_SPEED, TRAFFIC: TRAFFIC, trafficAt: trafficAt, Roads: Roads, greenAt: greenAt, default: __def }; __reg["src/world/roads.js"] = $129;
+$132 = { CLASS: CLASS, WALK_SPEED: WALK_SPEED, CYCLE_SPEED: CYCLE_SPEED, TRAFFIC: TRAFFIC, trafficAt: trafficAt, Roads: Roads, greenAt: greenAt, default: __def }; __reg["src/world/roads.js"] = $132;
 }
 // ---- src/traffic/drive.js
 {
-const trafficAt = $129.trafficAt;
+const trafficAt = $132.trafficAt;
 // Road traffic near the player: who drives where, how fast, and what they stop for. No drawing here.
 // Everyone keeps left on the lanes of g.roads, follows the one in front, waits at red lights and bus stops, and always brakes for people.
 // Positions: s = metres along the lane (or along the curve that joins two lanes), lat = metres to the right of it.
@@ -10043,11 +10864,11 @@ class Drive {
 // place and heading at metre s of a lane or curve; o.k remembers the piece
 function at(P, s, o) { const p = P.p, S = P.s, n = S.length; let k = o.k || 0; if (k > n - 2 || S[k] > s) k = 0; while (k < n - 2 && S[k + 1] < s) k++; o.k = k; const a = k * 3, l = S[k + 1] - S[k] || 1e-6, u = clamp((s - S[k]) / l, 0, 1), dx = p[a + 3] - p[a], dz = p[a + 5] - p[a + 2], h = Math.hypot(dx, dz) || 1; o.x = p[a] + dx * u; o.y = p[a + 1] + (p[a + 4] - p[a + 1]) * u; o.z = p[a + 2] + dz * u; if (h > 0.02) { o.dx = dx / h; o.dz = dz / h; } return o; }
 
-$130 = { lin: lin, KIND: KIND, Drive: Drive }; __reg["src/traffic/drive.js"] = $130;
+$133 = { lin: lin, KIND: KIND, Drive: Drive }; __reg["src/traffic/drive.js"] = $133;
 }
 // ---- src/world/rides.js
 {
-const qRot = $91.qRot; const qConj = $91.qConj; const wrapPi = $91.wrapPi; const clamp = $91.clamp;
+const qRot = $92.qRot; const qConj = $92.qConj; const wrapPi = $92.wrapPi; const clamp = $92.clamp;
 // Things you ride. A RideFrame is a moving room: floor, walls, doors and seats in its own metres (+z = front of the vehicle,
 // +x = its left side when you look forward ... the same axes as every yaw in this game). The owner moves it each frame with
 // frame.set(p, yaw|q, vel, acc); the hub's Rides notices when the player walks through an open door and gets them on or off.
@@ -10099,7 +10920,7 @@ class Rides {
   }
 }
 
-$131 = { RideFrame: RideFrame, Rides: Rides }; __reg["src/world/rides.js"] = $131;
+$134 = { RideFrame: RideFrame, Rides: Rides }; __reg["src/world/rides.js"] = $134;
 }
 // ---- src/traffic/tramline.js
 {
@@ -10138,11 +10959,11 @@ class TramTimes {
   stopName(T, i) { const l = T.line, st = l.st[T.d ? l.st.length - 1 - i : i]; return st || null; }
 }
 
-$132 = { CRUISE: CRUISE, ACC: ACC, DWELL: DWELL, LAYOVER: LAYOVER, Path: Path, TramTimes: TramTimes }; __reg["src/traffic/tramline.js"] = $132;
+$135 = { CRUISE: CRUISE, ACC: ACC, DWELL: DWELL, LAYOVER: LAYOVER, Path: Path, TramTimes: TramTimes }; __reg["src/traffic/tramline.js"] = $135;
 }
 // ---- src/traffic/tram_model.js
 {
-const Mesh = $115.Mesh; const M = $117.MAT_IDS; const loft = $127.loft; const person = $128.person;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS; const loft = $130.loft; const person = $131.person;
 // One tram car, outside and inside in the same mesh, so that you can look in from the street and out from the seat.
 // +z front, +x left (doors). Floor at FLOOR above the rail. The front car has the driver, the lamp and the trolley pole.
 
@@ -10209,11 +11030,11 @@ const FANS = [-1.9, 1.35], POLE_TIP = [0, 5.32, -4.3];
 function fanBlades() { const m = new Mesh(); m.mat(M.PAINT, 0xbfd6cf, { r: 0.8 }); for (let k = 0; k < 4; k++) { m.push().rotY((k * Math.PI) / 2).move(0.13, 0, 0).rotX(0.35); m.box(0, 0, 0, 0.18, 0.008, 0.09, { c: true }); m.pop(); } return m; }
 function sitter() { const m = new Mesh(); person(m, { hip: [0, 0.54, 0], chest: [0, 0.93, -0.08], head: [0, 1.25, -0.03], hands: [[0.12, 0.62, 0.3], [-0.12, 0.62, 0.3]], knees: [[0.11, 0.52, 0.42], [-0.11, 0.52, 0.42]], feet: [[0.11, 0.09, 0.42], [-0.11, 0.09, 0.42]] }, { pant: 0x57504e }); return m; } // sits on a bench, seat 0.45 above y = 0
 
-$133 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $133;
+$136 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $136;
 }
 // ---- src/traffic/trams.js
 {
-const Batch = $118.Batch; const RideFrame = $131.RideFrame; const Mesh = $115.Mesh; const TramTimes = $132.TramTimes; const tramCar = $133.tramCar; const fanBlades = $133.fanBlades; const sitter = $133.sitter; const frameSpec = $133.frameSpec; const FANS = $133.FANS; const SEATS = $133.SEATS; const POLE_TIP = $133.POLE_TIP; const FLOOR = $133.FLOOR; const HALF = $133.HALF; const CEIL = $133.CEIL; const W = $133.W; const person = $128.person; const lin = $130.lin;
+const Batch = $121.Batch; const RideFrame = $134.RideFrame; const Mesh = $118.Mesh; const TramTimes = $135.TramTimes; const tramCar = $136.tramCar; const fanBlades = $136.fanBlades; const sitter = $136.sitter; const frameSpec = $136.frameSpec; const FANS = $136.FANS; const SEATS = $136.SEATS; const POLE_TIP = $136.POLE_TIP; const FLOOR = $136.FLOOR; const HALF = $136.HALF; const CEIL = $136.CEIL; const W = $136.W; const person = $131.person; const lin = $133.lin;
 // The trams you see, hear and ride. Where they are comes from tramline.js (clock only); here they get wheels, people, bells and rooms.
 
 
@@ -10291,11 +11112,11 @@ class Trams {
   }
 }
 
-$134 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $134;
+$137 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $137;
 }
 // ---- src/traffic/cab.js
 {
-const taxiAsk = $47.taxiAsk; const WHERE = $124.WHERE;
+const taxiAsk = $48.taxiAsk; const WHERE = $127.WHERE;
 // A yellow taxi hailed from the pavement: any one that stands or crawls within reach. The driver says a price; you pay it, ask for the
 // real one, or ask for the meter. For now the ride passes in a fade. Its length, the traffic of the hour and the money are real.
 
@@ -10340,11 +11161,11 @@ class Cab {
   }
 }
 
-$135 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $135;
+$138 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $138;
 }
 // ---- src/traffic/index.js
 {
-const Batch = $118.Batch; const V = $128; const Drive = $130.Drive; const KIND = $130.KIND; const lin = $130.lin; const Trams = $134.Trams; const Cab = $135.Cab;
+const Batch = $121.Batch; const V = $131; const Drive = $133.Drive; const KIND = $133.KIND; const lin = $133.lin; const Trams = $137.Trams; const Cab = $138.Cab;
 // Traffic: everything on wheels in the streets. drive.js moves it, trams.js runs the trams, models.js shapes it; this file draws and lights it.
 //   g.traffic.near(x, z, r) -> the nearest moving vehicle or null     g.traffic.drive.list / .parked     g.traffic.trams.T (tram times)
 
@@ -10411,11 +11232,11 @@ class Traffic {
 }
 const __def = Traffic;
 
-$136 = { default: __def }; __reg["src/traffic/index.js"] = $136;
+$139 = { default: __def }; __reg["src/traffic/index.js"] = $139;
 }
 // ---- src/world/cells.js
 {
-const StaticMesh = $118.StaticMesh; const meshPrograms = $118.meshPrograms; const matTextures = $118.matTextures; const qRot = $91.qRot; const qConj = $91.qConj; const qMul = $91.qMul; const qAxis = $91.qAxis; const clamp = $91.clamp;
+const StaticMesh = $121.StaticMesh; const meshPrograms = $121.meshPrograms; const matTextures = $121.matTextures; const qRot = $92.qRot; const qConj = $92.qConj; const qMul = $92.qMul; const qAxis = $92.qAxis; const clamp = $92.clamp;
 // Puts cells (world/cell.js) into the world: loads them when the player comes near, draws them, lights them,
 // registers what is solid, runs their doors, fans and belts, and lets go of everything when the player leaves.
 //
@@ -10494,7 +11315,7 @@ class CellSet {
   free() { for (const [id, v] of [...this.live]) this.close(id, v); }
 }
 
-$137 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $137;
+$140 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $140;
 }
 // ---- src/world/bvh.js
 {
@@ -10522,11 +11343,11 @@ function sphereBVH(B, p, r, out) {
 const cp = [0, 0, 0];
 function closest(T, v, p) { const ax = T[v], ay = T[v + 1], az = T[v + 2], abx = T[v + 3] - ax, aby = T[v + 4] - ay, abz = T[v + 5] - az, acx = T[v + 6] - ax, acy = T[v + 7] - ay, acz = T[v + 8] - az, apx = p[0] - ax, apy = p[1] - ay, apz = p[2] - az; const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz; const S = (x, y, z) => { cp[0] = x; cp[1] = y; cp[2] = z; }; if (d1 <= 0 && d2 <= 0) return S(ax, ay, az); const bpx = apx - abx, bpy = apy - aby, bpz = apz - abz, d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz; if (d3 >= 0 && d4 <= d3) return S(ax + abx, ay + aby, az + abz); const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) { const t = d1 / (d1 - d3); return S(ax + abx * t, ay + aby * t, az + abz * t); } const cx = apx - acx, cy = apy - acy, cz = apz - acz, d5 = abx * cx + aby * cy + abz * cz, d6 = acx * cx + acy * cy + acz * cz; if (d6 >= 0 && d5 <= d6) return S(ax + acx, ay + acy, az + acz); const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) { const t = d2 / (d2 - d6); return S(ax + acx * t, ay + acy * t, az + acz * t); } const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const t = (d4 - d3) / (d4 - d3 + (d5 - d6)); return S(ax + abx + (acx - abx) * t, ay + aby + (acy - aby) * t, az + abz + (acz - abz) * t); } const k = 1 / (va + vb + vc), u = vb * k, w = vc * k; S(ax + abx * u + acx * w, ay + aby * u + acy * w, az + abz * u + acz * w); }
 
-$138 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $138;
+$141 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $141;
 }
 // ---- src/world/cell.js
 {
-const Mesh = $115.Mesh; const buildBVH = $138.buildBVH; const M = $117.MAT_IDS;
+const Mesh = $118.Mesh; const buildBVH = $141.buildBVH; const M = $120.MAT_IDS;
 // Kit for spaces people walk through: homes, shops, workplaces, stations, stairs, footbridges, pandals.
 //
 // A Cell is a Mesh (core/mesh.js: mat, box, cyl, lathe, beam, tube, push/move/rotY/pop ...) that also remembers what is
@@ -10702,11 +11523,11 @@ const DOORS = {
 // Rolling shop shutter, `up` 0 closed .. 1 rolled away
 function rollShutter(m, w, h, hex, up = 0) { m.mat(M.TIN, hex, { r: 0.9 }); const y0 = (h - 0.3) * up, n = Math.max(1, Math.round((h - 0.3 - y0) / 0.09)); for (let k = 0; k < n; k++) { const y = y0 + (k * (h - 0.3 - y0)) / n, d = (h - 0.3 - y0) / n; m.poly([[-w / 2, y, 0.012], [w / 2, y, 0.012], [w / 2, y + d * 0.55, 0.03], [-w / 2, y + d * 0.55, 0.03]]); m.poly([[-w / 2, y + d * 0.55, 0.03], [w / 2, y + d * 0.55, 0.03], [w / 2, y + d, 0.012], [-w / 2, y + d, 0.012]]); } m.mat(M.STEEL, 0x767b80); m.box(0, h - 0.3, 0.02, w + 0.1, 0.3, 0.3); if (y0 < h - 0.4) m.box(0, y0, 0.02, w, 0.05, 0.04); for (const s of [-1, 1]) m.box(s * (w / 2 + 0.03), 0, 0.02, 0.06, h - 0.3, 0.07); }
 
-$139 = { Mesh: $115.Mesh, M: $117.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $139;
+$142 = { Mesh: $118.Mesh, M: $120.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $142;
 }
 // ---- src/places/props.js
 {
-const M = $117.MAT_IDS;
+const M = $120.MAT_IDS;
 // Small things that make a room or a stall look lived in. Each draws round x = 0, z = 0 with its foot on y = 0,
 // into any Mesh or Cell. Few triangles: the shape carries it, not the detail.
 
@@ -10771,11 +11592,11 @@ function lampPost(m, h = 7) { m.mat(M.PAINT, 0x4f6f7a, { r: 0.8, metal: 0.3 }); 
 function waterTank(m, hex = 0x23262b) { m.mat(M.BRICK, 0xffffff); m.box(0, 0, 0, 1.5, 0.5, 1.5); m.mat(M.PAINT, hex, { r: 0.8 }); const p = [[0, 0.5], [0.62, 0.5]]; for (let k = 0; k < 4; k++) p.push([0.65, 0.56 + k * 0.24], [0.65, 0.7 + k * 0.24], [0.62, 0.74 + k * 0.24]); p.push([0.5, 1.62], [0.22, 1.76], [0.22, 1.84], [0, 1.84]); m.lathe(p, { seg: 20, crease: 40 }); }
 function newspaper(m) { m.mat(M.PAINT, 0xe9e3d2, { r: 1.5 }); m.box(0, 0, 0, 0.36, 0.012, 0.27); m.mat(M.PAINT, 0x8a8a88, { r: 1.5 }); m.box(-0.05, 0.012, -0.07, 0.2, 0.001, 0.05); m.box(0.08, 0.012, 0.05, 0.15, 0.001, 0.1); }
 
-$140 = { M: $117.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $140;
+$143 = { M: $120.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $143;
 }
 // ---- src/places/sealdah.js
 {
-const Cell = $139.Cell; const M = $117.MAT_IDS; const P = $140;
+const Cell = $142.Cell; const M = $120.MAT_IDS; const P = $143;
 // Sealdah station: forecourt, front, entrance hall, green-roofed concourse (one cell) and the platforms (another).
 // Both cells share one frame that lies along the real platforms: +z runs from the buffers out to the forecourt,
 // +x is south, 0 is the middle of platform 4/5. Platform and track places come from data/transit.json.
@@ -10956,11 +11777,11 @@ function buildPlatforms() {
   footbridge(c); c.anchor('spawn', 2.0, PH, -94, 0); c.anchor('platform4', -1.6, PH, -70, 0); return c.data();
 }
 
-$141 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $141;
+$144 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $144;
 }
 // ---- src/places/mess.js
 {
-const Cell = $139.Cell; const M = $117.MAT_IDS; const frame = $139.frame; const louvre = $139.louvre; const P = $140;
+const Cell = $142.Cell; const M = $120.MAT_IDS; const frame = $142.frame; const louvre = $142.louvre; const P = $143;
 // Dutta Mess, Sitaram Ghosh Street: a rose-and-green three-storey house of about 1935. Local frame: +z is the street (north),
 // +x is west, 0 the street door. Ground: passage with Mashima's stool, stairs, washing place. First floor: Arko's room
 // at the sunny east end, where a later partition cuts the window in two. Top: the roof.
@@ -11056,11 +11877,11 @@ function top(c) { // roof: head room over the stairs with an open doorway on the
   c.anchor('roof', 4.2, y, -1.0, 0); c.anchor('roof_bench', 5.6, y, -3.0, 0); c.anchor('roof_edge', -5.6, y, -0.5, 0);
 }
 
-$142 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $142;
+$145 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $145;
 }
 // ---- src/places/stalls.js
 {
-const Cell = $139.Cell; const M = $117.MAT_IDS; const P = $140;
+const Cell = $142.Cell; const M = $120.MAT_IDS; const P = $143;
 // The two stalls of the first days: Bablu's tea by Mahakaran and Farhad-chacha's second-hand books on College Street.
 // Local frame: +z looks at the road, 0 is where the seller stands or sits.
 
@@ -11109,11 +11930,11 @@ function buildFarhad() {
   c.push().move(-0.62, G, 0.0); P.stool(c, 0.42, 0x5e3a22); c.soft(() => c.at(0, 0.42, 0, () => { c.mat(M.FABRIC, 0x8a5aa0); c.bbox(0, 0, 0, 0.36, 0.04, 0.26, 0.015); })); c.pop(); c.anchor('stool', -0.62, G, 0, 0); return c.data();
 }
 
-$143 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $143;
+$146 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $146;
 }
 // ---- src/places/hostel.js
 {
-const Cell = $139.Cell; const M = $117.MAT_IDS; const P = $140;
+const Cell = $142.Cell; const M = $120.MAT_IDS; const P = $143;
 // The front of the youth hostel at Moulali: porch, sign, the counter and the man who fills in the form. The rooms upstairs are
 // not built yet; the map's own house stands behind. Local frame: +z looks at the lane, z = 0 is the house wall.
 
@@ -11157,11 +11978,11 @@ function buildHostel() {
   return c.data();
 }
 
-$144 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $144;
+$147 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $147;
 }
 // ---- src/places/doors.js
 {
-const HOMES = $51.HOMES;
+const HOMES = $52.HOMES;
 // Homes whose rooms are not built yet: ask at the door, and once it is yours, sleep and wash behind it. The talk, the price and the
 // rules are g.sim's (meetLandlord, housing). A home with real rooms (mess_amherst, youth_moulali) looks after itself in index.js.
 
@@ -11193,11 +12014,11 @@ class HomeDoors {
   }
 }
 
-$145 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $145;
+$148 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $148;
 }
 // ---- src/places/index.js
 {
-const CellSet = $137.CellSet; const SEAL = $141.SEAL; const CABS = $141.CABS; const WAYS = $141.WAYS; const MESS = $142.MESS; const BABLU = $143.BABLU; const FARHAD = $143.FARHAD; const HOSTEL = $144.HOSTEL; const HomeDoors = $145.HomeDoors; const clockArt = $141.clockArt; const departures = $141.departures;
+const CellSet = $140.CellSet; const SEAL = $144.SEAL; const CABS = $144.CABS; const WAYS = $144.WAYS; const MESS = $145.MESS; const BABLU = $146.BABLU; const FARHAD = $146.FARHAD; const HOSTEL = $147.HOSTEL; const HomeDoors = $148.HomeDoors; const clockArt = $144.clockArt; const departures = $144.departures;
 // Places you can walk into. See notes/places.md. Cells come from jobs.js through the city worker; this file decides when,
 // hangs the interactables on them and keeps g.s.in (the place the player is inside) up to date.
 
@@ -11270,11 +12091,11 @@ class Places {
 }
 const __def = Places;
 
-$146 = { default: __def }; __reg["src/places/index.js"] = $146;
+$149 = { default: __def }; __reg["src/places/index.js"] = $149;
 }
 // ---- src/jobs/index.js
 {
-const JOBS = $57.JOBS; const hourAt = $37.hourAt; const sayHour = $46.sayHour; const frontDoor = $145.frontDoor;
+const JOBS = $58.JOBS; const hourAt = $38.hourAt; const sayHour = $47.sayHour; const frontDoor = $148.frontDoor;
 // The doors of work. In front of every workplace there is a place to stand: ask for work there, and later begin your shift.
 // The talk with the employer and all rules are g.sim's (meetBoss, work.now, work.jump). A shift passes as a time-lapse until
 // that job has its own playable shift; a module that brings one registers it: g.jobs.play.set(id, async (job, part) => result).
@@ -11316,135 +12137,11 @@ class Jobs {
 }
 const __def = Jobs;
 
-$147 = { default: __def }; __reg["src/jobs/index.js"] = $147;
-}
-// ---- src/story/parse.js
-{
-
-// The script format. Scenes are written as plain text in the chapter files and turned into flat lists of steps here, so that
-// a scene can stop anywhere and carry on from a save.
-//
-//   == scene_id | Title
-//   : if day=0 & h in 6..9 & near.sealdah        when it may play (see `compile` for the little language)
-//   : on talk:raja                               only as an answer to an event (talk, wake, enter:place, job:end, call:ma ...)
-//   : goal Find a bed | Before dark | mess       what the objective line says while this scene is still to come
-//   raja.grin/wave: What he says.  || বাংলা      speaker . expression / animation : words  || Bengali script
-//   > A thought of Arko's, or the narrator.
-//   ? A question, or nothing
-//   - An answer | small print | cost 10 | if has.umbrella
-//     raja: Lines under an answer are played only after it, then all answers meet again.
-//   if job.tea   /   elif cash<200   /   else    blocks by indentation, two spaces a level
-//   ~ bablu: One of a group of ~ lines is used; the memory picks the one heard longest ago.
-//   @rel raja +4                                 orders to the engine; the list is in run.js
-//   # a remark for the next writer
-
-// ------------------------------------------------------------------ expressions
-// names:  day h dow cash money ...  flag names  near.place  seen.scene  rel.titir  has.item  found.12  ago.flag (hours)
-// tools:  = != < > <= >=  &  |  !  ( )  + -   x in a..b   'text'   near(place,40)
-const TOK = /\s*(\d+(?:\.\d+)?|\.\.|'[^']*'|[A-Za-z_][\w.]*|<=|>=|!=|[-+=<>&|!(),])/y;
-function compile(src, names) {
-  const T = []; TOK.lastIndex = 0; let m; const s = src.trim();
-  while (TOK.lastIndex < s.length && (m = TOK.exec(s))) T.push(m[1]);
-  if (T.join('').replace(/'/g, '').length < s.replace(/[\s']/g, '').length) throw new Error('cannot read condition: ' + src);
-  let i = 0; const peek = () => T[i], eat = (t) => { if (T[i] !== t) throw new Error(`expected ${t} in: ${src}`); i++; };
-  const or = () => { let a = and(); while (peek() === '|') { i++; const l = a, r = and(); a = (c) => l(c) || r(c); } return a; };
-  const and = () => { let a = not(); while (peek() === '&') { i++; const l = a, r = not(); a = (c) => l(c) && r(c); } return a; };
-  const not = () => { if (peek() === '!') { i++; const a = not(); return (c) => !a(c); } return cmp(); };
-  const cmp = () => {
-    const a = sum(), o = peek();
-    if (o === 'in') { i++; const lo = sum(); eat('..'); const hi = sum(); return (c) => { const v = a(c); return v >= lo(c) && v <= hi(c); }; }
-    if (['=', '!=', '<', '>', '<=', '>='].includes(o)) { i++; const b = sum(); return { '=': (c) => a(c) == b(c), '!=': (c) => a(c) != b(c), '<': (c) => a(c) < b(c), '>': (c) => a(c) > b(c), '<=': (c) => a(c) <= b(c), '>=': (c) => a(c) >= b(c) }[o]; } // eslint-disable-line eqeqeq
-    return a;
-  };
-  const sum = () => { let a = atom(); while (peek() === '+' || peek() === '-') { const o = T[i++], l = a, r = atom(); a = o === '+' ? (c) => +l(c) + +r(c) : (c) => l(c) - r(c); } return a; };
-  const atom = () => {
-    const t = T[i++]; if (t === undefined) throw new Error('condition ends too soon: ' + src);
-    if (t === '(') { const a = or(); eat(')'); return a; }
-    if (t === '-') { const a = atom(); return (c) => -a(c); }
-    if (/^\d/.test(t)) { const v = +t; return () => v; }
-    if (t[0] === "'") { const v = t.slice(1, -1); return () => v; }
-    if (peek() === '(') { i++; const A = []; while (peek() !== ')') { A.push(T[i++]); if (peek() === ',') i++; } i++; names && names.add(t + '.' + A[0]); return (c) => c.val(t + '.' + A[0], ...A.slice(1).map(Number)); }
-    names && names.add(t); return (c) => c.val(t);
-  };
-  const f = or(); if (i < T.length) throw new Error(`left over “${T.slice(i).join(' ')}” in: ${src}`);
-  return f;
-}
-
-// ------------------------------------------------------------------ scenes
-const SAY = /^([a-z_]+|"[^"]+")(?:\.([a-z]+))?(?:\/([a-z0-9_]+))?:\s+(.+)$/;
-const splitBar = (s) => s.split(/\s*(?<!\|)\|(?!\|)\s*/).map((x) => x.trim());
-const bn = (t) => { const k = t.indexOf('||'); return k < 0 ? [t.trim(), ''] : [t.slice(0, k).trim(), t.slice(k + 2).trim()]; };
-function parse(src, file = '') {
-  const out = [], names = new Set(); let S = null, L = [];
-  const fail = (n, why) => { throw new Error(`${file}:${n + 1}: ${why}`); };
-  const lines = src.replace(/\r/g, '').split('\n');
-  const close = () => { if (S) { const p = { L, i: 0, code: S.code, S, names, fail }; block(p, 0); S.code.push({ k: 'end' }); S.hash = hash(S.code.map((c) => c.k + (c.t || c.a || '')).join('|')); out.push(S); } };
-  lines.forEach((raw, n) => {
-    const t = raw.trim(); if (!t || t[0] === '#') return;
-    if (t.startsWith('== ')) { close(); const [id, title] = splitBar(t.slice(3)); S = { id, title: title || '', code: [], labels: {}, file, line: n + 1, on: [], prio: 0 }; L = []; return; }
-    if (!S) return;
-    if (t.startsWith(': ') && !L.length) {
-      const k = t.slice(2).match(/^(\w+)\s*(.*)$/), [, key, v] = k; try {
-        if (key === 'if') { S.ifs = (S.ifs ? S.ifs + ' & ' : '') + '(' + v + ')'; S.if = compile(S.ifs, names); }
-        else if (key === 'open') { S.opens = v; S.open = compile(v, names); }
-        else if (key === 'on') S.on.push(...v.split(/\s+/));
-        else if (key === 'goal') { const [a, b, w] = splitBar(v); S.goal = { text: a, sub: b || '', where: w || '' }; }
-        else if (key === 'prio' || key === 'ch' || key === 'again') S[key] = +v;
-        else if (['main', 'cut', 'ride', 'quiet'].includes(key)) S[key] = true;
-        else S[key] = v;
-      } catch (e) { fail(n, e.message); } return;
-    }
-    L.push({ d: (raw.length - raw.trimStart().length) >> 1, t, n });
-  });
-  close(); out.names = names; return out;
-}
-function block(p, d) {
-  const C = p.code; let base = null;
-  while (p.i < p.L.length) {
-    const { d: dd, t, n } = p.L[p.i]; if (dd < d) return; if (base === null) base = dd; if (dd > base) p.fail(n, 'indented without a reason: ' + t); if (dd < base) return;
-    const cond = (s) => { try { return compile(s, p.names); } catch (e) { return p.fail(n, e.message); } };
-    if (t[0] === '>') { const [a, b] = bn(t.slice(1)); C.push({ k: 'say', who: '', t: a, bn: b, n }); p.i++; continue; }
-    if (t[0] === '~') { const G = []; while (p.i < p.L.length && p.L[p.i].d === dd && p.L[p.i].t[0] === '~') { const q = p.L[p.i], x = one(q.t.slice(1).trim()); if (!x) p.fail(q.n, 'a ~ line needs a speaker'); G.push({ ...x, n: q.n }); p.i++; } C.push({ k: 'pick', id: p.S.id + ':' + G[0].n, G }); continue; }
-    if (t[0] === '@') { const m = t.match(/^@(\w+)\s*(.*)$/); if (!m) p.fail(n, 'bad order: ' + t); if (m[1] === 'label') p.S.labels[m[2].trim()] = C.length; C.push({ k: 'do', c: m[1], a: m[2], n }); p.i++; continue; }
-    if (t[0] === '?') {
-      const Q = { k: 'ask', t: t.slice(1).trim(), O: [], n }; C.push(Q); p.i++; const ends = [];
-      while (p.i < p.L.length && p.L[p.i].d === dd && p.L[p.i].t[0] === '-') {
-        const q = p.L[p.i], [text, ...rest] = splitBar(q.t.slice(1).trim()), o = { t: text, sub: '', cost: 0, n: q.n };
-        for (const r of rest) { if (/^cost \d+$/.test(r)) o.cost = +r.slice(5); else if (r.startsWith('if ')) o.if = cond(r.slice(3)); else o.sub = r; }
-        p.i++; o.to = C.length; block(p, dd + 1); ends.push(C.length); C.push({ k: 'jmp', to: -1 }); Q.O.push(o);
-      }
-      if (Q.O.length < 1) p.fail(n, 'a question without answers'); for (const e of ends) C[e].to = C.length; continue;
-    }
-    if (/^if /.test(t)) {
-      const ends = []; let c = t.slice(3); for (;;) {
-        const b = c === null ? null : { k: 'br', e: cond(c), src: c, to: -1, n }; if (b) C.push(b); p.i++; block(p, dd + 1); const nx = p.L[p.i], more = nx && nx.d === dd && /^(elif |else$)/.test(nx.t) && c !== null;
-        if (more) { ends.push(C.length); C.push({ k: 'jmp', to: -1 }); } if (b) b.to = C.length; if (!more) break; c = nx.t === 'else' ? null : nx.t.slice(5);
-      } for (const e of ends) C[e].to = C.length; continue;
-    }
-    const x = one(t); if (!x) p.fail(n, 'not a line I know: ' + t); C.push({ k: 'say', ...x, n }); p.i++;
-  }
-}
-function one(t) { const m = t.match(SAY); if (!m) return null; const [a, b] = bn(m[4]); return { who: m[1].replace(/"/g, ''), face: m[2] || '', anim: m[3] || '', t: a, bn: b }; }
-function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }
-
-// ------------------------------------------------------------------ pools of single lines
-//   * who=conductor where=bus h=7..21 if=rain>0.3      sets what follows
-//   Ei, bhetore choloon!  || এই, ভেতরে চলুন!            one line each
-function pool(src, file = '') {
-  const out = [], names = new Set(); let K = {};
-  src.split('\n').forEach((raw, n) => {
-    const t = raw.trim(); if (!t || t[0] === '#') return;
-    if (t[0] === '*') { K = {}; for (const m of t.slice(1).matchAll(/(\w+)=("[^"]*"|\S+)/g)) K[m[1]] = m[2].replace(/"/g, ''); if (K.h) K.h = K.h.split('..').map(Number); if (K.if) try { K.f = compile(K.if, names); } catch (e) { throw new Error(`${file}:${n + 1}: ${e.message}`); } return; }
-    const [a, b] = bn(t); out.push({ ...K, id: (K.set || K.who || 'l') + '_' + hash(a).toString(36), text: a, bn: b, n: n + 1 });
-  });
-  out.names = names; return out;
-}
-
-$148 = { compile: compile, splitBar: splitBar, parse: parse, hash: hash, pool: pool }; __reg["src/story/parse.js"] = $148;
+$150 = { default: __def }; __reg["src/jobs/index.js"] = $150;
 }
 // ---- src/story/values.js
 {
-const WHERE = $124.WHERE; const dist = $124.dist;
+const WHERE = $127.WHERE; const dist = $127.dist;
 // Everything a condition or a {variable} in the script can ask about. One table, so the test can list what is allowed.
 
 
@@ -11482,7 +12179,10 @@ const SPACES = {
 
 const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const words = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const tens = ['', '', 'Twenty', 'Thirty', 'Forty'], teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'], cap = (s) => s[0].toUpperCase() + s.slice(1);
+const count = (n) => (n < 10 ? cap(words[n]) : n < 20 ? teens[n - 10] : tens[Math.floor(n / 10)] + (n % 10 ? '-' + words[n % 10] : ''));
 const TEXT = {
+  pujas: (c) => count(Math.max(0, 33 - c.g.clock.day)), // days till Shashthi
   cash: (c) => rs(c.g.s.cash), money: (c) => rs(c.g.s.cash + c.g.s.bank), spent: (c) => rs(Math.max(0, 10000 - c.g.s.cash - c.g.s.bank)),
   time: (c) => c.g.clock.str, baba: (c) => { const m = Math.floor(((c.g.clock.t % 86400) + 600) / 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); },
   day: (c) => (c.g.clock.dayName ? c.g.clock.dayName(c.g.clock.day) : 'today'), dayn: (c) => c.g.clock.day + 1,
@@ -11491,13 +12191,14 @@ const TEXT = {
   greet: (c) => { const h = c.g.clock.h; return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; },
 };
 
-$149 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $149;
+$151 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $151;
 }
 // ---- src/story/run.js
 {
-const WHERE = $124.WHERE; const CAST = $123.CAST;
+const readSecs = $8.readSecs; const WHERE = $127.WHERE; const CAST = $126.CAST;
 // Plays one scene, step by step. Orders (@...) are the table below; everything the scene touches goes through the hub's own
 // interfaces, and a part that is missing is simply skipped, so the same scene runs in the game and in Node.
+
 
 
 
@@ -11588,18 +12289,18 @@ class Run {
   after(c) { return Math.max(...c.O.map((o) => { const j = this.sc.code[this.sc.code.findIndex((x, i) => i >= o.to && x.k === 'jmp' && x.to > i)]; return j ? j.to : this.pc + 1; })); }
   async say(c) {
     const st = this.st, t = st.fill(c.t), who = c.who; this.lines++; st.stage.speak(who, c.face, c.anim); st.trace && st.trace('say', who, t, c);
-    const o = { bn: c.bn || undefined, face: c.face || undefined }; if (this.sc.quiet) { o.auto = Math.max(1.8, 0.9 + t.length * 0.045); o.quiet = true; } if (this.sc.on.some((x) => x.startsWith('call'))) o.phone = true;
+    const o = { bn: c.bn || undefined, face: c.face || undefined }; if (this.sc.quiet) { o.auto = readSecs(t); o.quiet = true; } if (this.sc.on.some((x) => x.startsWith('call'))) o.phone = true;
     await this.race(st.ui.say(who, t, o)); st.stage.quiet(who);
   }
   done() { for (const l of this.loops) try { l.stop(1.5); } catch { /* gone */ } this.loops = []; if (this.barred) this.st.ui.bars(false); const au = this.st.g.audio; if (this.music && au && au.music) au.music('auto', { fade: 4 }); }
 }
 const speaker = (id) => (CAST[id] ? CAST[id].name : id);
 
-$150 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $150;
+$152 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $152;
 }
 // ---- src/story/stage.js
 {
-const WHERE = $124.WHERE; const dist = $124.dist; const CAST = $123.CAST; const RESIDENTS = $123.RESIDENTS;
+const WHERE = $127.WHERE; const dist = $127.dist; const CAST = $126.CAST; const RESIDENTS = $126.RESIDENTS;
 // The people of the story in the street: who stands where at what hour, and the acting and camera work of a scene.
 // Everything is soft: without g.people the scene is only words, without g.cam it is only seen from where you stand.
 
@@ -11673,11 +12374,11 @@ class Stage {
   clear() { const cam = this.g.cam; if (this.g.player && this.g.player.faceTo) this.g.player.faceTo(null); if (this.shotOn && cam) { if (cam.talk) cam.talk(null); if (cam.release) cam.release(1.1); } this.shotOn = false; for (const [k, e] of [...this.A]) if (e.scene) this.leave(k); }
 }
 
-$151 = { Stage: Stage }; __reg["src/story/stage.js"] = $151;
+$153 = { Stage: Stage }; __reg["src/story/stage.js"] = $153;
 }
 // ---- src/story/phone.js
 {
-const CAST = $123.CAST; const compile = $148.compile;
+const CAST = $126.CAST; const compile = $8.compile;
 // The telephone as the story uses it: messages that arrive at their hour, quick answers, and calls that ring.
 // Threads live in the save (g.s.phone.threads) so the phone app can draw them without asking anybody.
 //   thread = { name, bn, msgs: [{ t, me, text, bn }], unread, ask: { id, opts: [text] } | null }
@@ -11724,11 +12425,11 @@ class Phone {
   }
 }
 
-$152 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $152;
+$154 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $154;
 }
 // ---- src/story/book.js
 {
-const compile = $148.compile; const splitBar = $148.splitBar; const WHERE = $124.WHERE; const dist = $124.dist;
+const compile = $8.compile; const splitBar = $8.splitBar; const WHERE = $127.WHERE; const dist = $127.dist;
 // The notebook. Thakuma wrote numbers, places and hours down the left side; what is there had to be gone and found.
 //   g.story.book.pages()        everything the notebook screen needs, in order
 //   g.story.book.nearby()       the entry you are close to right now: { n, k: 0..1 } or null (k = how far you have noticed it)
@@ -11805,7 +12506,7 @@ class Book {
   get left() { return 10000 - 108 - 1; }
 }
 
-$153 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $153;
+$155 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $155;
 }
 // ---- src/story/ch1.js
 {
@@ -12128,7 +12829,7 @@ hostel: Dormitory. Two hundred and thirty-six, photo identity, out by ten. The f
 > Everybody on the ferry stood facing the front, not talking, like people about to be photographed.
 `;
 
-$154 = { default: __def }; __reg["src/story/ch1.js"] = $154;
+$156 = { default: __def }; __reg["src/story/ch1.js"] = $156;
 }
 // ---- src/story/ch2.js
 {
@@ -12495,7 +13196,7 @@ farhad: There is something in the boiler inspection for you. It is wet. I have p
 @need mood +8
 `;
 
-$155 = { default: __def }; __reg["src/story/ch2.js"] = $155;
+$157 = { default: __def }; __reg["src/story/ch2.js"] = $157;
 }
 // ---- src/story/ch3.js
 {
@@ -12875,7 +13576,7 @@ raja: What? No. Must be the lizard. He gets a bonus this month.
 @off raja
 `;
 
-$156 = { default: __def }; __reg["src/story/ch3.js"] = $156;
+$158 = { default: __def }; __reg["src/story/ch3.js"] = $158;
 }
 // ---- src/story/ch4.js
 {
@@ -13218,7 +13919,7 @@ raja: How do I say it? “Baba, I bring people their dinner”? He’ll say, for
 @need mood +3
 `;
 
-$157 = { default: __def }; __reg["src/story/ch4.js"] = $157;
+$159 = { default: __def }; __reg["src/story/ch4.js"] = $159;
 }
 // ---- src/story/ch5.js
 {
@@ -13560,7 +14261,7 @@ arko: I’m sorry. The road …
   @need energy -3
 `;
 
-$158 = { default: __def }; __reg["src/story/ch5.js"] = $158;
+$160 = { default: __def }; __reg["src/story/ch5.js"] = $160;
 }
 // ---- src/story/ch6.js
 {
@@ -13939,7 +14640,7 @@ mashima: Four o’clock. Whoever is late will hear it from the third stair.
 @off all
 `;
 
-$159 = { default: __def }; __reg["src/story/ch6.js"] = $159;
+$161 = { default: __def }; __reg["src/story/ch6.js"] = $161;
 }
 // ---- src/story/ch7.js
 {
@@ -14278,7 +14979,7 @@ if cup
 @goal Meet Ma at Sealdah | Friday the sixteenth, 5:50 in the evening | sealdah
 `;
 
-$160 = { default: __def }; __reg["src/story/ch7.js"] = $160;
+$162 = { default: __def }; __reg["src/story/ch7.js"] = $162;
 }
 // ---- src/story/ch8.js
 {
@@ -14705,7 +15406,7 @@ else
 @shot free 1.6
 `;
 
-$161 = { default: __def }; __reg["src/story/ch8.js"] = $161;
+$163 = { default: __def }; __reg["src/story/ch8.js"] = $163;
 }
 // ---- src/story/ch9.js
 {
@@ -15372,7 +16073,7 @@ titir: Have you eaten?
 @shot free
 `;
 
-$162 = { default: __def }; __reg["src/story/ch9.js"] = $162;
+$164 = { default: __def }; __reg["src/story/ch9.js"] = $164;
 }
 // ---- src/story/ch10.js
 {
@@ -15931,7 +16632,7 @@ ma: And what did you see today?
 @shot free
 `;
 
-$163 = { default: __def }; __reg["src/story/ch10.js"] = $163;
+$165 = { default: __def }; __reg["src/story/ch10.js"] = $165;
 }
 // ---- src/story/extra.js
 {
@@ -16257,7 +16958,7 @@ raja.sad: I have not had anybody’s mother’s pickle since Id. That is not a r
 > Marigolds by the arm’s length. A man was asleep on a heap of roses, with his mouth open. He looked as if he would have preferred a mattress.
 `;
 
-$164 = { default: __def }; __reg["src/story/extra.js"] = $164;
+$166 = { default: __def }; __reg["src/story/extra.js"] = $166;
 }
 // ---- src/story/calls.js
 {
@@ -17097,7 +17798,7 @@ arko: Next to it.
 @rel ma +1
 `;
 
-$165 = { default: __def }; __reg["src/story/calls.js"] = $165;
+$167 = { default: __def }; __reg["src/story/calls.js"] = $167;
 }
 // ---- src/story/chat_a.js
 {
@@ -17384,7 +18085,7 @@ On Dashami we stop in the afternoon. The goddess has right of way. She’s the o
 You wrote something on that ticket, once. I saw you. I didn’t punch it.
 `;
 
-$166 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $166;
+$168 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $168;
 }
 // ---- src/story/chat_b.js
 {
@@ -17700,7 +18401,7 @@ You may hold the small brush. I haven’t said that you may use it.
 She has put herself on the signboard. In the same size as me! … I measured.
 `;
 
-$167 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $167;
+$169 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $169;
 }
 // ---- src/story/chat_c.js
 {
@@ -17949,7 +18650,7 @@ I’ve written the hour. You write what it was. I want to see if we were in the 
 Yes, all right. I looked for you too. On the Navami. I looked at everybody’s sleeves.
 `;
 
-$168 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $168;
+$170 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $170;
 }
 // ---- src/story/messages.js
 {
@@ -18274,7 +18975,7 @@ Dear Arko, Shubho Bijoya. Please accept my blessings in place of a visit; I am o
 Shubho Bijoya. Did it fit? A sari always fits. I only like to ask
 `;
 
-$169 = { default: __def }; __reg["src/story/messages.js"] = $169;
+$171 = { default: __def }; __reg["src/story/messages.js"] = $171;
 }
 // ---- src/story/things_1.js
 {
@@ -18687,7 +19388,7 @@ t There was a man with a mattress on his head. He couldn’t look up. His son wa
 + A: I was exactly like that.
 `;
 
-$170 = { default: __def }; __reg["src/story/things_1.js"] = $170;
+$172 = { default: __def }; __reg["src/story/things_1.js"] = $172;
 }
 // ---- src/story/things_2.js
 {
@@ -19112,7 +19813,7 @@ A Before the conch.
 N A man at the station who said he was somebody’s cousin. He wasn’t. 06:38.
 `;
 
-$171 = { default: __def }; __reg["src/story/things_2.js"] = $171;
+$173 = { default: __def }; __reg["src/story/things_2.js"] = $173;
 }
 // ---- src/story/papers.js
 {
@@ -19222,11 +19923,11 @@ const ADVERTS = [
   { id: 'rm_test', kind: 'room', days: [5, 60], title: 'Room for good boy near Park Street, ₹3,000 all inclusive', body: 'I am in the forces, I will not come personally. For my accounts please first send ₹1 and then ₹3,000 for gate pass, it will be refunded in the same second by system. I am sending photo of my identity card.', pay: '₹3,000', phone: 'Messages only', scam: true, tell: 'It is a very good photograph of somebody’s identity card.' },
 ];
 
-$172 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $172;
+$174 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $174;
 }
 // ---- src/story/script.js
 {
-const ch1 = $154.default; const ch2 = $155.default; const ch3 = $156.default; const ch4 = $157.default; const ch5 = $158.default; const ch6 = $159.default; const ch7 = $160.default; const ch8 = $161.default; const ch9 = $162.default; const ch10 = $163.default; const extra = $164.default; const calls = $165.default; const SCENES_A = $166.SCENES_A; const LINES_A = $166.LINES_A; const SCENES_B = $167.SCENES_B; const LINES_B = $167.LINES_B; const SCENES_C = $168.SCENES_C; const LINES_C = $168.LINES_C; const messages = $169.default; const things1 = $170.default; const things2 = $171.default; const PAPERS = $172.PAPERS; const ADVERTS = $172.ADVERTS;
+const ch1 = $156.default; const ch2 = $157.default; const ch3 = $158.default; const ch4 = $159.default; const ch5 = $160.default; const ch6 = $161.default; const ch7 = $162.default; const ch8 = $163.default; const ch9 = $164.default; const ch10 = $165.default; const extra = $166.default; const calls = $167.default; const SCENES_A = $168.SCENES_A; const LINES_A = $168.LINES_A; const SCENES_B = $169.SCENES_B; const LINES_B = $169.LINES_B; const SCENES_C = $170.SCENES_C; const LINES_C = $170.LINES_C; const messages = $171.default; const things1 = $172.default; const things2 = $173.default; const PAPERS = $174.PAPERS; const ADVERTS = $174.ADVERTS;
 // The index of everything that is written. Each file holds one long string in the script format (see parse.js).
 //   SCENES    [file, text]   chapters, calls, small talk, work: all `== scene` files. Order does not matter; `prio` does.
 //   MESSAGES  the telephone     THINGS  the notebook     AMBIENT  overheard lines     QUIPS  lines in the middle of a shift
@@ -19269,11 +19970,11 @@ const AMBIENT = [['chat_a', LINES_A], ['chat_b', LINES_B], ['chat_c', LINES_C]];
 const QUIPS = [];
 
 
-$173 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $172.PAPERS, ADVERTS: $172.ADVERTS }; __reg["src/story/script.js"] = $173;
+$175 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $174.PAPERS, ADVERTS: $174.ADVERTS }; __reg["src/story/script.js"] = $175;
 }
 // ---- src/story/engine.js
 {
-const WHERE = $124.WHERE; const CAST = $123.CAST; const RESIDENTS = $123.RESIDENTS; const parse = $148.parse; const pool = $148.pool; const compile = $148.compile; const VARS = $149.VARS; const SPACES = $149.SPACES; const TEXT = $149.TEXT; const jobKey = $149.jobKey; const Run = $150.Run; const ORDERS = $150.ORDERS; const Stage = $151.Stage; const Phone = $152.Phone; const parseMessages = $152.parseMessages; const Book = $153.Book; const parseBook = $153.parseBook; const SCENES = $173.SCENES; const MESSAGES = $173.MESSAGES; const THINGS = $173.THINGS; const AMBIENT = $173.AMBIENT; const QUIPS = $173.QUIPS; const PAPERS = $172.PAPERS; const ADVERTS = $172.ADVERTS; const CHAPTERS = $173.CHAPTERS;
+const WHERE = $127.WHERE; const CAST = $126.CAST; const RESIDENTS = $126.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $151.VARS; const SPACES = $151.SPACES; const TEXT = $151.TEXT; const jobKey = $151.jobKey; const Run = $152.Run; const ORDERS = $152.ORDERS; const Stage = $153.Stage; const Phone = $154.Phone; const parseMessages = $154.parseMessages; const Book = $155.Book; const parseBook = $155.parseBook; const SCENES = $175.SCENES; const MESSAGES = $175.MESSAGES; const THINGS = $175.THINGS; const AMBIENT = $175.AMBIENT; const QUIPS = $175.QUIPS; const PAPERS = $174.PAPERS; const ADVERTS = $174.ADVERTS; const CHAPTERS = $175.CHAPTERS;
 // The story engine: decides which scene is ready, plays it through the hub's own interfaces, and remembers what has been said.
 // It touches nothing but g (clock, s, ui, sim, people, places, spots, cam, audio), and every one of those may be missing, so the
 // same code lives the 45 days in Node (lab/story/test.mjs).
@@ -19586,7 +20287,7 @@ function softUi(st) {
   };
 }
 
-$174 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $174;
+$176 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $176;
 }
 // ---- src/story/index.js
 {
@@ -19594,7 +20295,7 @@ $174 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $174;
 // The hub imports this file.
 
 
-$175 = { default: $174.default }; __reg["src/story/index.js"] = $175;
+$177 = { default: $176.default }; __reg["src/story/index.js"] = $177;
 }
 // ---- src/audio/names.js
 {
@@ -19969,7 +20670,7 @@ function resolve(name) {
   memo.set(name, r); return r;
 }
 
-$176 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $176;
+$178 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $178;
 }
 // ---- src/audio/bank.js
 {
@@ -20009,11 +20710,11 @@ class Bank {
 }
 const __def = Bank;
 
-$177 = { default: __def }; __reg["src/audio/bank.js"] = $177;
+$179 = { default: __def }; __reg["src/audio/bank.js"] = $179;
 }
 // ---- src/audio/music.js
 {
-const CUES = $176.CUES;
+const CUES = $178.CUES;
 // Plays the scores: struck notes one by one from small buffers, held voices as whole phrases, all through one hall.
 // Deck = one performance of one cue. Music = decks that hand over to each other, and the director who picks when nobody else does.
 
@@ -20093,7 +20794,7 @@ class Music {
 }
 const __def = Music;
 
-$178 = { default: __def }; __reg["src/audio/music.js"] = $178;
+$180 = { default: __def }; __reg["src/audio/music.js"] = $180;
 }
 // ---- src/audio/scene.js
 {
@@ -20153,7 +20854,7 @@ const EVENTS = [
   ['gust', 20, (S) => ramp(0.5, 1, S.wind), 5, 15, 3], ['thunder_far', 26, (S) => ramp(0.5, 0.9, S.rain), 60, 150, 60], ['ferry_horn', 90, (S) => S.river * span(S.hour, 6, 7, 20, 21), 80, 180, 3], ['oar', 12, (S) => (S.river > 0.8 ? 0.7 : 0) * span(S.hour, 5.5, 6.5, 18, 19), 12, 35, 0], ['announce', 55, (S) => (S.place === 'station' ? 1 : 0), 20, 60, 6], ['train_horn', 70, (S) => (S.place === 'station' ? 1 : 0.06), 80, 170, 3], ['firework_far', 12, (S) => (S.festival > 0.2 ? S.festival : 0) * span(S.hour, 18.5, 19.5, 24, 25.5), 120, 158, 60],
 ];
 
-$179 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $179;
+$181 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $181;
 }
 // ---- src/audio/dsp/core.js
 {
@@ -20285,11 +20986,11 @@ function loudness(chans, sr) {
   return { M, I, peak: pk };
 }
 
-$180 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $180;
+$182 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $182;
 }
 // ---- src/audio/dsp/speech.js
 {
-const TAU = $180.TAU; const add = $180.add; const buf = $180.buf; const clamp = $180.clamp; const fades = $180.fades; const lerp = $180.lerp; const rng = $180.rng;
+const TAU = $182.TAU; const add = $182.add; const buf = $182.buf; const clamp = $182.clamp; const fades = $182.fades; const lerp = $182.lerp; const rng = $182.rng;
 // A small vocal tract. Glottal pulses and breath run through five moving resonances; consonants are closures, bursts, hiss and nasal hum.
 // It murmurs: Bengali rhythm, vowels and pitch, never words. People in dialogue, crowds, hawkers, children and loudspeakers all use it.
 
@@ -20364,11 +21065,11 @@ function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); le
 // Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
 function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { heard = true; if (quiet) return new Float32Array(Math.round(sec * sr)); const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
 
-$181 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $181;
+$183 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $183;
 }
 // ---- src/audio/voices.js
 {
-const hash = $180.hash; const rng = $180.rng; const person = $181.person; const phrase = $181.phrase; const words = $181.words;
+const hash = $182.hash; const rng = $182.rng; const person = $183.person; const phrase = $183.phrase; const words = $183.words;
 // Who sounds how, and how a written line becomes a murmur of the same length and shape.
 
 
@@ -20407,11 +21108,11 @@ function line(id, text, mood) {
   const z = parts[parts.length - 1]; return { q, parts, len: z ? z.at + z.dur + 0.05 : 0 };
 }
 
-$182 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $182;
+$184 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $184;
 }
 // ---- src/audio/index.js
 {
-const SOUNDS = $176.SOUNDS; const SETS = $176.SETS; const resolve = $176.resolve; const Bank = $177.default; const Music = $178.default; const Scene = $179.Scene; const ECHO = $179.ECHO; const EVENTS = $179.EVENTS; const line = $182.line;
+const SOUNDS = $178.SOUNDS; const SETS = $178.SETS; const resolve = $178.resolve; const Bank = $179.default; const Music = $180.default; const Scene = $181.Scene; const ECHO = $181.ECHO; const EVENTS = $181.EVENTS; const line = $184.line;
 // g.audio: everything that is heard. Names and use: notes/audio.md. Nothing here may throw or hold up a frame:
 // buffers are made in workers (bank.js), a 45 ms timer does the scheduling, update() only counts footsteps.
 
@@ -20569,11 +21270,11 @@ class Audio {
 }
 const __def = Audio;
 
-$183 = { default: __def }; __reg["src/audio/index.js"] = $183;
+$185 = { default: __def }; __reg["src/audio/index.js"] = $185;
 }
 // ---- src/render/clouds.js
 {
-const Program = $68.Program; const texture = $68.texture; const target = $68.target; const framebuffer = $68.framebuffer; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const genMips = $68.genMips; const freeTex = $68.freeTex; const state = $68.state; const buffer = $68.buffer; const vao = $68.vao; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const SKYLOOK = $81.SKYLOOK; const rng = $91.rng; const clamp = $91.clamp; const sat = $91.sat; const smooth = $91.smooth; const DEG = $91.DEG;
+const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const freeTex = $69.freeTex; const state = $69.state; const buffer = $69.buffer; const vao = $69.vao; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const SKYLOOK = $82.SKYLOOK; const rng = $92.rng; const clamp = $92.clamp; const sat = $92.sat; const smooth = $92.smooth; const DEG = $92.DEG;
 // Cumulus as sculpted sheets. At load every cloud is modelled once in 3D (thousands of round puffs piled on each other,
 // plus fine billows), and a picture is taken of how light from six sides reaches it. In the game these pictures are hung
 // in the sky as sheets and lit from the real sun with the colours of render/palette.js, so one cloud can be
@@ -20719,26 +21420,26 @@ const patch = (x, y, s) => { x /= 3.7; y /= 3.7; const a = Math.floor(x), b = Ma
 
 class Clouds {
   constructor() { this.pNoise = new Program('cloudnoise', FS_VS, NOISE3); this.pPuff = new Program('cloudpuff', PUFF_VS, PUFF_FS); this.pShot = new Program('cloudshot', FS_VS, SHOT_FS);
-    const D = { CN: CELLS.length }; this.pSheet = new Program('cloudsheet', SHEET_VS, SHEET_FS, D); this.pShade = new Program('cloudshade', SHADE_VS, SHADE_FS, D); this.data = new Float32Array(MAXN * FL); this.buf = buffer(this.data, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.sbuf = buffer(this.data, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); const at = (b) => vao([0, 1, 2, 3].map((l) => ({ b, loc: l, n: 4, stride: FL * 4, off: l * 16, div: 1 }))); this.va = at(this.buf); this.sva = at(this.sbuf); this.n = 0; this.ns = 0;
+    const D = { CN: CELLS.length }; this.pSheet = new Program('cloudsheet', SHEET_VS, SHEET_FS, D); this.pShade = new Program('cloudshade', SHADE_VS, SHADE_FS, D); this.data = new Float32Array(MAXN * FL); this.buf = buffer(this.data, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.sbuf = buffer(this.data, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); const at = (b) => vao([0, 1, 2, 3].map((l) => ({ b, loc: l, n: 4, stride: FL * 4, off: l * 16, div: 1 }))); this.va = at(this.buf); this.sva = at(this.sbuf); this.n = 0; this.ns = 0;
     this.map = target(512, 512, ['r8'], { mips: 4 }); this.mapAt = [0, 0, 9000]; this.cell = new Float32Array(CELLS.length * 4); this.cell2 = new Float32Array(CELLS.length * 4); this.list = []; }
   // models and photographs every cloud; about a quarter of a second of graphics time
   bake() {
     state.blend(null); state.depth(false, false); state.cull(null);
-    const N = 64, n3 = texture({ kind: '3d', w: N, h: N, d: N, wrap: 'repeat' }); this.pNoise.use(); for (let z = 0; z < N; z++) { const f = framebuffer([{ t: n3, layer: z }], null); bindTarget(f); this.pNoise.use({ uZ: (z + 0.5) / N }); fullscreen(); $68.gl.deleteFramebuffer(f.fb); }
-    const [W, H] = ATLAS; this.t0 = texture({ w: W, h: H, mips: 6 }); this.t1 = texture({ w: W, h: H, mips: 6 }); const fb = framebuffer([{ t: this.t0 }, { t: this.t1 }], null); bindTarget(fb); $68.gl.clearColor(0, 0, 0, 0); $68.gl.clear($68.gl.COLOR_BUFFER_BIT);
+    const N = 64, n3 = texture({ kind: '3d', w: N, h: N, d: N, wrap: 'repeat' }); this.pNoise.use(); for (let z = 0; z < N; z++) { const f = framebuffer([{ t: n3, layer: z }], null); bindTarget(f); this.pNoise.use({ uZ: (z + 0.5) / N }); fullscreen(); $69.gl.deleteFramebuffer(f.fb); }
+    const [W, H] = ATLAS; this.t0 = texture({ w: W, h: H, mips: 6 }); this.t1 = texture({ w: W, h: H, mips: 6 }); const fb = framebuffer([{ t: this.t0 }, { t: this.t1 }], null); bindTarget(fb); $69.gl.clearColor(0, 0, 0, 0); $69.gl.clear($69.gl.COLOR_BUFFER_BIT);
     const vols = {}; const vol = (w, h, d) => (vols[[w, h, d]] ??= texture({ kind: '3d', w, h, d, fmt: 'r16f' }));
-    for (const c of CELLS) this.shoot(c, vol, n3, fb); $68.gl.deleteFramebuffer(fb.fb); for (const k in vols) freeTex(vols[k]); freeTex(n3); genMips(this.t0); genMips(this.t1);
+    for (const c of CELLS) this.shoot(c, vol, n3, fb); $69.gl.deleteFramebuffer(fb.fb); for (const k in vols) freeTex(vols[k]); freeTex(n3); genMips(this.t0); genMips(this.t1);
     // the second picture (light from below, front and back) is soft anyway: keep it at half size
-    { const big = this.t1, sm = texture({ w: W / 2, h: H / 2, mips: 5 }), from = framebuffer([{ t: big, level: 1 }], null), to = framebuffer([{ t: sm }], null); $68.gl.bindFramebuffer($68.gl.READ_FRAMEBUFFER, from.fb); $68.gl.bindFramebuffer($68.gl.DRAW_FRAMEBUFFER, to.fb); $68.gl.blitFramebuffer(0, 0, W / 2, H / 2, 0, 0, W / 2, H / 2, $68.gl.COLOR_BUFFER_BIT, $68.gl.NEAREST); $68.gl.deleteFramebuffer(from.fb); $68.gl.deleteFramebuffer(to.fb); freeTex(big); genMips(sm); this.t1 = sm; }
+    { const big = this.t1, sm = texture({ w: W / 2, h: H / 2, mips: 5 }), from = framebuffer([{ t: big, level: 1 }], null), to = framebuffer([{ t: sm }], null); $69.gl.bindFramebuffer($69.gl.READ_FRAMEBUFFER, from.fb); $69.gl.bindFramebuffer($69.gl.DRAW_FRAMEBUFFER, to.fb); $69.gl.blitFramebuffer(0, 0, W / 2, H / 2, 0, 0, W / 2, H / 2, $69.gl.COLOR_BUFFER_BIT, $69.gl.NEAREST); $69.gl.deleteFramebuffer(from.fb); $69.gl.deleteFramebuffer(to.fb); freeTex(big); genMips(sm); this.t1 = sm; }
     CELLS.forEach((c, i) => { this.cell.set([(c.x + 2) / W, (c.y + 2) / H, (c.w - 4) / W, (c.h - 4) / H], i * 4); this.cell2.set([c.base, c.asp, c.top, 0], i * 4); });
   }
   shoot(c, vol, n3, fb) {
     const M = model(c), [bx, by, bz] = M.box, size = c.k === 'bank' ? [320, 96, 72] : c.k === 'puff' ? [192, 96, 96] : c.k === 'under' ? [160, 64, 160] : c.k === 'heap' ? [160, 136, 112] : [176, 176, 128]; const V = vol(...size); const data = new Float32Array(M.puffs.length * 4); M.puffs.forEach((p, i) => data.set(p, i * 4)); const b = buffer(data), va = vao([{ b, loc: 0, n: 4, div: 1 }]);
-    state.blend('add'); $68.gl.blendEquation($68.gl.MAX); this.pPuff.use({ uBox: M.box }); for (let z = 0; z < size[2]; z++) { const f = framebuffer([{ t: V, layer: z }], null); bindTarget(f); $68.gl.clearColor(-0.1, 0, 0, 0); $68.gl.clear($68.gl.COLOR_BUFFER_BIT); this.pPuff.use({ uZ: ((z + 0.5) / size[2]) * 2 * bz - bz }); $68.gl.bindVertexArray(va); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, M.puffs.length); $68.gl.deleteFramebuffer(f.fb); }
-    $68.gl.blendEquation($68.gl.FUNC_ADD); state.blend(null); $68.gl.bindVertexArray(null); $68.gl.deleteBuffer(b); $68.gl.deleteVertexArray(va);
+    state.blend('add'); $69.gl.blendEquation($69.gl.MAX); this.pPuff.use({ uBox: M.box }); for (let z = 0; z < size[2]; z++) { const f = framebuffer([{ t: V, layer: z }], null); bindTarget(f); $69.gl.clearColor(-0.1, 0, 0, 0); $69.gl.clear($69.gl.COLOR_BUFFER_BIT); this.pPuff.use({ uZ: ((z + 0.5) / size[2]) * 2 * bz - bz }); $69.gl.bindVertexArray(va); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, M.puffs.length); $69.gl.deleteFramebuffer(f.fb); }
+    $69.gl.blendEquation($69.gl.FUNC_ADD); state.blend(null); $69.gl.bindVertexArray(null); $69.gl.deleteBuffer(b); $69.gl.deleteVertexArray(va);
     // the camera sees from the lower back edge of the base to the top; remember where the base line is
     const t = c.tilt * DEG, h = (2 * bx * c.h) / c.w; let lo; if (c.k === 'under') lo = -h / 2; else lo = -0.02 - Math.min(bz * Math.sin(t), h * 0.16); c.base = -lo / h; c.hgt = h; c.asp = c.h / c.w; c.top = M.top;
-    bindTarget(fb, c.x, c.y, c.w, c.h); $68.gl.enable($68.gl.SCISSOR_TEST); $68.gl.scissor(c.x, c.y, c.w, c.h); const s = rng(c.seed); this.pShot.use({ tS: V, tN: n3, uBox: M.box, uCam2: [t, lo, h, c.top], uK: [c.k === 'bank' ? 3.2 : c.k === 'puff' ? 2.0 : c.k === 'heap' ? 1.5 : 1, c.k === 'bank' ? 0.010 : 0.016, c.k === 'anvil' ? 1 : 0, 1], uSeed: [s(), s(), s()] }); fullscreen(); $68.gl.disable($68.gl.SCISSOR_TEST);
+    bindTarget(fb, c.x, c.y, c.w, c.h); $69.gl.enable($69.gl.SCISSOR_TEST); $69.gl.scissor(c.x, c.y, c.w, c.h); const s = rng(c.seed); this.pShot.use({ tS: V, tN: n3, uBox: M.box, uCam2: [t, lo, h, c.top], uK: [c.k === 'bank' ? 3.2 : c.k === 'puff' ? 2.0 : c.k === 'heap' ? 1.5 : 1, c.k === 'bank' ? 0.010 : 0.016, c.k === 'anvil' ? 1 : 0, 1], uSeed: [s(), s(), s()] }); fullscreen(); $69.gl.disable($69.gl.SCISSOR_TEST);
   }
   // Decides which clouds hang where. T: cloud clock in seconds, off: how far the wind has carried them, w: weather of the palette
   place(cam, T, off, w, o = {}) {
@@ -20761,24 +21462,24 @@ class Clouds {
     }
     // the far bank along the horizon turns slowly with the wind
     const bank = sat(cum * 0.5 + tow * 0.9 + 0.12) * (o.bank ?? 1); if (bank > 0.05) for (let ring = 0; ring < 2; ring++) { const n = 17 - ring * 4, D = 72000 + ring * 34000, sh = (off[0] + off[1]) / (D * (3 - ring)); for (let i = 0; i < n; i++) { const h = hash(i, ring, 501), [li, gr] = life(9000 + 6000 * h, h); if (hash(i, ring, 511 + li) > bank * 1.15) continue; const a = ((i + 0.6 * hash(i, ring, 521)) / n) * 6.2832 + sh, wd = (34000 + 22000 * hash(i, ring, 531 + li)) * (1 + 0.35 * ring); add(Math.sin(a) * D, Math.cos(a) * D, 700, wd, KIND.bank[hash(i, ring, 541 + li) < 0.5 ? 0 : 1], hash(i, ring, 551) < 0.5 ? -1 : 1, h, 0.35 + 0.65 * gr, smooth(0.02, 0.25, gr), 0, 0.72); } }
-    L.sort((a, b) => b[16] - a[16]); this.n = Math.min(MAXN, L.length); const D = this.data; for (let i = 0; i < this.n; i++) { const q = L[L.length - this.n + i]; for (let k = 0; k < FL; k++) D[i * FL + k] = q[k]; } $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.buf); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, D.subarray(0, this.n * FL)); return this.n;
+    L.sort((a, b) => b[16] - a[16]); this.n = Math.min(MAXN, L.length); const D = this.data; for (let i = 0; i < this.n; i++) { const q = L[L.length - this.n + i]; for (let k = 0; k < FL; k++) D[i * FL + k] = q[k]; } $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.buf); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, D.subarray(0, this.n * FL)); return this.n;
   }
   // ground shadows of the near heaps; uMap: centre relative to the camera, half size
   shade(on) {
-    const D = this.data; let n = 0; const M = this.mapAt; bindTarget(this.map); $68.gl.clearColor(0, 0, 0, 0); $68.gl.clear($68.gl.COLOR_BUFFER_BIT); if (on) { const S = (this.sd ??= new Float32Array(MAXN * FL)); for (const q of this.list) { if (q[5] === KIND.tower[0] || q[5] === KIND.tower[1] || q[3] > 4000 || q[12] > 1.5 || n >= MAXN) continue; if (q[12] > 0.5 && q[9] < 0.99) continue; const u = KIND.under[Math.floor(q[7] * 3.999)]; for (let k = 0; k < FL; k++) S[n * FL + k] = q[k]; S[n * FL + 5] = u; S[n * FL + 3] = q[3] * (q[12] > 0.5 ? 1 : 1.1); n++; }
-      if (n) { $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.sbuf); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, S.subarray(0, n * FL)); state.blend('add'); $68.gl.blendEquation($68.gl.MAX); this.pShade.use({ tC0: this.t0, uMap: [M[0], M[1], M[2], 0], uCell: this.cell }); $68.gl.bindVertexArray(this.sva); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, n); $68.gl.blendEquation($68.gl.FUNC_ADD); state.blend(null); } }
+    const D = this.data; let n = 0; const M = this.mapAt; bindTarget(this.map); $69.gl.clearColor(0, 0, 0, 0); $69.gl.clear($69.gl.COLOR_BUFFER_BIT); if (on) { const S = (this.sd ??= new Float32Array(MAXN * FL)); for (const q of this.list) { if (q[5] === KIND.tower[0] || q[5] === KIND.tower[1] || q[3] > 4000 || q[12] > 1.5 || n >= MAXN) continue; if (q[12] > 0.5 && q[9] < 0.99) continue; const u = KIND.under[Math.floor(q[7] * 3.999)]; for (let k = 0; k < FL; k++) S[n * FL + k] = q[k]; S[n * FL + 5] = u; S[n * FL + 3] = q[3] * (q[12] > 0.5 ? 1 : 1.1); n++; }
+      if (n) { $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.sbuf); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, S.subarray(0, n * FL)); state.blend('add'); $69.gl.blendEquation($69.gl.MAX); this.pShade.use({ tC0: this.t0, uMap: [M[0], M[1], M[2], 0], uCell: this.cell }); $69.gl.bindVertexArray(this.sva); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, n); $69.gl.blendEquation($69.gl.FUNC_ADD); state.blend(null); } }
     genMips(this.map.t); this.ns = n;
   }
   // paints the sheets into the bound target. lutTex: sky look-up for the air in between
-  draw(vp, lutTex, boil, lod = 0) { if (!this.n) return; state.blend('premul'); state.cull(null); this.pSheet.use({ uVP: vp, tC0: this.t0, tC1: this.t1, tSkyView: lutTex, uBoil: boil, uLod: lod, uCell: this.cell, uCell2: this.cell2 }); $68.gl.bindVertexArray(this.va); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, this.n); state.blend(null); }
+  draw(vp, lutTex, boil, lod = 0) { if (!this.n) return; state.blend('premul'); state.cull(null); this.pSheet.use({ uVP: vp, tC0: this.t0, tC1: this.t1, tSkyView: lutTex, uBoil: boil, uLod: lod, uCell: this.cell, uCell2: this.cell2 }); $69.gl.bindVertexArray(this.va); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, this.n); state.blend(null); }
 }
 const T0 = (o) => o.time || 0;
 
-$184 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $184;
+$186 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $186;
 }
 // ---- src/render/sky.js
 {
-const Program = $68.Program; const texture = $68.texture; const target = $68.target; const framebuffer = $68.framebuffer; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const genMips = $68.genMips; const state = $68.state; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const SKYLOOK = $81.SKYLOOK; const SHLOOK = $81.SHLOOK; const Clouds = $184.Clouds;
+const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const SKYLOOK = $82.SKYLOOK; const SHLOOK = $82.SHLOOK; const Clouds = $186.Clouds;
 // The painted sky: colour-script gradient, glow, twilight arch, high cloud, closed cloud, sun, moon, stars, and the
 // reflection cube made from all of it. Cumulus clouds live in clouds.js and are drawn on top of this.
 
@@ -20892,8 +21593,8 @@ class Sky {
   }
   bake() {
     this.clouds.bake();
-    state.blend(null); state.depth(false, false); state.cull(null); this.high = texture({ w: 1024, h: 1024, wrap: 'repeat', mips: true, aniso: 8 }); let f = framebuffer([{ t: this.high }], null); bindTarget(f); this.pHigh.use(); fullscreen(); $68.gl.deleteFramebuffer(f.fb); genMips(this.high);
-    this.deck = texture({ w: 1024, h: 1024, wrap: 'repeat', mips: true, aniso: 8 }); f = framebuffer([{ t: this.deck }], null); bindTarget(f); this.pDeck.use(); fullscreen(); $68.gl.deleteFramebuffer(f.fb); genMips(this.deck);
+    state.blend(null); state.depth(false, false); state.cull(null); this.high = texture({ w: 1024, h: 1024, wrap: 'repeat', mips: true, aniso: 8 }); let f = framebuffer([{ t: this.high }], null); bindTarget(f); this.pHigh.use(); fullscreen(); $69.gl.deleteFramebuffer(f.fb); genMips(this.high);
+    this.deck = texture({ w: 1024, h: 1024, wrap: 'repeat', mips: true, aniso: 8 }); f = framebuffer([{ t: this.deck }], null); bindTarget(f); this.pDeck.use(); fullscreen(); $69.gl.deleteFramebuffer(f.fb); genMips(this.deck);
   }
   // samplers every shader with SKYPAINT needs
   get tex() { return { tSkyView: this.lut.tex[0], tSkyClear: this.clear, tHigh: this.high, tDeck: this.deck }; }
@@ -20908,11 +21609,11 @@ class Sky {
   }
 }
 
-$185 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $185;
+$187 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $187;
 }
 // ---- src/glsl/passes.js
 {
-const FRAME = $81.FRAME; const UTIL = $81.UTIL; const VIEW = $81.VIEW; const SKYLOOK = $81.SKYLOOK; const SHADOW = $81.SHADOW; const BRDF = $81.BRDF; const CLOUDSHADOW = $81.CLOUDSHADOW; const SHLOOK = $81.SHLOOK; const ROOMS = $81.ROOMS; const SKYPAINT = $185.SKYPAINT;
+const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const SKYLOOK = $82.SKYLOOK; const SHADOW = $82.SHADOW; const BRDF = $82.BRDF; const CLOUDSHADOW = $82.CLOUDSHADOW; const SHLOOK = $82.SHLOOK; const ROOMS = $82.ROOMS; const SKYPAINT = $187.SKYPAINT;
 // Full-screen passes: ambient occlusion, reflections, lighting, temporal AA, bloom, grading.
 
 
@@ -21066,11 +21767,11 @@ void main(){float ex=texelFetch(tExpo,ivec2(0),0).r;vec2 rr=uRes.xy;vec2 p=vUv*r
 
 const COPY_FS = `in vec2 vUv;out vec4 o;uniform sampler2D tA;void main(){o=texture(tA,vUv);}`;
 
-$186 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $186;
+$188 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $188;
 }
 // ---- src/render/palette.js
 {
-const clamp = $91.clamp; const sat = $91.sat; const smooth = $91.smooth; const DEG = $91.DEG;
+const clamp = $92.clamp; const sat = $92.sat; const smooth = $92.smooth; const DEG = $92.DEG;
 // The colour script of the city: every colour of sky, light, shade, haze, cloud and water for each moment of the day
 // and each kind of weather. Colours are written as they should appear on the screen (sRGB); toScene() undoes the tone
 // curve and the exposure so the renderer can light with them. Neighbouring moments are meant to differ clearly.
@@ -21248,11 +21949,11 @@ class Palette {
 }
 
 
-$187 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $187;
+$189 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $189;
 }
 // ---- src/render/post.js
 {
-const Program = $68.Program; const target = $68.target; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const genMips = $68.genMips; const state = $68.state; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const VIEW = $81.VIEW; const REPROJ = $186.REPROJ; const COPY_FS = $186.COPY_FS; const smooth = $91.smooth;
+const Program = $69.Program; const target = $69.target; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const REPROJ = $188.REPROJ; const COPY_FS = $188.COPY_FS; const smooth = $92.smooth;
 // The finish: painterly grouping, eye adaptation, motion blur, glow, sun rays, lens flare, film grade.
 
 
@@ -21338,17 +22039,17 @@ class Post {
     if (o.over) { if (src !== this.a.t) { bindTarget(this.a); this.pCopy.use({ tA: src }); fullscreen(); src = this.a.t; } else bindTarget(this.a); o.over(); state.blend(null); }
     if (F.mblur > 0.01 && !o.cut) { bindTarget(this.b); this.pMB.use({ tCol: src, tDepth: o.depth, tVel: o.vel, uAmt: F.mblur }); fullscreen(); src = this.b.t; }
     let s = src; this.bloom.forEach((b, i) => { bindTarget(b); this.pDown.use({ tA: s, uFirst: i ? 0 : R.ev * 0.10 }); fullscreen(); s = b.t; });
-    for (let i = this.bloom.length - 2; i >= 0; i--) { bindTarget(this.up[i]); this.pUp.use({ tA: s, uR: 1.0 }); fullscreen(); state.blend('add'); $68.gl.blendColor(0.55, 0.55, 0.55, 1); $68.gl.blendFunc($68.gl.CONSTANT_COLOR, $68.gl.ONE_MINUS_CONSTANT_COLOR); this.pUp.use({ tA: this.bloom[i].t, uR: 0 }); fullscreen(); state.blend(null); s = this.up[i].t; }
+    for (let i = this.bloom.length - 2; i >= 0; i--) { bindTarget(this.up[i]); this.pUp.use({ tA: s, uR: 1.0 }); fullscreen(); state.blend('add'); $69.gl.blendColor(0.55, 0.55, 0.55, 1); $69.gl.blendFunc($69.gl.CONSTANT_COLOR, $69.gl.ONE_MINUS_CONSTANT_COLOR); this.pUp.use({ tA: this.bloom[i].t, uR: 0 }); fullscreen(); state.blend(null); s = this.up[i].t; }
     const sun = o.sun, on = sun[2] > 0.01; if (on) { bindTarget(this.r0); this.pRay0.use({ tCol: this.bloom[0].t, tDepth: o.depth, uSunS: sun }); fullscreen(); genMips(this.r0.t); bindTarget(this.r1); this.pRay.use({ tA: this.r0.t, uSunS: sun, uLen: 0.62 }); fullscreen(); bindTarget(this.r2); this.pRay.use({ tA: this.r1.t, uSunS: sun, uLen: 0.075 }); fullscreen(); }
     bindTarget(null); this.pFinal.use({ tDist: o.dist, tCol: src, tBloom: this.up[0].t, tWide: this.up[Math.min(3, this.up.length - 1)].t, tExpo: e1.t, tRay: on ? this.r2.t : R.black, tRay0: on ? this.r0.t : R.black, uOut: [this.w, this.h], uFx: [F.vignette, F.aberr, F.sharpen, 0], uFx2: [F.damage, F.boost, F.grain, F.fade], uSunS: on ? sun : [0, 0, 0], uGrade: [L.sat, L.con, L.num('bloom'), 0.55 + 0.6 * smooth(20, 4, L.el)], uLift: L.col('lift'), uGain: L.col('gain') }); fullscreen();
   }
 }
 
-$188 = { Post: Post }; __reg["src/render/post.js"] = $188;
+$190 = { Post: Post }; __reg["src/render/post.js"] = $190;
 }
 // ---- src/render/fx.js
 {
-const Program = $68.Program; const buffer = $68.buffer; const vao = $68.vao; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const state = $68.state; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const VIEW = $81.VIEW; const SHLOOK = $81.SHLOOK; const ROOMS = $81.ROOMS; const SHADOW = $81.SHADOW; const clamp = $91.clamp; const sat = $91.sat; const smooth = $91.smooth; const TAU = $91.TAU;
+const Program = $69.Program; const buffer = $69.buffer; const vao = $69.vao; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const SHLOOK = $82.SHLOOK; const ROOMS = $82.ROOMS; const SHADOW = $82.SHADOW; const clamp = $92.clamp; const sat = $92.sat; const smooth = $92.smooth; const TAU = $92.TAU;
 // Everything that hangs in the air: rain, splashes, dust in the sunbeams, floating seeds and petals, insects round the lamps,
 // steam, smoke, sparks, kites, fireworks, paper lanterns, lightning, heat shimmer, drops on the lens.
 // The renderer owns one instance, g.R.air, updates it and draws it after temporal smoothing, so fine strokes stay crisp.
@@ -21470,9 +22171,9 @@ const hash = (x, y, s) => { const h = Math.sin(x * 127.1 + y * 311.7 + s * 74.7)
 
 // A growing list of 16-number instances
 class Inst {
-  constructor(max) { this.max = max; this.d = new Float32Array(max * 16); this.b = buffer(this.d, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.va = vao([0, 1, 2, 3].map((l) => ({ b: this.b, loc: l, n: 4, stride: 64, off: l * 16, div: 1 }))); this.n = 0; }
+  constructor(max) { this.max = max; this.d = new Float32Array(max * 16); this.b = buffer(this.d, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.va = vao([0, 1, 2, 3].map((l) => ({ b: this.b, loc: l, n: 4, stride: 64, off: l * 16, div: 1 }))); this.n = 0; }
   put(...a) { if (this.n < this.max) this.d.set(a, this.n++ * 16); }
-  flush() { if (!this.n) return; $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.b); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, this.d.subarray(0, this.n * 16)); $68.gl.bindVertexArray(this.va); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, this.n); }
+  flush() { if (!this.n) return; $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.b); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, this.d.subarray(0, this.n * 16)); $69.gl.bindVertexArray(this.va); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, this.n); }
 }
 
 // Sprite types: 0 glow, 1 painted puff (lit by sun, sky and lamps), 2 spark, 3 water drop, 4 petal or leaf, 5 ring on the ground, 6 star, 7 paper lantern, 8 kite
@@ -21499,7 +22200,7 @@ class FX {
     this.pRain = P('rain', FRAME + UTIL + ROOMS + SHLOOK + FIELD + LAMPS + RAIN_VS, FRAME + UTIL + VIEW + RAIN_FS); this.pVeil = P('rainveil', FS_VS, FRAME + UTIL + VIEW + SHLOOK + VEIL_FS); this.pSplash = P('splash', FRAME + UTIL + VIEW + ROOMS + SHLOOK + FIELD + LAMPS + SPLASH_VS, FRAME + SPLASH_FS);
     this.pMote = P('motes', FRAME + UTIL + ROOMS + SHADOW + FIELD + LAMPS + MOTE_VS, FRAME + UTIL + VIEW + MOTE_FS); this.pDrift = P('drift', FRAME + UTIL + ROOMS + SHLOOK + SHADOW + FIELD + LAMPS + DRIFT_VS, FRAME + UTIL + VIEW + DRIFT_FS);
     this.pS = P('sprite', FRAME + UTIL + SHLOOK + SHADOW + LAMPS + SPR_VS, FRAME + UTIL + VIEW + SPR_FS); this.pR = P('ribbon', FRAME + UTIL + RIB_VS, FRAME + UTIL + VIEW + RIB_FS); this.pShim = P('shimmer', FS_VS, FRAME + UTIL + VIEW + SHIMMER_FS); this.pD = P('distort', FRAME + UTIL + DIST_VS, FRAME + UTIL + VIEW + DIST_FS);
-    this.spr = new Inst(6000); this.rib = new Inst(1400); this.dis = new Inst(64); this.none = $68.gl.createVertexArray(); this.P = []; this.src = []; this.D = []; this.lights = []; this.bolts = []; this.lanterns = []; this.queue = []; this.max = 5200; this.lp = new Float32Array(40); this.lc = new Float32Array(40); this.t = 0; this.flash = 0; this.nextFire = 2; this.nextLan = 1; this.blown = [0, 0, 0, 0];
+    this.spr = new Inst(6000); this.rib = new Inst(1400); this.dis = new Inst(64); this.none = $69.gl.createVertexArray(); this.P = []; this.src = []; this.D = []; this.lights = []; this.bolts = []; this.lanterns = []; this.queue = []; this.max = 5200; this.lp = new Float32Array(40); this.lc = new Float32Array(40); this.t = 0; this.flash = 0; this.nextFire = 2; this.nextLan = 1; this.blown = [0, 0, 0, 0];
     // Set any of these to a number to overrule the automatic value (null = automatic): dust in the air, seeds and leaves, kites, fireworks, paper lanterns, heat shimmer, 0..1
     Object.assign(this, { motes: null, seeds: null, kites: null, fireworks: null, lanternsUp: null, heat: null, lens: 0, rainK: 1 });
   }
@@ -21567,11 +22268,11 @@ class FX {
     for (const L of this.lanterns) S.put(...L.p, L.s, 0, 1, 0, 0, 1, 0.62, 0.24, Math.min(1, L.t * 0.7) * Math.min(1, (L.life - L.t) * 0.2), 7, L.k, 0, 0);
     if (this.kKite > 0.02 && open) this.drawKites(c, S, B, this.kKite, env); for (const b of this.bolts) this.drawBolt(b, B, c); if (this.extra) this.extra(S, B, ctx);
     state.depth(false, false); state.cull(null); state.blend('premul');
-    if (this.kSeed > 0.02 && open) { this.pDrift.use({ ...U, uDrift: [this.kSeed * 60 + this.kShiuli * 60, this.kShiuli, smooth(60, 40, env.day | 0), 0] }); $68.gl.bindVertexArray(this.none); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, 140); }
+    if (this.kSeed > 0.02 && open) { this.pDrift.use({ ...U, uDrift: [this.kSeed * 60 + this.kShiuli * 60, this.kShiuli, smooth(60, 40, env.day | 0), 0] }); $69.gl.bindVertexArray(this.none); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, 140); }
     if (rain > 0.02 && open) { this.pVeil.use({ ...U, uRain: rain }); fullscreen(); }
     if (B.n) { this.pR.use(U); B.flush(); } if (S.n) { this.pS.use(U); S.flush(); }
-    if (this.kMote > 0.02) { this.pMote.use({ ...U, uMote: this.kMote }); $68.gl.bindVertexArray(this.none); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, 900); }
-    if (rain > 0.02) { const n = Math.round(600 + 4800 * rain); this.pSplash.use({ ...U, uRain: rain, uGround: ctx.ground ?? 0 }); $68.gl.bindVertexArray(this.none); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, Math.round(900 * Math.min(1, rain * 1.3))); this.pRain.use({ ...U, uRain: rain }); $68.gl.bindVertexArray(this.none); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, n); }
+    if (this.kMote > 0.02) { this.pMote.use({ ...U, uMote: this.kMote }); $69.gl.bindVertexArray(this.none); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, 900); }
+    if (rain > 0.02) { const n = Math.round(600 + 4800 * rain); this.pSplash.use({ ...U, uRain: rain, uGround: ctx.ground ?? 0 }); $69.gl.bindVertexArray(this.none); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, Math.round(900 * Math.min(1, rain * 1.3))); this.pRain.use({ ...U, uRain: rain }); $69.gl.bindVertexArray(this.none); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, n); }
     state.blend(null);
   }
   // paper kites over the roofs, each on its own patch of sky with its string running down to a roof
@@ -21586,18 +22287,18 @@ class FX {
   // bending of the picture: hot air over the road, stoves, drops on the lens (photo mode sets lens)
   distort(r, ctx, tgt) {
     const X = this.dis; X.n = 0; for (const d of this.D) { const f = d.t / Math.max(d.life, 1e-3); X.put(...d.p, d.s, 0, 1, 0, d.seed * 6, 0, 0, 0, d.a * (1 - f), 0, f, 0, 0); } for (const h of this.src) if (h.o.heat && h.on && !h.dead) X.put(h.p[0], h.p[1] + 0.35, h.p[2], 0.55, 0, 1, 0, 1, 0, 0, 0, 0.004 * h.o.heat, 0, 0, 0, 0);
-    bindTarget(tgt); $68.gl.clearColor(0, 0, 0, 0); $68.gl.clear($68.gl.COLOR_BUFFER_BIT); const heat = r.under ? 0 : this.kHeat || 0, lens = this.lens * sat(ctx.env.rain * 3 + this.lens * 0.4); if (heat < 0.02 && lens < 0.02 && !X.n) return; state.depth(false, false); state.cull(null); state.blend('add');
+    bindTarget(tgt); $69.gl.clearColor(0, 0, 0, 0); $69.gl.clear($69.gl.COLOR_BUFFER_BIT); const heat = r.under ? 0 : this.kHeat || 0, lens = this.lens * sat(ctx.env.rain * 3 + this.lens * 0.4); if (heat < 0.02 && lens < 0.02 && !X.n) return; state.depth(false, false); state.cull(null); state.blend('add');
     if (heat > 0.02 || lens > 0.02) { this.pShim.use({ tDepth: ctx.depth, uK: [heat, lens, 0, 0] }); fullscreen(); } if (X.n) { this.pD.use({ tDepth: ctx.depth }); X.flush(); } state.blend(null);
   }
 }
 const o0 = (p) => Math.min(p[1], 0) + 0.015; // petals come to rest on the street
 
 
-$189 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $189;
+$191 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $191;
 }
 // ---- src/render/renderer.js
 {
-const caps = $68.caps; const initGL = $68.initGL; const Program = $68.Program; const texture = $68.texture; const target = $68.target; const framebuffer = $68.framebuffer; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const genMips = $68.genMips; const state = $68.state; const UBO = $68.UBO; const bindBlocks = $68.bindBlocks; const buffer = $68.buffer; const vao = $68.vao; const FRAME_FIELDS = $81.FRAME_FIELDS; const P = $186; const Sky = $185.Sky; const Palette = $187.Palette; const Post = $188.Post; const FX = $189.FX; const m4Mul = $91.m4Mul; const m4Invert = $91.m4Invert; const viewFromBasis = $91.viewFromBasis; const cross = $91.cross; const norm = $91.norm; const dot = $91.dot; const clamp = $91.clamp; const DEG = $91.DEG; const sat = $91.sat; const smooth = $91.smooth;
+const caps = $69.caps; const initGL = $69.initGL; const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const UBO = $69.UBO; const bindBlocks = $69.bindBlocks; const buffer = $69.buffer; const vao = $69.vao; const FRAME_FIELDS = $82.FRAME_FIELDS; const P = $188; const Sky = $187.Sky; const Palette = $189.Palette; const Post = $190.Post; const FX = $191.FX; const m4Mul = $92.m4Mul; const m4Invert = $92.m4Invert; const viewFromBasis = $92.viewFromBasis; const cross = $92.cross; const norm = $92.norm; const dot = $92.dot; const clamp = $92.clamp; const DEG = $92.DEG; const sat = $92.sat; const smooth = $92.smooth;
 // Frame pipeline: shadows -> G-buffer -> AO -> reflections -> clouds -> lighting -> lamps -> effects -> TAA -> post.
 
 
@@ -21635,12 +22336,12 @@ class Renderer {
     this.black = texture({ w: 1, h: 1, data: new Uint8Array([0, 0, 0, 0]) }); this.white = texture({ w: 1, h: 1, data: new Uint8Array([255, 255, 255, 255]) });
     this.height = target(512, 512, ['r16f'], { mips: true, depth: true }); this.hgt = { x: 1e9, z: 1e9, half: 1024, on: 0, stale: true };
     this.makeShadows(); this.casc = [0, 1, 2, 3].map(() => null); this.frameNo = 0; this.first = true; this.prev = null; this.t = {}; this.queries = []; this.profile = false; this.gpu = {};
-    this.rooms = []; this.cuts = []; this.under = 0; this.maxLamps = 420; this.lampData = new Float32Array(this.maxLamps * 12); this.lampBuf = buffer(this.lampData, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.lampVAO = vao([0, 1, 2].map((l) => ({ b: this.lampBuf, loc: l, n: 4, stride: 48, off: l * 16, div: 1 }))); this.lampN = 0;
+    this.rooms = []; this.cuts = []; this.under = 0; this.maxLamps = 420; this.lampData = new Float32Array(this.maxLamps * 12); this.lampBuf = buffer(this.lampData, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.lampVAO = vao([0, 1, 2].map((l) => ({ b: this.lampBuf, loc: l, n: 4, stride: 48, off: l * 16, div: 1 }))); this.lampN = 0;
     // picture settings others may change: fade 0..1 (to black), paint 0..1.5 (brush filter), grain, mblur, vignette, bias (exposure factor)
     this.fx = { vignette: 0.16, aberr: 0.003, sharpen: 1.1, damage: 0, boost: 0, grain: 1, fade: 0, mblur: 0.4, bias: 1, paint: 1 }; this.resize();
   }
   makeShadows() { const s = this.q.sh; this.shadow = texture({ kind: 'array', w: s, h: s, d: 4, fmt: 'd16', compare: true }); this.shFB = [0, 1, 2, 3].map((l) => framebuffer([], { t: this.shadow, layer: l })); }
-  setQuality(name) { if (name === this.qName) return; const o = this.q; this.q = { ...QUALITY[name] }; this.qName = name; this.scale = this.q.scale; if (o.sh !== this.q.sh) { $68.gl.deleteTexture(this.shadow.tex); this.makeShadows(); this.casc = [null, null, null, null]; } if (o.taps !== this.q.taps) this.pLight = new Program('light', FS_VS, P.LIGHT_FS, { SHTAPS: this.q.taps }); this.w = 0; this.resize(); }
+  setQuality(name) { if (name === this.qName) return; const o = this.q; this.q = { ...QUALITY[name] }; this.qName = name; this.scale = this.q.scale; if (o.sh !== this.q.sh) { $69.gl.deleteTexture(this.shadow.tex); this.makeShadows(); this.casc = [null, null, null, null]; } if (o.taps !== this.q.taps) this.pLight = new Program('light', FS_VS, P.LIGHT_FS, { SHTAPS: this.q.taps }); this.w = 0; this.resize(); }
   setScale(s) { s = clamp(s, 0.45, 1); if (Math.abs(s - this.scale) < 0.02) return; this.scale = s; this.allocRender(); }
   resize() {
     const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.q.dpr), w = Math.max(320, Math.round(c.clientWidth * dpr)), h = Math.max(200, Math.round(c.clientHeight * dpr)); if (w === this.w && h === this.h) return false;
@@ -21649,11 +22350,11 @@ class Renderer {
   }
   allocRender() {
     const w = Math.max(160, Math.round(this.w * this.scale)), h = Math.max(100, Math.round(this.h * this.scale)); [this.g, this.hdr, this.ssr, this.ao0, this.ao1].forEach((t) => t && t.free());
-    this.g = target(w, h, ['rgba8', 'rgb10a2', 'rgba8', 'rg16f'], { depth: true, filter: 'nearest' }); this.hdr = target(w, h, ['rgba16f']); if (this.hdrZ) $68.gl.deleteFramebuffer(this.hdrZ.fb); this.hdrZ = framebuffer([{ t: this.hdr.t }], { t: this.g.depth }); const aw = Math.ceil(w / 2), ah = Math.ceil(h / 2); this.ssr = target(aw, ah, ['rgba16f']); this.ssr1 && this.ssr1.free(); this.ssr1 = target(aw, ah, ['rgba16f']); this.shaft && this.shaft.free(); this.shaft = target(Math.ceil(w / 4), Math.ceil(h / 4), ['rgba16f']); this.ao0 = target(aw, ah, ['rg16f']); this.ao1 = target(aw, ah, ['rg16f']);
+    this.g = target(w, h, ['rgba8', 'rgb10a2', 'rgba8', 'rg16f'], { depth: true, filter: 'nearest' }); this.hdr = target(w, h, ['rgba16f']); if (this.hdrZ) $69.gl.deleteFramebuffer(this.hdrZ.fb); this.hdrZ = framebuffer([{ t: this.hdr.t }], { t: this.g.depth }); const aw = Math.ceil(w / 2), ah = Math.ceil(h / 2); this.ssr = target(aw, ah, ['rgba16f']); this.ssr1 && this.ssr1.free(); this.ssr1 = target(aw, ah, ['rgba16f']); this.shaft && this.shaft.free(); this.shaft = target(Math.ceil(w / 4), Math.ceil(h / 4), ['rgba16f']); this.ao0 = target(aw, ah, ['rg16f']); this.ao1 = target(aw, ah, ['rg16f']);
     this.dist && this.dist.free(); this.dist = target(aw, ah, ['rg16f']); this.rw = w; this.rh = h; this.first = true;
   }
   warm(list) { list.forEach((p) => p.finish()); }
-  mark(name) { if (!this.profile || !caps.timer) return; const T = caps.timer; if (this.curQ) { $68.gl.endQuery(T.TIME_ELAPSED_EXT); this.queries.push(this.curQ); this.curQ = null; } if (name) { const q = $68.gl.createQuery(); $68.gl.beginQuery(T.TIME_ELAPSED_EXT, q); this.curQ = { q, name }; } this.queries = this.queries.filter((e) => { if (!$68.gl.getQueryParameter(e.q, $68.gl.QUERY_RESULT_AVAILABLE)) return true; const ms = $68.gl.getQueryParameter(e.q, $68.gl.QUERY_RESULT) / 1e6; this.gpu[e.name] = (this.gpu[e.name] ?? ms) * 0.9 + ms * 0.1; $68.gl.deleteQuery(e.q); return false; }); }
+  mark(name) { if (!this.profile || !caps.timer) return; const T = caps.timer; if (this.curQ) { $69.gl.endQuery(T.TIME_ELAPSED_EXT); this.queries.push(this.curQ); this.curQ = null; } if (name) { const q = $69.gl.createQuery(); $69.gl.beginQuery(T.TIME_ELAPSED_EXT, q); this.curQ = { q, name }; } this.queries = this.queries.filter((e) => { if (!$69.gl.getQueryParameter(e.q, $69.gl.QUERY_RESULT_AVAILABLE)) return true; const ms = $69.gl.getQueryParameter(e.q, $69.gl.QUERY_RESULT) / 1e6; this.gpu[e.name] = (this.gpu[e.name] ?? ms) * 0.9 + ms * 0.1; $69.gl.deleteQuery(e.q); return false; }); }
   // room: value returned by addRoom, keeps the light inside that box (0 = open air)
   addLamp(x, y, z, r, cr, cg, cb, dx = 0, dy = 0, dz = 0, cone = 0, room = 0) { if (this.lampN >= this.maxLamps) return; const d = this.lampData, o = this.lampN++ * 12; d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = r; d[o + 4] = cr; d[o + 5] = cg; d[o + 6] = cb; d[o + 7] = room; d[o + 8] = dx; d[o + 9] = dy; d[o + 10] = dz; d[o + 11] = cone; }
   // Interior box for this frame; call from begin(). Returns its number for addLamp, 0 when full.
@@ -21717,19 +22418,19 @@ class Renderer {
     // city height map, refreshed when the camera moves on
     const H = this.hgt; if (H.stale || Math.abs(cam.p[0] - H.x) > 160 || Math.abs(cam.p[2] - H.z) > 160) { H.x = Math.round(cam.p[0] / 64) * 64; H.z = Math.round(cam.p[2] / 64) * 64; this.mark('height'); this.renderHeight(cam, scene, ctx); H.stale = false; H.on = 1; }
     // shadow cascades
-    this.mark('shadow'); state.blend(null); state.depth(true, true, $68.gl.LEQUAL); state.cull(null); $68.gl.enable($68.gl.POLYGON_OFFSET_FILL); $68.gl.clearDepth(1);
-    if (env.key[1] > -0.02) for (let i = 0; i < 4; i++) { const c = this.casc[i]; if (!c.dirty) continue; bindTarget(this.shFB[i]); $68.gl.polygonOffset(i < 2 ? 1.1 : 1.6, i < 2 ? 1 : 2); $68.gl.clear($68.gl.DEPTH_BUFFER_BIT); const vis = (x, y, z, rad) => { const a = x * c.r[0] + y * c.r[1] + z * c.r[2] + dot(cam.p, c.r) - c.cx, b = x * c.u[0] + y * c.u[1] + z * c.u[2] + dot(cam.p, c.u) - c.cy; const w = x * c.L[0] + y * c.L[1] + z * c.L[2] + dot(cam.p, c.L) - c.cz; return Math.abs(a) < c.R + rad && Math.abs(b) < c.R + rad && w > -c.D - rad; }; scene.draw({ ...ctx, pass: 'shadow', cascade: i, vp: c.vp, R: c.R, sphere: vis, box: (x0, y0, z0, x1, y1, z1) => vis((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2) }); }
-    $68.gl.disable($68.gl.POLYGON_OFFSET_FILL);
+    this.mark('shadow'); state.blend(null); state.depth(true, true, $69.gl.LEQUAL); state.cull(null); $69.gl.enable($69.gl.POLYGON_OFFSET_FILL); $69.gl.clearDepth(1);
+    if (env.key[1] > -0.02) for (let i = 0; i < 4; i++) { const c = this.casc[i]; if (!c.dirty) continue; bindTarget(this.shFB[i]); $69.gl.polygonOffset(i < 2 ? 1.1 : 1.6, i < 2 ? 1 : 2); $69.gl.clear($69.gl.DEPTH_BUFFER_BIT); const vis = (x, y, z, rad) => { const a = x * c.r[0] + y * c.r[1] + z * c.r[2] + dot(cam.p, c.r) - c.cx, b = x * c.u[0] + y * c.u[1] + z * c.u[2] + dot(cam.p, c.u) - c.cy; const w = x * c.L[0] + y * c.L[1] + z * c.L[2] + dot(cam.p, c.L) - c.cz; return Math.abs(a) < c.R + rad && Math.abs(b) < c.R + rad && w > -c.D - rad; }; scene.draw({ ...ctx, pass: 'shadow', cascade: i, vp: c.vp, R: c.R, sphere: vis, box: (x0, y0, z0, x1, y1, z1) => vis((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2) }); }
+    $69.gl.disable($69.gl.POLYGON_OFFSET_FILL);
     // G-buffer
-    this.mark('gbuffer'); bindTarget(this.g); state.depth(true, true, $68.gl.GREATER); state.cull('back'); $68.gl.clearDepth(0); $68.gl.clearColor(0, 0, 0, 0); $68.gl.clear($68.gl.COLOR_BUFFER_BIT | $68.gl.DEPTH_BUFFER_BIT); const sph = (x, y, z, rad) => { for (const p of planes) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -rad) return false; return true; }; const box = (x0, y0, z0, x1, y1, z1) => { for (const p of planes) if (p[0] * (p[0] > 0 ? x1 : x0) + p[1] * (p[1] > 0 ? y1 : y0) + p[2] * (p[2] > 0 ? z1 : z0) + p[3] < 0) return false; return true; };
+    this.mark('gbuffer'); bindTarget(this.g); state.depth(true, true, $69.gl.GREATER); state.cull('back'); $69.gl.clearDepth(0); $69.gl.clearColor(0, 0, 0, 0); $69.gl.clear($69.gl.COLOR_BUFFER_BIT | $69.gl.DEPTH_BUFFER_BIT); const sph = (x, y, z, rad) => { for (const p of planes) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -rad) return false; return true; }; const box = (x0, y0, z0, x1, y1, z1) => { for (const p of planes) if (p[0] * (p[0] > 0 ? x1 : x0) + p[1] * (p[1] > 0 ? y1 : y0) + p[2] * (p[2] > 0 ? z1 : z0) + p[3] < 0) return false; return true; };
     scene.draw({ ...ctx, pass: 'g', vp, sphere: sph, box }); state.depth(false, false); state.cull(null); state.blend(null);
     const [g0, g1, g2, gv] = this.g.tex, dp = this.g.depth; const hist = this.hi ? this.hist1 : this.hist0, out = this.hi ? this.hist0 : this.hist1;
     this.mark('ao'); bindTarget(this.ao0); this.pAO.use({ tDepth: dp, tG1: g1 }); fullscreen(); bindTarget(this.ao1); this.pAOB.use({ tA: this.ao0.t, uDir: [1 / this.ao0.w, 0] }); fullscreen(); bindTarget(this.ao0); this.pAOB.use({ tA: this.ao1.t, uDir: [0, 1 / this.ao0.h] }); fullscreen();
-    this.mark('ssr'); bindTarget(this.ssr); if (this.first) { $68.gl.clear($68.gl.COLOR_BUFFER_BIT); } else { this.pSSR.use({ tDepth: dp, tG1: g1, tHist: hist.t, uSteps: this.q.ssr }); fullscreen(); bindTarget(this.ssr1); this.pRB.use({ tA: this.ssr.t, tDepth: dp, tG1: g1 }); fullscreen(); }
+    this.mark('ssr'); bindTarget(this.ssr); if (this.first) { $69.gl.clear($69.gl.COLOR_BUFFER_BIT); } else { this.pSSR.use({ tDepth: dp, tG1: g1, tHist: hist.t, uSteps: this.q.ssr }); fullscreen(); bindTarget(this.ssr1); this.pRB.use({ tA: this.ssr.t, tDepth: dp, tG1: g1 }); fullscreen(); }
     this.mark('shaft'); bindTarget(this.shaft); this.pShaft.use({ tDepth: dp, tShadow: this.shadow, tCloudMap: K.map.t }); fullscreen();
     this.mark('light'); bindTarget(this.hdr); this.pLight.use({ tG0: g0, tG1: g1, tG2: g2, tDepth: dp, tAO: this.ao0.t, tSSR: this.first ? this.black : this.ssr1.t, tShaft: this.shaft.t, tEnv: this.sky.env, tEnvS: this.sky.envRaw, ...this.sky.tex, tCloudMap: this.sky.clouds.map.t, tShadow: this.shadow, tHeight: this.height.t, uHgt: [H.x, H.z, H.half, H.on] }); fullscreen();
-    if (!this.under) { this.mark('clouds'); bindTarget(this.hdrZ); state.depth(true, false, $68.gl.GEQUAL); K.draw(vp, lut, boil); state.depth(false, false); bindTarget(this.hdr); }
-    this.mark('lamps'); this.lampN = 0; scene.lamps && scene.lamps(this, { ...ctx, pass: 'lamp', sphere: sph, box }); this.air.lamps(this); if (this.lampN) { $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.lampBuf); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, this.lampData.subarray(0, this.lampN * 12)); state.blend('add'); this.pLamp.use({ tG0: g0, tG1: g1, tG2: g2, tDepth: dp }); $68.gl.bindVertexArray(this.lampVAO); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, this.lampN); state.blend(null); }
+    if (!this.under) { this.mark('clouds'); bindTarget(this.hdrZ); state.depth(true, false, $69.gl.GEQUAL); K.draw(vp, lut, boil); state.depth(false, false); bindTarget(this.hdr); }
+    this.mark('lamps'); this.lampN = 0; scene.lamps && scene.lamps(this, { ...ctx, pass: 'lamp', sphere: sph, box }); this.air.lamps(this); if (this.lampN) { $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.lampBuf); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, this.lampData.subarray(0, this.lampN * 12)); state.blend('add'); this.pLamp.use({ tG0: g0, tG1: g1, tG2: g2, tDepth: dp }); $69.gl.bindVertexArray(this.lampVAO); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, this.lampN); state.blend(null); }
     this.mark('fx'); scene.forward && scene.forward({ ...ctx, pass: 'fwd', vp, sphere: sph, box, depth: dp, hdr: this.hdr });
     this.air.distort(this, { ...ctx, depth: dp }, this.dist); if (scene.distort) scene.distort({ ...ctx, depth: dp }, this.dist); this.mark('taa'); bindTarget(out); this.pTAA.use({ tCur: this.hdr.t, tHist: hist.t, tDepth: dp, tVel: gv, tExpo: this.post.exposure, uOut: [this.w, this.h], uReset: cut ? 1 : 0 }); fullscreen(); this.hi ^= 1;
     this.mark('post'); this.post.run(this, { src: out.t, depth: dp, g1, g2, vel: gv, dist: this.dist.t, cut, first: this.first, sun: this.sunScreen(vpn, env), over: () => this.air.draw(this, { cam, env, depth: dp, g1, shadow: this.shadow, height: this.height.t, hgt: [H.x, H.z, H.half, H.on], out: [this.w, this.h], ground: env.ground || 0 }) }); this.mark(null);
@@ -21739,16 +22440,16 @@ class Renderer {
   sunScreen(vp, env) { const s = env.sun, el = this.palette.el; if (el < -1.2) return [0, 0, 0]; const w = vp[3] * s[0] + vp[7] * s[1] + vp[11] * s[2]; if (w <= 0) return [0, 0, 0]; const x = (vp[0] * s[0] + vp[4] * s[1] + vp[8] * s[2]) / w / 2 + 0.5, y = (vp[1] * s[0] + vp[5] * s[1] + vp[9] * s[2]) / w / 2 + 0.5; return [x, y, smooth(0.68, 0.40, Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5))) * (1 - smooth(0.2, 0.8, this.palette.w.deck)) * smooth(-1.2, 0, el) * (env.sunVis ?? 1)]; }
   renderHeight(cam, scene, ctx) {
     const H = this.hgt, h = H.half, m = new Float32Array(16); const dx = cam.p[0] - H.x, dz = cam.p[2] - H.z; m[0] = 1 / h; m[12] = dx / h; m[9] = 1 / h; m[13] = dz / h; const top = 400; m[6] = -1 / top; m[14] = 1 - cam.p[1] / top; m[15] = 1; if (!caps.clip) { m[6] *= 2; m[14] = m[14] * 2 - 1; }
-    bindTarget(this.height); state.blend(null); state.cull(null); state.depth(true, true, $68.gl.LEQUAL); $68.gl.clearDepth(1); $68.gl.clearColor(0, 0, 0, 0); $68.gl.clear($68.gl.COLOR_BUFFER_BIT | $68.gl.DEPTH_BUFFER_BIT); const vis = (x, y, z, r) => Math.abs(x + dx) < h + r && Math.abs(z + dz) < h + r;
+    bindTarget(this.height); state.blend(null); state.cull(null); state.depth(true, true, $69.gl.LEQUAL); $69.gl.clearDepth(1); $69.gl.clearColor(0, 0, 0, 0); $69.gl.clear($69.gl.COLOR_BUFFER_BIT | $69.gl.DEPTH_BUFFER_BIT); const vis = (x, y, z, r) => Math.abs(x + dx) < h + r && Math.abs(z + dz) < h + r;
     scene.draw({ ...ctx, pass: 'height', vp: m, sphere: vis, box: (x0, y0, z0, x1, y1, z1) => vis((x0 + x1) / 2, 0, (z0 + z1) / 2, Math.hypot(x1 - x0, z1 - z0) / 2) }); genMips(this.height.t);
   }
 }
 
-$190 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $190;
+$192 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $192;
 }
 // ---- src/render/materials.js
 {
-const Program = $68.Program; const texture = $68.texture; const target = $68.target; const framebuffer = $68.framebuffer; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const genMips = $68.genMips; const state = $68.state; const MAT_FS = $117.MAT_FS; const MAT2_FS = $117.MAT2_FS; const FACADE_FS = $117.FACADE_FS; const FACADE2_FS = $117.FACADE2_FS; const FAC_STYLES = $117.FAC_STYLES; const FAC_ROLES = $117.FAC_ROLES;
+const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const MAT_FS = $120.MAT_FS; const MAT2_FS = $120.MAT2_FS; const FACADE_FS = $120.FACADE_FS; const FACADE2_FS = $120.FACADE2_FS; const FAC_STYLES = $120.FAC_STYLES; const FAC_ROLES = $120.FAC_ROLES;
 // Paints every surface texture on the GPU at load time.
 
 
@@ -21759,18 +22460,18 @@ class Materials {
     const S = this.size, F = this.fs, N = 32, L = FAC_STYLES * FAC_ROLES; const arr = (w, d, a) => texture({ kind: 'array', w, h: w, d, fmt: 'rgba8', mips: true, wrap: a ? 'repeat' : 'clamp', aniso: 8 });
     this.m0 = arr(S, N, true); this.m1 = arr(S, N, true); this.f0 = arr(F, L); this.f1 = arr(F, L); this.f2 = arr(F, L);
     const tm = target(S, S, ['rgba8', 'rgba16f'], { wrap: 'repeat' }); const relief = [1, 2.2, 2.4, 3.2, 1.0, 3, 2.2, 2.6, 3.4, 3.2, 1.6, 5, 2.2, 2.2, 2.2, 2.0, 6, 2.6, .4, 5, 3.4, 3, 5, 2, 5, 1, 7, 3, 1.4, 6, 4, 2];
-    for (let i = 0; i < N; i++) { state.blend(null); state.depth(false, false); state.cull(null); bindTarget(tm); this.pM.use({ uId: i, uSeed: i * 1.37 + 2 }); fullscreen(); const f = framebuffer([{ t: this.m0, layer: i }, { t: this.m1, layer: i }], null); bindTarget(f); this.pM2.use({ tA: tm.tex[0], tB: tm.tex[1], uK: relief[i] * (S / 512) }); fullscreen(); $68.gl.deleteFramebuffer(f.fb); if (i % 6 === 5) yield i / (N + L); }
+    for (let i = 0; i < N; i++) { state.blend(null); state.depth(false, false); state.cull(null); bindTarget(tm); this.pM.use({ uId: i, uSeed: i * 1.37 + 2 }); fullscreen(); const f = framebuffer([{ t: this.m0, layer: i }, { t: this.m1, layer: i }], null); bindTarget(f); this.pM2.use({ tA: tm.tex[0], tB: tm.tex[1], uK: relief[i] * (S / 512) }); fullscreen(); $69.gl.deleteFramebuffer(f.fb); if (i % 6 === 5) yield i / (N + L); }
     genMips(this.m0); genMips(this.m1); tm.free(); const tf = target(F, F, ['rgba8', 'rgba16f', 'rgba8']);
-    for (let i = 0; i < L; i++) { state.blend(null); state.depth(false, false); state.cull(null); bindTarget(tf); this.pF.use({ uId: i, uSeed: 3.1 + i * 0.77 }); fullscreen(); const f = framebuffer([{ t: this.f0, layer: i }, { t: this.f1, layer: i }, { t: this.f2, layer: i }], null); bindTarget(f); this.pF2.use({ tA: tf.tex[0], tB: tf.tex[1], tC: tf.tex[2], uSeed: i * 1.1 }); fullscreen(); $68.gl.deleteFramebuffer(f.fb); if (i % 10 === 9) yield (N + i) / (N + L); }
+    for (let i = 0; i < L; i++) { state.blend(null); state.depth(false, false); state.cull(null); bindTarget(tf); this.pF.use({ uId: i, uSeed: 3.1 + i * 0.77 }); fullscreen(); const f = framebuffer([{ t: this.f0, layer: i }, { t: this.f1, layer: i }, { t: this.f2, layer: i }], null); bindTarget(f); this.pF2.use({ tA: tf.tex[0], tB: tf.tex[1], tC: tf.tex[2], uSeed: i * 1.1 }); fullscreen(); $69.gl.deleteFramebuffer(f.fb); if (i % 10 === 9) yield (N + i) / (N + L); }
     genMips(this.f0); genMips(this.f1); genMips(this.f2); tf.free();
   }
 }
 
-$191 = { Materials: Materials }; __reg["src/render/materials.js"] = $191;
+$193 = { Materials: Materials }; __reg["src/render/materials.js"] = $193;
 }
 // ---- src/render/signs.js
 {
-const texture = $68.texture; const TRADES = $121.TRADES; const TRADE_LIST = $121.TRADE_LIST; const boardArt = $121.boardArt;
+const texture = $69.texture; const TRADES = $124.TRADES; const TRADE_LIST = $124.TRADE_LIST; const boardArt = $124.boardArt;
 // Far shop signs: forty of the same invented shops that src/street letters up close, in one 4 x 10 picture for the painted walls.
 
 
@@ -21785,11 +22486,11 @@ function signTexture() {
   return texture({ w: 2048, h: 1024, fmt: 'srgb8', data: c, mips: true, aniso: 8 });
 }
 
-$192 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $192;
+$194 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $194;
 }
 // ---- src/render/boards.js
 {
-const Program = $68.Program; const buffer = $68.buffer; const vao = $68.vao; const texture = $68.texture; const bindTex = $68.bindTex; const resetTexCache = $68.resetTexCache; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT;
+const Program = $69.Program; const buffer = $69.buffer; const vao = $69.vao; const texture = $69.texture; const bindTex = $69.bindTex; const resetTexCache = $69.resetTexCache; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT;
 // Everything with writing on it: station names, shop boards, posters, price lists, number plates, screens.
 // Text is painted on a canvas into a shared texture (Bengali and Latin), then drawn as flat boards in the world.
 //
@@ -21811,7 +22512,7 @@ const FONT = { sans: '"Baloo Da 2","Hind Siliguri","Noto Sans Bengali","Bangla S
 
 class Boards {
   constructor() {
-    this.prog = new Program('board', VS, FS); this.tex = texture({ kind: 'array', w: SIZE, h: SIZE, d: LAYERS, fmt: 'rgba8', mips: 6, aniso: 8 }); this.used = Array.from({ length: LAYERS }, () => new Uint8Array(N * N)); this.arts = new Map(); this.list = new Map(); this.data = new Float32Array(MAX * 16); this.buf = buffer(this.data, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.va = vao([0, 1, 2, 3].map((l) => ({ b: this.buf, loc: l, n: 4, stride: 64, off: l * 16, div: 1 }))); this.n = 0; this.dirtyMips = false;
+    this.prog = new Program('board', VS, FS); this.tex = texture({ kind: 'array', w: SIZE, h: SIZE, d: LAYERS, fmt: 'rgba8', mips: 6, aniso: 8 }); this.used = Array.from({ length: LAYERS }, () => new Uint8Array(N * N)); this.arts = new Map(); this.list = new Map(); this.data = new Float32Array(MAX * 16); this.buf = buffer(this.data, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.va = vao([0, 1, 2, 3].map((l) => ({ b: this.buf, loc: l, n: 4, stride: 64, off: l * 16, div: 1 }))); this.n = 0; this.dirtyMips = false;
     this.cv = document.createElement('canvas'); this.x = this.cv.getContext('2d', { willReadFrequently: true });
   }
   add(o) { const h = ++boardId, b = { range: 90, glow: 0, pitch: 0, rough: 0.55, ...o, id: h }; b.a = this.paint(b.art, b.w, b.h); this.list.set(h, b); return h; }
@@ -21835,20 +22536,20 @@ class Boards {
     x.textBaseline = 'middle'; for (const l of art.lines || []) { let sz = (l.s || 0.5) * H; const max = (l.max || 0.92) * W; do { x.font = `${l.i ? 'italic ' : ''}${l.w || 700} ${sz}px ${FONT[l.f || art.f || 'sans'] || l.f}`; if (x.measureText(l.t).width <= max) break; sz *= 0.94; } while (sz > 7); x.textAlign = l.a || 'center'; const X = (l.x ?? (l.a === 'left' ? 0.05 : l.a === 'right' ? 0.95 : 0.5)) * W, Y = (l.y ?? 0.5) * H + sz * 0.07; if (l.shadow || (art.shadow && l.shadow !== null)) { x.fillStyle = l.shadow || art.shadow; x.fillText(l.t, X + sz * 0.05, Y + sz * 0.05); } if (l.stroke) { x.strokeStyle = l.stroke; x.lineWidth = sz * 0.12; x.lineJoin = 'round'; x.strokeText(l.t, X, Y); } x.fillStyle = l.c || art.fg || '#1b2340'; x.fillText(l.t, X, Y); }
     if (art.draw) { x.save(); art.draw(x, W, H); x.restore(); }
     if (st === 'paint' || st === 'wood' || st === 'enamel') { let r = (a.x * 7919 + a.y * 104729 + a.layer * 31) >>> 0; const rnd = () => ((r = (Math.imul(r, 1664525) + 1013904223) >>> 0) / 4294967296); x.globalCompositeOperation = 'source-atop'; const n = st === 'enamel' ? 10 : 34; for (let k = 0; k < n; k++) { x.globalAlpha = 0.03 + rnd() * (st === 'enamel' ? 0.04 : 0.09); x.fillStyle = rnd() < 0.5 ? '#1a1206' : '#fff8e8'; const y = rnd() * H; x.fillRect(rnd() * W, y, (0.02 + rnd() * 0.12) * W, 1 + rnd() * H * 0.05); } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
-    x.restore(); const im = x.getImageData(0, 0, W, H); $68.gl.activeTexture($68.gl.TEXTURE0 + 15); $68.gl.bindTexture($68.gl.TEXTURE_2D_ARRAY, this.tex.tex); $68.gl.texSubImage3D($68.gl.TEXTURE_2D_ARRAY, 0, a.x * CELL, a.y * CELL, a.layer, W, H, 1, $68.gl.RGBA, $68.gl.UNSIGNED_BYTE, im.data); resetTexCache(); this.dirtyMips = true;
+    x.restore(); const im = x.getImageData(0, 0, W, H); $69.gl.activeTexture($69.gl.TEXTURE0 + 15); $69.gl.bindTexture($69.gl.TEXTURE_2D_ARRAY, this.tex.tex); $69.gl.texSubImage3D($69.gl.TEXTURE_2D_ARRAY, 0, a.x * CELL, a.y * CELL, a.layer, W, H, 1, $69.gl.RGBA, $69.gl.UNSIGNED_BYTE, im.data); resetTexCache(); this.dirtyMips = true;
   }
   draw(ctx) {
     if (ctx.pass !== 'g' || !this.list.size) return; const c = ctx.cam.p, d = this.data; let n = 0; for (const b of this.list.values()) { if (!b.a || b.hide || n >= MAX) continue; const dx = b.p[0] - c[0], dy = b.p[1] - c[1], dz = b.p[2] - c[2]; if (Math.hypot(dx, dy, dz) > b.range || !ctx.sphere(dx, dy, dz, b.w)) continue; const o = n++ * 16; d[o] = b.p[0]; d[o + 1] = b.p[1]; d[o + 2] = b.p[2]; d[o + 3] = b.yaw || 0; d[o + 4] = b.w; d[o + 5] = b.h; d[o + 6] = b.pitch; d[o + 7] = 0; d.set(b.a.uv, o + 8); d[o + 12] = b.a.layer; d[o + 13] = b.night ? -b.glow : b.glow; d[o + 14] = b.back ? 1 : 0; d[o + 15] = b.rough; } this.n = n; if (!n) return;
-    if (this.dirtyMips) { $68.gl.activeTexture($68.gl.TEXTURE0 + 15); $68.gl.bindTexture($68.gl.TEXTURE_2D_ARRAY, this.tex.tex); $68.gl.generateMipmap($68.gl.TEXTURE_2D_ARRAY); resetTexCache(); this.dirtyMips = false; }
-    $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, this.buf); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, d.subarray(0, n * 16)); this.prog.use({ tArt: this.tex }); $68.gl.disable($68.gl.CULL_FACE); $68.gl.bindVertexArray(this.va); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, n); $68.gl.enable($68.gl.CULL_FACE);
+    if (this.dirtyMips) { $69.gl.activeTexture($69.gl.TEXTURE0 + 15); $69.gl.bindTexture($69.gl.TEXTURE_2D_ARRAY, this.tex.tex); $69.gl.generateMipmap($69.gl.TEXTURE_2D_ARRAY); resetTexCache(); this.dirtyMips = false; }
+    $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, this.buf); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, d.subarray(0, n * 16)); this.prog.use({ tArt: this.tex }); $69.gl.disable($69.gl.CULL_FACE); $69.gl.bindVertexArray(this.va); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, n); $69.gl.enable($69.gl.CULL_FACE);
   }
 }
 
-$193 = { Boards: Boards }; __reg["src/render/boards.js"] = $193;
+$195 = { Boards: Boards }; __reg["src/render/boards.js"] = $195;
 }
 // ---- src/game/environment.js
 {
-const sunTransmittance = $190.sunTransmittance; const DEG = $91.DEG; const damp = $91.damp; const norm = $91.norm; const smooth = $91.smooth; const sat = $91.sat;
+const sunTransmittance = $192.sunTransmittance; const DEG = $92.DEG; const damp = $92.damp; const norm = $92.norm; const smooth = $92.smooth; const sat = $92.sat;
 // Sun, moon, weather and light levels for the renderer. Real sky positions for Kolkata on the game's date.
 
 
@@ -21898,11 +22599,11 @@ class Environment {
   }
 }
 
-$194 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $194;
+$196 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $196;
 }
 // ---- src/world/city.js
 {
-const Program = $68.Program; const buffer = $68.buffer; const freeBuffer = $68.freeBuffer; const vao = $68.vao; const texture = $68.texture; const state = $68.state; const BLD_VS = $83.BLD_VS; const BLD_FS = $83.BLD_FS; const GND_VS = $84.GND_VS; const GND_FS = $84.GND_FS; const RIV_VS = $84.RIV_VS; const RIV_FS = $84.RIV_FS; const DEPTH_HEAD = $83.DEPTH_HEAD; const DEPTH_FS = $83.DEPTH_FS; const StaticMesh = $118.StaticMesh; const matTextures = $118.matTextures; const caps = $68.caps; const FRAME = $81.FRAME;
+const Program = $69.Program; const buffer = $69.buffer; const freeBuffer = $69.freeBuffer; const vao = $69.vao; const texture = $69.texture; const state = $69.state; const BLD_VS = $84.BLD_VS; const BLD_FS = $84.BLD_FS; const GND_VS = $85.GND_VS; const GND_FS = $85.GND_FS; const RIV_VS = $85.RIV_VS; const RIV_FS = $85.RIV_FS; const DEPTH_HEAD = $84.DEPTH_HEAD; const DEPTH_FS = $84.DEPTH_FS; const StaticMesh = $121.StaticMesh; const matTextures = $121.matTextures; const caps = $69.caps; const FRAME = $82.FRAME;
 // Streams the city around the camera and draws it.
 
 
@@ -21911,17 +22612,17 @@ const Program = $68.Program; const buffer = $68.buffer; const freeBuffer = $68.f
 
 
 const HALF = 16384, TS = 512, NT = 64, NR = 16, RS = TS * 4; const LK = caps.clip ? '.0012' : '.006';
-const ix = (d) => ({ ib: buffer(d.ib, $68.gl.ELEMENT_ARRAY_BUFFER), it: d.ib.BYTES_PER_ELEMENT === 2 ? $68.gl.UNSIGNED_SHORT : $68.gl.UNSIGNED_INT, n: d.n });
-const bldVAO = (d) => { const vb = buffer(new Uint8Array(d.vb)), i = ix(d), s = 16; return { ...i, vb, va: vao([{ b: vb, loc: 0, n: 4, type: $68.gl.SHORT, int: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 4, type: $68.gl.UNSIGNED_BYTE, int: true, stride: s, off: 8 }, { b: vb, loc: 2, n: 2, type: $68.gl.UNSIGNED_BYTE, int: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 2, type: $68.gl.BYTE, norm: true, stride: s, off: 14 }], i.ib) }; };
-const gndVAO = (d) => { const vb = buffer(new Uint8Array(d.vb)), i = ix(d), s = 20; return { ...i, vb, va: vao([{ b: vb, loc: 0, n: 4, type: $68.gl.SHORT, int: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 1, type: $68.gl.FLOAT, stride: s, off: 8 }, { b: vb, loc: 2, n: 4, type: $68.gl.UNSIGNED_BYTE, int: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 4, type: $68.gl.UNSIGNED_BYTE, int: true, stride: s, off: 16 }], i.ib) }; };
-const free = (g) => { if (!g) return; $68.gl.deleteVertexArray(g.va); freeBuffer(g.vb); freeBuffer(g.ib); };
+const ix = (d) => ({ ib: buffer(d.ib, $69.gl.ELEMENT_ARRAY_BUFFER), it: d.ib.BYTES_PER_ELEMENT === 2 ? $69.gl.UNSIGNED_SHORT : $69.gl.UNSIGNED_INT, n: d.n });
+const bldVAO = (d) => { const vb = buffer(new Uint8Array(d.vb)), i = ix(d), s = 16; return { ...i, vb, va: vao([{ b: vb, loc: 0, n: 4, type: $69.gl.SHORT, int: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 4, type: $69.gl.UNSIGNED_BYTE, int: true, stride: s, off: 8 }, { b: vb, loc: 2, n: 2, type: $69.gl.UNSIGNED_BYTE, int: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 2, type: $69.gl.BYTE, norm: true, stride: s, off: 14 }], i.ib) }; };
+const gndVAO = (d) => { const vb = buffer(new Uint8Array(d.vb)), i = ix(d), s = 20; return { ...i, vb, va: vao([{ b: vb, loc: 0, n: 4, type: $69.gl.SHORT, int: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 1, type: $69.gl.FLOAT, stride: s, off: 8 }, { b: vb, loc: 2, n: 4, type: $69.gl.UNSIGNED_BYTE, int: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 4, type: $69.gl.UNSIGNED_BYTE, int: true, stride: s, off: 16 }], i.ib) }; };
+const free = (g) => { if (!g) return; $69.gl.deleteVertexArray(g.va); freeBuffer(g.vb); freeBuffer(g.ib); };
 
 const NONE = [0, 0];
 class City {
   constructor(trees) {
     const dv = (vs) => FRAME + DEPTH_HEAD + vs.slice(FRAME.length); const lk = { LIFTK: LK };
     this.pB = new Program('building', BLD_VS, BLD_FS, { RELIEF: 1 }); this.pBf = new Program('buildingfade', BLD_VS, BLD_FS, { FADE: 1 }); this.pBs = new Program('bldS', dv(BLD_VS), DEPTH_FS, { DEPTH: 1, SHADOWP: 1 }); this.pBh = new Program('bldH', dv(BLD_VS), DEPTH_FS, { DEPTH: 1, HEIGHTP: 1 });
-    this.pG = new Program('ground', GND_VS, GND_FS, lk); this.pGc = new Program('groundcut', GND_VS, GND_FS, { ...lk, CUT: 1 }); this.pGf = new Program('groundfade', GND_VS, GND_FS, { ...lk, FADE: 1 }); this.pR = new Program('river', RIV_VS, RIV_FS); this.trees = trees; this.rVAO = $68.gl.createVertexArray();
+    this.pG = new Program('ground', GND_VS, GND_FS, lk); this.pGc = new Program('groundcut', GND_VS, GND_FS, { ...lk, CUT: 1 }); this.pGf = new Program('groundfade', GND_VS, GND_FS, { ...lk, FADE: 1 }); this.pR = new Program('river', RIV_VS, RIV_FS); this.trees = trees; this.rVAO = $69.gl.createVertexArray();
     this.tiles = new Map(); this.regions = new Map(); this.pending = new Map(); this.regPending = new Set(); this.ver = 1; this.r0 = 1250; this.r1 = 3600; this.wakes = new Float32Array(96); this.fine = true; this.jobs = []; this.jobCb = new Map(); this.jobId = 0; this.onTile = null; this.onDrop = null; this.stats = {};
   }
   start(buf, onReady) {
@@ -21939,7 +22640,7 @@ class City {
   }
   // Marks a 64 m block (0..63) of a tile as drawn by the near-street module, so its flat walls are skipped.
   setNear(id, block, on) { const t = this.tiles.get(id); if (!t) return; const k = block >> 5, b = 1 << (block & 31); t.near = t.near.slice(); if (on) t.near[k] |= b; else t.near[k] &= ~b; }
-  drop(t, quiet) { free(t.b); free(t.g); if (t.fly) t.fly.free(); $68.gl.deleteVertexArray(t.trees.va); freeBuffer(t.trees.b); this.tiles.delete(t.id); if (this.onDrop) this.onDrop(t); }
+  drop(t, quiet) { free(t.b); free(t.g); if (t.fly) t.fly.free(); $69.gl.deleteVertexArray(t.trees.va); freeBuffer(t.trees.b); this.tiles.delete(t.id); if (this.onDrop) this.onDrop(t); }
   gotRegion(m) { this.regPending.delete(m.id); const i = m.id % NR, j = Math.floor(m.id / NR); const r = { id: m.id, x: i * RS - HALF + RS / 2, z: j * RS - HALF + RS / 2, top: m.top, b: m.b.n ? bldVAO(m.b) : null, g: gndVAO(m.g), water: m.g.water }; if (m.g.fly) { r.fly = new StaticMesh({ ...m.g.fly, min: [-1100, 0, -1100], max: [1100, 30, 1100] }, [r.x, 0, r.z]); } this.regions.set(m.id, r); }
   // Requests what is missing, nearest first. Returns outstanding work near the camera.
   update(cam, vel, time) {
@@ -21961,23 +22662,23 @@ class City {
   draw(ctx) {
     const c = ctx.cam.p, P = ctx.pass, sh = P === 'shadow', ht = P === 'height', g = P === 'g'; if (!this.drawT) this.select(ctx); const M = this.mats; let dc = 0, tri = 0; const vis = (t, s, top) => ctx.box(t.x - s - c[0], -6 - c[1], t.z - s - c[2], t.x + s - c[0], top - c[1], t.z + s - c[2]); state.cull(sh || ht ? null : 'back');
     const lim = sh ? [500, 700, 2600, 9000][ctx.cascade] : 1e9; const T = this.drawT.filter((t) => t.d < lim && vis(t, 264, t.top + 6)); const R = sh && ctx.cascade < 3 ? [] : this.drawR.filter((r) => vis(r, 1030, r.top + 8));
-    const U = sh || ht ? { uLVP: ctx.vp } : { tF0: M.f0, tF1: M.f1, tF2: M.f2, tM0: M.m0, tM1: M.m1, tSign: this.signs }; const go = (p, L, s) => { if (!L.length) return; p.use(U); for (const t of L) { if (!t.b) continue; p.set({ uOff: [t.x - c[0], -c[1], t.z - c[2]], uSink: 0, uFade: t.f ?? 1, uNearM: t.near || NONE }); $68.gl.bindVertexArray(t.b.va); $68.gl.drawElements($68.gl.TRIANGLES, t.b.n, t.b.it, 0); dc++; tri += t.b.n / 3; } };
+    const U = sh || ht ? { uLVP: ctx.vp } : { tF0: M.f0, tF1: M.f1, tF2: M.f2, tM0: M.m0, tM1: M.m1, tSign: this.signs }; const go = (p, L, s) => { if (!L.length) return; p.use(U); for (const t of L) { if (!t.b) continue; p.set({ uOff: [t.x - c[0], -c[1], t.z - c[2]], uSink: 0, uFade: t.f ?? 1, uNearM: t.near || NONE }); $69.gl.bindVertexArray(t.b.va); $69.gl.drawElements($69.gl.TRIANGLES, t.b.n, t.b.it, 0); dc++; tri += t.b.n / 3; } };
     if (sh) { go(this.pBs, T); go(this.pBs, R); } else if (ht) { go(this.pBh, T); go(this.pBh, R); } else { const old = [], nw = []; for (const t of T) { t.f = Math.min(1, (this.time - t.born) / 0.7); (t.f < 1 ? nw : old).push(t); } go(this.pB, old); go(this.pBf, nw); go(this.pBf, R.map((r) => ((r.f = 1), r))); }
     if (!ht) { for (const t of T) if (t.fly && (!sh || ctx.cascade > 0)) { t.fly.draw(ctx); dc++; } for (const r of R) if (r.fly) { r.fly.draw(ctx); dc++; } }
     // trees
     if (!ht && this.trees.c0) { state.cull(null); if (g) { this.trees.gather(T.filter((t) => t.d < 110), c); } this.trees.drawNear(ctx, M.m0, M.m1); if (!sh || ctx.cascade > 0) { this.trees.begin(ctx); for (const t of T) { if (sh && ctx.cascade === 3 && t.d > 2200) continue; const fr = (t.d > 2600 ? 0.55 : t.d > 1700 ? 0.8 : 1) * Math.min(1, ctx.q.trees); this.trees.drawTile(t.trees, fr); dc++; } } state.cull(sh ? null : 'back'); }
     if (g) {
-      const Ug = { tM0: M.m0, tM1: M.m1, tLand: this.land }; const gd = (p, L, sc) => { if (!L.length) return; p.use(Ug); for (const t of L) { p.set({ uOff: [t.x - c[0], -c[1], t.z - c[2]], uScale: sc, uFade: 1 }); $68.gl.bindVertexArray(t.g.va); $68.gl.drawElements($68.gl.TRIANGLES, t.g.n, t.g.it, 0); dc++; tri += t.g.n / 3; } }; state.cull(null); const cuts = ctx.r ? ctx.r.cuts : [], over = (t) => cuts.some((k) => Math.abs(k.x - t.x) < 256 + k.hx + k.hz && Math.abs(k.z - t.z) < 256 + k.hx + k.hz); gd(this.pG, cuts.length ? T.filter((t) => !over(t)) : T, 32); if (cuts.length) gd(this.pGc, T.filter(over), 32); gd(this.pG, R, 16);
-      this.pR.use({ tM0: M.m0, tM1: M.m1, tSdf: this.sdfTex, uWake: this.wakes }); $68.gl.bindVertexArray(this.rVAO); for (const r of [...T, ...R]) if (r.water) { const s = r.g && this.regions.get(r.id) === r ? 1024 : 256; this.pR.set({ uY: -3, uRect: [r.x - s, r.z - s, r.x + s, r.z + s], uOuter: 0 }); $68.gl.drawArrays($68.gl.TRIANGLE_STRIP, 0, 4); dc++; } this.pR.set({ uY: -0.6, uRect: [-90000, -90000, 90000, 90000], uOuter: 1 }); $68.gl.drawArrays($68.gl.TRIANGLE_STRIP, 0, 4); state.cull('back'); this.stats = { dc, tri: Math.round(tri), T: T.length, R: R.length };
+      const Ug = { tM0: M.m0, tM1: M.m1, tLand: this.land }; const gd = (p, L, sc) => { if (!L.length) return; p.use(Ug); for (const t of L) { p.set({ uOff: [t.x - c[0], -c[1], t.z - c[2]], uScale: sc, uFade: 1 }); $69.gl.bindVertexArray(t.g.va); $69.gl.drawElements($69.gl.TRIANGLES, t.g.n, t.g.it, 0); dc++; tri += t.g.n / 3; } }; state.cull(null); const cuts = ctx.r ? ctx.r.cuts : [], over = (t) => cuts.some((k) => Math.abs(k.x - t.x) < 256 + k.hx + k.hz && Math.abs(k.z - t.z) < 256 + k.hx + k.hz); gd(this.pG, cuts.length ? T.filter((t) => !over(t)) : T, 32); if (cuts.length) gd(this.pGc, T.filter(over), 32); gd(this.pG, R, 16);
+      this.pR.use({ tM0: M.m0, tM1: M.m1, tSdf: this.sdfTex, uWake: this.wakes }); $69.gl.bindVertexArray(this.rVAO); for (const r of [...T, ...R]) if (r.water) { const s = r.g && this.regions.get(r.id) === r ? 1024 : 256; this.pR.set({ uY: -3, uRect: [r.x - s, r.z - s, r.x + s, r.z + s], uOuter: 0 }); $69.gl.drawArrays($69.gl.TRIANGLE_STRIP, 0, 4); dc++; } this.pR.set({ uY: -0.6, uRect: [-90000, -90000, 90000, 90000], uOuter: 1 }); $69.gl.drawArrays($69.gl.TRIANGLE_STRIP, 0, 4); state.cull('back'); this.stats = { dc, tri: Math.round(tri), T: T.length, R: R.length };
     }
   }
 }
 
-$195 = { City: City }; __reg["src/world/city.js"] = $195;
+$197 = { City: City }; __reg["src/world/city.js"] = $197;
 }
 // ---- src/world/trees.js
 {
-const Program = $68.Program; const texture = $68.texture; const framebuffer = $68.framebuffer; const bindTarget = $68.bindTarget; const fullscreen = $68.fullscreen; const FS_VS = $68.FS_VS; const buffer = $68.buffer; const vao = $68.vao; const genMips = $68.genMips; const state = $68.state; const FRAME = $81.FRAME; const UTIL = $81.UTIL; const GOUT = $81.GOUT; const DEPTH_HEAD = $83.DEPTH_HEAD; const Mesh = $115.Mesh; const STRIDE = $115.STRIDE; const rng = $91.rng; const sat = $91.sat;
+const Program = $69.Program; const texture = $69.texture; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const buffer = $69.buffer; const vao = $69.vao; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const GOUT = $82.GOUT; const DEPTH_HEAD = $84.DEPTH_HEAD; const Mesh = $118.Mesh; const STRIDE = $118.STRIDE; const rng = $92.rng; const sat = $92.sat;
 // Trees: leafy meshes up close, view-dependent picture cards farther out.
 
 
@@ -22073,28 +22774,28 @@ const TATTR = (b) => [{ b, loc: 0, n: 3, type: 5126, stride: STRIDE, off: 0 }, {
 class Trees {
   constructor() {
     this.pLeaf = new Program('leaf', FS_VS, LEAF_FS); this.pBake = new Program('treebake', BAKE_VS, BAKE_FS); this.pNear = new Program('tree', NEAR_VS(''), NEAR_FS(true)); this.pNearS = new Program('treeS', NEAR_VS(DEPTH_HEAD), NEAR_FS(false), { DEPTH: 1 }); this.pCard = new Program('card', CARD_VS(''), CARD_FS(true)); this.pCardS = new Program('cardS', CARD_VS(DEPTH_HEAD), CARD_FS(false), { DEPTH: 1 });
-    this.dims = new Float32Array(DIM.flat()); this.maxNear = 420; this.near = []; for (let t = 0; t < TREE_TYPES; t++) { const d = treeMesh(t); const vb = buffer(new Uint8Array(d.vb)), ib = buffer(d.ib, $68.gl.ELEMENT_ARRAY_BUFFER), data = new Float32Array(this.maxNear * 4), inst = buffer(data, $68.gl.ARRAY_BUFFER, $68.gl.DYNAMIC_DRAW); this.near.push({ n: d.n, it: d.ib.BYTES_PER_ELEMENT === 2 ? $68.gl.UNSIGNED_SHORT : $68.gl.UNSIGNED_INT, data, inst, count: 0, bva: vao(TATTR(vb), ib), va: vao([...TATTR(vb), { b: inst, loc: 4, n: 4, stride: 16, off: 0, div: 1 }], ib) }); }
+    this.dims = new Float32Array(DIM.flat()); this.maxNear = 420; this.near = []; for (let t = 0; t < TREE_TYPES; t++) { const d = treeMesh(t); const vb = buffer(new Uint8Array(d.vb)), ib = buffer(d.ib, $69.gl.ELEMENT_ARRAY_BUFFER), data = new Float32Array(this.maxNear * 4), inst = buffer(data, $69.gl.ARRAY_BUFFER, $69.gl.DYNAMIC_DRAW); this.near.push({ n: d.n, it: d.ib.BYTES_PER_ELEMENT === 2 ? $69.gl.UNSIGNED_SHORT : $69.gl.UNSIGNED_INT, data, inst, count: 0, bva: vao(TATTR(vb), ib), va: vao([...TATTR(vb), { b: inst, loc: 4, n: 4, stride: 16, off: 0, div: 1 }], ib) }); }
   }
   bake(m0) {
-    state.blend(null); state.cull(null); state.depth(false, false); this.leaf = texture({ kind: 'array', w: 512, h: 512, d: 6, fmt: 'rgba8', mips: true, aniso: 4 }); for (let l = 0; l < 6; l++) { const f = framebuffer([{ t: this.leaf, layer: l }], null); bindTarget(f); this.pLeaf.use({ uId: l }); fullscreen(); $68.gl.deleteFramebuffer(f.fb); } genMips(this.leaf);
+    state.blend(null); state.cull(null); state.depth(false, false); this.leaf = texture({ kind: 'array', w: 512, h: 512, d: 6, fmt: 'rgba8', mips: true, aniso: 4 }); for (let l = 0; l < 6; l++) { const f = framebuffer([{ t: this.leaf, layer: l }], null); bindTarget(f); this.pLeaf.use({ uId: l }); fullscreen(); $69.gl.deleteFramebuffer(f.fb); } genMips(this.leaf);
     this.c0 = texture({ kind: 'array', w: SIZE, h: SIZE, d: TREE_TYPES, fmt: 'rgba8', mips: 5, aniso: 2 }); this.c1 = texture({ kind: 'array', w: SIZE, h: SIZE, d: TREE_TYPES, fmt: 'rgba8', mips: 5 }); const dep = texture({ w: SIZE, h: SIZE, fmt: 'd24', filter: 'nearest' });
-    for (let t = 0; t < TREE_TYPES; t++) { const f = framebuffer([{ t: this.c0, layer: t }, { t: this.c1, layer: t }], { t: dep }); bindTarget(f); $68.gl.clearColor(0.12, 0.17, 0.06, 0); $68.gl.clearDepth(1); state.depth(true, true, $68.gl.LEQUAL); $68.gl.clear($68.gl.COLOR_BUFFER_BIT | $68.gl.DEPTH_BUFFER_BIT); const nr = this.near[t]; $68.gl.bindVertexArray(nr.bva);
-      for (let j = 0; j < FR; j++) for (let i = 0; i < FR; i++) { const ex = (i / (FR - 1)) * 2 - 1, ey = (j / (FR - 1)) * 2 - 1; let d = [(ex - ey) / 2, 0, (ex + ey) / 2]; d[1] = 1 - Math.abs(d[0]) - Math.abs(d[2]) + 1e-4; const l = Math.hypot(...d); d = d.map((q) => q / l); const hl = Math.hypot(d[0], d[2]); const r = hl > 0.0032 ? [d[2] / hl, 0, -d[0] / hl] : [1, 0, 0]; const u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]]; $68.gl.viewport(i * CELL, j * CELL, CELL, CELL); this.pBake.use({ uR: r, uU: u, uD: d, uDim: DIM[t], tLeaf: this.leaf, tM0: m0 }); $68.gl.bindVertexArray(nr.bva); $68.gl.drawElements($68.gl.TRIANGLES, nr.n, nr.it, 0); } $68.gl.deleteFramebuffer(f.fb); }
+    for (let t = 0; t < TREE_TYPES; t++) { const f = framebuffer([{ t: this.c0, layer: t }, { t: this.c1, layer: t }], { t: dep }); bindTarget(f); $69.gl.clearColor(0.12, 0.17, 0.06, 0); $69.gl.clearDepth(1); state.depth(true, true, $69.gl.LEQUAL); $69.gl.clear($69.gl.COLOR_BUFFER_BIT | $69.gl.DEPTH_BUFFER_BIT); const nr = this.near[t]; $69.gl.bindVertexArray(nr.bva);
+      for (let j = 0; j < FR; j++) for (let i = 0; i < FR; i++) { const ex = (i / (FR - 1)) * 2 - 1, ey = (j / (FR - 1)) * 2 - 1; let d = [(ex - ey) / 2, 0, (ex + ey) / 2]; d[1] = 1 - Math.abs(d[0]) - Math.abs(d[2]) + 1e-4; const l = Math.hypot(...d); d = d.map((q) => q / l); const hl = Math.hypot(d[0], d[2]); const r = hl > 0.0032 ? [d[2] / hl, 0, -d[0] / hl] : [1, 0, 0]; const u = [d[1] * r[2] - d[2] * r[1], d[2] * r[0] - d[0] * r[2], d[0] * r[1] - d[1] * r[0]]; $69.gl.viewport(i * CELL, j * CELL, CELL, CELL); this.pBake.use({ uR: r, uU: u, uD: d, uDim: DIM[t], tLeaf: this.leaf, tM0: m0 }); $69.gl.bindVertexArray(nr.bva); $69.gl.drawElements($69.gl.TRIANGLES, nr.n, nr.it, 0); } $69.gl.deleteFramebuffer(f.fb); }
     genMips(this.c0); genMips(this.c1); state.depth(false, false);
   }
   // per-tile instance buffer
   tileVAO(arr) { const b = buffer(arr); return { va: vao([{ b, loc: 0, n: 4, stride: 16, off: 0, div: 1 }]), b, n: arr.length / 4, arr }; }
-  gather(tiles, cam) { for (const n of this.near) n.count = 0; const R2 = (NEAR + 4) ** 2; for (const t of tiles) { const a = t.trees.arr; for (let k = 0; k < a.length; k += 4) { const dx = a[k] - cam[0], dz = a[k + 1] - cam[2], dy = cam[1] - 4; if (dx * dx + dz * dz + dy * dy > R2) continue; const n = this.near[a[k + 2]]; if (n.count >= this.maxNear) continue; const o = n.count++ * 4; n.data[o] = a[k]; n.data[o + 1] = 0; n.data[o + 2] = a[k + 1]; n.data[o + 3] = a[k + 3]; } } for (const n of this.near) if (n.count) { $68.gl.bindBuffer($68.gl.ARRAY_BUFFER, n.inst); $68.gl.bufferSubData($68.gl.ARRAY_BUFFER, 0, n.data.subarray(0, n.count * 4)); } }
-  drawNear(ctx, m0, m1) { const sh = ctx.pass === 'shadow'; if (sh && ctx.cascade > 1) return; (sh ? this.pNearS : this.pNear).use(sh ? { uLVP: ctx.vp, tLeaf: this.leaf } : { tLeaf: this.leaf, tM0: m0, tM1: m1 }); for (const n of this.near) if (n.count) { $68.gl.bindVertexArray(n.va); $68.gl.drawElementsInstanced($68.gl.TRIANGLES, n.n, n.it, 0, n.count); } }
+  gather(tiles, cam) { for (const n of this.near) n.count = 0; const R2 = (NEAR + 4) ** 2; for (const t of tiles) { const a = t.trees.arr; for (let k = 0; k < a.length; k += 4) { const dx = a[k] - cam[0], dz = a[k + 1] - cam[2], dy = cam[1] - 4; if (dx * dx + dz * dz + dy * dy > R2) continue; const n = this.near[a[k + 2]]; if (n.count >= this.maxNear) continue; const o = n.count++ * 4; n.data[o] = a[k]; n.data[o + 1] = 0; n.data[o + 2] = a[k + 1]; n.data[o + 3] = a[k + 3]; } } for (const n of this.near) if (n.count) { $69.gl.bindBuffer($69.gl.ARRAY_BUFFER, n.inst); $69.gl.bufferSubData($69.gl.ARRAY_BUFFER, 0, n.data.subarray(0, n.count * 4)); } }
+  drawNear(ctx, m0, m1) { const sh = ctx.pass === 'shadow'; if (sh && ctx.cascade > 1) return; (sh ? this.pNearS : this.pNear).use(sh ? { uLVP: ctx.vp, tLeaf: this.leaf } : { tLeaf: this.leaf, tM0: m0, tM1: m1 }); for (const n of this.near) if (n.count) { $69.gl.bindVertexArray(n.va); $69.gl.drawElementsInstanced($69.gl.TRIANGLES, n.n, n.it, 0, n.count); } }
   begin(ctx) { const sh = ctx.pass === 'shadow'; (sh ? this.pCardS : this.pCard).use({ uLVP: ctx.vp, uDim: this.dims, uNear: sh && ctx.cascade > 1 ? 0 : NEAR, tC0: this.c0, tC1: this.c1 }); }
-  drawTile(t, frac = 1) { if (!t.n) return; $68.gl.bindVertexArray(t.va); $68.gl.drawArraysInstanced($68.gl.TRIANGLE_STRIP, 0, 4, Math.ceil(t.n * frac)); }
+  drawTile(t, frac = 1) { if (!t.n) return; $69.gl.bindVertexArray(t.va); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, Math.ceil(t.n * frac)); }
 }
 
-$196 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $196;
+$198 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $198;
 }
 // ---- src/world/landmarks/kit.js
 {
-const Mesh = $115.Mesh; const M = $117.MAT_IDS;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS;
 // Architectural vocabulary shared by the landmark models.
 
 
@@ -22117,11 +22818,11 @@ const steps = (m, w, n, rise, run, z) => { for (let i = 0; i < n; i++) m.box(0, 
 function arcBlock(m, w, d, y0, y1, o) { const back = o.back || [M.GLASS, 0x30383c, { r: 1 }]; sides(m, w, d, (L, i) => { if (o.only && !o.only.includes(i)) { m.poly([[-L / 2, y0, 0], [L / 2, y0, 0], [L / 2, y1, 0], [-L / 2, y1, 0]]); return; } const n = Math.max(1, Math.round(L / o.bay)); m.arcade(-L / 2, L / 2, y0, y1, { n, w: o.w, h: o.h, sill: o.sill || 0, arch: o.arch !== false, depth: o.depth || 0.5, back, seg: o.seg || 7 }); }); if (o.top !== false) m.box(0, y1 - 0.02, 0, w, 0.02, d, { skip: 'bnsew' }); }
 const figure = (m, x, y, z, s) => { m.lathe([[0.34 * s, 0], [0.30 * s, 0.35 * s], [0.20 * s, 0.85 * s], [0.24 * s, 1.15 * s], [0.20 * s, 1.35 * s], [0.07 * s, 1.45 * s]], { x, y, z, seg: 8, crease: 80 }); m.sphere(x, y + 1.60 * s, z, 0.13 * s, 8, 6); m.beam([x - 0.2 * s, y + 1.3 * s, z], [x - 0.42 * s, y + 0.85 * s, z + 0.1 * s], 0.1 * s); m.beam([x + 0.2 * s, y + 1.3 * s, z], [x + 0.45 * s, y + 1.62 * s, z + 0.1 * s], 0.1 * s); };
 
-$197 = { Mesh: $115.Mesh, M: $117.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $197;
+$199 = { Mesh: $118.Mesh, M: $120.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $199;
 }
 // ---- src/world/landmarks/monuments.js
 {
-const Mesh = $115.Mesh; const M = $117.MAT_IDS; const TAU = $197.TAU; const D2R = $197.D2R; const sides = $197.sides; const cornice = $197.cornice; const column = $197.column; const balustrade = $197.balustrade; const balRect = $197.balRect; const finial = $197.finial; const onion = $197.onion; const dome = $197.dome; const chhatri = $197.chhatri; const pediment = $197.pediment; const steps = $197.steps; const arcBlock = $197.arcBlock; const figure = $197.figure;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS; const TAU = $199.TAU; const D2R = $199.D2R; const sides = $199.sides; const cornice = $199.cornice; const column = $199.column; const balustrade = $199.balustrade; const balRect = $199.balRect; const finial = $199.finial; const onion = $199.onion; const dome = $199.dome; const chhatri = $199.chhatri; const pediment = $199.pediment; const steps = $199.steps; const arcBlock = $199.arcBlock; const figure = $199.figure;
 // Monuments and public buildings, modelled from their real plans and proportions.
 
 const GL = [M.GLASS, 0x3a4348, { r: 1 }], DARK = [M.PAINT, 0x1c1a18, { r: 1.8 }];
@@ -22189,11 +22890,11 @@ function scienceDome() { const m = new Mesh(); m.mat(M.CONCRETE, 0xd8d4c8); m.cy
 function talaTank() { const m = new Mesh(); m.mat(M.STEEL, 0x7d8f86, { r: 1.2 }); m.box(0, 28, 0, 97, 5.5, 97); m.mat(M.STEEL, 0x6d7f76); for (let i = 0; i < 24; i++) for (const s of [-1, 1]) { m.box(-47 + i * 4.1, 28, s * 48.7, 0.25, 5.5, 0.35); m.box(s * 48.7, 28, -47 + i * 4.1, 0.35, 5.5, 0.25); } for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) { const x = -46 + i * 7.67, z = -46 + j * 7.67; m.cyl(x, 0, z, 0.32, 0.32, 28, 6, { open: true }); if (i < 12 && (j === 0 || j === 12)) { m.beam([x, 1, z], [x + 7.67, 27, z], 0.16); m.beam([x + 7.67, 1, z], [x, 27, z], 0.16); } if (j < 12 && (i === 0 || i === 12)) { m.beam([x, 1, z], [x, 27, z + 7.67], 0.16); m.beam([x, 1, z + 7.67], [x, 27, z], 0.16); } } return m; }
 function rajBhavanDome() { const m = new Mesh(); m.mat(M.PLASTER, 0xf4efe2); m.lathe([[9, 0], [9, 5], [9.8, 5.4], [9.8, 6.2], [8.6, 6.4]], { seg: 32, crease: 25 }); for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; column(m, Math.cos(a) * 9.3, 0, -Math.sin(a) * 9.3, 0.38, 5.2, 8, 1); } m.mat(M.STEEL, 0x9aa49c, { r: 0.8 }); m.dome(0, 6.4, 0, 8.7, 6.2, 36, 10, { crease: 80 }); figure(m, 0, 12.5, 0, 1.6); return m; }
 
-$198 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, dakshineswar: dakshineswar, kalighat: kalighat, belurMath: belurMath, nakhoda: nakhoda, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $198;
+$200 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, dakshineswar: dakshineswar, kalighat: kalighat, belurMath: belurMath, nakhoda: nakhoda, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $200;
 }
 // ---- src/world/landmarks/bridges.js
 {
-const Mesh = $115.Mesh; const M = $117.MAT_IDS; const TAU = $197.TAU;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS; const TAU = $199.TAU;
 // The four great river crossings, modelled along their surveyed axes.
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -22251,11 +22952,11 @@ function niveditaSetu() {
   m.mat(M.PAINT, 0xe8e6dc); m.box(0, H, 0, L * 2, 0.7, 1.4); for (let k = 0; k <= n; k++) { const x = -L + k * sp; m.mat(M.CONCRETE, 0xc4c0b5); for (const z of [-4.2, 4.2]) m.bbox(x, -9, z, 4.4, H + 5.8, 3.4, 0.5); m.box(x, -9, 0, 9, 7.4, 18); if (k && k < n) { m.mat(M.CONCRETE, 0xe6e2d6); m.bbox(x, H, 0, 3.0, 14.5, 1.3, 0.3); m.mat(M.PAINT, 0xf0ede0, { r: 0.7 }); for (const d of [-1, 1]) for (let c = 1; c <= 8; c++) m.tube([[x + d * 0.8, H + 6.0 + c * 1.0, 0], [x + d * (12 + c * 5), H + 0.7, 0]], 0.12, 6); m.mat(M.PAINT, 0xffd28a, { e: 0.4, night: 1 }); m.box(x, H + 14.5, 0, 0.5, 0.4, 0.5); } } return m;
 }
 
-$199 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $199;
+$201 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $201;
 }
 // ---- src/world/landmarks/index.js
 {
-const A = $198; const B = $199;
+const A = $200; const B = $201;
 // Where each landmark stands (metres from the origin, degrees clockwise from east) and what the suit's scanner says.
 
 
@@ -22289,11 +22990,11 @@ const PLACES = [
 function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
 const placeRot = (p) => { const a = (-p.a * Math.PI) / 180; return [0, Math.sin(a / 2), 0, Math.cos(a / 2)]; };
 
-$200 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $200;
+$202 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $202;
 }
 // ---- src/world/landmarks/manager.js
 {
-const StaticMesh = $118.StaticMesh; const PLACES = $200.PLACES; const placeRot = $200.placeRot;
+const StaticMesh = $121.StaticMesh; const PLACES = $202.PLACES; const placeRot = $202.placeRot;
 // Loads landmark models from the workers and draws those worth drawing.
 
 
@@ -22304,11 +23005,11 @@ class Landmarks {
   draw(ctx) { const c = ctx.cam.p; for (const s of this.items) { const d = Math.hypot(s.pos[0] - c[0], s.pos[2] - c[2]) - s.r; if (d > (s.place.big ? 15000 : 5200)) continue; if (ctx.pass === 'shadow' && d > ctx.R * 2.2) continue; if (!s.visible(ctx)) continue; s.draw(ctx); } }
 }
 
-$201 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $201;
+$203 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $203;
 }
 // ---- src/world/collide.js
 {
-const rayBVH = $138.rayBVH; const sphereBVH = $138.sphereBVH; const qRot = $91.qRot; const qConj = $91.qConj;
+const rayBVH = $141.rayBVH; const sphereBVH = $141.sphereBVH; const qRot = $92.qRot; const qConj = $92.qConj;
 // Collision world: loaded buildings, registered solid meshes ("marks"), decks (flyovers, raised railway, viaducts),
 // street level with its kerbs, holes in the street (stairs down), and the river.
 //
@@ -22483,7 +23184,7 @@ class CollisionWorld {
 }
 const E = [0, 0, 0], UP = [0, 1, 0], DOWN = [0, -1, 0], SEEN = new Set(), FIVE = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
-$202 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $202;
+$204 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $204;
 }
 // ---- src/game/input.js
 {
@@ -22529,11 +23230,11 @@ class Input {
   end() { this.hit.clear(); this.rel.clear(); this.touchHit.clear(); this.btnHit = [0, 0, 0]; this.wheel = 0; if (this.pad) this.padPrev = this.pad.buttons.map((b) => b.pressed); }
 }
 
-$203 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $203;
+$205 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $205;
 }
 // ---- src/game/player.js
 {
-const damp = $91.damp; const wrapPi = $91.wrapPi; const clamp = $91.clamp; const qRot = $91.qRot; const qConj = $91.qConj; const qMul = $91.qMul;
+const damp = $92.damp; const wrapPi = $92.wrapPi; const clamp = $92.clamp; const qRot = $92.qRot; const qConj = $92.qConj; const qMul = $92.qMul;
 // Arko on foot, in a seat, or inside something that moves.
 //
 //   p.p feet position (world), p.vel, p.yaw heading, p.speed m/s, p.frame vehicle or null, p.lp position inside it
@@ -22602,11 +23303,11 @@ class Player {
   async perform(name, sec = 1.6, o = {}) { const h = this.g.people && this.g.people.hero, f = this.free; this.free = false; this.act = name; if (h && h.play) h.play(name, { loop: false, ...o }); await this.g.wait(sec); this.act = null; this.free = f; }
 }
 
-$204 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $204;
+$206 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $206;
 }
 // ---- src/game/camera.js
 {
-const add = $91.add; const sub = $91.sub; const mul = $91.mul; const mad = $91.mad; const cross = $91.cross; const norm = $91.norm; const dot = $91.dot; const len = $91.len; const damp = $91.damp; const damp3 = $91.damp3; const clamp = $91.clamp; const lerp = $91.lerp; const sat = $91.sat; const wrapPi = $91.wrapPi; const mix3 = $91.mix3; const qRot = $91.qRot; const smooth = $91.smooth;
+const add = $92.add; const sub = $92.sub; const mul = $92.mul; const mad = $92.mad; const cross = $92.cross; const norm = $92.norm; const dot = $92.dot; const len = $92.len; const damp = $92.damp; const damp3 = $92.damp3; const clamp = $92.clamp; const lerp = $92.lerp; const sat = $92.sat; const wrapPi = $92.wrapPi; const mix3 = $92.mix3; const qRot = $92.qRot; const smooth = $92.smooth;
 // The film camera: follows over the shoulder, sits by the window on rides, drifts when nobody touches it, and plays shots.
 //
 //   cam.p, r, u, f, fov, near, focus     read by the renderer        cam.yaw, cam.pitch     where the player looks
@@ -22669,11 +23370,11 @@ class Camera {
   fly(dt) { const F = this.free, inp = this.g.input; if (!F.fixed) { const c = Math.cos(this.pitch), f = [Math.sin(this.yaw) * c, Math.sin(this.pitch), Math.cos(this.yaw) * c]; this.basis(norm(f), F.roll || 0); const [mx, my] = inp.move(), s = (inp.down('run') ? 14 : 3) * dt; F.p = add(F.p, add(mul(this.f, my * s), mul(this.r, mx * s))); F.p[1] += ((inp.down('hop') ? 1 : 0) - (inp.down('up') ? 1 : 0)) * s; if (F.reach) { const o = this.g.player.p, d = sub(F.p, o), L = len(d); if (L > F.reach) F.p = mad(o, d, F.reach / L); } if (inp.wheel) F.fov = clamp((F.fov || 50) + inp.wheel * 2.5, 12, 100); } this.p = F.p.slice(); this.fov = F.fov || 50; this.focus = F.focus || (this.g.player ? this.g.player.vis.slice() : this.p); this.near = 0.08; this.hero(true); }
 }
 
-$205 = { Camera: Camera }; __reg["src/game/camera.js"] = $205;
+$207 = { Camera: Camera }; __reg["src/game/camera.js"] = $207;
 }
 // ---- src/game/spots.js
 {
-const qRot = $91.qRot;
+const qRot = $92.qRot;
 // Things the player can do where they stand. The best one in front of them becomes `current`; the interface shows it, E runs it.
 //   const off = g.spots.add({ id, p:[x,y,z] | ()=>[x,y,z], r:1.8, label, sub, bn, when:()=>bool, prio:0, hold:0, frame?, fn: async (g)=>{} })
 
@@ -22691,7 +23392,7 @@ class Spots {
   async run(s) { if (this.busy) return; this.busy = true; this.show(null); this.g.audio && this.g.audio.play && this.g.audio.play('ui_ok', { gain: 0.5 }); try { await s.fn(this.g, s); } catch (e) { console.error('spot', s.id, e); } this.busy = false; this.t = 0.15; }
 }
 
-$206 = { Spots: Spots }; __reg["src/game/spots.js"] = $206;
+$208 = { Spots: Spots }; __reg["src/game/spots.js"] = $208;
 }
 // ---- src/core/packed.js
 {
@@ -22704,11 +23405,11 @@ async function loadPacked(name, parts, on) {
   const lane = async () => { while (next < parts) { const i = next++; out[i] = await get(i); done++; on && on(done / parts); } }; await Promise.all(Array.from({ length: Math.min(parts, 32) }, lane)); let n = 0; for (const p of out) n += p.length; const all = new Uint8Array(n); let k = 0; for (const p of out) { all.set(p, k); k += p.length; } return all.buffer;
 }
 
-$207 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $207;
+$209 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $209;
 }
 // ---- src/game/hub.js
 {
-const Renderer = $190.Renderer; const Materials = $191.Materials; const signTexture = $192.signTexture; const Boards = $193.Boards; const Environment = $194.Environment; const City = $195.City; const Trees = $196.Trees; const Landmarks = $201.Landmarks; const PLACES = $200.PLACES; const placeRot = $200.placeRot; const CollisionWorld = $202.CollisionWorld; const matTextures = $118.matTextures; const meshPrograms = $118.meshPrograms; const Input = $203.Input; const Player = $204.Player; const Camera = $205.Camera; const Spots = $206.Spots; const Rides = $131.Rides; const loadPacked = $207.loadPacked; const bring = $207.bring; const pendingPrograms = $68.pendingPrograms; const caps = $68.caps; const mem = $68.mem; const rng = $91.rng; const clamp = $91.clamp; const smooth = $91.smooth; const damp = $91.damp;
+const Renderer = $192.Renderer; const Materials = $193.Materials; const signTexture = $194.signTexture; const Boards = $195.Boards; const Environment = $196.Environment; const City = $197.City; const Trees = $198.Trees; const Landmarks = $203.Landmarks; const PLACES = $202.PLACES; const placeRot = $202.placeRot; const CollisionWorld = $204.CollisionWorld; const matTextures = $121.matTextures; const meshPrograms = $121.meshPrograms; const Input = $205.Input; const Player = $206.Player; const Camera = $207.Camera; const Spots = $208.Spots; const Rides = $134.Rides; const loadPacked = $209.loadPacked; const bring = $209.bring; const pendingPrograms = $69.pendingPrograms; const caps = $69.caps; const mem = $69.mem; const rng = $92.rng; const clamp = $92.clamp; const smooth = $92.smooth; const damp = $92.damp;
 // The hub: owns the world, loads every module, runs the frame, and is the one object ("g") all parts share.
 
 
@@ -22790,7 +23491,7 @@ class Hub {
   async fadeTo(v, sec = 0.5) { const a = this.fade; let t = 0; while (t < sec) { await this.wait(0.001); t += 1 / Math.max(20, this.fps); this.fade = a + (v - a) * smooth(0, sec, t); } this.fade = v; }
   // keeps the picture fluid by lowering the drawing size when needed
   autoScale(dt) { if (!this.settings.auto || this.o.test) return; this.aT = (this.aT || 0) + dt; this.aN = (this.aN || 0) + 1; if (this.aT < 1.6) return; const ms = (this.aT / this.aN) * 1000; this.aT = this.aN = 0; if (document.hidden || !document.hasFocus()) return; const R = this.R; if (ms > 21.5) { this.bad = (this.bad || 0) + 1; this.good = 0; if (this.bad >= 2) { R.setScale(R.scale * 0.88); this.bad = 0; } } else if (ms < 17.6) { this.good = (this.good || 0) + 1; this.bad = 0; if (this.good >= 5 && R.scale < R.q.scale) { R.setScale(Math.min(R.q.scale, R.scale * 1.08)); this.good = 0; } } }
-  stats() { const c = this.city.stats || {}; return { fps: Math.round(this.fps), cpu: this.cpu && this.cpu.map((v) => +v.toFixed(2)), gpu: this.R.gpu, city: c, lamps: this.R.lampN, buf: Math.round(mem.buf / 1e6), tex: Math.round(mem.tex / 1e6), scale: this.R.scale, res: [this.R.rw, this.R.rh], mods: this.mods.map((q) => q.name + (q.muted ? '(muted)' : q.err ? '!' + q.err : '')), prof: Object.fromEntries(Object.entries(this.prof).filter(([, v]) => v > 0.05).map(([k, v]) => [k, +v.toFixed(2)])), renderer: caps.renderer, err: $68.gl.getError() }; }
+  stats() { const c = this.city.stats || {}; return { fps: Math.round(this.fps), cpu: this.cpu && this.cpu.map((v) => +v.toFixed(2)), gpu: this.R.gpu, city: c, lamps: this.R.lampN, buf: Math.round(mem.buf / 1e6), tex: Math.round(mem.tex / 1e6), scale: this.R.scale, res: [this.R.rw, this.R.rh], mods: this.mods.map((q) => q.name + (q.muted ? '(muted)' : q.err ? '!' + q.err : '')), prof: Object.fromEntries(Object.entries(this.prof).filter(([, v]) => v > 0.05).map(([k, v]) => [k, +v.toFixed(2)])), renderer: caps.renderer, err: $69.gl.getError() }; }
 }
 const WORDS = { sim: 'Winding the clock', people: 'Waking the city', street: 'Opening the shutters', bazaar: 'Laying out the stalls', traffic: 'Starting the buses', transit: 'Sweeping the platforms', rail: 'Ringing the station bell', festival: 'Tying the bamboo', places: 'Making the beds', jobs: 'Lighting the stoves', story: 'Finding the page', audio: 'Tuning the harmonium' };
 const TITLE = { p: [-1396, 24, -2226], yaw: Math.PI + 0.93, pitch: 0.06 };
@@ -22798,7 +23499,7 @@ const TITLE = { p: [-1396, 24, -2226], yaw: Math.PI + 0.93, pitch: 0.06 };
 function stubClock(g) { const c = { stub: true, t: g.s.t, rate: 3, lapse: false, get day() { return Math.floor(c.t / 86400); }, get h() { return (c.t % 86400) / 3600; }, get dow() { return (1 + c.day) % 7; }, get str() { const m = Math.floor((c.t % 86400) / 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, set(d, h) { c.t = d * 86400 + h * 3600; }, update(dt) { c.t += dt * c.rate; }, skip(s) { c.t += s; return Promise.resolve(); } }; return c; }
 void damp;
 
-$208 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $208;
+$210 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $210;
 }
 // ---- src/game/debug.js
 {
@@ -22822,11 +23523,11 @@ function debugApi(g) {
   return A;
 }
 
-$209 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $209;
+$211 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $211;
 }
 // ---- src/game/main.js
 {
-const Hub = $208.Hub; const debugApi = $209.debugApi;
+const Hub = $210.Hub; const debugApi = $211.debugApi;
 // Entry point. URL options are listed in DESIGN.md section 11.
 
 
@@ -22841,5 +23542,5 @@ g.boot().then(async () => {
   if (skip) await window.dh.tp(num('x', -1120), num('z', -260), num('yaw', Math.PI), Q.has('y') ? num('y', 0) : undefined); else if (g.ui && g.ui.title) g.ui.title(); else g.setMode('title'); window.dhReady = true;
 }).catch((e) => { console.error(e); const m = /WebGL|graphics|float/i.test(e.message) ? e.message : 'Something went wrong while loading: ' + e.message; if (g.ui && g.ui.error) g.ui.error(m); else root.textContent = m; window.dhError = String(e.stack || e); });
 
-$210 = {  }; __reg["src/game/main.js"] = $210;
+$212 = {  }; __reg["src/game/main.js"] = $212;
 }
