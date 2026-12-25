@@ -14,13 +14,13 @@ export class Bicycle {
     const S = g.spots, P = () => g.player; if (!S) return;
     S.add({ id: 'bike_on', p: () => (this.here && !this.on ? this.p : null), r: 1.9, prio: 1, label: 'Your bicycle', bn: 'সাইকেল', sub: () => (this.own ? 'Get on' : 'Get on. Hired till midnight'), fn: () => this.get() });
     S.add({ id: 'bike_off', bike: true, p: () => P().p, r: 3, label: 'Get off', bn: 'নামুন', when: () => Math.abs(this.v) < 1.6, fn: () => this.off() });
-    S.add({ id: 'cycle_shop', p: SHOP.p, r: 2.6, label: 'Cycle repair and hire', bn: 'সাইকেল সারাই ও ভাড়া', sub: () => (this.own ? 'Everything still turning?' : 'From ₹50 a day'), fn: () => this.shop() });
+    S.add({ id: 'cycle_shop', p: SHOP.p, r: 2.6, label: 'Netai’s cycle stall', bn: 'নিতাইয়ের সাইকেলের দোকান', sub: () => (this.own ? 'Everything still turning?' : 'From ₹50 a day'), fn: () => this.shop() });
   }
   load() {
-    const g = this.g, B = (m, n) => new Batch(m.build(), n, { move: 1 }), a = bicycleParts(), b = bicycleParts(0x2c5a46); this.b = { frame: B(a.frame, 4), fork: B(a.fork, 4), frame2: B(b.frame, 4), fork2: B(b.fork, 4), wheel: B(a.wheel, 14), crank: B(a.crank, 7), stand: B(a.stand, 7), stall: B(stallMesh(), 1) };
+    const g = this.g, B = (m, n) => new Batch(m.build(), n, { move: 1 }), a = bicycleParts(), b = bicycleParts(0x2c5a46), c3 = bicycleParts(0x1c1d22), d = bicycleParts(0xb03a2e); this.b = { frame: B(a.frame, 4), fork: B(a.fork, 4), frame2: B(b.frame, 4), fork2: B(b.fork, 4), frame3: B(c3.frame, 2), fork3: B(c3.fork, 2), frame4: B(d.frame, 2), fork4: B(d.fork, 2), wheel: B(a.wheel, 14), crank: B(a.crank, 7), stand: B(a.stand, 7), stall: B(stallMesh(), 1) };
     const s = Math.sin(SHOP.yaw), c = Math.cos(SHOP.yaw), at = (x, y, z) => [SHOP.p[0] + x * c + z * s, SHOP.p[1] + y, SHOP.p[2] - x * s + z * c]; this.at = at; (g.posts || (g.posts = [])).push({ id: 'cycle_shop', p: at(0.25, 0, 0.35), yaw: SHOP.yaw, role: 'seller', anim: 'squat', look: 'labourer', trade: 'cycle' });
     if (g.boards) g.boards.add({ p: at(0, 2.28, 0.62), yaw: SHOP.yaw, w: 2.1, h: 0.46, art: { key: 'cycle_shop', bg: '#1c6f86', fg: '#fff6df', border: '#f2b632', style: 'enamel', lines: [{ t: 'সাইকেল সারাই ও ভাড়া', s: 0.46, y: 0.36, w: 700 }, { t: 'CYCLE REPAIR & HIRE', s: 0.23, y: 0.77, w: 600 }] } });
-    this.row = ROW.map((x, i) => ({ p: at(x, 0, -0.05), yaw: SHOP.yaw + (i % 2 ? 0.05 : -0.04), steer: [0.35, -0.2, 0.3, -0.4][i], green: i % 2 }));
+    this.row = ROW.map((x, i) => ({ p: at(x, 0, -0.05), yaw: SHOP.yaw + (i % 2 ? 0.05 : -0.04), steer: [0.35, -0.2, 0.3, -0.4][i], col: ['', 2, '', 4][i] })); // blue ones to hire, a green one, and the red one: "From Netai. Not the red one."
   }
   get inv() { return (this.g.sim && this.g.sim.inv) || null; }
   get own() { return !!(this.inv && this.inv.has('bicycle')); }
@@ -31,14 +31,19 @@ export class Bicycle {
   sync() {
     const s = this.g.s, r = s.bike || null; if (r !== this.rec && this.on && r && Math.hypot(r.p[0] - this.p[0], r.p[2] - this.p[2]) < 8) this.rec = r; // saving makes a copy of everything: he stays in the saddle
     else if (r !== this.rec) { if (this.on) this.off(true); this.rec = r; if (r) { this.p = r.p.slice(); this.yaw = r.yaw; } } const has = this.own || this.hired;
-    if (has && !r && this.at) this.put(this.at(2.6, 0, 0.9), SHOP.yaw); else if (!has && r && !this.on) { delete s.bike; this.rec = null; if (this.g.mode === 'walk' && this.g.ui && this.g.ui.toast) this.g.ui.toast('The boy from the stall has come for the hired bicycle.'); } this.here = !!s.bike;
+    if (has && !r && this.at) this.place(); else if (!has && r && !this.on) { delete s.bike; this.rec = null; if (this.g.mode === 'walk' && this.g.ui && this.g.ui.toast) this.g.ui.toast('Netai’s boy has come for the hired bicycle.'); } this.here = !!s.bike;
+  }
+  // a new one stands at the stall, or beside him when he bought it somewhere else
+  place() {
+    const g = this.g, P = g.player, q = this.at(2.6, 0, 0.9), L = g.people && g.people.crowd && g.people.crowd.lanes; if (!P || g.s.in || P.frame || Math.hypot(P.p[0] - q[0], P.p[2] - q[2]) < 25) return this.put(q, SHOP.yaw); const s = Math.sin(P.yaw), c = Math.cos(P.yaw);
+    for (const [u, v] of [[0.95, 0], [-0.95, 0], [1, 1], [-1, 1], [0, -1.3], [1.7, 0], [-1.7, 0], [0, 1.6]]) { const p = [P.p[0] + u * c + v * s, P.p[1], P.p[2] - u * s + v * c]; if (!L || !L.blocked(p[0], p[1], p[2], 0.34)) return this.put(p, P.yaw); } this.put(P.p, P.yaw);
   }
   async shop() {
-    const g = this.g, U = g.ui, h = g.clock.h, I = this.inv; if (!U || !I) return; if (h < 7 || h >= 21) return U.toast('The repair stall is shut. He opens at seven.'); const cash = g.s.cash, O = [], far = this.here && Math.hypot(this.p[0] - SHOP.p[0], this.p[2] - SHOP.p[2]) > 20;
+    const g = this.g, U = g.ui, h = g.clock.h, I = this.inv; if (!U || !I) return; if (h < 7 || h >= 21) return U.toast('Netai’s stall is shut. He opens at seven.'); const cash = g.s.cash, O = [], far = this.here && Math.hypot(this.p[0] - SHOP.p[0], this.p[2] - SHOP.p[2]) > 20;
     if (!this.own && !this.hired) O.push({ id: 'bicycle_day', t: 'Hire one till midnight', sub: '₹50', disabled: cash < 50 }); if (!this.own) O.push({ id: 'bicycle', t: 'Buy one, second-hand', sub: '₹2,200', disabled: cash < 2200 }); if (far) O.push({ id: 'fetch', t: 'I left it somewhere. Can you bring it?', sub: '₹30', disabled: cash < 30 }); O.push({ id: '', t: O.length ? 'Not today' : 'Only saying hello' });
     const o = O[await U.choose(this.own ? '“Your chain is dry. Everybody’s chain is dry.”' : '“Hire it, buy it, or only look. Looking is free.”', O)]; if (!o || !o.id) return;
     if (o.id === 'fetch') { if (g.sim.pay) g.sim.pay(30, 'Bicycle brought back'); else g.s.cash -= 30; this.put(this.at(2.6, 0, 0.9), SHOP.yaw); return U.toast('A boy goes off whistling, and comes back pedalling.'); }
-    const r = I.buy(o.id, { force: true }); if (!r || r.ok === false) return U.toast((r && r.line) || 'Not today.'); this.sync(); U.toast(o.id === 'bicycle' ? 'It is yours. It squeaks a little, so people will hear you coming.' : 'It stands at the kerb. Bring it back by midnight.');
+    const r = I.buy(o.id, { force: true }); if (!r || r.ok === false) return U.toast((r && r.line) || 'Not today.'); this.sync(); U.toast(o.id === 'bicycle' ? 'It is yours. It squeaks a little, so people will hear you coming.' : 'The blue one, at the kerb. Not the red one. Back by midnight.');
   }
 
   // ---- on and off
@@ -79,9 +84,9 @@ export class Bicycle {
   update(dt) {
     if (!this.b) return; if ((this.t -= dt) < 0) { this.t = 0.4; this.sync(); } const B = this.b, C = this.g.cam.p; for (const k in B) B[k].clear(); this.solid();
     const add = (b, p, q, vx, vz) => b.add(p[0], p[1], p[2], 1, q, vx, 0, vz, 0, 1, 1, 1, 0), off = (p, q, o) => { const w = qRot(q, o); return [p[0] + w[0], p[1] + w[1], p[2] + w[2]]; };
-    const one = (o, green) => { const q = o.q, p = o.p, vx = o.vx || 0, vz = o.vz || 0, f = off(p, q, BIKE.front), r = off(p, q, BIKE.rear), qf = qMul(q, qAxis(BIKE.axis, o.steer)), w = qAxis(X, (o.spin || 0) % (2 * Math.PI)); add(green ? B.frame2 : B.frame, p, q, vx, vz); add(green ? B.fork2 : B.fork, f, qf, vx, vz); add(B.wheel, r, qMul(q, w), vx, vz); add(B.wheel, f, qMul(qf, w), vx, vz); add(B.crank, off(p, q, BIKE.bb), qMul(q, qAxis(X, (o.phase || 0) * 2 * Math.PI)), vx, vz); add(B.stand, r, qMul(q, qAxis(X, o.stand ? 0 : 1.5)), vx, vz); };
-    if (this.here && Math.hypot(this.p[0] - C[0], this.p[2] - C[2]) < 260) { const v = this.on ? this.v : 0, P = this.g.player; one({ p: this.on ? P.vis : this.p, q: this.on && this.q ? this.q : qEuler(this.yaw, 0, 0), steer: this.on ? this.steer : 0.3, spin: this.spin, phase: this.phase, stand: !this.on, vx: Math.sin(this.yaw) * v, vz: Math.cos(this.yaw) * v }); }
-    if (this.row && Math.hypot(SHOP.p[0] - C[0], SHOP.p[2] - C[2]) < 170) { add(B.stall, SHOP.p, qEuler(SHOP.yaw, 0, 0), 0, 0); for (const r of this.row) one({ p: r.p, q: qEuler(r.yaw, 0, 0), steer: r.steer, phase: 0.2, stand: 1 }, r.green); }
+    const one = (o, col = '') => { const q = o.q, p = o.p, vx = o.vx || 0, vz = o.vz || 0, f = off(p, q, BIKE.front), r = off(p, q, BIKE.rear), qf = qMul(q, qAxis(BIKE.axis, o.steer)), w = qAxis(X, (o.spin || 0) % (2 * Math.PI)); add(B['frame' + col], p, q, vx, vz); add(B['fork' + col], f, qf, vx, vz); add(B.wheel, r, qMul(q, w), vx, vz); add(B.wheel, f, qMul(qf, w), vx, vz); add(B.crank, off(p, q, BIKE.bb), qMul(q, qAxis(X, (o.phase || 0) * 2 * Math.PI)), vx, vz); add(B.stand, r, qMul(q, qAxis(X, o.stand ? 0 : 1.5)), vx, vz); };
+    if (this.here && Math.hypot(this.p[0] - C[0], this.p[2] - C[2]) < 260) { const v = this.on ? this.v : 0, P = this.g.player; one({ p: this.on ? P.vis : this.p, q: this.on && this.q ? this.q : qEuler(this.yaw, 0, 0), steer: this.on ? this.steer : 0.3, spin: this.spin, phase: this.phase, stand: !this.on, vx: Math.sin(this.yaw) * v, vz: Math.cos(this.yaw) * v }, this.own ? 3 : ''); }
+    if (this.row && Math.hypot(SHOP.p[0] - C[0], SHOP.p[2] - C[2]) < 170) { add(B.stall, SHOP.p, qEuler(SHOP.yaw, 0, 0), 0, 0); for (const r of this.row) one({ p: r.p, q: qEuler(r.yaw, 0, 0), steer: r.steer, phase: 0.2, stand: 1 }, r.col); }
   }
   // nobody walks through it, or through the stall
   solid() { const W = this.g.world, P = this.g.player; if (!W || !P) return; if (this.here && !this.on && Math.hypot(this.p[0] - P.p[0], this.p[2] - P.p[2]) < 12) W.movers.push(this.box(this.p[0], this.p[1], this.p[2], 0.14, 0.72, this.yaw, 0)); if (Math.hypot(SHOP.p[0] - P.p[0], SHOP.p[2] - P.p[2]) < 14) for (const [i, x, z, hx, hz] of [[1, 0, -0.1, 1.12, 0.5], [2, -1.48, 0.1, 0.42, 0.7], [3, 1.48, 0.1, 0.42, 0.7]]) { const q = this.at(x, 0, z); W.movers.push(this.box(q[0], q[1], q[2], hx, hz, SHOP.yaw, i)); } }
