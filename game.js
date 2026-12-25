@@ -439,7 +439,7 @@ const h = $0.h; const clamp = $0.clamp; const icon = $4.icon;
 
 
 const KEY = 'dosh-hajar.settings.1';
-const DEFAULTS = { size: 1, motion: 'auto', textSpeed: 1, bubbles: true, hints: true, touch: 'auto', quality: 'auto', sens: 1, invert: false, vol: 0.85, music: 0.7, world: 0.9, voice: 0.85, uiVol: 0.7 };
+const DEFAULTS = { size: 1, motion: 'auto', textSpeed: 1, bubbles: true, hints: true, touch: 'auto', quality: 'auto', sens: 1, invert: false, vol: 0.85, music: 0.7, world: 0.9, voice: 0.85, speech: false, uiVol: 0.7 };
 class Settings {
   constructor(ui) { this.ui = ui; this.v = { ...DEFAULTS }; this.subs = new Set(); try { Object.assign(this.v, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* no storage here */ } this.mq = matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', () => this.apply()); this.apply(); }
   get(k) { return this.v[k]; }
@@ -459,7 +459,7 @@ function settingsPanel(ui) {
   const S = ui.settings; const R = [
     h('h3', 'Reading'), row('Text size', null, seg(S, 'size', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Largest']])), row('Talking speed', 'Hold E or the mouse to hurry a line along', seg(S, 'textSpeed', [[0.6, 'Slow'], [1, 'Normal'], [1.8, 'Fast'], [99, 'At once']])), row('Words over people’s heads', 'What passers-by say, in Bengali and English', toggle(S, 'bubbles')),
     h('h3', 'Picture'), row('Quality', 'Change this first if the picture stutters', seg(S, 'quality', [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']])), row('Movement on screen', 'Less movement stills page turns, slides and drifting', seg(S, 'motion', [['auto', 'Same as computer'], ['full', 'Full'], ['less', 'Less']])),
-    h('h3', 'Sound'), row('Everything', null, slide(S, 'vol', 0, 1, 0.05, pc)), row('Music', null, slide(S, 'music', 0, 1, 0.05, pc)), row('City', null, slide(S, 'world', 0, 1, 0.05, pc)), row('Voices', null, slide(S, 'voice', 0, 1, 0.05, pc)), row('Phone and paper', null, slide(S, 'uiVol', 0, 1, 0.05, pc)),
+    h('h3', 'Sound'), row('Everything', null, slide(S, 'vol', 0, 1, 0.05, pc)), row('Music', null, slide(S, 'music', 0, 1, 0.05, pc)), row('City', null, slide(S, 'world', 0, 1, 0.05, pc)), row('Voices', 'The murmur of people talking, calling and announcing. Off: you only read them', toggle(S, 'speech')), row('Voices, how loud', null, slide(S, 'voice', 0, 1, 0.05, pc)), row('Phone and paper', null, slide(S, 'uiVol', 0, 1, 0.05, pc)),
     h('h3', 'Controls'), row('Looking around', null, slide(S, 'sens', 0.3, 2.5, 0.05, (v) => v.toFixed(2) + '×')), row('Flip up and down', null, toggle(S, 'invert')), row('Buttons on the screen', 'For tablets and phones', seg(S, 'touch', [['auto', 'Auto'], ['on', 'Always'], ['off', 'Never']])), row('Key hints', null, toggle(S, 'hints')),
   ]; return h('div.settings', R);
 }
@@ -2276,7 +2276,7 @@ class UI {
   resize() { const w = innerWidth, hh = innerHeight, tall = hh > w; const k = tall ? clamp(Math.min(w / 430, hh / 800), 0.8, 1.9) : clamp(Math.min(w / 1280, hh / 720), 0.8, 2.8); this.rem = 16 * k * (this.settings ? this.settings.get('size') : 1); document.documentElement.style.fontSize = this.rem.toFixed(2) + 'px'; for (const p of this.parts || []) p.resize && p.resize(w, hh); }
   sfx(name, gain = 1, rate) { try { const a = this.g.audio; if (a && a.play) a.play(SFX[name] || name, { gain: gain * this.settings.get('uiVol') * 1.4, rate }); } catch { /* silent is fine */ } }
   // passes the player's settings on to the parts that own them
-  tune() { const S = this.settings, g = this.g; try { const G = g.settings; if (G) { G.sens = S.get('sens'); G.invert = S.get('invert'); G.volume = S.get('vol'); G.music = S.get('music'); G.motion = !S.still; const q = S.get('quality'); if (q !== 'auto') { G.quality = q; G.auto = false; } else G.auto = true; } if (g.input) { g.input.sens = S.get('sens'); g.input.invert = S.get('invert'); } const a = g.audio; if (a && a.volume) { a.volume('master', S.get('vol')); a.volume('music', S.get('music')); a.volume('ambience', S.get('world')); a.volume('effects', S.get('world')); a.volume('voices', S.get('voice')); } } catch (e) { console.warn('ui settings', e); } }
+  tune() { const S = this.settings, g = this.g; try { const G = g.settings; if (G) { G.sens = S.get('sens'); G.invert = S.get('invert'); G.volume = S.get('vol'); G.music = S.get('music'); G.motion = !S.still; const q = S.get('quality'); if (q !== 'auto') { G.quality = q; G.auto = false; } else G.auto = true; } if (g.input) { g.input.sens = S.get('sens'); g.input.invert = S.get('invert'); } const a = g.audio; if (a && a.volume) { a.volume('master', S.get('vol')); a.volume('music', S.get('music')); a.volume('ambience', S.get('world')); a.volume('effects', S.get('world')); a.volume('voices', S.get('voice')); if (a.speech) a.speech(S.get('speech')); } } catch (e) { console.warn('ui settings', e); } }
   wire() {
     const on = (e, f) => { try { this.g.on && this.g.on(e, (d) => { try { f(d || {}); } catch (err) { console.warn('ui', e, err); } }); } catch { /* hub not ready */ } };
     on('money', (d) => this.money(d.delta, d.why)); on('street', (d) => this.hud.streetName(d)); on('area', (d) => this.area(d)); on('spot', (s) => this.prompt(s && s.id ? s : null)); on('ready', () => { this.tune(); boot.done(); }); on('msg', (d) => this.message(d)); on('load', () => { this.hud.reset && this.hud.reset(); });
@@ -19985,6 +19985,8 @@ class Bank {
     } catch (e) { console.warn('audio worker', e.message); }
     return L;
   }
+  // People's voices on or off. Throws away what was made the other way and says which sounds those were.
+  people(on) { this.ver = (this.ver || 0) + 1; for (const L of this.lanes) if (L.w) L.w.postMessage({ op: 'people', a: [!!on] }); const out = new Set(); for (const [k, b] of this.m) if (b.talk) { this.m.delete(k); this.bytes -= b.size; out.add(k.slice(2, k.lastIndexOf('#'))); } return out; }
   // finished buffer or null. hold: seconds it must not be thrown away
   get(key, hold = 0) { const b = this.m.get(key); if (!b) return null; const t = performance.now(); b.last = Math.max(b.last, t + hold * 1000); return b.buf; }
   // asks for a buffer. Smaller pri = sooner. Asking again moves a waiting job forward. lane 0 music, 1 sounds and voices
@@ -19994,10 +19996,10 @@ class Bank {
     const L = this.lanes[lane]; if (!L.w) { if (cb) cb(null); return; }
     const j = { key, op, a, pri, id: ++this.n, cb: cb ? [cb] : [] }; this.wait.set(key, j); L.q.push(j); this.pump(L);
   }
-  pump(L) { if (L.busy || !L.w || !L.q.length) return; let k = 0; for (let i = 1; i < L.q.length; i++) if (L.q[i].pri < L.q[k].pri) k = i; const j = L.q.splice(k, 1)[0]; L.busy = j; L.w.postMessage({ id: j.id, op: j.op, a: j.a }); }
+  pump(L) { if (L.busy || !L.w || !L.q.length) return; let k = 0; for (let i = 1; i < L.q.length; i++) if (L.q[i].pri < L.q[k].pri) k = i; const j = L.q.splice(k, 1)[0]; L.busy = j; j.ver = this.ver; L.w.postMessage({ id: j.id, op: j.op, a: j.a }); }
   done(L, d) {
-    const j = L.busy; L.busy = null; this.pump(L); if (!j) return; if (d.err) console.warn('audio', d.err); let v = d.take || null;
-    if (d.ch && d.ch[0].length) try { v = new AudioBuffer({ length: d.ch[0].length, numberOfChannels: d.ch.length, sampleRate: d.sr }); d.ch.forEach((c, i) => v.copyToChannel(c, i)); const size = d.ch.length * d.ch[0].length * 4; this.m.set(j.key, { buf: v, size, last: performance.now() + 1500 }); this.bytes += size; this.made++; if (this.bytes > this.cap) this.trim(); } catch (e) { console.warn('audio', e.message); v = null; }
+    const j = L.busy; L.busy = null; if (j && d.talk && j.ver !== this.ver) { L.q.push(j); this.pump(L); return; } /* asked for before the switch was turned */ this.pump(L); if (!j) return; if (d.err) console.warn('audio', d.err); let v = d.take || null;
+    if (d.ch && d.ch[0].length) try { v = new AudioBuffer({ length: d.ch[0].length, numberOfChannels: d.ch.length, sampleRate: d.sr }); d.ch.forEach((c, i) => v.copyToChannel(c, i)); const size = d.ch.length * d.ch[0].length * 4; this.m.set(j.key, { buf: v, size, talk: !!d.talk, last: performance.now() + 1500 }); this.bytes += size; this.made++; if (this.bytes > this.cap) this.trim(); } catch (e) { console.warn('audio', e.message); v = null; }
     this.give(j.key, v, j);
   }
   give(key, v, j = this.wait.get(key)) { this.wait.delete(key); if (j) for (const f of j.cb) try { f(v); } catch (e) { console.warn('audio', e); } }
@@ -20347,18 +20349,22 @@ function phrase(r, q, words, end = '.', { start = 0, final = true } = {}) {
 const syllable = (r) => { const h = r(); return { c: ONSETS[Math.floor(h * h * 0.9 * ONSETS.length + r() * 2) % ONSETS.length], v: VOW[r.i(VOW.length)], coda: r() < 0.2 ? r.pick(['n', 'r', 'l', 'm']) : '', nz: r() < 0.06 ? 1 : 0 }; };
 const words = (r, syl) => { const W = []; let n = syl; while (n > 0) { const k = Math.min(n, 1 + r.i(3) + (r() < 0.3 ? 1 : 0)); W.push(Array.from({ length: k }, () => syllable(r))); n -= k; } return W; };
 // Nobody in particular says something of about `syl` syllables.
-function mumble(sr, r, { syl = 9, seed = 0, end = '.', ...q } = {}) { const g = seed ? rng(seed * 7919) : r, v = { f0: 120, range: 5, rate: 6.3, ...q }; return speak(sr, g, v, phrase(g, v, words(g, syl), end)); }
+// People can be muted: talk, calls, laughter and the murmur of crowds then give silence of the same length. Coughs, breathing and cats go on.
+let quiet = true, heard = false;
+const mutePeople = (on) => { quiet = !!on; }, peopleMuted = () => quiet, peopleHeard = () => { const h = heard; heard = false; return h; };
+const say = (sr, r, q, segs) => { heard = true; const x = speak(sr, r, q, segs); return quiet ? x.fill(0) : x; };
+function mumble(sr, r, { syl = 9, seed = 0, end = '.', ...q } = {}) { const g = seed ? rng(seed * 7919) : r, v = { f0: 120, range: 5, rate: 6.3, ...q }; return say(sr, g, v, phrase(g, v, words(g, syl), end)); }
 function person(r, { kid = 0, woman = 0.45 } = {}) { const c = r(); if (c < kid) return { f0: r.r(250, 330), size: r.r(1.28, 1.4), range: r.r(5, 9), rate: r.r(6, 7.5), breath: 0.15 }; if (c < kid + woman * (1 - kid)) return { f0: r.r(180, 245), size: r.r(1.12, 1.2), range: r.r(4, 7), rate: r.r(5.8, 7.4), breath: r.r(0.08, 0.3) }; return { f0: r.r(92, 155), size: r.r(0.95, 1.06), range: r.r(3.5, 6.5), rate: r.r(5.6, 7.2), breath: r.r(0.02, 0.16), rough: r.r(0.006, 0.016) }; }
 
 // Laughter: puffs of "ha" that fall and shorten.
-function laugh(sr, r, q, n = 5, { v = 'a' } = {}) { const segs = [], hi = 1.15 + r() * 0.2; for (let i = 0; i < n; i++) { const u = i / n, f = q.f0 * (hi + 0.25 * Math.sin(Math.PI * Math.min(1, u * 2.4)) - 0.42 * u); segs.push({ c: 'h', v: i % 3 === 2 ? 'E' : v, d: (0.185 - 0.02 * Math.sin(u * 3)) * (1 + r.s() * 0.08), f0: [f * 1.03, f * 1.1, f * 0.86], a: (1 - 0.55 * u) * (0.9 + r() * 0.2) }); } return speak(sr, r, { ...q, breath: (q.breath || 0.1) + 0.25 }, segs); }
+function laugh(sr, r, q, n = 5, { v = 'a' } = {}) { const segs = [], hi = 1.15 + r() * 0.2; for (let i = 0; i < n; i++) { const u = i / n, f = q.f0 * (hi + 0.25 * Math.sin(Math.PI * Math.min(1, u * 2.4)) - 0.42 * u); segs.push({ c: 'h', v: i % 3 === 2 ? 'E' : v, d: (0.185 - 0.02 * Math.sin(u * 3)) * (1 + r.s() * 0.08), f0: [f * 1.03, f * 1.1, f * 0.86], a: (1 - 0.55 * u) * (0.9 + r() * 0.2) }); } return say(sr, r, { ...q, breath: (q.breath || 0.1) + 0.25 }, segs); }
 // A held, half-sung call. notes: [[semitones, seconds, vowel, consonant, slide-to], ...]
-function call(sr, r, q, notes) { let p = null; const segs = notes.map(([s, d, v, c, to]) => { if (v === '_') { p = null; return { gap: d }; } const a = st(q.f0, p ?? s), b = st(q.f0, s), e = st(q.f0, to ?? s); p = to ?? s; return { c, v, d, f0: [a, b, e], a: 1, hold: 1, nz: q.nasal || 0 }; }); return speak(sr, r, q, segs); }
+function call(sr, r, q, notes) { let p = null; const segs = notes.map(([s, d, v, c, to]) => { if (v === '_') { p = null; return { gap: d }; } const a = st(q.f0, p ?? s), b = st(q.f0, s), e = st(q.f0, to ?? s); p = to ?? s; return { c, v, d, f0: [a, b, e], a: 1, hold: 1, nz: q.nasal || 0 }; }); return say(sr, r, q, segs); }
 function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); let t = 0.0; for (let i = 0; i < 2; i++) { const s = speak(sr, r, { ...q, breath: 0.9, rough: 0.09, tilt: 3600 }, [{ c: 'K', v: i ? 'O' : 'a', d: 0.19, f0: [q.f0 * 1.5, q.f0 * 1.35, q.f0 * 0.9], a: i ? 0.7 : 1 }]); add(o, s, t * sr); t += 0.27; } void n; return o; }
 // Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
-function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
+function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { heard = true; if (quiet) return new Float32Array(Math.round(sec * sr)); const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
 
-$181 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $181;
+$181 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $181;
 }
 // ---- src/audio/voices.js
 {
@@ -20500,8 +20506,10 @@ class Audio {
   scene(o) { this.sc.say(o); }
   thunder(k) { if (!this.on || this.sc.S.deep) return; const late = 0.3 + Math.random() * 2.5; setTimeout(() => this.play(late > 1.6 ? 'thunder_far' : 'thunder', { gain: 0.6 + 0.4 * Math.min(1, k) }), late * 1000); }
 
+  // People's voices (talk, calls, gossip in the crowd, announcements) on or off. Off unless the settings say otherwise; everything else goes on sounding.
+  speech(on) { on = !!on; if (on === !!this.talks) return; this.talks = on; if (!on) this.hold(); this.safe(() => { const was = this.bank.people(on); for (const H of this.loops) if (H.n && was.has(H.id)) { this.end(H.n, 0.4); H.n = null; } }); }
   voice(who, text, o = {}) {
-    if (who === null || text === undefined || text === null) { this.hold(); return 0; } if (!this.on || !(this.vol.voices > 0)) return 0;
+    if (who === null || text === undefined || text === null) { this.hold(); return 0; } if (!this.on || !this.talks || !(this.vol.voices > 0)) return 0;
     return this.safe(() => {
       this.hold(); const id = who.id || who, L = line(id, text, o && o.mood); if (!L.parts.length) return 0; const A = this.ctx, my = (this.turnNo = (this.turnNo || 0) + 1), p = pointOf(o && o.p), t0 = A.currentTime + 0.05; const v = A.createGain(), s = A.createStereoPanner(), w = A.createGain(); w.gain.value = 0.5; v.connect(s); s.connect(this.grp.voices.vol); s.connect(w); w.connect(this.send);
       if (p) { const q = this.place(SOUNDS.adda, p, {}); s.pan.value = q.pan * 0.5; v.gain.value = clamp(q.g, 0.5, 1); } this.said = [{ v, s, w }]; this.talkEnd = t0 + L.len;

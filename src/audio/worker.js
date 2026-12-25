@@ -1,6 +1,217 @@
 // Dosh Hajar, packed by tools/pack.mjs from 30 modules
 const __root = new URL("../../", import.meta.url), __reg = {}, __url = (p) => new URL(p, __root).href, __imp = (u, from) => { const id = new URL(u, 'file:///' + from).pathname.slice(1); return __reg[id] ? Promise.resolve(__reg[id]) : Promise.reject(new Error('Failed to fetch dynamically imported module: ' + id)); };
 let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29;
+// ---- src/audio/dsp/core.js
+{
+
+// Signal tools shared by every sound here. Plain JavaScript on Float32Array: runs in the audio worker, in the page and in Node.
+const TAU = Math.PI * 2;
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const db = (d) => Math.pow(10, d / 20);
+const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+// Seeded random source: r() 0..1, r.s() -1..1, r.r(a,b) range, r.n() bell curve, r.i(n) integer, r.pick(list).
+function rng(seed) {
+  let a = (typeof seed === 'string' ? hash(seed) : seed) >>> 0; const r = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  r.s = () => r() * 2 - 1; r.r = (x, y) => x + (y - x) * r(); r.n = () => (r() + r() + r() + r() - 2) * 1.732; r.i = (n) => Math.floor(r() * n); r.pick = (l) => l[Math.floor(r() * l.length)]; return r;
+}
+
+// ---- buffers
+const buf = (sec, sr) => new Float32Array(Math.max(1, Math.ceil(sec * sr)));
+function add(dst, src, at = 0, g = 1) { at = Math.round(at); const n = Math.min(src.length, dst.length - at); for (let i = Math.max(0, -at); i < n; i++) dst[at + i] += src[i] * g; return dst; }
+function gain(x, g) { for (let i = 0; i < x.length; i++) x[i] *= g; return x; }
+const peak = (x) => { let m = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (v > m) m = v; } return m; };
+function normalize(x, p = 1) { const m = peak(x); return m > 1e-9 ? gain(x, p / m) : x; }
+function fades(x, sr, a = 0.002, b = 0.01) { const n = x.length, na = Math.min(n, Math.round(a * sr)), nb = Math.min(n, Math.round(b * sr)); for (let i = 0; i < na; i++) x[i] *= i / na; for (let i = 0; i < nb; i++) { const t = i / nb; x[n - 1 - i] *= t * t * (3 - 2 * t); } return x; }
+const dc = (x) => { let s = 0; for (let i = 0; i < x.length; i++) s += x[i]; s /= x.length; for (let i = 0; i < x.length; i++) x[i] -= s; return x; };
+// Breakpoint envelope sampled per frame: pts [[time, value], ...]; curve 'lin', 'exp' (values > 0) or 'cos'.
+function env(n, sr, pts, curve = 'lin') {
+  const o = new Float32Array(n); let k = 0; const last = pts[pts.length - 1];
+  for (let i = 0; i < n; i++) { const t = i / sr; while (k < pts.length - 2 && t >= pts[k + 1][0]) k++; const a = pts[k], b = pts[k + 1] || a; let u = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 1; u = u < 0 ? 0 : u > 1 ? 1 : u; if (t >= last[0]) { o[i] = last[1]; continue; } o[i] = curve === 'exp' ? Math.exp(Math.log(a[1]) + (Math.log(b[1]) - Math.log(a[1])) * u) : curve === 'cos' ? a[1] + (b[1] - a[1]) * (0.5 - 0.5 * Math.cos(Math.PI * u)) : a[1] + (b[1] - a[1]) * u; }
+  return o;
+}
+// Percussive envelope: rise in `a` seconds, then falls 60 dB in t60.
+function perc(n, sr, a, t60, p = 1) { const o = new Float32Array(n), na = Math.max(1, a * sr), k = Math.exp(-6.908 / (t60 * sr)); let v = 1; for (let i = 0; i < n; i++) { if (i < na) o[i] = Math.pow(i / na, p); else { o[i] = v; v *= k; } } return o; }
+const mulEnv = (x, e) => { const n = Math.min(x.length, e.length); for (let i = 0; i < n; i++) x[i] *= e[i]; for (let i = n; i < x.length; i++) x[i] = 0; return x; };
+
+// ---- noise
+function white(n, r) { const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = r() * 2 - 1; return o; }
+function pink(n, r) { const o = new Float32Array(n); let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0; for (let i = 0; i < n; i++) { const w = r() * 2 - 1; a = 0.99886 * a + w * 0.0555179; b = 0.99332 * b + w * 0.0750759; c = 0.969 * c + w * 0.153852; d = 0.8665 * d + w * 0.3104856; e = 0.55 * e + w * 0.5329522; f = -0.7616 * f - w * 0.016898; o[i] = (a + b + c + d + e + f + g + w * 0.5362) * 0.11; g = w * 0.115926; } return o; }
+function brown(n, r) { const o = new Float32Array(n); let l = 0; for (let i = 0; i < n; i++) { l = 0.997 * l + (r() * 2 - 1) * 0.06; o[i] = l; } return o; }
+// Slow random curve in -1..1 with about `hz` turns a second (cubic between random points). Loops cleanly over n when loop is set.
+function drift(n, sr, hz, r, loop) { let m = Math.max(2, Math.round((n / sr) * hz)); const v = []; for (let i = 0; i < m + 4; i++) v.push(r.s()); if (loop) for (let i = 0; i < 4; i++) v[m + i] = v[i]; const o = new Float32Array(n), st = m / n; for (let i = 0; i < n; i++) { const p = i * st, k = Math.floor(p), t = p - k, a = v[k], b = v[k + 1], c = v[k + 2], d = v[k + 3]; o[i] = 0.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t) * 0.8; } return o; }
+
+// ---- filters
+// RBJ biquad, in place. type lp hp bp (peak 0 dB) notch pk ls hs ap; g in dB for shelves and peaks.
+function coef(type, f, q, sr, g = 0) {
+  const w = TAU * clamp(f / sr, 0.00001, 0.497), c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), A = Math.pow(10, g / 40); let b0, b1, b2, a0, a1, a2;
+  if (type === 'lp') { b1 = 1 - c; b0 = b2 = b1 / 2; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } else if (type === 'hp') { b1 = -(1 + c); b0 = b2 = -b1 / 2; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } else if (type === 'bp') { b0 = al; b1 = 0; b2 = -al; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } else if (type === 'notch') { b0 = b2 = 1; b1 = -2 * c; a0 = 1 + al; a1 = b1; a2 = 1 - al; } else if (type === 'ap') { b0 = 1 - al; b1 = -2 * c; b2 = 1 + al; a0 = b2; a1 = b1; a2 = b0; }
+  else if (type === 'pk') { b0 = 1 + al * A; b1 = -2 * c; b2 = 1 - al * A; a0 = 1 + al / A; a1 = b1; a2 = 1 - al / A; } else { const r = 2 * Math.sqrt(A) * al, lo = type === 'ls' ? 1 : -1; b0 = A * (A + 1 - lo * (A - 1) * c + r); b1 = lo * 2 * A * (A - 1 - lo * (A + 1) * c); b2 = A * (A + 1 - lo * (A - 1) * c - r); a0 = A + 1 + lo * (A - 1) * c + r; a1 = -lo * 2 * (A - 1 + lo * (A + 1) * c); a2 = A + 1 + lo * (A - 1) * c - r; }
+  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
+}
+function biquad(x, k) { const [b0, b1, b2, a1, a2] = k; let z1 = 0, z2 = 0; for (let i = 0; i < x.length; i++) { const v = x[i], y = b0 * v + z1; z1 = b1 * v - a1 * y + z2; z2 = b2 * v - a2 * y; x[i] = y; } return x; }
+const filt = (x, sr, type, f, q = 0.707, g = 0) => biquad(x, coef(type, f, q, sr, g));
+const lp = (x, sr, f, order = 2) => { for (let i = 0; i < order / 2; i++) filt(x, sr, 'lp', f, order === 4 ? [0.541, 1.307][i] : 0.707); return x; };
+const hp = (x, sr, f, order = 2) => { for (let i = 0; i < order / 2; i++) filt(x, sr, 'hp', f, order === 4 ? [0.541, 1.307][i] : 0.707); return x; };
+const bp = (x, sr, f, q = 1) => filt(x, sr, 'bp', f, q);
+function lp1(x, sr, f) { const a = 1 - Math.exp(-TAU * f / sr); let y = 0; for (let i = 0; i < x.length; i++) { y += a * (x[i] - y); x[i] = y; } return x; }
+function hp1(x, sr, f) { const a = 1 - Math.exp(-TAU * f / sr); let y = 0; for (let i = 0; i < x.length; i++) { y += a * (x[i] - y); x[i] -= y; } return x; }
+// State-variable filter with a moving cutoff. f is an array or a function of seconds; q constant or function.
+function sweep(x, sr, type, f, q = 0.8) {
+  const o = x; let s1 = 0, s2 = 0, g = 0, k = 1 / (typeof q === 'function' ? q(0) : q), a1 = 0, a2 = 0, a3 = 0; const fn = typeof f === 'function';
+  for (let i = 0; i < x.length; i++) { if ((i & 15) === 0) { const fc = clamp(fn ? f(i / sr) : f[i], 12, sr * 0.47); if (typeof q === 'function') k = 1 / q(i / sr); g = Math.tan(Math.PI * fc / sr); a1 = 1 / (1 + g * (g + k)); a2 = g * a1; a3 = g * a2; } const v3 = x[i] - s2, v1 = a1 * s1 + a2 * v3, v2 = s2 + a2 * s1 + a3 * v3; s1 = 2 * v1 - s1; s2 = 2 * v2 - s2; o[i] = type === 'lp' ? v2 : type === 'bp' ? v1 * k : type === 'hp' ? x[i] - k * v1 - v2 : v1; }
+  return o;
+}
+// Soft saturation. drive 1 = gentle.
+function sat(x, drive = 1) { const k = 1 / Math.tanh(drive); for (let i = 0; i < x.length; i++) x[i] = Math.tanh(x[i] * drive) * k; return x; }
+
+// ---- modal synthesis
+// Adds decaying partials. m: [freq, amp, t60, delay=0, phase=0]. Stops each one when it has fallen 75 dB.
+function ring(dst, sr, m, at = 0, g = 1) {
+  const s0 = Math.round(at * sr);
+  for (const p of m) { const f = p[0], a = p[1] * g; if (f <= 0 || f > sr * 0.48 || !a) continue; const t60 = Math.max(0.001, p[2]), st = s0 + Math.round((p[3] || 0) * sr), n = Math.min(dst.length - st, Math.ceil(t60 * 1.25 * sr)); if (n <= 0) continue; const r = Math.exp(-6.908 / (t60 * sr)), w = TAU * f / sr, c = 2 * r * Math.cos(w), r2 = r * r, ph = p[4] || 0; let y2 = Math.sin(ph - w) / r * 1, y1 = Math.sin(ph); y2 = Math.sin(ph - w) / r; for (let i = 0; i < n; i++) { if (st + i >= 0) dst[st + i] += y1 * a; const y = c * y1 - r2 * y2; y2 = y1; y1 = y; } }
+  return dst;
+}
+// Resonators driven by an excitation signal: modes [freq, gain, t60]. Returns the sum (exc is untouched).
+function resonate(exc, sr, modes, dry = 0) {
+  const n = exc.length, o = new Float32Array(n); if (dry) for (let i = 0; i < n; i++) o[i] = exc[i] * dry;
+  for (const m of modes) { if (m[0] > sr * 0.48) continue; const r = Math.exp(-6.908 / (m[2] * sr)), w = TAU * m[0] / sr, a1 = 2 * r * Math.cos(w), a2 = -r * r, g = m[1] * (1 - r * r) * 0.5; let y1 = 0, y2 = 0, x2 = 0, x1 = 0; for (let i = 0; i < n; i++) { const x = exc[i], y = (x - x2) * g + a1 * y1 + a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; o[i] += y; } }
+  return o;
+}
+// A short knock: noise shaped to `ms`, lowpassed at f.
+function thud(sr, ms, f, r, sec = ms / 1000 * 6) { const x = white(Math.ceil(sec * sr), r); const k = Math.exp(-6.908 / (ms / 1000 * sr)); let v = 1; for (let i = 0; i < x.length; i++) { x[i] *= v; v *= k; } lp1(x, sr, f); return x; }
+
+// ---- oscillators
+// Sum of harmonics with a moving pitch. f: array of Hz per sample. amps: [a1, a2, ...] or function (k, i) of harmonic and sample.
+function harm(f, sr, amps, phase0 = 0) { const n = f.length, o = new Float32Array(n); let ph = phase0; const K = amps.length; for (let i = 0; i < n; i++) { ph += f[i] / sr; if (ph > 1) ph -= 1; const lim = sr * 0.45 / f[i]; let s = 0; const w = TAU * ph, c2 = 2 * Math.cos(w); let y1 = Math.sin(w), y0 = 0; for (let k = 0; k < K && k + 1 < lim; k++) { s += amps[k] * y1; const y = c2 * y1 - y0; y0 = y1; y1 = y; } o[i] = s; } return o; }
+const blep = (t, dt) => { if (t < dt) { t /= dt; return t + t - t * t - 1; } if (t > 1 - dt) { t = (t - 1) / dt; return t * t + t + t + 1; } return 0; };
+function saw(f, sr, ph = 0) { const n = f.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { const dt = f[i] / sr; ph += dt; if (ph >= 1) ph -= 1; o[i] = 2 * ph - 1 - blep(ph, dt); } return o; }
+function pulse(f, sr, duty = 0.5, ph = 0) { const n = f.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { const dt = f[i] / sr; ph += dt; if (ph >= 1) ph -= 1; let q = ph + 1 - duty; if (q >= 1) q -= 1; o[i] = (ph < duty ? 1 : -1) + blep(ph, dt) - blep(q, dt); } return o; }
+function sine(f, sr, ph = 0) { const n = f.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { ph += f[i] / sr; if (ph > 1) ph -= 1; o[i] = Math.sin(TAU * ph); } return o; }
+const flat = (n, v) => new Float32Array(n).fill(v);
+// Pitch curve in Hz from breakpoints [[t, hz], ...], bent on a log scale.
+const glide = (n, sr, pts) => env(n, sr, pts, 'exp');
+
+// ---- delays and space
+// One feedback comb with damping, adds to dst.
+function comb(x, sr, sec, fb, damp) { const d = Math.max(1, Math.round(sec * sr)), b = new Float32Array(d), o = new Float32Array(x.length); let p = 0, l = 0; for (let i = 0; i < x.length; i++) { const y = b[p]; l += (y - l) * (1 - damp); b[p] = x[i] + l * fb; if (++p >= d) p = 0; o[i] = y; } return o; }
+function allpass(x, sr, sec, g) { const d = Math.max(1, Math.round(sec * sr)), b = new Float32Array(d); let p = 0; for (let i = 0; i < x.length; i++) { const y = b[p], v = x[i] + y * g; b[p] = v; if (++p >= d) p = 0; x[i] = y - v * g; } return x; }
+// A small baked-in room, for sounds that are always heard with one. Returns [left, right].
+function room(x, sr, sec, size = 1, damp = 0.35, wet = 0.3, tail = sec) {
+  const n = x.length + Math.round(tail * sr), src = new Float32Array(n); src.set(x); const out = []; for (let c = 0; c < 2; c++) { const o = new Float32Array(n); for (const d of [0.0297, 0.0371, 0.0411, 0.0437, 0.0531, 0.0597]) { const t = (d + c * 0.00073) * size; add(o, comb(src, sr, t, Math.pow(10, -3 * t / sec), damp), 0, 0.35); } allpass(o, sr, 0.0051 * size + c * 0.0003, 0.6); allpass(o, sr, 0.0127 * size, 0.55); for (let i = 0; i < n; i++) o[i] = src[i] + o[i] * wet; out.push(o); } return out;
+}
+const pan = (x, p, spread = 0) => { const a = (p + 1) * Math.PI / 4, l = Math.cos(a) * 1.414, r = Math.sin(a) * 1.414, L = new Float32Array(x.length), R = new Float32Array(x.length); for (let i = 0; i < x.length; i++) { L[i] = x[i] * l; R[i] = x[i] * r; } return [L, R]; };
+// Makes a seamless loop: the last `xf` seconds are blended under the start (equal power) and cut off.
+function loopify(x, sr, xf = 0.5) { const m = Math.min(Math.floor(x.length / 2), Math.round(xf * sr)), n = x.length - m, o = x.slice(0, n); for (let i = 0; i < m; i++) { const t = i / m; o[i] = x[i] * Math.sin(t * Math.PI / 2) + x[n + i] * Math.cos(t * Math.PI / 2); } return o; }
+// Changes speed and pitch by a constant ratio, cubic.
+function speed(x, rate) { const n = Math.floor((x.length - 4) / rate), o = new Float32Array(Math.max(1, n)); for (let i = 0; i < n; i++) { const p = i * rate + 1, k = Math.floor(p), t = p - k, a = x[k - 1], b = x[k], c = x[k + 1], d = x[k + 2]; o[i] = 0.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); } return o; }
+// Lowers the sample rate by a whole factor (dull sounds), with a proper lowpass first.
+function decimate(x, sr, k) { const y = x.slice(); lp(y, sr, sr / k * 0.42, 4); lp(y, sr, sr / k * 0.46, 4); const o = new Float32Array(Math.floor(y.length / k)); for (let i = 0; i < o.length; i++) o[i] = y[i * k]; return o; }
+
+// ---- Fourier
+function fft(re, im, inv) {
+  const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+  for (let s = 2; s <= n; s <<= 1) { const h = s >> 1, a = (inv ? TAU : -TAU) / s, wr = Math.cos(a), wi = Math.sin(a); for (let i = 0; i < n; i += s) { let cr = 1, ci = 0; for (let k = 0; k < h; k++) { const p = i + k, q = p + h, tr = re[q] * cr - im[q] * ci, ti = re[q] * ci + im[q] * cr; re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+  if (inv) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+}
+// Fast convolution of x with impulse h (full length).
+function convolve(x, h) { const L = x.length + h.length - 1; let n = 1; while (n < h.length * 2) n <<= 1; const B = n - h.length + 1, o = new Float32Array(L), hr = new Float64Array(n), hi = new Float64Array(n); hr.set(h); fft(hr, hi); for (let s = 0; s < x.length; s += B) { const re = new Float64Array(n), im = new Float64Array(n), m = Math.min(B, x.length - s); for (let i = 0; i < m; i++) re[i] = x[s + i]; fft(re, im); for (let i = 0; i < n; i++) { const a = re[i] * hr[i] - im[i] * hi[i]; im[i] = re[i] * hi[i] + im[i] * hr[i]; re[i] = a; } fft(re, im, true); for (let i = 0; i < n && s + i < L; i++) o[s + i] += re[i]; } return o; }
+
+// ---- loudness (ITU-R BS.1770): K weighting, 400 ms blocks
+const kw = new Map();
+function kweight(x, sr) { let k = kw.get(sr); if (!k) { const sh = () => { const f0 = 1681.974450955533, G = 3.999843853973347, Q = 0.7071752369554196, K = Math.tan(Math.PI * f0 / sr), Vh = Math.pow(10, G / 20), Vb = Math.pow(Vh, 0.4996667741545416), a0 = 1 + K / Q + K * K; return [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0]; }; const hi = () => { const f0 = 38.13547087602444, Q = 0.5003270373238773, K = Math.tan(Math.PI * f0 / sr), a0 = 1 + K / Q + K * K; return [1, -2, 1, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0]; }; k = [sh(), hi()]; kw.set(sr, k); } return biquad(biquad(x.slice(), k[0]), k[1]); }
+// chans: list of Float32Array. Returns { M: loudest 400 ms, I: gated integrated, peak }. Short sounds are padded to one block.
+function loudness(chans, sr) {
+  const B = Math.round(0.4 * sr), H = Math.round(0.1 * sr), n = Math.max(B, chans[0].length); const K = chans.map((c) => kweight(c, sr)); const blocks = []; let pk = 0; for (const c of chans) pk = Math.max(pk, peak(c));
+  const cum = K.map((c) => { const s = new Float64Array(c.length + 1); for (let i = 0; i < c.length; i++) s[i + 1] = s[i] + c[i] * c[i]; return s; });
+  for (let s = 0; s + B <= n; s += H) { let e = 0; for (const c of cum) { const m = c.length - 1; e += c[Math.min(m, s + B)] - c[Math.min(m, s)]; } blocks.push(e / B); } if (chans.length === 1) for (let i = 0; i < blocks.length; i++) blocks[i] *= 2; // a mono sound plays from both speakers
+  const L = (e) => -0.691 + 10 * Math.log10(e + 1e-12); let M = -120; for (const b of blocks) M = Math.max(M, L(b)); const g1 = blocks.filter((b) => L(b) > -70); let I = -120; if (g1.length) { const m1 = g1.reduce((a, b) => a + b, 0) / g1.length, th = L(m1) - 10; const g2 = g1.filter((b) => L(b) > th); I = L(g2.reduce((a, b) => a + b, 0) / Math.max(1, g2.length)); }
+  return { M, I, peak: pk };
+}
+
+$0 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $0;
+}
+// ---- src/audio/dsp/speech.js
+{
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const clamp = $0.clamp; const fades = $0.fades; const lerp = $0.lerp; const rng = $0.rng;
+// A small vocal tract. Glottal pulses and breath run through five moving resonances; consonants are closures, bursts, hiss and nasal hum.
+// It murmurs: Bengali rhythm, vowels and pitch, never words. People in dialogue, crowds, hawkers, children and loudspeakers all use it.
+
+
+// F1 F2 F3 of the seven Bengali vowels for a grown man; x is the lazy middle they lean towards.
+const V = { i: [285, 2200, 2950], e: [410, 2000, 2650], E: [660, 1720, 2450], a: [760, 1230, 2520], O: [600, 930, 2500], o: [440, 860, 2480], u: [330, 820, 2350], x: [500, 1420, 2480] };
+// cl closure seconds, vo voicing in the closure, b burst [Hz, level], as aspiration seconds, F2/F3 where the tongue points, fr hiss [Hz, level, seconds], nas nasal, a level, d length of a voiced consonant
+const C = {
+  p: { cl: 0.055, F2: 900, b: [900, 0.35] }, P: { cl: 0.05, F2: 900, b: [900, 0.4], as: 0.05 }, b: { cl: 0.05, F2: 900, vo: 0.2, b: [800, 0.15] }, B: { cl: 0.045, F2: 900, vo: 0.2, b: [800, 0.2], as: 0.03 },
+  t: { cl: 0.055, F2: 1600, b: [4300, 0.35] }, T: { cl: 0.05, F2: 1600, b: [4300, 0.35], as: 0.05 }, d: { cl: 0.045, F2: 1600, vo: 0.2, b: [3900, 0.12] }, r2: { cl: 0.045, F2: 1750, F3: 2150, b: [2700, 0.5] }, D: { cl: 0.04, F2: 1750, F3: 2150, vo: 0.2, b: [2600, 0.2] },
+  k: { cl: 0.055, F2: 2000, b: [1900, 0.5] }, K: { cl: 0.05, F2: 2000, b: [1900, 0.5], as: 0.055 }, g: { cl: 0.045, F2: 2000, vo: 0.2, b: [1700, 0.18] },
+  c: { cl: 0.045, F2: 2050, fr: [3300, 0.42, 0.035] }, C: { cl: 0.04, F2: 2050, fr: [3300, 0.42, 0.055], as: 0.03 }, j: { cl: 0.04, F2: 2050, vo: 0.2, fr: [2900, 0.18, 0.03] },
+  s: { F2: 1900, fr: [3300, 0.42, 0.075] }, S: { F2: 1700, fr: [5600, 0.34, 0.07] }, h: { as: 0.05 }, m: { nas: 1, F2: 1000, d: 0.055 }, n: { nas: 1, F2: 1550, d: 0.05 }, l: { F1: 340, F2: 1300, a: 0.5, d: 0.045 }, r: { F1: 430, F2: 1400, F3: 2000, a: 0.32, d: 0.026 }, w: { F1: 320, F2: 760, a: 0.55, d: 0.045 }, y: { F1: 290, F2: 2100, a: 0.55, d: 0.045 }, '': {},
+};
+const ONSETS = ['k', 't', 'b', 'r', 'n', 'm', 's', 'j', 'd', 'l', 'p', 'c', 'g', 'r2', 'h', 'T', 'B', 'K', 'D', 'C', 'P', ''], VOW = ['a', 'O', 'i', 'e', 'o', 'u', 'a', 'E', 'o', 'e'];
+
+// segs: [{ c, v, d, f0: [start, middle, end], a, coda }] or { gap }. q: see VOX in voices.js. Returns mono.
+function speak(sr, r, q, segs) {
+  const dt = 0.0025, sz = q.size || 1, cen = q.lazy ?? 0.14, F = [[], [], [], [], [], [], [], [], []]; // f1 f2 f3 voice breath hiss hissHz f0 damping
+  const s1 = Math.pow(sz, 0.85), put = (d, f1, f2, f3, av, ah, af, ff, bw, f) => { const n = Math.max(1, Math.round(d / dt)); for (let i = 0; i < n; i++) { F[0].push(f1); F[1].push(f2); F[2].push(f3); F[3].push(av); F[4].push(ah); F[5].push(af); F[6].push(ff); F[7].push(f); F[8].push(bw); } return n; };
+  let last = [500 * s1, 1400 * sz, 2450 * sz], lf = q.f0 || 120;
+  for (const s of segs) {
+    if (s.gap) { put(s.gap, last[0], last[1], last[2], 0, 0, 0, 2000, 1, lf); continue; } const k = C[s.c || ''] || C[''], raw = V[s.v] || V.a, x = V.x, vf = [lerp(raw[0], x[0], cen) * s1, lerp(raw[1], x[1], cen) * sz, lerp(raw[2], x[2], cen) * sz], a = s.a ?? 1, i0 = F[0].length, sp = clamp(s.d / 0.15, 0.6, 1.4), nz = s.nz || 0;
+    if (k.cl) { put(k.cl * sp, 260, (k.F2 * 0.7 + vf[1] / sz * 0.3) * sz, (k.F3 || 2450) * sz, (k.vo || 0) * a, 0, 0, 2000, 2.4, 0); if (k.b) put(0.009, vf[0] * 0.75, lerp(k.F2 * sz, vf[1], 0.3), (k.F3 || 2500) * sz, (k.vo || 0) * a, 0.1 * a, k.b[1] * a, k.b[0] * Math.sqrt(sz), 1.3, 0); }
+    if (k.fr) put(k.fr[2] * sp, 300, k.F2 * sz, 2500 * sz, (k.vo || 0) * a, 0.05 * a, k.fr[1] * a, k.fr[0] * Math.sqrt(sz), 1.6, 0); if (k.as) put(k.as * sp, vf[0], vf[1], vf[2], 0.12 * a, 0.55 * a, 0, 2000, 1.8, 0);
+    if (k.nas) put(k.d * sp, 270, k.F2 * sz, 2300 * sz, 0.42 * a, 0, 0, 2000, 2.6, 0); else if (k.d) put(k.d * sp, k.F1 * s1, k.F2 * sz, (k.F3 || 2450) * sz, k.a * a, 0, 0, 2000, 1.4, 0);
+    const used = (F[0].length - i0) * dt, dv = Math.max(0.045, s.d - used - (s.coda ? 0.05 : 0)); const n = Math.round(dv / dt); for (let i = 0; i < n; i++) { const u = i / n, e = (s.hold ? 1 : 1 - 0.35 * u * u) * a; put(dt, vf[0], vf[1], vf[2], e, 0, 0, 2000, 1 + nz * 1.2, 0); }
+    if (s.coda) { const cd = C[s.coda] || C.n; if (cd.nas) put(0.055, 270, cd.F2 * sz, 2300 * sz, 0.36 * a, 0, 0, 2000, 2.6, 0); else put(0.04, (cd.F1 || 300) * s1, (cd.F2 || 1500) * sz, 2400 * sz, (cd.a || 0.1) * a, 0, 0, 2000, 1.6, 0); }
+    const m = F[0].length - i0, f = s.f0; for (let i = 0; i < m; i++) { const u = i / m; F[7][i0 + i] = f.length === 3 ? (u < 0.5 ? lerp(f[0], f[1], u * 2) : lerp(f[1], f[2], u * 2 - 1)) : lerp(f[0], f[1], u); } last = vf; lf = f[f.length - 1];
+  }
+  put(0.03, last[0], last[1], last[2], 0, 0, 0, 2000, 1, lf);
+  const N = F[0].length, tau = [0.013, 0.015, 0.015, 0.005, 0.005, 0.002, 0.001, 0.02, 0.008]; F.forEach((A, j) => { const al = dt / (tau[j] + dt); let y = A[0]; if (j === 3 || j === 4) y = 0; for (let i = 0; i < N; i++) { y += (A[i] - y) * al; A[i] = y; } }); // muscles are slow
+  const n = Math.floor((N - 1) * dt * sr), o = new Float32Array(n), st = 1 / (dt * sr), Oq = clamp(0.56 + (q.breath || 0) * 0.35 - (q.press || 0) * 0.14, 0.4, 0.85), tp = Oq * 0.68, te = Oq, tl = 1 - Math.exp(-TAU * (q.tilt || 6000) / sr), br = 0.05 + (q.breath || 0) * 0.5, rough = q.rough || 0.008, trem = q.trem || 0, kr = 150 * (1 - 0.55 * (q.breath || 0) + 0.8 * (q.press || 0)); // kr: how abruptly the folds close, which is what makes a voice bright
+  let ph = 0, sh = 1, jt = 0, tt = 0, tt2 = 0, seed = (r() * 4294967296) >>> 0, fa1 = 0, fa2 = 0, fB = 0, fC = 0, fA = 0; const Z = new Float64Array(10), Kf = new Float64Array(15), BW = [70, 95, 150, 260, 380]; let kF = -1, sub = 0; const Emax = Math.PI / (2 * (te - tp));
+  for (let i = 0; i < n; i++) {
+    const p = i * st, k = Math.floor(p), u = p - k;
+    if (k !== kF) { kF = k; const fs = [F[0][k], F[1][k], Math.max(F[2][k], F[1][k] + 250), 3450 * sz, Math.min(4400 * sz, sr * 0.44)]; for (let j = 0; j < 5; j++) { const f = Math.min(fs[j], sr * 0.46), b = BW[j] * (j < 3 ? F[8][k] : 1) * Math.sqrt(sz) * (1 + (q.breath || 0) * 0.5), cc = -Math.exp(-TAU * b / sr), bb = 2 * Math.exp(-Math.PI * b / sr) * Math.cos(TAU * f / sr); Kf[j * 3] = 1 - bb - cc; Kf[j * 3 + 1] = bb; Kf[j * 3 + 2] = cc; } const ff = Math.min(F[6][k], sr * 0.42), bf = ff * 0.42; fC = -Math.exp(-TAU * bf / sr); fB = 2 * Math.exp(-Math.PI * bf / sr) * Math.cos(TAU * ff / sr); fA = (1 - Math.exp(-TAU * bf / sr)) * 0.9; }
+    const f0 = (F[7][k] + (F[7][k + 1] - F[7][k]) * u) * (1 + jt + (trem ? trem * Math.sin(TAU * 5.3 * i / sr) : 0)), av = F[3][k] + (F[3][k + 1] - F[3][k]) * u, ah = F[4][k] + (F[4][k + 1] - F[4][k]) * u, af = F[5][k] + (F[5][k + 1] - F[5][k]) * u;
+    ph += f0 / sr; if (ph >= 1) { ph -= 1; jt = r.n() * rough; sh = 1 + r.n() * rough * 5; sub ^= 1; if (q.creak && sub) { sh *= 1 - q.creak; jt += q.creak * 0.02; } }
+    let e; if (ph < tp) e = 0.5 * Math.PI / tp * Math.sin(Math.PI * ph / tp) * 0.5; else if (ph < te) e = -Emax * Math.sin(Math.PI * (ph - tp) / (2 * (te - tp))) * 0.5; else e = -Emax * 0.5 * Math.exp(-(ph - te) * kr); seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; const w = seed / 2147483648 - 1, open = ph < te ? Math.sin(Math.PI * ph / te) : 0.12;
+    let x = av * sh * e * 0.42 + w * (ah * 0.9 + av * br * open); tt += tl * (x - tt); x = tt; for (let j = 0; j < 5; j++) { const y = Kf[j * 3] * x + Kf[j * 3 + 1] * Z[j * 2] + Kf[j * 3 + 2] * Z[j * 2 + 1]; Z[j * 2 + 1] = Z[j * 2]; Z[j * 2] = y; x = y; }
+    if (af > 0.001) { const y = fA * w * af * 2.2 + fB * fa1 + fC * fa2; fa2 = fa1; fa1 = y; x += y; } else { fa1 *= 0.9; fa2 *= 0.9; } x += w * av * open * (0.05 + 0.22 * (q.breath || 0)); tt2 += (x - tt2) * 0.004; o[i] = x - tt2;
+  }
+  return fades(o, sr, 0.004, 0.02);
+}
+
+// ---- prosody. words: [[syllable, ...], ...], syllable { c, v, coda }. end: '.', '?', '!', ',' or '~' (trailing off)
+const st = (f, s) => f * Math.pow(2, s / 12);
+function phrase(r, q, words, end = '.', { start = 0, final = true } = {}) {
+  const R = q.range ?? 5, rate = q.rate || 6.3, W = words.length, segs = [], mel = q.mel || [0.2, -0.1, 0.15]; words.forEach((w, wi) => {
+    const x = W > 1 ? wi / (W - 1) : 0.4, base = R * (0.30 - 0.55 * x) + start, lastW = wi === W - 1, acc = (0.75 + (mel[wi % mel.length] || 0) + r.s() * 0.18) * (end === '!' ? 1.35 : 1);
+    w.forEach((s, i) => { const n = w.length, u = (i + 0.5) / n, lastS = i === n - 1, lo = base - R * 0.42 * acc, hi = base + R * 0.55 * acc; let a = lerp(lo, hi, i / n), b = lerp(lo, hi, (i + 1) / n), m = (a + b) / 2; let d = (1 / rate) * (1 + r.s() * 0.16) * (i === 0 ? 1.06 : 0.96); if (s.coda) d += 0.03;
+      if (lastW && final) { if (end === '?') { if (lastS) { a = base + R * 0.4; m = base + R * 1.25; b = base + R * 0.1; d *= 1.55; } } else if (end === ',' || end === '~') { if (lastS) { a = base; m = base + R * 0.35; b = base + R * (end === ',' ? 0.7 : 0.1); d *= 1.7; } } else { a = lerp(base + R * 0.45 * acc, base - R * 0.55, i / n); b = lerp(base + R * 0.45 * acc, base - R * 0.75, (i + 1) / n); m = (a + b) / 2; if (lastS) d *= 1.45; } }
+      const k = r.n() * 0.25; segs.push({ c: s.c, v: s.v, coda: s.coda, nz: s.nz, d, f0: [st(q.f0, a + k), st(q.f0, m + k), st(q.f0, b + k)], a: (0.8 + 0.25 * (i === 0 ? 1 : 0.6) + r.s() * 0.08) * (lastW && lastS && end === '.' ? 0.8 : 1) * (1 - 0.18 * x) }); });
+    if (!lastW && r() < 0.22) segs.push({ gap: 0.035 + r() * 0.03 }); }); return segs;
+}
+const syllable = (r) => { const h = r(); return { c: ONSETS[Math.floor(h * h * 0.9 * ONSETS.length + r() * 2) % ONSETS.length], v: VOW[r.i(VOW.length)], coda: r() < 0.2 ? r.pick(['n', 'r', 'l', 'm']) : '', nz: r() < 0.06 ? 1 : 0 }; };
+const words = (r, syl) => { const W = []; let n = syl; while (n > 0) { const k = Math.min(n, 1 + r.i(3) + (r() < 0.3 ? 1 : 0)); W.push(Array.from({ length: k }, () => syllable(r))); n -= k; } return W; };
+// Nobody in particular says something of about `syl` syllables.
+// People can be muted: talk, calls, laughter and the murmur of crowds then give silence of the same length. Coughs, breathing and cats go on.
+let quiet = true, heard = false;
+const mutePeople = (on) => { quiet = !!on; }, peopleMuted = () => quiet, peopleHeard = () => { const h = heard; heard = false; return h; };
+const say = (sr, r, q, segs) => { heard = true; const x = speak(sr, r, q, segs); return quiet ? x.fill(0) : x; };
+function mumble(sr, r, { syl = 9, seed = 0, end = '.', ...q } = {}) { const g = seed ? rng(seed * 7919) : r, v = { f0: 120, range: 5, rate: 6.3, ...q }; return say(sr, g, v, phrase(g, v, words(g, syl), end)); }
+function person(r, { kid = 0, woman = 0.45 } = {}) { const c = r(); if (c < kid) return { f0: r.r(250, 330), size: r.r(1.28, 1.4), range: r.r(5, 9), rate: r.r(6, 7.5), breath: 0.15 }; if (c < kid + woman * (1 - kid)) return { f0: r.r(180, 245), size: r.r(1.12, 1.2), range: r.r(4, 7), rate: r.r(5.8, 7.4), breath: r.r(0.08, 0.3) }; return { f0: r.r(92, 155), size: r.r(0.95, 1.06), range: r.r(3.5, 6.5), rate: r.r(5.6, 7.2), breath: r.r(0.02, 0.16), rough: r.r(0.006, 0.016) }; }
+
+// Laughter: puffs of "ha" that fall and shorten.
+function laugh(sr, r, q, n = 5, { v = 'a' } = {}) { const segs = [], hi = 1.15 + r() * 0.2; for (let i = 0; i < n; i++) { const u = i / n, f = q.f0 * (hi + 0.25 * Math.sin(Math.PI * Math.min(1, u * 2.4)) - 0.42 * u); segs.push({ c: 'h', v: i % 3 === 2 ? 'E' : v, d: (0.185 - 0.02 * Math.sin(u * 3)) * (1 + r.s() * 0.08), f0: [f * 1.03, f * 1.1, f * 0.86], a: (1 - 0.55 * u) * (0.9 + r() * 0.2) }); } return say(sr, r, { ...q, breath: (q.breath || 0.1) + 0.25 }, segs); }
+// A held, half-sung call. notes: [[semitones, seconds, vowel, consonant, slide-to], ...]
+function call(sr, r, q, notes) { let p = null; const segs = notes.map(([s, d, v, c, to]) => { if (v === '_') { p = null; return { gap: d }; } const a = st(q.f0, p ?? s), b = st(q.f0, s), e = st(q.f0, to ?? s); p = to ?? s; return { c, v, d, f0: [a, b, e], a: 1, hold: 1, nz: q.nasal || 0 }; }); return say(sr, r, q, segs); }
+function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); let t = 0.0; for (let i = 0; i < 2; i++) { const s = speak(sr, r, { ...q, breath: 0.9, rough: 0.09, tilt: 3600 }, [{ c: 'K', v: i ? 'O' : 'a', d: 0.19, f0: [q.f0 * 1.5, q.f0 * 1.35, q.f0 * 0.9], a: i ? 0.7 : 1 }]); add(o, s, t * sr); t += 0.27; } void n; return o; }
+// Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
+function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { heard = true; if (quiet) return new Float32Array(Math.round(sec * sr)); const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
+
+$1 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $1;
+}
 // ---- src/audio/names.js
 {
 
@@ -374,143 +585,11 @@ function resolve(name) {
   memo.set(name, r); return r;
 }
 
-$0 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $0;
-}
-// ---- src/audio/dsp/core.js
-{
-
-// Signal tools shared by every sound here. Plain JavaScript on Float32Array: runs in the audio worker, in the page and in Node.
-const TAU = Math.PI * 2;
-const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
-const lerp = (a, b, t) => a + (b - a) * t;
-const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-const db = (d) => Math.pow(10, d / 20);
-const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
-const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
-// Seeded random source: r() 0..1, r.s() -1..1, r.r(a,b) range, r.n() bell curve, r.i(n) integer, r.pick(list).
-function rng(seed) {
-  let a = (typeof seed === 'string' ? hash(seed) : seed) >>> 0; const r = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  r.s = () => r() * 2 - 1; r.r = (x, y) => x + (y - x) * r(); r.n = () => (r() + r() + r() + r() - 2) * 1.732; r.i = (n) => Math.floor(r() * n); r.pick = (l) => l[Math.floor(r() * l.length)]; return r;
-}
-
-// ---- buffers
-const buf = (sec, sr) => new Float32Array(Math.max(1, Math.ceil(sec * sr)));
-function add(dst, src, at = 0, g = 1) { at = Math.round(at); const n = Math.min(src.length, dst.length - at); for (let i = Math.max(0, -at); i < n; i++) dst[at + i] += src[i] * g; return dst; }
-function gain(x, g) { for (let i = 0; i < x.length; i++) x[i] *= g; return x; }
-const peak = (x) => { let m = 0; for (let i = 0; i < x.length; i++) { const v = Math.abs(x[i]); if (v > m) m = v; } return m; };
-function normalize(x, p = 1) { const m = peak(x); return m > 1e-9 ? gain(x, p / m) : x; }
-function fades(x, sr, a = 0.002, b = 0.01) { const n = x.length, na = Math.min(n, Math.round(a * sr)), nb = Math.min(n, Math.round(b * sr)); for (let i = 0; i < na; i++) x[i] *= i / na; for (let i = 0; i < nb; i++) { const t = i / nb; x[n - 1 - i] *= t * t * (3 - 2 * t); } return x; }
-const dc = (x) => { let s = 0; for (let i = 0; i < x.length; i++) s += x[i]; s /= x.length; for (let i = 0; i < x.length; i++) x[i] -= s; return x; };
-// Breakpoint envelope sampled per frame: pts [[time, value], ...]; curve 'lin', 'exp' (values > 0) or 'cos'.
-function env(n, sr, pts, curve = 'lin') {
-  const o = new Float32Array(n); let k = 0; const last = pts[pts.length - 1];
-  for (let i = 0; i < n; i++) { const t = i / sr; while (k < pts.length - 2 && t >= pts[k + 1][0]) k++; const a = pts[k], b = pts[k + 1] || a; let u = b[0] > a[0] ? (t - a[0]) / (b[0] - a[0]) : 1; u = u < 0 ? 0 : u > 1 ? 1 : u; if (t >= last[0]) { o[i] = last[1]; continue; } o[i] = curve === 'exp' ? Math.exp(Math.log(a[1]) + (Math.log(b[1]) - Math.log(a[1])) * u) : curve === 'cos' ? a[1] + (b[1] - a[1]) * (0.5 - 0.5 * Math.cos(Math.PI * u)) : a[1] + (b[1] - a[1]) * u; }
-  return o;
-}
-// Percussive envelope: rise in `a` seconds, then falls 60 dB in t60.
-function perc(n, sr, a, t60, p = 1) { const o = new Float32Array(n), na = Math.max(1, a * sr), k = Math.exp(-6.908 / (t60 * sr)); let v = 1; for (let i = 0; i < n; i++) { if (i < na) o[i] = Math.pow(i / na, p); else { o[i] = v; v *= k; } } return o; }
-const mulEnv = (x, e) => { const n = Math.min(x.length, e.length); for (let i = 0; i < n; i++) x[i] *= e[i]; for (let i = n; i < x.length; i++) x[i] = 0; return x; };
-
-// ---- noise
-function white(n, r) { const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = r() * 2 - 1; return o; }
-function pink(n, r) { const o = new Float32Array(n); let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0; for (let i = 0; i < n; i++) { const w = r() * 2 - 1; a = 0.99886 * a + w * 0.0555179; b = 0.99332 * b + w * 0.0750759; c = 0.969 * c + w * 0.153852; d = 0.8665 * d + w * 0.3104856; e = 0.55 * e + w * 0.5329522; f = -0.7616 * f - w * 0.016898; o[i] = (a + b + c + d + e + f + g + w * 0.5362) * 0.11; g = w * 0.115926; } return o; }
-function brown(n, r) { const o = new Float32Array(n); let l = 0; for (let i = 0; i < n; i++) { l = 0.997 * l + (r() * 2 - 1) * 0.06; o[i] = l; } return o; }
-// Slow random curve in -1..1 with about `hz` turns a second (cubic between random points). Loops cleanly over n when loop is set.
-function drift(n, sr, hz, r, loop) { let m = Math.max(2, Math.round((n / sr) * hz)); const v = []; for (let i = 0; i < m + 4; i++) v.push(r.s()); if (loop) for (let i = 0; i < 4; i++) v[m + i] = v[i]; const o = new Float32Array(n), st = m / n; for (let i = 0; i < n; i++) { const p = i * st, k = Math.floor(p), t = p - k, a = v[k], b = v[k + 1], c = v[k + 2], d = v[k + 3]; o[i] = 0.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t) * 0.8; } return o; }
-
-// ---- filters
-// RBJ biquad, in place. type lp hp bp (peak 0 dB) notch pk ls hs ap; g in dB for shelves and peaks.
-function coef(type, f, q, sr, g = 0) {
-  const w = TAU * clamp(f / sr, 0.00001, 0.497), c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), A = Math.pow(10, g / 40); let b0, b1, b2, a0, a1, a2;
-  if (type === 'lp') { b1 = 1 - c; b0 = b2 = b1 / 2; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } else if (type === 'hp') { b1 = -(1 + c); b0 = b2 = -b1 / 2; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } else if (type === 'bp') { b0 = al; b1 = 0; b2 = -al; a0 = 1 + al; a1 = -2 * c; a2 = 1 - al; } else if (type === 'notch') { b0 = b2 = 1; b1 = -2 * c; a0 = 1 + al; a1 = b1; a2 = 1 - al; } else if (type === 'ap') { b0 = 1 - al; b1 = -2 * c; b2 = 1 + al; a0 = b2; a1 = b1; a2 = b0; }
-  else if (type === 'pk') { b0 = 1 + al * A; b1 = -2 * c; b2 = 1 - al * A; a0 = 1 + al / A; a1 = b1; a2 = 1 - al / A; } else { const r = 2 * Math.sqrt(A) * al, lo = type === 'ls' ? 1 : -1; b0 = A * (A + 1 - lo * (A - 1) * c + r); b1 = lo * 2 * A * (A - 1 - lo * (A + 1) * c); b2 = A * (A + 1 - lo * (A - 1) * c - r); a0 = A + 1 + lo * (A - 1) * c + r; a1 = -lo * 2 * (A - 1 + lo * (A + 1) * c); a2 = A + 1 + lo * (A - 1) * c - r; }
-  return [b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0];
-}
-function biquad(x, k) { const [b0, b1, b2, a1, a2] = k; let z1 = 0, z2 = 0; for (let i = 0; i < x.length; i++) { const v = x[i], y = b0 * v + z1; z1 = b1 * v - a1 * y + z2; z2 = b2 * v - a2 * y; x[i] = y; } return x; }
-const filt = (x, sr, type, f, q = 0.707, g = 0) => biquad(x, coef(type, f, q, sr, g));
-const lp = (x, sr, f, order = 2) => { for (let i = 0; i < order / 2; i++) filt(x, sr, 'lp', f, order === 4 ? [0.541, 1.307][i] : 0.707); return x; };
-const hp = (x, sr, f, order = 2) => { for (let i = 0; i < order / 2; i++) filt(x, sr, 'hp', f, order === 4 ? [0.541, 1.307][i] : 0.707); return x; };
-const bp = (x, sr, f, q = 1) => filt(x, sr, 'bp', f, q);
-function lp1(x, sr, f) { const a = 1 - Math.exp(-TAU * f / sr); let y = 0; for (let i = 0; i < x.length; i++) { y += a * (x[i] - y); x[i] = y; } return x; }
-function hp1(x, sr, f) { const a = 1 - Math.exp(-TAU * f / sr); let y = 0; for (let i = 0; i < x.length; i++) { y += a * (x[i] - y); x[i] -= y; } return x; }
-// State-variable filter with a moving cutoff. f is an array or a function of seconds; q constant or function.
-function sweep(x, sr, type, f, q = 0.8) {
-  const o = x; let s1 = 0, s2 = 0, g = 0, k = 1 / (typeof q === 'function' ? q(0) : q), a1 = 0, a2 = 0, a3 = 0; const fn = typeof f === 'function';
-  for (let i = 0; i < x.length; i++) { if ((i & 15) === 0) { const fc = clamp(fn ? f(i / sr) : f[i], 12, sr * 0.47); if (typeof q === 'function') k = 1 / q(i / sr); g = Math.tan(Math.PI * fc / sr); a1 = 1 / (1 + g * (g + k)); a2 = g * a1; a3 = g * a2; } const v3 = x[i] - s2, v1 = a1 * s1 + a2 * v3, v2 = s2 + a2 * s1 + a3 * v3; s1 = 2 * v1 - s1; s2 = 2 * v2 - s2; o[i] = type === 'lp' ? v2 : type === 'bp' ? v1 * k : type === 'hp' ? x[i] - k * v1 - v2 : v1; }
-  return o;
-}
-// Soft saturation. drive 1 = gentle.
-function sat(x, drive = 1) { const k = 1 / Math.tanh(drive); for (let i = 0; i < x.length; i++) x[i] = Math.tanh(x[i] * drive) * k; return x; }
-
-// ---- modal synthesis
-// Adds decaying partials. m: [freq, amp, t60, delay=0, phase=0]. Stops each one when it has fallen 75 dB.
-function ring(dst, sr, m, at = 0, g = 1) {
-  const s0 = Math.round(at * sr);
-  for (const p of m) { const f = p[0], a = p[1] * g; if (f <= 0 || f > sr * 0.48 || !a) continue; const t60 = Math.max(0.001, p[2]), st = s0 + Math.round((p[3] || 0) * sr), n = Math.min(dst.length - st, Math.ceil(t60 * 1.25 * sr)); if (n <= 0) continue; const r = Math.exp(-6.908 / (t60 * sr)), w = TAU * f / sr, c = 2 * r * Math.cos(w), r2 = r * r, ph = p[4] || 0; let y2 = Math.sin(ph - w) / r * 1, y1 = Math.sin(ph); y2 = Math.sin(ph - w) / r; for (let i = 0; i < n; i++) { if (st + i >= 0) dst[st + i] += y1 * a; const y = c * y1 - r2 * y2; y2 = y1; y1 = y; } }
-  return dst;
-}
-// Resonators driven by an excitation signal: modes [freq, gain, t60]. Returns the sum (exc is untouched).
-function resonate(exc, sr, modes, dry = 0) {
-  const n = exc.length, o = new Float32Array(n); if (dry) for (let i = 0; i < n; i++) o[i] = exc[i] * dry;
-  for (const m of modes) { if (m[0] > sr * 0.48) continue; const r = Math.exp(-6.908 / (m[2] * sr)), w = TAU * m[0] / sr, a1 = 2 * r * Math.cos(w), a2 = -r * r, g = m[1] * (1 - r * r) * 0.5; let y1 = 0, y2 = 0, x2 = 0, x1 = 0; for (let i = 0; i < n; i++) { const x = exc[i], y = (x - x2) * g + a1 * y1 + a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; o[i] += y; } }
-  return o;
-}
-// A short knock: noise shaped to `ms`, lowpassed at f.
-function thud(sr, ms, f, r, sec = ms / 1000 * 6) { const x = white(Math.ceil(sec * sr), r); const k = Math.exp(-6.908 / (ms / 1000 * sr)); let v = 1; for (let i = 0; i < x.length; i++) { x[i] *= v; v *= k; } lp1(x, sr, f); return x; }
-
-// ---- oscillators
-// Sum of harmonics with a moving pitch. f: array of Hz per sample. amps: [a1, a2, ...] or function (k, i) of harmonic and sample.
-function harm(f, sr, amps, phase0 = 0) { const n = f.length, o = new Float32Array(n); let ph = phase0; const K = amps.length; for (let i = 0; i < n; i++) { ph += f[i] / sr; if (ph > 1) ph -= 1; const lim = sr * 0.45 / f[i]; let s = 0; const w = TAU * ph, c2 = 2 * Math.cos(w); let y1 = Math.sin(w), y0 = 0; for (let k = 0; k < K && k + 1 < lim; k++) { s += amps[k] * y1; const y = c2 * y1 - y0; y0 = y1; y1 = y; } o[i] = s; } return o; }
-const blep = (t, dt) => { if (t < dt) { t /= dt; return t + t - t * t - 1; } if (t > 1 - dt) { t = (t - 1) / dt; return t * t + t + t + 1; } return 0; };
-function saw(f, sr, ph = 0) { const n = f.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { const dt = f[i] / sr; ph += dt; if (ph >= 1) ph -= 1; o[i] = 2 * ph - 1 - blep(ph, dt); } return o; }
-function pulse(f, sr, duty = 0.5, ph = 0) { const n = f.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { const dt = f[i] / sr; ph += dt; if (ph >= 1) ph -= 1; let q = ph + 1 - duty; if (q >= 1) q -= 1; o[i] = (ph < duty ? 1 : -1) + blep(ph, dt) - blep(q, dt); } return o; }
-function sine(f, sr, ph = 0) { const n = f.length, o = new Float32Array(n); for (let i = 0; i < n; i++) { ph += f[i] / sr; if (ph > 1) ph -= 1; o[i] = Math.sin(TAU * ph); } return o; }
-const flat = (n, v) => new Float32Array(n).fill(v);
-// Pitch curve in Hz from breakpoints [[t, hz], ...], bent on a log scale.
-const glide = (n, sr, pts) => env(n, sr, pts, 'exp');
-
-// ---- delays and space
-// One feedback comb with damping, adds to dst.
-function comb(x, sr, sec, fb, damp) { const d = Math.max(1, Math.round(sec * sr)), b = new Float32Array(d), o = new Float32Array(x.length); let p = 0, l = 0; for (let i = 0; i < x.length; i++) { const y = b[p]; l += (y - l) * (1 - damp); b[p] = x[i] + l * fb; if (++p >= d) p = 0; o[i] = y; } return o; }
-function allpass(x, sr, sec, g) { const d = Math.max(1, Math.round(sec * sr)), b = new Float32Array(d); let p = 0; for (let i = 0; i < x.length; i++) { const y = b[p], v = x[i] + y * g; b[p] = v; if (++p >= d) p = 0; x[i] = y - v * g; } return x; }
-// A small baked-in room, for sounds that are always heard with one. Returns [left, right].
-function room(x, sr, sec, size = 1, damp = 0.35, wet = 0.3, tail = sec) {
-  const n = x.length + Math.round(tail * sr), src = new Float32Array(n); src.set(x); const out = []; for (let c = 0; c < 2; c++) { const o = new Float32Array(n); for (const d of [0.0297, 0.0371, 0.0411, 0.0437, 0.0531, 0.0597]) { const t = (d + c * 0.00073) * size; add(o, comb(src, sr, t, Math.pow(10, -3 * t / sec), damp), 0, 0.35); } allpass(o, sr, 0.0051 * size + c * 0.0003, 0.6); allpass(o, sr, 0.0127 * size, 0.55); for (let i = 0; i < n; i++) o[i] = src[i] + o[i] * wet; out.push(o); } return out;
-}
-const pan = (x, p, spread = 0) => { const a = (p + 1) * Math.PI / 4, l = Math.cos(a) * 1.414, r = Math.sin(a) * 1.414, L = new Float32Array(x.length), R = new Float32Array(x.length); for (let i = 0; i < x.length; i++) { L[i] = x[i] * l; R[i] = x[i] * r; } return [L, R]; };
-// Makes a seamless loop: the last `xf` seconds are blended under the start (equal power) and cut off.
-function loopify(x, sr, xf = 0.5) { const m = Math.min(Math.floor(x.length / 2), Math.round(xf * sr)), n = x.length - m, o = x.slice(0, n); for (let i = 0; i < m; i++) { const t = i / m; o[i] = x[i] * Math.sin(t * Math.PI / 2) + x[n + i] * Math.cos(t * Math.PI / 2); } return o; }
-// Changes speed and pitch by a constant ratio, cubic.
-function speed(x, rate) { const n = Math.floor((x.length - 4) / rate), o = new Float32Array(Math.max(1, n)); for (let i = 0; i < n; i++) { const p = i * rate + 1, k = Math.floor(p), t = p - k, a = x[k - 1], b = x[k], c = x[k + 1], d = x[k + 2]; o[i] = 0.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); } return o; }
-// Lowers the sample rate by a whole factor (dull sounds), with a proper lowpass first.
-function decimate(x, sr, k) { const y = x.slice(); lp(y, sr, sr / k * 0.42, 4); lp(y, sr, sr / k * 0.46, 4); const o = new Float32Array(Math.floor(y.length / k)); for (let i = 0; i < o.length; i++) o[i] = y[i * k]; return o; }
-
-// ---- Fourier
-function fft(re, im, inv) {
-  const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
-  for (let s = 2; s <= n; s <<= 1) { const h = s >> 1, a = (inv ? TAU : -TAU) / s, wr = Math.cos(a), wi = Math.sin(a); for (let i = 0; i < n; i += s) { let cr = 1, ci = 0; for (let k = 0; k < h; k++) { const p = i + k, q = p + h, tr = re[q] * cr - im[q] * ci, ti = re[q] * ci + im[q] * cr; re[q] = re[p] - tr; im[q] = im[p] - ti; re[p] += tr; im[p] += ti; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
-  if (inv) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
-}
-// Fast convolution of x with impulse h (full length).
-function convolve(x, h) { const L = x.length + h.length - 1; let n = 1; while (n < h.length * 2) n <<= 1; const B = n - h.length + 1, o = new Float32Array(L), hr = new Float64Array(n), hi = new Float64Array(n); hr.set(h); fft(hr, hi); for (let s = 0; s < x.length; s += B) { const re = new Float64Array(n), im = new Float64Array(n), m = Math.min(B, x.length - s); for (let i = 0; i < m; i++) re[i] = x[s + i]; fft(re, im); for (let i = 0; i < n; i++) { const a = re[i] * hr[i] - im[i] * hi[i]; im[i] = re[i] * hi[i] + im[i] * hr[i]; re[i] = a; } fft(re, im, true); for (let i = 0; i < n && s + i < L; i++) o[s + i] += re[i]; } return o; }
-
-// ---- loudness (ITU-R BS.1770): K weighting, 400 ms blocks
-const kw = new Map();
-function kweight(x, sr) { let k = kw.get(sr); if (!k) { const sh = () => { const f0 = 1681.974450955533, G = 3.999843853973347, Q = 0.7071752369554196, K = Math.tan(Math.PI * f0 / sr), Vh = Math.pow(10, G / 20), Vb = Math.pow(Vh, 0.4996667741545416), a0 = 1 + K / Q + K * K; return [(Vh + Vb * K / Q + K * K) / a0, 2 * (K * K - Vh) / a0, (Vh - Vb * K / Q + K * K) / a0, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0]; }; const hi = () => { const f0 = 38.13547087602444, Q = 0.5003270373238773, K = Math.tan(Math.PI * f0 / sr), a0 = 1 + K / Q + K * K; return [1, -2, 1, 2 * (K * K - 1) / a0, (1 - K / Q + K * K) / a0]; }; k = [sh(), hi()]; kw.set(sr, k); } return biquad(biquad(x.slice(), k[0]), k[1]); }
-// chans: list of Float32Array. Returns { M: loudest 400 ms, I: gated integrated, peak }. Short sounds are padded to one block.
-function loudness(chans, sr) {
-  const B = Math.round(0.4 * sr), H = Math.round(0.1 * sr), n = Math.max(B, chans[0].length); const K = chans.map((c) => kweight(c, sr)); const blocks = []; let pk = 0; for (const c of chans) pk = Math.max(pk, peak(c));
-  const cum = K.map((c) => { const s = new Float64Array(c.length + 1); for (let i = 0; i < c.length; i++) s[i + 1] = s[i] + c[i] * c[i]; return s; });
-  for (let s = 0; s + B <= n; s += H) { let e = 0; for (const c of cum) { const m = c.length - 1; e += c[Math.min(m, s + B)] - c[Math.min(m, s)]; } blocks.push(e / B); } if (chans.length === 1) for (let i = 0; i < blocks.length; i++) blocks[i] *= 2; // a mono sound plays from both speakers
-  const L = (e) => -0.691 + 10 * Math.log10(e + 1e-12); let M = -120; for (const b of blocks) M = Math.max(M, L(b)); const g1 = blocks.filter((b) => L(b) > -70); let I = -120; if (g1.length) { const m1 = g1.reduce((a, b) => a + b, 0) / g1.length, th = L(m1) - 10; const g2 = g1.filter((b) => L(b) > th); I = L(g2.reduce((a, b) => a + b, 0) / Math.max(1, g2.length)); }
-  return { M, I, peak: pk };
-}
-
-$1 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $1;
+$2 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $2;
 }
 // ---- src/audio/dsp/keys.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const clamp = $1.clamp; const db = $1.db; const fades = $1.fades; const filt = $1.filt; const hp = $1.hp; const lp = $1.lp; const lp1 = $1.lp1; const mtof = $1.mtof; const mulEnv = $1.mulEnv; const perc = $1.perc; const pink = $1.pink; const ring = $1.ring; const smooth = $1.smooth; const thud = $1.thud; const white = $1.white;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const clamp = $0.clamp; const db = $0.db; const fades = $0.fades; const filt = $0.filt; const hp = $0.hp; const lp = $0.lp; const lp1 = $0.lp1; const mtof = $0.mtof; const mulEnv = $0.mulEnv; const perc = $0.perc; const pink = $0.pink; const ring = $0.ring; const smooth = $0.smooth; const thud = $0.thud; const white = $0.white;
 // Struck and reed keyboards: felt piano, electric piano, celesta, vibraphone, kalimba, glass drops, harmonium.
 // Every maker: (midi, velocity 0..1, sr, random, options) -> [left, right] or [mono].
 
@@ -574,11 +653,11 @@ function harmonium(m, v, sr, r, { sec = 2, bell = null } = {}) {
   const air = pink(n, r); filt(air, sr, 'bp', 1500, 0.6); for (let i = 0; i < n; i++) o[i] += air[i] * 0.012 * Math.min(1, i / sr / 0.05) * (i / sr > sec ? Math.max(0, 1 - (i / sr - sec) / 0.12) : 1); add(o, thud(sr, 10, 900, r, 0.06), 0, 0.02); return [fades(o, sr, 0.001, 0.01)];
 }
 
-$2 = { piano: piano, rhodes: rhodes, bar: bar, harmonium: harmonium }; __reg["src/audio/dsp/keys.js"] = $2;
+$3 = { piano: piano, rhodes: rhodes, bar: bar, harmonium: harmonium }; __reg["src/audio/dsp/keys.js"] = $3;
 }
 // ---- src/audio/dsp/plucked.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const clamp = $1.clamp; const fades = $1.fades; const filt = $1.filt; const hp = $1.hp; const lp = $1.lp; const lp1 = $1.lp1; const mtof = $1.mtof; const resonate = $1.resonate; const ring = $1.ring; const thud = $1.thud; const white = $1.white;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const clamp = $0.clamp; const fades = $0.fades; const filt = $0.filt; const hp = $0.hp; const lp = $0.lp; const lp1 = $0.lp1; const mtof = $0.mtof; const resonate = $0.resonate; const ring = $0.ring; const thud = $0.thud; const white = $0.white;
 // Plucked strings: a waveguide string (Karplus-Strong with tuned delay, pick position and two polarisations) into a modal body.
 // Every maker: (midi, velocity 0..1, sr, random, options) -> [left, right] or [mono].
 
@@ -629,11 +708,11 @@ function tanpura(m, v, sr, r, { sec = 6 } = {}) {
   for (const o of [L, R]) { filt(o, sr, 'pk', 420, 0.8, 3); hp(o, sr, 70); fades(o, sr, 0.001, sec * 0.35); for (let i = 0; i < n; i++) o[i] *= 0.2 * (0.5 + v); } return [L, R];
 }
 
-$3 = { string: string, pluck: pluck, pizz: pizz, tanpura: tanpura }; __reg["src/audio/dsp/plucked.js"] = $3;
+$4 = { string: string, pluck: pluck, pizz: pizz, tanpura: tanpura }; __reg["src/audio/dsp/plucked.js"] = $4;
 }
 // ---- src/audio/dsp/kit.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const clamp = $1.clamp; const env = $1.env; const filt = $1.filt; const flat = $1.flat; const glide = $1.glide; const harm = $1.harm; const lp1 = $1.lp1; const mulEnv = $1.mulEnv; const pink = $1.pink; const resonate = $1.resonate; const ring = $1.ring; const sweep = $1.sweep; const thud = $1.thud; const white = $1.white;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const clamp = $0.clamp; const env = $0.env; const filt = $0.filt; const flat = $0.flat; const glide = $0.glide; const harm = $0.harm; const lp1 = $0.lp1; const mulEnv = $0.mulEnv; const pink = $0.pink; const resonate = $0.resonate; const ring = $0.ring; const sweep = $0.sweep; const thud = $0.thud; const white = $0.white;
 // The gestures everyday sounds are made of: struck bodies, paper, water, friction, moving air, motors.
 // Everything returns a mono Float32Array. Loops are built on a circle (addw, around), so they join without a seam.
 
@@ -703,11 +782,11 @@ const loopDrift = (n, r, turns, lo = 0, hi = 1) => { const h = []; for (let i = 
 // Recipes are written against a bound toolbox: S(sampleRate, (tools) => buffer)
 const S = (rate, fn) => [rate, (r, sr, k) => fn({ r, sr, k, pick: (l) => l[k % l.length], hit: (a, f, o) => hit(sr, r, a, f, o), air: (d, g, f, o) => air(sr, r, d, g, f, o), crackle: (d, n, o) => crackle(sr, r, d, n, o), bubbles: (d, n, o) => bubbles(sr, r, d, n, o), creak: (d, f, o) => creak(sr, r, d, f, o), squeak: (d, f, g, o) => squeak(sr, r, d, f, g, o), scrape: (d, g, f, o) => scrape(sr, r, d, g, f, o), beep: (d, f, o) => beep(sr, d, f, o), mix: (d, parts) => lay(sr, d, parts), sheet: (a, b, n, t) => sheet(r, a, b, n, t), engine: (o) => engine(sr, r, o), bed: (d, b, s) => bed(sr, r, d, b, s), whine: (d, hz, a, w) => whine(sr, d, hz, a, w), slow: (n, turns, a, b) => loopDrift(n, r, turns, a, b), sing: (x, modes, dry) => resonate(x, sr, modes, dry), speaker: (x, o) => speaker(x, sr, o) })];
 
-$4 = { BODY: BODY, sheet: sheet, hit: hit, lay: lay, pt: pt, addw: addw, around: around, air: air, crackle: crackle, bubble: bubble, bubbles: bubbles, creak: creak, squeak: squeak, scrape: scrape, beep: beep, speaker: speaker, engine: engine, whine: whine, bed: bed, loopDrift: loopDrift, S: S }; __reg["src/audio/dsp/kit.js"] = $4;
+$5 = { BODY: BODY, sheet: sheet, hit: hit, lay: lay, pt: pt, addw: addw, around: around, air: air, crackle: crackle, bubble: bubble, bubbles: bubbles, creak: creak, squeak: squeak, scrape: scrape, beep: beep, speaker: speaker, engine: engine, whine: whine, bed: bed, loopDrift: loopDrift, S: S }; __reg["src/audio/dsp/kit.js"] = $5;
 }
 // ---- src/audio/dsp/fx_ui.js
 {
-const add = $1.add; const buf = $1.buf; const env = $1.env; const fades = $1.fades; const flat = $1.flat; const hp1 = $1.hp1; const lp = $1.lp; const lp1 = $1.lp1; const mulEnv = $1.mulEnv; const pink = $1.pink; const room = $1.room; const sine = $1.sine; const white = $1.white; const bar = $2.bar; const piano = $2.piano; const pluck = $3.pluck; const air = $4.air; const beep = $4.beep; const crackle = $4.crackle; const hit = $4.hit; const lay = $4.lay; const scrape = $4.scrape; const speaker = $4.speaker; const squeak = $4.squeak;
+const add = $0.add; const buf = $0.buf; const env = $0.env; const fades = $0.fades; const flat = $0.flat; const hp1 = $0.hp1; const lp = $0.lp; const lp1 = $0.lp1; const mulEnv = $0.mulEnv; const pink = $0.pink; const room = $0.room; const sine = $0.sine; const white = $0.white; const bar = $3.bar; const piano = $3.piano; const pluck = $4.pluck; const air = $5.air; const beep = $5.beep; const crackle = $5.crackle; const hit = $5.hit; const lay = $5.lay; const scrape = $5.scrape; const speaker = $5.speaker; const squeak = $5.squeak;
 // Interface sounds. One small orchestra (kalimba, celesta, felt piano, wood, paper) in D, so they agree with whatever music is playing.
 // Each entry: [sample rate, (r, sr, k) => mono buffer or [left, right]]; k is the variant.
   
@@ -780,11 +859,11 @@ const UI = {
   hold_music: [24000, (r, sr) => { const u = 0.25, T = 64 * u, o = buf(T, sr), wrap = (x, t, g) => { let p = Math.round(t * sr) % o.length; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= o.length) p = 0; } }; const tu = [[0, 76], [2, 79], [3, 81], [4, 79], [6, 76], [8, 74], [10, 76], [12, 72], [16, 76], [18, 79], [19, 81], [20, 84], [24, 83], [26, 81], [28, 79], [32, 81], [34, 79], [36, 76], [38, 72], [40, 74], [42, 76], [44, 77], [46, 74], [48, 76], [50, 74], [52, 72], [54, 69], [56, 71], [58, 74], [60, 72]], ch = [[60, 64, 67], [57, 60, 64], [60, 64, 67], [55, 59, 65], [53, 57, 60], [55, 59, 62], [57, 60, 64], [55, 59, 62]]; for (const [t, m] of tu) wrap(bar('vibes', m, 0.5, sr, r)[0], t * u, 0.8); for (let b = 0; b < 16; b++) for (const m of ch[b >> 1]) wrap(beep(sr, u * 1.6, 440 * 2 ** ((m - 69) / 12), { amps: [1, 0.4, 0.2, 0.1], b: 0.2 }), (b * 4 + (b % 2 ? 2 : 0)) * u, 0.10); return line(sr, o); }],
 };
 
-$5 = { tune: tune, UI: UI }; __reg["src/audio/dsp/fx_ui.js"] = $5;
+$6 = { tune: tune, UI: UI }; __reg["src/audio/dsp/fx_ui.js"] = $6;
 }
 // ---- src/audio/dsp/fx_kitchen.js
 {
-const add = $1.add; const filt = $1.filt; const lp = $1.lp; const lp1 = $1.lp1; const TAU = $1.TAU; const S = $4.S; const addw = $4.addw; const around = $4.around;
+const add = $0.add; const filt = $0.filt; const lp = $0.lp; const lp1 = $0.lp1; const TAU = $0.TAU; const S = $5.S; const addw = $5.addw; const around = $5.around;
 // Tea stall, canteen, fish board, street food. Entry: S(sample rate, toolbox => buffer); k is the variant.
  
 
@@ -840,86 +919,11 @@ const KITCHEN = {
 };
 void lp1; void add; void addw;
 
-$6 = { KITCHEN: KITCHEN }; __reg["src/audio/dsp/fx_kitchen.js"] = $6;
-}
-// ---- src/audio/dsp/speech.js
-{
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const clamp = $1.clamp; const fades = $1.fades; const lerp = $1.lerp; const rng = $1.rng;
-// A small vocal tract. Glottal pulses and breath run through five moving resonances; consonants are closures, bursts, hiss and nasal hum.
-// It murmurs: Bengali rhythm, vowels and pitch, never words. People in dialogue, crowds, hawkers, children and loudspeakers all use it.
-
-
-// F1 F2 F3 of the seven Bengali vowels for a grown man; x is the lazy middle they lean towards.
-const V = { i: [285, 2200, 2950], e: [410, 2000, 2650], E: [660, 1720, 2450], a: [760, 1230, 2520], O: [600, 930, 2500], o: [440, 860, 2480], u: [330, 820, 2350], x: [500, 1420, 2480] };
-// cl closure seconds, vo voicing in the closure, b burst [Hz, level], as aspiration seconds, F2/F3 where the tongue points, fr hiss [Hz, level, seconds], nas nasal, a level, d length of a voiced consonant
-const C = {
-  p: { cl: 0.055, F2: 900, b: [900, 0.35] }, P: { cl: 0.05, F2: 900, b: [900, 0.4], as: 0.05 }, b: { cl: 0.05, F2: 900, vo: 0.2, b: [800, 0.15] }, B: { cl: 0.045, F2: 900, vo: 0.2, b: [800, 0.2], as: 0.03 },
-  t: { cl: 0.055, F2: 1600, b: [4300, 0.35] }, T: { cl: 0.05, F2: 1600, b: [4300, 0.35], as: 0.05 }, d: { cl: 0.045, F2: 1600, vo: 0.2, b: [3900, 0.12] }, r2: { cl: 0.045, F2: 1750, F3: 2150, b: [2700, 0.5] }, D: { cl: 0.04, F2: 1750, F3: 2150, vo: 0.2, b: [2600, 0.2] },
-  k: { cl: 0.055, F2: 2000, b: [1900, 0.5] }, K: { cl: 0.05, F2: 2000, b: [1900, 0.5], as: 0.055 }, g: { cl: 0.045, F2: 2000, vo: 0.2, b: [1700, 0.18] },
-  c: { cl: 0.045, F2: 2050, fr: [3300, 0.42, 0.035] }, C: { cl: 0.04, F2: 2050, fr: [3300, 0.42, 0.055], as: 0.03 }, j: { cl: 0.04, F2: 2050, vo: 0.2, fr: [2900, 0.18, 0.03] },
-  s: { F2: 1900, fr: [3300, 0.42, 0.075] }, S: { F2: 1700, fr: [5600, 0.34, 0.07] }, h: { as: 0.05 }, m: { nas: 1, F2: 1000, d: 0.055 }, n: { nas: 1, F2: 1550, d: 0.05 }, l: { F1: 340, F2: 1300, a: 0.5, d: 0.045 }, r: { F1: 430, F2: 1400, F3: 2000, a: 0.32, d: 0.026 }, w: { F1: 320, F2: 760, a: 0.55, d: 0.045 }, y: { F1: 290, F2: 2100, a: 0.55, d: 0.045 }, '': {},
-};
-const ONSETS = ['k', 't', 'b', 'r', 'n', 'm', 's', 'j', 'd', 'l', 'p', 'c', 'g', 'r2', 'h', 'T', 'B', 'K', 'D', 'C', 'P', ''], VOW = ['a', 'O', 'i', 'e', 'o', 'u', 'a', 'E', 'o', 'e'];
-
-// segs: [{ c, v, d, f0: [start, middle, end], a, coda }] or { gap }. q: see VOX in voices.js. Returns mono.
-function speak(sr, r, q, segs) {
-  const dt = 0.0025, sz = q.size || 1, cen = q.lazy ?? 0.14, F = [[], [], [], [], [], [], [], [], []]; // f1 f2 f3 voice breath hiss hissHz f0 damping
-  const s1 = Math.pow(sz, 0.85), put = (d, f1, f2, f3, av, ah, af, ff, bw, f) => { const n = Math.max(1, Math.round(d / dt)); for (let i = 0; i < n; i++) { F[0].push(f1); F[1].push(f2); F[2].push(f3); F[3].push(av); F[4].push(ah); F[5].push(af); F[6].push(ff); F[7].push(f); F[8].push(bw); } return n; };
-  let last = [500 * s1, 1400 * sz, 2450 * sz], lf = q.f0 || 120;
-  for (const s of segs) {
-    if (s.gap) { put(s.gap, last[0], last[1], last[2], 0, 0, 0, 2000, 1, lf); continue; } const k = C[s.c || ''] || C[''], raw = V[s.v] || V.a, x = V.x, vf = [lerp(raw[0], x[0], cen) * s1, lerp(raw[1], x[1], cen) * sz, lerp(raw[2], x[2], cen) * sz], a = s.a ?? 1, i0 = F[0].length, sp = clamp(s.d / 0.15, 0.6, 1.4), nz = s.nz || 0;
-    if (k.cl) { put(k.cl * sp, 260, (k.F2 * 0.7 + vf[1] / sz * 0.3) * sz, (k.F3 || 2450) * sz, (k.vo || 0) * a, 0, 0, 2000, 2.4, 0); if (k.b) put(0.009, vf[0] * 0.75, lerp(k.F2 * sz, vf[1], 0.3), (k.F3 || 2500) * sz, (k.vo || 0) * a, 0.1 * a, k.b[1] * a, k.b[0] * Math.sqrt(sz), 1.3, 0); }
-    if (k.fr) put(k.fr[2] * sp, 300, k.F2 * sz, 2500 * sz, (k.vo || 0) * a, 0.05 * a, k.fr[1] * a, k.fr[0] * Math.sqrt(sz), 1.6, 0); if (k.as) put(k.as * sp, vf[0], vf[1], vf[2], 0.12 * a, 0.55 * a, 0, 2000, 1.8, 0);
-    if (k.nas) put(k.d * sp, 270, k.F2 * sz, 2300 * sz, 0.42 * a, 0, 0, 2000, 2.6, 0); else if (k.d) put(k.d * sp, k.F1 * s1, k.F2 * sz, (k.F3 || 2450) * sz, k.a * a, 0, 0, 2000, 1.4, 0);
-    const used = (F[0].length - i0) * dt, dv = Math.max(0.045, s.d - used - (s.coda ? 0.05 : 0)); const n = Math.round(dv / dt); for (let i = 0; i < n; i++) { const u = i / n, e = (s.hold ? 1 : 1 - 0.35 * u * u) * a; put(dt, vf[0], vf[1], vf[2], e, 0, 0, 2000, 1 + nz * 1.2, 0); }
-    if (s.coda) { const cd = C[s.coda] || C.n; if (cd.nas) put(0.055, 270, cd.F2 * sz, 2300 * sz, 0.36 * a, 0, 0, 2000, 2.6, 0); else put(0.04, (cd.F1 || 300) * s1, (cd.F2 || 1500) * sz, 2400 * sz, (cd.a || 0.1) * a, 0, 0, 2000, 1.6, 0); }
-    const m = F[0].length - i0, f = s.f0; for (let i = 0; i < m; i++) { const u = i / m; F[7][i0 + i] = f.length === 3 ? (u < 0.5 ? lerp(f[0], f[1], u * 2) : lerp(f[1], f[2], u * 2 - 1)) : lerp(f[0], f[1], u); } last = vf; lf = f[f.length - 1];
-  }
-  put(0.03, last[0], last[1], last[2], 0, 0, 0, 2000, 1, lf);
-  const N = F[0].length, tau = [0.013, 0.015, 0.015, 0.005, 0.005, 0.002, 0.001, 0.02, 0.008]; F.forEach((A, j) => { const al = dt / (tau[j] + dt); let y = A[0]; if (j === 3 || j === 4) y = 0; for (let i = 0; i < N; i++) { y += (A[i] - y) * al; A[i] = y; } }); // muscles are slow
-  const n = Math.floor((N - 1) * dt * sr), o = new Float32Array(n), st = 1 / (dt * sr), Oq = clamp(0.56 + (q.breath || 0) * 0.35 - (q.press || 0) * 0.14, 0.4, 0.85), tp = Oq * 0.68, te = Oq, tl = 1 - Math.exp(-TAU * (q.tilt || 6000) / sr), br = 0.05 + (q.breath || 0) * 0.5, rough = q.rough || 0.008, trem = q.trem || 0, kr = 150 * (1 - 0.55 * (q.breath || 0) + 0.8 * (q.press || 0)); // kr: how abruptly the folds close, which is what makes a voice bright
-  let ph = 0, sh = 1, jt = 0, tt = 0, tt2 = 0, seed = (r() * 4294967296) >>> 0, fa1 = 0, fa2 = 0, fB = 0, fC = 0, fA = 0; const Z = new Float64Array(10), Kf = new Float64Array(15), BW = [70, 95, 150, 260, 380]; let kF = -1, sub = 0; const Emax = Math.PI / (2 * (te - tp));
-  for (let i = 0; i < n; i++) {
-    const p = i * st, k = Math.floor(p), u = p - k;
-    if (k !== kF) { kF = k; const fs = [F[0][k], F[1][k], Math.max(F[2][k], F[1][k] + 250), 3450 * sz, Math.min(4400 * sz, sr * 0.44)]; for (let j = 0; j < 5; j++) { const f = Math.min(fs[j], sr * 0.46), b = BW[j] * (j < 3 ? F[8][k] : 1) * Math.sqrt(sz) * (1 + (q.breath || 0) * 0.5), cc = -Math.exp(-TAU * b / sr), bb = 2 * Math.exp(-Math.PI * b / sr) * Math.cos(TAU * f / sr); Kf[j * 3] = 1 - bb - cc; Kf[j * 3 + 1] = bb; Kf[j * 3 + 2] = cc; } const ff = Math.min(F[6][k], sr * 0.42), bf = ff * 0.42; fC = -Math.exp(-TAU * bf / sr); fB = 2 * Math.exp(-Math.PI * bf / sr) * Math.cos(TAU * ff / sr); fA = (1 - Math.exp(-TAU * bf / sr)) * 0.9; }
-    const f0 = (F[7][k] + (F[7][k + 1] - F[7][k]) * u) * (1 + jt + (trem ? trem * Math.sin(TAU * 5.3 * i / sr) : 0)), av = F[3][k] + (F[3][k + 1] - F[3][k]) * u, ah = F[4][k] + (F[4][k + 1] - F[4][k]) * u, af = F[5][k] + (F[5][k + 1] - F[5][k]) * u;
-    ph += f0 / sr; if (ph >= 1) { ph -= 1; jt = r.n() * rough; sh = 1 + r.n() * rough * 5; sub ^= 1; if (q.creak && sub) { sh *= 1 - q.creak; jt += q.creak * 0.02; } }
-    let e; if (ph < tp) e = 0.5 * Math.PI / tp * Math.sin(Math.PI * ph / tp) * 0.5; else if (ph < te) e = -Emax * Math.sin(Math.PI * (ph - tp) / (2 * (te - tp))) * 0.5; else e = -Emax * 0.5 * Math.exp(-(ph - te) * kr); seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; const w = seed / 2147483648 - 1, open = ph < te ? Math.sin(Math.PI * ph / te) : 0.12;
-    let x = av * sh * e * 0.42 + w * (ah * 0.9 + av * br * open); tt += tl * (x - tt); x = tt; for (let j = 0; j < 5; j++) { const y = Kf[j * 3] * x + Kf[j * 3 + 1] * Z[j * 2] + Kf[j * 3 + 2] * Z[j * 2 + 1]; Z[j * 2 + 1] = Z[j * 2]; Z[j * 2] = y; x = y; }
-    if (af > 0.001) { const y = fA * w * af * 2.2 + fB * fa1 + fC * fa2; fa2 = fa1; fa1 = y; x += y; } else { fa1 *= 0.9; fa2 *= 0.9; } x += w * av * open * (0.05 + 0.22 * (q.breath || 0)); tt2 += (x - tt2) * 0.004; o[i] = x - tt2;
-  }
-  return fades(o, sr, 0.004, 0.02);
-}
-
-// ---- prosody. words: [[syllable, ...], ...], syllable { c, v, coda }. end: '.', '?', '!', ',' or '~' (trailing off)
-const st = (f, s) => f * Math.pow(2, s / 12);
-function phrase(r, q, words, end = '.', { start = 0, final = true } = {}) {
-  const R = q.range ?? 5, rate = q.rate || 6.3, W = words.length, segs = [], mel = q.mel || [0.2, -0.1, 0.15]; words.forEach((w, wi) => {
-    const x = W > 1 ? wi / (W - 1) : 0.4, base = R * (0.30 - 0.55 * x) + start, lastW = wi === W - 1, acc = (0.75 + (mel[wi % mel.length] || 0) + r.s() * 0.18) * (end === '!' ? 1.35 : 1);
-    w.forEach((s, i) => { const n = w.length, u = (i + 0.5) / n, lastS = i === n - 1, lo = base - R * 0.42 * acc, hi = base + R * 0.55 * acc; let a = lerp(lo, hi, i / n), b = lerp(lo, hi, (i + 1) / n), m = (a + b) / 2; let d = (1 / rate) * (1 + r.s() * 0.16) * (i === 0 ? 1.06 : 0.96); if (s.coda) d += 0.03;
-      if (lastW && final) { if (end === '?') { if (lastS) { a = base + R * 0.4; m = base + R * 1.25; b = base + R * 0.1; d *= 1.55; } } else if (end === ',' || end === '~') { if (lastS) { a = base; m = base + R * 0.35; b = base + R * (end === ',' ? 0.7 : 0.1); d *= 1.7; } } else { a = lerp(base + R * 0.45 * acc, base - R * 0.55, i / n); b = lerp(base + R * 0.45 * acc, base - R * 0.75, (i + 1) / n); m = (a + b) / 2; if (lastS) d *= 1.45; } }
-      const k = r.n() * 0.25; segs.push({ c: s.c, v: s.v, coda: s.coda, nz: s.nz, d, f0: [st(q.f0, a + k), st(q.f0, m + k), st(q.f0, b + k)], a: (0.8 + 0.25 * (i === 0 ? 1 : 0.6) + r.s() * 0.08) * (lastW && lastS && end === '.' ? 0.8 : 1) * (1 - 0.18 * x) }); });
-    if (!lastW && r() < 0.22) segs.push({ gap: 0.035 + r() * 0.03 }); }); return segs;
-}
-const syllable = (r) => { const h = r(); return { c: ONSETS[Math.floor(h * h * 0.9 * ONSETS.length + r() * 2) % ONSETS.length], v: VOW[r.i(VOW.length)], coda: r() < 0.2 ? r.pick(['n', 'r', 'l', 'm']) : '', nz: r() < 0.06 ? 1 : 0 }; };
-const words = (r, syl) => { const W = []; let n = syl; while (n > 0) { const k = Math.min(n, 1 + r.i(3) + (r() < 0.3 ? 1 : 0)); W.push(Array.from({ length: k }, () => syllable(r))); n -= k; } return W; };
-// Nobody in particular says something of about `syl` syllables.
-function mumble(sr, r, { syl = 9, seed = 0, end = '.', ...q } = {}) { const g = seed ? rng(seed * 7919) : r, v = { f0: 120, range: 5, rate: 6.3, ...q }; return speak(sr, g, v, phrase(g, v, words(g, syl), end)); }
-function person(r, { kid = 0, woman = 0.45 } = {}) { const c = r(); if (c < kid) return { f0: r.r(250, 330), size: r.r(1.28, 1.4), range: r.r(5, 9), rate: r.r(6, 7.5), breath: 0.15 }; if (c < kid + woman * (1 - kid)) return { f0: r.r(180, 245), size: r.r(1.12, 1.2), range: r.r(4, 7), rate: r.r(5.8, 7.4), breath: r.r(0.08, 0.3) }; return { f0: r.r(92, 155), size: r.r(0.95, 1.06), range: r.r(3.5, 6.5), rate: r.r(5.6, 7.2), breath: r.r(0.02, 0.16), rough: r.r(0.006, 0.016) }; }
-
-// Laughter: puffs of "ha" that fall and shorten.
-function laugh(sr, r, q, n = 5, { v = 'a' } = {}) { const segs = [], hi = 1.15 + r() * 0.2; for (let i = 0; i < n; i++) { const u = i / n, f = q.f0 * (hi + 0.25 * Math.sin(Math.PI * Math.min(1, u * 2.4)) - 0.42 * u); segs.push({ c: 'h', v: i % 3 === 2 ? 'E' : v, d: (0.185 - 0.02 * Math.sin(u * 3)) * (1 + r.s() * 0.08), f0: [f * 1.03, f * 1.1, f * 0.86], a: (1 - 0.55 * u) * (0.9 + r() * 0.2) }); } return speak(sr, r, { ...q, breath: (q.breath || 0.1) + 0.25 }, segs); }
-// A held, half-sung call. notes: [[semitones, seconds, vowel, consonant, slide-to], ...]
-function call(sr, r, q, notes) { let p = null; const segs = notes.map(([s, d, v, c, to]) => { if (v === '_') { p = null; return { gap: d }; } const a = st(q.f0, p ?? s), b = st(q.f0, s), e = st(q.f0, to ?? s); p = to ?? s; return { c, v, d, f0: [a, b, e], a: 1, hold: 1, nz: q.nasal || 0 }; }); return speak(sr, r, q, segs); }
-function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); let t = 0.0; for (let i = 0; i < 2; i++) { const s = speak(sr, r, { ...q, breath: 0.9, rough: 0.09, tilt: 3600 }, [{ c: 'K', v: i ? 'O' : 'a', d: 0.19, f0: [q.f0 * 1.5, q.f0 * 1.35, q.f0 * 0.9], a: i ? 0.7 : 1 }]); add(o, s, t * sr); t += 0.27; } void n; return o; }
-// Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
-function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
-
-$7 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $7;
+$7 = { KITCHEN: KITCHEN }; __reg["src/audio/dsp/fx_kitchen.js"] = $7;
 }
 // ---- src/audio/dsp/fx_paper.js
 {
-const add = $1.add; const hp1 = $1.hp1; const lp = $1.lp; const TAU = $1.TAU; const flat = $1.flat; const S = $4.S; const bar = $2.bar; const mumble = $7.mumble;
+const add = $0.add; const hp1 = $0.hp1; const lp = $0.lp; const TAU = $0.TAU; const flat = $0.flat; const S = $5.S; const bar = $3.bar; const mumble = $1.mumble;
 // Money, paper, shop counter and desk. Entry: S(sample rate, toolbox => buffer); k is the variant.
    
 
@@ -982,7 +986,7 @@ $8 = { PAPER: PAPER }; __reg["src/audio/dsp/fx_paper.js"] = $8;
 }
 // ---- src/audio/dsp/fx_tools.js
 {
-const TAU = $1.TAU; const add = $1.add; const filt = $1.filt; const lp1 = $1.lp1; const S = $4.S; const addw = $4.addw; const around = $4.around;
+const TAU = $0.TAU; const add = $0.add; const filt = $0.filt; const lp1 = $0.lp1; const S = $5.S; const addw = $5.addw; const around = $5.around;
 // Idol workshop, pandal, market porters, cleaning, shutters and machines. Entry: S(sample rate, toolbox => buffer); k is the variant.
  
 
@@ -1105,7 +1109,7 @@ $11 = { LEVELS: LEVELS }; __reg["src/audio/score/levels.js"] = $11;
 }
 // ---- src/audio/score/score.js
 {
-const rng = $1.rng; const clamp = $1.clamp; const lerp = $1.lerp; const chord = $10.chord; const lead = $10.lead; const melody = $10.melody; const LEVELS = $11.LEVELS;
+const rng = $0.rng; const clamp = $0.clamp; const lerp = $0.lerp; const chord = $10.chord; const lead = $10.lead; const melody = $10.melody; const LEVELS = $11.LEVELS;
 // A score in musical units (usually eighths) and the player that turns it into times, touch and phrases.
 // Struck instruments become single events (the page plays them from small note buffers); held voices become stems, rendered as whole phrases.
 
@@ -1177,7 +1181,7 @@ $12 = { Score: Score, lay: lay, span: span }; __reg["src/audio/score/score.js"] 
 }
 // ---- src/audio/dsp/space.js
 {
-const add = $1.add; const allpass = $1.allpass; const buf = $1.buf; const coef = $1.coef; const biquad = $1.biquad; const gain = $1.gain; const hp = $1.hp; const lp = $1.lp; const lp1 = $1.lp1; const white = $1.white;
+const add = $0.add; const allpass = $0.allpass; const buf = $0.buf; const coef = $0.coef; const biquad = $0.biquad; const gain = $0.gain; const hp = $0.hp; const lp = $0.lp; const lp1 = $0.lp1; const white = $0.white;
 // Impulse responses for places, built from first reflections and a coloured tail. ir(kind, sr, random) -> [left, right], unit energy.
 
 // t: seconds to fall 60 dB in three bands (below 300 Hz, middle, above 3 kHz); pre: gap before the tail; early: [ms, level] pairs; dens: how fast the tail thickens
@@ -1208,7 +1212,7 @@ $13 = { SPACES: SPACES, ir: ir }; __reg["src/audio/dsp/space.js"] = $13;
 }
 // ---- src/audio/dsp/drums.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const clamp = $1.clamp; const env = $1.env; const fades = $1.fades; const filt = $1.filt; const hp = $1.hp; const lp = $1.lp; const lp1 = $1.lp1; const mtof = $1.mtof; const mulEnv = $1.mulEnv; const perc = $1.perc; const ring = $1.ring; const sine = $1.sine; const sweep = $1.sweep; const thud = $1.thud; const white = $1.white;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const clamp = $0.clamp; const env = $0.env; const fades = $0.fades; const filt = $0.filt; const hp = $0.hp; const lp = $0.lp; const lp1 = $0.lp1; const mtof = $0.mtof; const mulEnv = $0.mulEnv; const perc = $0.perc; const ring = $0.ring; const sine = $0.sine; const sweep = $0.sweep; const thud = $0.thud; const white = $0.white;
 // Drums and small percussion by modal synthesis. drum(name, velocity, sr, random, tune) -> [left, right].
 
 
@@ -1251,7 +1255,7 @@ $14 = { drum: drum }; __reg["src/audio/dsp/drums.js"] = $14;
 }
 // ---- src/audio/dsp/sustained.js
 {
-const TAU = $1.TAU; const add = $1.add; const allpass = $1.allpass; const buf = $1.buf; const clamp = $1.clamp; const comb = $1.comb; const coef = $1.coef; const biquad = $1.biquad; const filt = $1.filt; const hp = $1.hp; const lp = $1.lp; const lp1 = $1.lp1; const mtof = $1.mtof; const pink = $1.pink; const rng = $1.rng; const sweep = $1.sweep; const white = $1.white;
+const TAU = $0.TAU; const add = $0.add; const allpass = $0.allpass; const buf = $0.buf; const clamp = $0.clamp; const comb = $0.comb; const coef = $0.coef; const biquad = $0.biquad; const filt = $0.filt; const hp = $0.hp; const lp = $0.lp; const lp1 = $0.lp1; const mtof = $0.mtof; const pink = $0.pink; const rng = $0.rng; const sweep = $0.sweep; const white = $0.white;
 // Voices that hold a note: bamboo flute, bowed esraj, a hummed voice, string sections and slow pads.
 // They are rendered as whole phrases, because the life of these instruments is between the notes.
 // A line is a list of { t, d, m, v, s, g, a }: start and length in seconds, midi pitch, loudness 0..1, s = slide into it, g = grace note offset in semitones, a = attack it anew.
@@ -1339,7 +1343,7 @@ $15 = { curves: curves, flute: flute, esraj: esraj, hum: hum, strings: strings, 
 }
 // ---- src/audio/studio.js
 {
-const gain = $1.gain; const fades = $1.fades; const hash = $1.hash; const loudness = $1.loudness; const rng = $1.rng; const clamp = $1.clamp; const bar = $2.bar; const harmonium = $2.harmonium; const piano = $2.piano; const rhodes = $2.rhodes; const pizz = $3.pizz; const pluck = $3.pluck; const tanpura = $3.tanpura; const drum = $14.drum; const esraj = $15.esraj; const flute = $15.flute; const hum = $15.hum; const pad = $15.pad; const strings = $15.strings;
+const gain = $0.gain; const fades = $0.fades; const hash = $0.hash; const loudness = $0.loudness; const rng = $0.rng; const clamp = $0.clamp; const bar = $3.bar; const harmonium = $3.harmonium; const piano = $3.piano; const rhodes = $3.rhodes; const pizz = $4.pizz; const pluck = $4.pluck; const tanpura = $4.tanpura; const drum = $14.drum; const esraj = $15.esraj; const flute = $15.flute; const hum = $15.hum; const pad = $15.pad; const strings = $15.strings;
 // Turns what a score asks for into finished, level-matched buffers. Used by the audio worker and by the Node test bench.
 
 
@@ -1371,7 +1375,7 @@ $16 = { note: note, stem: stem }; __reg["src/audio/studio.js"] = $16;
 }
 // ---- src/audio/score/bounce.js
 {
-const add = $1.add; const convolve = $1.convolve; const rng = $1.rng; const ir = $13.ir; const note = $16.note; const stem = $16.stem;
+const add = $0.add; const convolve = $0.convolve; const rng = $0.rng; const ir = $13.ir; const note = $16.note; const stem = $16.stem;
 // Plays a whole take into one stereo buffer, hall included. Used for stingers (short enough to keep whole) and by the lab.
   
 let HALL = null;
@@ -1387,7 +1391,7 @@ $17 = { bounce: bounce }; __reg["src/audio/score/bounce.js"] = $17;
 }
 // ---- src/audio/dsp/fx_house.js
 {
-const TAU = $1.TAU; const add = $1.add; const filt = $1.filt; const flat = $1.flat; const lp = $1.lp; const lp1 = $1.lp1; const rng = $1.rng; const S = $4.S; const addw = $4.addw; const around = $4.around; const bubble = $4.bubble; const harmonium = $2.harmonium; const babble = $7.babble; const cough = $7.cough; const mumble = $7.mumble; const speak = $7.speak; const Score = $12.Score; const bounce = $17.bounce;
+const TAU = $0.TAU; const add = $0.add; const filt = $0.filt; const flat = $0.flat; const lp = $0.lp; const lp1 = $0.lp1; const rng = $0.rng; const S = $5.S; const addw = $5.addw; const around = $5.around; const bubble = $5.bubble; const harmonium = $3.harmonium; const babble = $1.babble; const cough = $1.cough; const mumble = $1.mumble; const speak = $1.speak; const Score = $12.Score; const bounce = $17.bounce;
 // Rooms: doors, water, fans, clocks, windows, a neighbour's radio; and the body that lives there, with its footsteps.
    
  
@@ -1466,7 +1470,7 @@ $18 = { HOUSE: HOUSE, BODY_FX: BODY_FX }; __reg["src/audio/dsp/fx_house.js"] = $
 }
 // ---- src/audio/dsp/amb_nature.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const env = $1.env; const filt = $1.filt; const flat = $1.flat; const glide = $1.glide; const harm = $1.harm; const hp1 = $1.hp1; const lp = $1.lp; const lp1 = $1.lp1; const mulEnv = $1.mulEnv; const pink = $1.pink; const resonate = $1.resonate; const ring = $1.ring; const sweep = $1.sweep; const white = $1.white; const S = $4.S; const addw = $4.addw; const around = $4.around; const bubble = $4.bubble; const speak = $7.speak;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const env = $0.env; const filt = $0.filt; const flat = $0.flat; const glide = $0.glide; const harm = $0.harm; const hp1 = $0.hp1; const lp = $0.lp; const lp1 = $0.lp1; const mulEnv = $0.mulEnv; const pink = $0.pink; const resonate = $0.resonate; const ring = $0.ring; const sweep = $0.sweep; const white = $0.white; const S = $5.S; const addw = $5.addw; const around = $5.around; const bubble = $5.bubble; const speak = $1.speak;
 // Birds, animals, insects, weather and water. Entry: S(sample rate, toolbox => buffer); k is the variant.
   
 
@@ -1524,7 +1528,7 @@ $19 = { NATURE: NATURE }; __reg["src/audio/dsp/amb_nature.js"] = $19;
 }
 // ---- src/audio/dsp/amb_city.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const env = $1.env; const filt = $1.filt; const hp1 = $1.hp1; const lp = $1.lp; const lp1 = $1.lp1; const pink = $1.pink; const rng = $1.rng; const room = $1.room; const S = $4.S; const addw = $4.addw; const around = $4.around; const bubbles = $4.bubbles; const drum = $14.drum; const babble = $7.babble; const call = $7.call; const laugh = $7.laugh; const mumble = $7.mumble; const person = $7.person; const TOOLS = $9.TOOLS; const HOUSE = $18.HOUSE;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const env = $0.env; const filt = $0.filt; const hp1 = $0.hp1; const lp = $0.lp; const lp1 = $0.lp1; const pink = $0.pink; const rng = $0.rng; const room = $0.room; const S = $5.S; const addw = $5.addw; const around = $5.around; const bubbles = $5.bubbles; const drum = $14.drum; const babble = $1.babble; const call = $1.call; const laugh = $1.laugh; const mumble = $1.mumble; const person = $1.person; const TOOLS = $9.TOOLS; const HOUSE = $18.HOUSE;
 // The city's people: kitchens heard from the lane, sellers, children, crowds, the festival. No words anywhere, and nothing sacred is recited.
   
   
@@ -1584,7 +1588,7 @@ $20 = { CITY: CITY }; __reg["src/audio/dsp/amb_city.js"] = $20;
 }
 // ---- src/audio/dsp/fx_vehicles.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const env = $1.env; const filt = $1.filt; const flat = $1.flat; const glide = $1.glide; const harm = $1.harm; const hp1 = $1.hp1; const lp1 = $1.lp1; const mulEnv = $1.mulEnv; const pink = $1.pink; const sweep = $1.sweep; const white = $1.white; const S = $4.S; const addw = $4.addw; const around = $4.around; const whineC = $4.whine;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const env = $0.env; const filt = $0.filt; const flat = $0.flat; const glide = $0.glide; const harm = $0.harm; const hp1 = $0.hp1; const lp1 = $0.lp1; const mulEnv = $0.mulEnv; const pink = $0.pink; const sweep = $0.sweep; const white = $0.white; const S = $5.S; const addw = $5.addw; const around = $5.around; const whineC = $5.whine;
 // Road and tram: horns, bells, doors, brakes, and engines as loops whose playback rate follows the speed.
  
 
@@ -1655,7 +1659,7 @@ $21 = { HORNS: HORNS, BELLS: BELLS, ROAD: ROAD, ENGINES: ENGINES }; __reg["src/a
 }
 // ---- src/audio/dsp/fx_transit.js
 {
-const TAU = $1.TAU; const add = $1.add; const buf = $1.buf; const env = $1.env; const filt = $1.filt; const glide = $1.glide; const harm = $1.harm; const hp1 = $1.hp1; const lp = $1.lp; const lp1 = $1.lp1; const mtof = $1.mtof; const pink = $1.pink; const rng = $1.rng; const room = $1.room; const sweep = $1.sweep; const white = $1.white; const S = $4.S; const addw = $4.addw; const around = $4.around; const mumble = $7.mumble;
+const TAU = $0.TAU; const add = $0.add; const buf = $0.buf; const env = $0.env; const filt = $0.filt; const glide = $0.glide; const harm = $0.harm; const hp1 = $0.hp1; const lp = $0.lp; const lp1 = $0.lp1; const mtof = $0.mtof; const pink = $0.pink; const rng = $0.rng; const room = $0.room; const sweep = $0.sweep; const white = $0.white; const S = $5.S; const addw = $5.addw; const around = $5.around; const mumble = $1.mumble;
 // Riding and waiting: inside trams, buses, metro, trains, ferries; stations, gates, announcements without words, whistles, the river's boats.
   
 
@@ -1755,8 +1759,9 @@ $23 = { sting_found: sting_found, sting_reply: sting_reply, sting_chapter: sting
 }
 // ---- src/audio/sfx.js
 {
-const SOUNDS = $0.SOUNDS; const dc = $1.dc; const fades = $1.fades; const gain = $1.gain; const hash = $1.hash; const hp1 = $1.hp1; const loudness = $1.loudness; const rng = $1.rng; const UI = $5.UI; const KITCHEN = $6.KITCHEN; const PAPER = $8.PAPER; const TOOLS = $9.TOOLS; const HOUSE = $18.HOUSE; const BODY_FX = $18.BODY_FX; const NATURE = $19.NATURE; const CITY = $20.CITY; const HORNS = $21.HORNS; const BELLS = $21.BELLS; const ROAD = $21.ROAD; const ENGINES = $21.ENGINES; const INSIDE = $22.INSIDE; const TRANSIT = $22.TRANSIT; const STINGS = $23; const bounce = $17.bounce;
+const mutePeople = $1.mutePeople; const peopleHeard = $1.peopleHeard; const peopleMuted = $1.peopleMuted; const SOUNDS = $2.SOUNDS; const dc = $0.dc; const fades = $0.fades; const gain = $0.gain; const hash = $0.hash; const hp1 = $0.hp1; const loudness = $0.loudness; const rng = $0.rng; const UI = $6.UI; const KITCHEN = $7.KITCHEN; const PAPER = $8.PAPER; const TOOLS = $9.TOOLS; const HOUSE = $18.HOUSE; const BODY_FX = $18.BODY_FX; const NATURE = $19.NATURE; const CITY = $20.CITY; const HORNS = $21.HORNS; const BELLS = $21.BELLS; const ROAD = $21.ROAD; const ENGINES = $21.ENGINES; const INSIDE = $22.INSIDE; const TRANSIT = $22.TRANSIT; const STINGS = $23; const bounce = $17.bounce;
 // Renders one catalogue sound: finds its recipe, cleans it, and sets the loudness given in names.js. Runs in the worker, in the page and in Node.
+
 
 
 
@@ -1778,7 +1783,13 @@ for (const k of Object.keys(STINGS)) RECIPES[k] = [32000, () => bounce(STINGS[k]
 const variants = (name) => SOUNDS[name]?.n || 1;
 
 // -> { ch: [Float32Array, ...], sr, loop } or null
+// With people muted, a sound that has people in it is made twice: once with them, to learn how loud its other parts (feet, cups, chimes) belong, and once without.
 function sfx(name, k = 0) {
+  const q = peopleMuted(); if (!q) { peopleHeard(); const x = bake(name, k); if (x) x.talk = peopleHeard(); return x; }
+  peopleHeard(); let x = bake(name, k); if (!peopleHeard() || !x) return x;
+  mutePeople(false); try { x = bake(name, k); } finally { mutePeople(true); } x = bake(name, k, x.g); x.talk = true; peopleHeard(); return x;
+}
+function bake(name, k, fix) {
   const rec = RECIPES[name], def = SOUNDS[name]; if (!rec || !def) return null;
   const [sr, make] = rec, out = make(rng(hash(name + '#' + k)), sr, k); let ch = Array.isArray(out) ? out : [out];
   for (const c of ch) {
@@ -1794,9 +1805,9 @@ function sfx(name, k = 0) {
     for (const c of ch) for (let i = c.length - 1; i >= 0; i--) if (Math.abs(c[i]) > p * 0.0007) { e = Math.max(e, i); break; }
     e = Math.min(ch[0].length, e + Math.round(0.012 * sr)); ch = ch.map((c) => fades(c.slice(0, e), sr, 0.0006, 0.01));
   }
-  const L = loudness(ch, sr), at = def.loop ? L.I : L.M, g = Math.min(Math.pow(10, (def.lv - at) / 20), 0.94 / (L.peak + 1e-9));
+  const L = loudness(ch, sr), at = def.loop ? L.I : L.M, most = Math.min(Math.pow(10, (def.lv - at) / 20), 0.94 / (L.peak + 1e-9)), g = fix === undefined ? most : Math.min(fix, most);
   for (const c of ch) gain(c, g);
-  return { ch, sr, loop: !!def.loop };
+  return { ch, sr, loop: !!def.loop, g };
 }
 
 $24 = { RECIPES: RECIPES, variants: variants, sfx: sfx }; __reg["src/audio/sfx.js"] = $24;
@@ -2120,7 +2131,7 @@ $28 = { book: book, nearmiss: nearmiss, mahalaya: mahalaya, puja: puja, ma: ma, 
 }
 // ---- src/audio/worker.js
 {
-const sfx = $24.sfx; const note = $16.note; const stem = $16.stem; const speak = $7.speak; const ir = $13.ir; const gain = $1.gain; const loudness = $1.loudness; const rng = $1.rng; const DAY = $26; const RIDE = $27; const STORY = $28;
+const sfx = $24.sfx; const note = $16.note; const stem = $16.stem; const mutePeople = $1.mutePeople; const speak = $1.speak; const ir = $13.ir; const gain = $0.gain; const loudness = $0.loudness; const rng = $0.rng; const DAY = $26; const RIDE = $27; const STORY = $28;
 // Makes every sound off the main thread. One job in, one set of channels out. Two of these run: one for music, one for everything else.
 
 
@@ -2145,9 +2156,9 @@ const OPS = {
   voice: (q, segs, seed) => { const sr = 24000, x = speak(sr, rng(seed), q, segs), L = loudness([x], sr); gain(x, Math.min(Math.pow(10, (-20 + (q.db || 0) - L.M) / 20), 0.9 / (L.peak + 1e-6))); return { ch: [x], sr }; },
 };
 onmessage = (e) => {
-  const { id, op, a } = e.data; let r = null, err;
+  const { id, op, a } = e.data; let r = null, err; if (op === 'people') { mutePeople(!a[0]); return; } // no answer to this one
   try { r = OPS[op](...a); } catch (x) { err = op + ' ' + a[0] + ': ' + (x && x.message); }
-  if (r && r.ch) { const ch = r.ch.map((c) => (c.byteOffset || c.length * 4 !== c.buffer.byteLength ? c.slice() : c)); if (ch.length > 1 && ch[0].buffer === ch[1].buffer) ch[1] = ch[1].slice(); postMessage({ id, ch, sr: r.sr }, ch.map((c) => c.buffer)); } else postMessage({ id, take: r && r.take, err });
+  if (r && r.ch) { const ch = r.ch.map((c) => (c.byteOffset || c.length * 4 !== c.buffer.byteLength ? c.slice() : c)); if (ch.length > 1 && ch[0].buffer === ch[1].buffer) ch[1] = ch[1].slice(); postMessage({ id, ch, sr: r.sr, talk: !!r.talk }, ch.map((c) => c.buffer)); } else postMessage({ id, take: r && r.take, err });
 };
 
 $29 = {  }; __reg["src/audio/worker.js"] = $29;
