@@ -16,10 +16,53 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&family=Anek+Bangla:wdth,wght@75..125,300..700&family=Alkatra:wght@400..700&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+#wait { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; gap: .5rem; padding: 2rem; text-align: center; color: #FBF6EA; font-family: "Tiro Bangla", Georgia, serif; background: linear-gradient(#141B45, #38407F 58%, #C98A7A 88%, #F2B473); }
+#wait b { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 400; line-height: 1.15; } #wait span { font-size: 1.35rem; opacity: .92; } #wait p { margin: 1.4rem 0 0; font-size: 1rem; opacity: .85; }
+#wait i { width: 11rem; height: 2px; margin-top: 1rem; border-radius: 2px; background: linear-gradient(90deg, transparent, #FFC24A, transparent) 0 0 / 45% 100% no-repeat rgba(251, 246, 234, .22); animation: wait 1.8s ease-in-out infinite alternate; }
+@keyframes wait { to { background-position: 100% 0, 0 0; } } @media (prefers-reduced-motion: reduce) { #wait i { animation: none; } }
+</style>
+<link rel="modulepreload" href="game.js">
+<link rel="preload" as="fetch" crossorigin href="data/city-00.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-01.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-02.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-03.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-04.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-05.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-06.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-07.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-08.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-09.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-10.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-11.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-12.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-13.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-14.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-15.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-16.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-17.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-18.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-19.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-20.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-21.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-22.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-23.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-24.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-25.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-26.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-27.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-28.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-29.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-30.json">
+<link rel="preload" as="fetch" crossorigin href="data/city-31.json">
+<link rel="preload" as="fetch" crossorigin href="data/plots.json">
+<link rel="preload" as="fetch" crossorigin href="data/streets.json">
+<link rel="preload" as="fetch" crossorigin href="data/transit.json">
 </head>
 <body>
 <canvas id="view" tabindex="-1" aria-label="The city"></canvas>
 <div id="ui"></div>
+<div id="wait" role="status"><b lang="bn">দশ হাজার</b><span>Dosh Hajar</span><i></i><p>Loading the city. The first time can take a minute.</p></div>
 <noscript><p style="position:fixed;inset:0;margin:0;padding:12vh 8vw;background:#FBF6EA;color:#1B2340;font:20px/1.6 Georgia,serif">Dosh Hajar is a game that runs in the browser. Please switch JavaScript on and reload the page.</p></noscript>
 <script type="module" src="game.js" data-main></script>
 </body>
