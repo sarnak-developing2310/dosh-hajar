@@ -92,8 +92,10 @@ export default class Audio {
   scene(o) { this.sc.say(o); }
   thunder(k) { if (!this.on || this.sc.S.deep) return; const late = 0.3 + Math.random() * 2.5; setTimeout(() => this.play(late > 1.6 ? 'thunder_far' : 'thunder', { gain: 0.6 + 0.4 * Math.min(1, k) }), late * 1000); }
 
+  // People's voices (talk, calls, gossip in the crowd, announcements) on or off. Off unless the settings say otherwise; everything else goes on sounding.
+  speech(on) { on = !!on; if (on === !!this.talks) return; this.talks = on; if (!on) this.hold(); this.safe(() => { const was = this.bank.people(on); for (const H of this.loops) if (H.n && was.has(H.id)) { this.end(H.n, 0.4); H.n = null; } }); }
   voice(who, text, o = {}) {
-    if (who === null || text === undefined || text === null) { this.hold(); return 0; } if (!this.on || !(this.vol.voices > 0)) return 0;
+    if (who === null || text === undefined || text === null) { this.hold(); return 0; } if (!this.on || !this.talks || !(this.vol.voices > 0)) return 0;
     return this.safe(() => {
       this.hold(); const id = who.id || who, L = line(id, text, o && o.mood); if (!L.parts.length) return 0; const A = this.ctx, my = (this.turnNo = (this.turnNo || 0) + 1), p = pointOf(o && o.p), t0 = A.currentTime + 0.05; const v = A.createGain(), s = A.createStereoPanner(), w = A.createGain(); w.gain.value = 0.5; v.connect(s); s.connect(this.grp.voices.vol); s.connect(w); w.connect(this.send);
       if (p) { const q = this.place(SOUNDS.adda, p, {}); s.pan.value = q.pan * 0.5; v.gain.value = clamp(q.g, 0.5, 1); } this.said = [{ v, s, w }]; this.talkEnd = t0 + L.len;

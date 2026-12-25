@@ -3,7 +3,7 @@ import { h, clamp } from './dom.js';
 import { icon } from './icons.js';
 
 const KEY = 'dosh-hajar.settings.1';
-export const DEFAULTS = { size: 1, motion: 'auto', textSpeed: 1, bubbles: true, hints: true, touch: 'auto', quality: 'auto', sens: 1, invert: false, vol: 0.85, music: 0.7, world: 0.9, voice: 0.85, uiVol: 0.7 };
+export const DEFAULTS = { size: 1, motion: 'auto', textSpeed: 1, bubbles: true, hints: true, touch: 'auto', quality: 'auto', sens: 1, invert: false, vol: 0.85, music: 0.7, world: 0.9, voice: 0.85, speech: false, uiVol: 0.7 };
 export class Settings {
   constructor(ui) { this.ui = ui; this.v = { ...DEFAULTS }; this.subs = new Set(); try { Object.assign(this.v, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* no storage here */ } this.mq = matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null; if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', () => this.apply()); this.apply(); }
   get(k) { return this.v[k]; }
@@ -23,7 +23,7 @@ export function settingsPanel(ui) {
   const S = ui.settings; const R = [
     h('h3', 'Reading'), row('Text size', null, seg(S, 'size', [[0.9, 'Small'], [1, 'Normal'], [1.15, 'Large'], [1.3, 'Largest']])), row('Talking speed', 'Hold E or the mouse to hurry a line along', seg(S, 'textSpeed', [[0.6, 'Slow'], [1, 'Normal'], [1.8, 'Fast'], [99, 'At once']])), row('Words over people’s heads', 'What passers-by say, in Bengali and English', toggle(S, 'bubbles')),
     h('h3', 'Picture'), row('Quality', 'Change this first if the picture stutters', seg(S, 'quality', [['auto', 'Auto'], ['low', 'Low'], ['medium', 'Medium'], ['high', 'High']])), row('Movement on screen', 'Less movement stills page turns, slides and drifting', seg(S, 'motion', [['auto', 'Same as computer'], ['full', 'Full'], ['less', 'Less']])),
-    h('h3', 'Sound'), row('Everything', null, slide(S, 'vol', 0, 1, 0.05, pc)), row('Music', null, slide(S, 'music', 0, 1, 0.05, pc)), row('City', null, slide(S, 'world', 0, 1, 0.05, pc)), row('Voices', null, slide(S, 'voice', 0, 1, 0.05, pc)), row('Phone and paper', null, slide(S, 'uiVol', 0, 1, 0.05, pc)),
+    h('h3', 'Sound'), row('Everything', null, slide(S, 'vol', 0, 1, 0.05, pc)), row('Music', null, slide(S, 'music', 0, 1, 0.05, pc)), row('City', null, slide(S, 'world', 0, 1, 0.05, pc)), row('Voices', 'The murmur of people talking, calling and announcing. Off: you only read them', toggle(S, 'speech')), row('Voices, how loud', null, slide(S, 'voice', 0, 1, 0.05, pc)), row('Phone and paper', null, slide(S, 'uiVol', 0, 1, 0.05, pc)),
     h('h3', 'Controls'), row('Looking around', null, slide(S, 'sens', 0.3, 2.5, 0.05, (v) => v.toFixed(2) + '×')), row('Flip up and down', null, toggle(S, 'invert')), row('Buttons on the screen', 'For tablets and phones', seg(S, 'touch', [['auto', 'Auto'], ['on', 'Always'], ['off', 'Never']])), row('Key hints', null, toggle(S, 'hints')),
   ]; return h('div.settings', R);
 }
