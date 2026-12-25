@@ -35,7 +35,10 @@ export const SPACES = {
 
 const rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const words = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const tens = ['', '', 'Twenty', 'Thirty', 'Forty'], teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'], cap = (s) => s[0].toUpperCase() + s.slice(1);
+const count = (n) => (n < 10 ? cap(words[n]) : n < 20 ? teens[n - 10] : tens[Math.floor(n / 10)] + (n % 10 ? '-' + words[n % 10] : ''));
 export const TEXT = {
+  pujas: (c) => count(Math.max(0, 33 - c.g.clock.day)), // days till Shashthi
   cash: (c) => rs(c.g.s.cash), money: (c) => rs(c.g.s.cash + c.g.s.bank), spent: (c) => rs(Math.max(0, 10000 - c.g.s.cash - c.g.s.bank)),
   time: (c) => c.g.clock.str, baba: (c) => { const m = Math.floor(((c.g.clock.t % 86400) + 600) / 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); },
   day: (c) => (c.g.clock.dayName ? c.g.clock.dayName(c.g.clock.day) : 'today'), dayn: (c) => c.g.clock.day + 1,

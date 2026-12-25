@@ -4,6 +4,7 @@
 //   await choose(prompt | null, [{ t, sub, cost, disabled }]) -> index
 import { h, fill, play, enter, leave, clamp, inr, sleep, still, wire } from './dom.js';
 import { icon } from './icons.js';
+import { readSecs } from '../story/parse.js';
 
 const REST = { ',': 0.15, ';': 0.2, ':': 0.22, '.': 0.32, '।': 0.32, '?': 0.34, '!': 0.3, '…': 0.45, '–': 0.2, '-': 0 };
 const CPS = 32; // letters a second at normal speed: a little quicker than speech, slower than skimming
@@ -79,7 +80,7 @@ export class Talk {
 
   // ---------------------------------------------------------------- lines that do not stop the game
   quiet(W, text, o) {
-    const box = this.ui.at.talk, old = box.querySelector('.tk-quiet:not(.go)'); if (old) { old.classList.add('go'); leave(old, { y: 0, ms: 160 }); } const e = h('div.tk-quiet', { role: 'status' }, W && h('b', W.name), h('span', text), o.bn && h('span.bn', { lang: 'bn' }, o.bn)); box.append(e); enter(e, { y: 8, ms: 260 }); let s = o.auto || Math.max(1.8, 0.9 + text.length * 0.045); try { const a = this.ui.g.audio; if (a && a.voice && W) s = Math.max(s, +a.voice(W.id, text, { mood: o.face }) || 0); } catch { /* quiet */ } return sleep(s * 1000).then(() => { if (!e.classList.contains('go')) { e.classList.add('go'); setTimeout(() => leave(e, { y: 0, ms: 260 }), 60); } });
+    const box = this.ui.at.talk, old = box.querySelector('.tk-quiet:not(.go)'); if (old) { old.classList.add('go'); leave(old, { y: 0, ms: 160 }); } const e = h('div.tk-quiet', { role: 'status' }, W && h('b', W.name), h('span', text), o.bn && h('span.bn', { lang: 'bn' }, o.bn)); box.append(e); enter(e, { y: 8, ms: 260 }); let s = o.auto || readSecs(text); try { const a = this.ui.g.audio; if (a && a.voice && W) s = Math.max(s, +a.voice(W.id, text, { mood: o.face }) || 0); } catch { /* quiet */ } this.low = (this.low || 0) + 1; return sleep(s * 1000).then(() => { this.low--; if (!e.classList.contains('go')) { e.classList.add('go'); setTimeout(() => leave(e, { y: 0, ms: 260 }), 60); } });
   }
   history() {
     if (this.hist || !this.log.length) return; this.ui.sfx('open', 0.6); let off; const shut = () => { off(); this.hist = null; this.ui.sfx('close', 0.6); leave(p, { x: 24, y: 0 }); }; const body = h('div.body.scroll', { tabindex: '0' }, this.log.map((q) => h('div.hl' + (q.me ? '.me' : q.who ? '' : '.th'), q.who && h('b', q.who), h('p', q.text), q.tbn && h('p.bn', { lang: 'bn' }, q.tbn)))); const p = (this.hist = h('section.tk-hist', { role: 'dialog', 'aria-label': 'Said earlier' }, h('header', h('h2', 'Said earlier', h('span', { lang: 'bn' }, 'আগের কথা')), h('button.cls', { 'aria-label': 'Close', onclick: shut }, icon('x'))), body));

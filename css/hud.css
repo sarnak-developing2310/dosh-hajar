@@ -65,7 +65,7 @@
 
 /* words over people's heads */
 .bub { position: absolute; left: 0; top: 0; will-change: transform; }
-.bub > div { position: absolute; bottom: 0; left: 0; transform: translateX(-50%); width: max-content; max-width: 17rem; text-align: center; padding: .34rem .85rem .38rem; border-radius: 1.1rem; background: rgba(20, 27, 69, .62); color: #FFFBF0; }
+.bub > div { position: absolute; bottom: 0; left: 0; transform: translateX(-50%); width: max-content; max-width: 18rem; text-align: center; text-wrap: balance; padding: .34rem .85rem .38rem; border-radius: 1.1rem; background: rgba(20, 27, 69, .62); color: #FFFBF0; }
 .bub > div::after { content: ''; position: absolute; left: 50%; top: 100%; width: .1rem; height: .7rem; background: linear-gradient(rgba(20, 27, 69, .6), transparent); }
 .bub [lang] { display: block; font: 400 1.25rem/1.28 var(--serif); } .bub .en { display: block; font: 400 1.15rem/1.28 var(--serif); } .bub [lang] + .en { font-style: italic; font-size: 1.02rem; opacity: .94; }
 

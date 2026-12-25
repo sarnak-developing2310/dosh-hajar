@@ -1,5 +1,6 @@
 // Plays one scene, step by step. Orders (@...) are the table below; everything the scene touches goes through the hub's own
 // interfaces, and a part that is missing is simply skipped, so the same scene runs in the game and in Node.
+import { readSecs } from './parse.js';
 import { WHERE } from './where.js';
 import { CAST } from './cast.js';
 
@@ -90,7 +91,7 @@ export class Run {
   after(c) { return Math.max(...c.O.map((o) => { const j = this.sc.code[this.sc.code.findIndex((x, i) => i >= o.to && x.k === 'jmp' && x.to > i)]; return j ? j.to : this.pc + 1; })); }
   async say(c) {
     const st = this.st, t = st.fill(c.t), who = c.who; this.lines++; st.stage.speak(who, c.face, c.anim); st.trace && st.trace('say', who, t, c);
-    const o = { bn: c.bn || undefined, face: c.face || undefined }; if (this.sc.quiet) { o.auto = Math.max(1.8, 0.9 + t.length * 0.045); o.quiet = true; } if (this.sc.on.some((x) => x.startsWith('call'))) o.phone = true;
+    const o = { bn: c.bn || undefined, face: c.face || undefined }; if (this.sc.quiet) { o.auto = readSecs(t); o.quiet = true; } if (this.sc.on.some((x) => x.startsWith('call'))) o.phone = true;
     await this.race(st.ui.say(who, t, o)); st.stage.quiet(who);
   }
   done() { for (const l of this.loops) try { l.stop(1.5); } catch { /* gone */ } this.loops = []; if (this.barred) this.st.ui.bars(false); const au = this.st.g.audio; if (this.music && au && au.music) au.music('auto', { fade: 4 }); }

@@ -102,6 +102,8 @@ function block(p, d) {
   }
 }
 function one(t) { const m = t.match(SAY); if (!m) return null; const [a, b] = bn(m[4]); return { who: m[1].replace(/"/g, ''), face: m[2] || '', anim: m[3] || '', t: a, bn: b }; }
+// how long a line that goes away by itself stays: long enough to be read by somebody who is also walking
+export const readSecs = (t) => Math.max(2.4, 1.3 + 0.06 * t.length);
 export function hash(s) { let h = 7; for (let i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }
 
 // ------------------------------------------------------------------ pools of single lines

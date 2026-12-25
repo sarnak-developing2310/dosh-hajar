@@ -106,7 +106,7 @@ export default class UI {
   money(delta, why) { if (!delta) return; const k = delta + '|' + why, n = performance.now(); if (k === this.lastM && n - this.lastMt < 500) return; this.lastM = k; this.lastMt = n; this.hud.money(delta, why); this.sfx(Math.abs(delta) >= 50 ? 'note' : 'coin', 0.7); }
   objective(o) { this.hud.objective(o); }
   prompt(spot) { this.hud.prompt(spot); }
-  bubble(who, text, o) { return this.settings.get('bubbles') || (o && o.must) ? this.hud.bubble(who, text, o) : { done: Promise.resolve(), close() {} }; }
+  bubble(who, text, o) { return this.settings.get('bubbles') || (o && o.must) ? this.hud.bubble(who, text, o) : { done: Promise.resolve(), close() {}, hide() {} }; }
   use(spot) { if (!spot) return; const S = this.g.spots; try { if (S && S.run) S.run(spot); else spot.fn && spot.fn(this.g, spot); } catch (e) { console.error(e); } }
 }
 export { sleep };

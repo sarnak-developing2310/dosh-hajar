@@ -8,6 +8,7 @@ import { fk } from './rig.js';
 import { Kits } from './kits.js';
 import { Clips } from './clips.js';
 import { Crowd, CROWD_MAX } from './crowd.js';
+import { Chats } from './chats.js';
 import { dress, known, CROWD, kindOf } from './crowd_looks.js';
 import { PROPS, propName } from './geo/props.js';
 
@@ -16,7 +17,7 @@ const CLIP_ROWS = 4000, hash = (s) => { let h = 2166136261; for (let i = 0; i < 
 const clampW = (v) => Math.max(-1.1, Math.min(1.1, (v || 0) * 0.35)); // among houses the wind only stirs a sari end, it does not lift it
 const ANYONE = ['office3', 'sari1', 'lungi1', 'kurti1', 'lad2', 'kurta1', 'old2', 'sari3'];
 export default class People {
-  constructor(g) { this.g = g; this.time = 0; this.actors = new Set(); this.near = []; this.freeSlots = Array.from({ length: NEAR_MAX }, (_, i) => NEAR_MAX - 1 - i); this.list = []; this.lists = [{ map: new Map(), use: [] }, { map: new Map(), use: [] }]; this.frameN = 0; this.wind = [0, 0]; this.hero = this.make({ id: 'hero', look: 'arko' }); this.hero.world = true; this.crowd = new Crowd(this, NEAR_MAX); }
+  constructor(g) { this.g = g; this.time = 0; this.actors = new Set(); this.near = []; this.freeSlots = Array.from({ length: NEAR_MAX }, (_, i) => NEAR_MAX - 1 - i); this.list = []; this.lists = [{ map: new Map(), use: [] }, { map: new Map(), use: [] }]; this.frameN = 0; this.wind = [0, 0]; this.hero = this.make({ id: 'hero', look: 'arko' }); this.hero.world = true; this.crowd = new Crowd(this, NEAR_MAX); this.chats = new Chats(this); }
   async load(on) {
     this.bank = new Bank(2 * NEAR_MAX + CLIP_ROWS); this.painter = new Painter(this.bank); this.pose = new Float32Array(2 * NEAR_MAX * POSE_W * 4); this.kits = new Kits(this.bank); this.clips = new Clips(this.bank, 2 * NEAR_MAX, CLIP_ROWS); this.kits.now(this.kits.look('arko', LOOKS.arko)); on && on(0.5);
     // the plain walk and stand of the common bodies and two sizes of each crowd look, so that the first street is not empty
@@ -31,7 +32,7 @@ export default class People {
   // what an actor carries: the mesh, and the arm that goes with it
   propOf(a, prop, o = {}) { const n = propName(prop); a.propN = n; a.holdArm = n ? (o && o.arm !== undefined ? o.arm : PROPS[n].arm) : null; if (n && o && o.col) { a.L = { ...a.L, held: [].concat(o.col) }; if (a.slot >= 0) this.look(a); } }
   look(a) { lookRow(a.L, this.bank.look, a.slot, a.slot); this.bank.sendLook(a.slot); }
-  update(dt, g) { this.time += dt; const E = g.env || {}; this.wind[0] = clampW(E.windX) * (0.6 + 0.4 * Math.sin(this.time * 1.7)); this.wind[1] = clampW(E.windZ) * (0.6 + 0.4 * Math.sin(this.time * 1.3 + 1)); for (const a of this.actors) if (a !== this.hero) a.steer(dt); }
+  update(dt, g) { this.time += dt; const E = g.env || {}; this.wind[0] = clampW(E.windX) * (0.6 + 0.4 * Math.sin(this.time * 1.7)); this.wind[1] = clampW(E.windZ) * (0.6 + 0.4 * Math.sin(this.time * 1.3 + 1)); for (const a of this.actors) if (a !== this.hero) a.steer(dt); if (this.ready) this.chats.update(dt); }
   // draw lists by mesh. which: 0 picture, 1 shadow
   put(which, mesh, who, line, far) { const L = this.lists[which]; let q = L.map.get(mesh); if (!q) L.map.set(mesh, (q = { mesh, ids: new Uint16Array(CROWD_MAX), n: 0, off: 0, line: false, far: true })); if (!q.n) { L.use.push(q); q.line = false; q.far = true; } if (line) q.line = true; if (!far) q.far = false; q.ids[q.n++] = who; }
   flush() { const B = this.bank; let at = 0; for (const L of this.lists) for (const q of L.use) { q.off = at; for (let i = 0; i < q.n; i++) B.who[at++] = q.ids[i]; } B.whoN = at; B.sendWho(); }
