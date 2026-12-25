@@ -1,0 +1,57 @@
+// Cues for riding and for weather. The tram carries his tune, the metro hers: she is always one line further on.
+// Format: see cues_day.js.
+import { Score } from './score.js'; import { ARKO, HARM, TITIR, TRAM } from './themes.js';
+
+export function tram(seed) {
+  const S = new Score({ key: 67, bar: 6, u: 0.303, seed, breath: 0.022, tail: 4, rest: 40, mix: { harm: { inst: 'harmonium', lv: -26, pan: -0.2, rev: 0.16, rel: 0.09 }, reeds: { inst: 'harmonium', lv: -34, pan: -0.25, rev: 0.14, rel: 0.12 }, dotara: { lv: -27.5, pan: 0.26, rev: 0.14, rel: 0.12, ped: 1 }, guitar: { lv: -32, pan: -0.4, rev: 0.12, ped: 1 }, tabla: { lv: -28, pan: 0.05, rev: 0.1 }, perc: { lv: -40, pan: 0.35, rev: 0.12 }, bass: { lv: -28, rev: 0.05, rel: 0.09 }, flute: { lv: -25, pan: 0.14, rev: 0.3 }, esraj: { lv: -25, pan: -0.06, rev: 0.32 }, glock: { lv: -36, pan: 0.45, rev: 0.4 }, strings: { lv: -31, rev: 0.32 } }, layers: { beat: 'move', low: 'move', glint: 'run', lead: 'on' } });
+  const G = 'G | Cadd9 | G | D7sus4', b = 'Em7 | G/B | Cmaj7 | G/D:3 D7:3 | Em7 | Cmaj7 | Am7:3 D7:3 | Gsus4:3 G:3', A = 'G | Em7 | Cmaj7 | D7sus4:3 D:3', C = 'G/B | Em7 | Am7:3 D7:3 | Gadd9';
+  S.harm(0, G).harm(4, TRAM.ha).harm(12, TRAM.ha).harm(20, b).harm(28, A).harm(32, C).harm(36, TRAM.ha).harm(44, b).harm(52, TRAM.ha).harm(60, G);
+  // dadra: three and three, the left hand rocking like the car on its springs
+  S.comp('dotara', 0, 64, "0' 2 3 9 3 2 | 0' 2 3 9 2 4", { v: 0.52, lo: 55, hi: 72, n: 4, blo: 43, bhi: 55 }).comp('reeds', 2, 64, '123 . . 23 . .', { v: 0.4, lo: 55, hi: 69, n: 3, len: 2.4 }).comp('guitar', 12, 62, '. 12 . . 23 . | . 12 . . 13 .', { v: 0.42, lo: 59, hi: 74, n: 3, layer: 'glint' }).comp('bass', 4, 62, '0 . . 9 . . | 0 . . 9, . 0,', { v: 0.58, layer: 'low', len: 1.8, blo: 31, bhi: 43 });
+  S.beat('tabla', 2, 4, '. . . . na:.6 na:.7 | dha dhin:.8 na ke:.6 tin:.8 na').beat('tabla', 4, 62, "dha' dhin:.75 na:.8 na:.7 tin:.7 na:.8 | dha dhin:.7 na:.8 ge:.5 tin:.7 na:.75 | dha' dhin:.75 na:.8 na:.7 tin:.7 na:.8 | dha te:.5 na:.7 ge:.6 na:.6+ti:.4 na:.8", { v: 0.60 }).beat('perc', 4, 62, 'manjira:.5 . shaker2:.6 shaker:.8 . shaker2:.6', { v: 0.42 });
+  const first = S.r() < 0.5 ? 'harm' : 'flute', second = first === 'harm' ? 'flute' : 'harm', TA = TRAM.a, TV = "3:2 4:1 5:2 3:1 | 6:2 5:1 3:3 | 2:2 3:1 4:2 2:1 | 3:4 _:2 | 3:2 4:1 5:2 6:1 | 1':2 7:1 6:3 | 5:2 3:1 2:1 3:1 2:1 | 1:5 _:1"; const o = (c) => ({ v: 0.62, oct: 0 });
+  S.line(first, 4, TA, o(first)).line(second, 12, TV, o(second)).line('glock', 12, "_:6 | _:3 1':1 2':1 3':1 | _:6 | _:3 5:1 6:1 7:1 | _:6 | _:3 3':1 2':1 1':1 | _:6 | _:3 1':1 5:1 3:1", { v: 0.46, layer: 'glint' });
+  S.line('esraj', 20, "6:3 5:2~ 3:1 | 5:4 _:2 | 3:2 5:1 6:3~ | 5:2 3:1 2:3 | 6:3 1':2~ 7:1 | 6:3 5:3 | 4:2 3:1 2:3~ | 4:2 3:4", { v: 0.60 }).sect('strings', 20, 28, { v: [[20, 0.34], [27, 0.55], [28, 0.5]], sord: 0.6, lo: 55, hi: 74 });
+  S.line('flute', 28, ARKO.a, { v: 0.60 }).line('harm', 32, ARKO.c, { v: 0.60 }).sect('strings', 28, 36, { v: [[28, 0.44], [36, 0.36]], sord: 0.65, lo: 55, hi: 74 });
+  S.line(second, 36, TA, o(second)).line('esraj', 44, "6:3 5:2~ 3:1 | 5:4 _:2 | 3:2 5:1 6:3~ | 5:2 3:1 2:3 | 6:3 1':2~ 7:1 | 6:3 5:3 | 4:2 3:1 2:3~ | 4:2 3:4", { v: 0.58 }).line('harm', 52, TV, { v: 0.60 }).line('flute', 52, "5:6 | 3:3 5:3 | 6:4 4:2 | 5:6 | 5:3 1':3 | 5:3 3:3 | 2:3 4:3 | 3:5 _:1", { v: 0.44 }).line('glock', 52, "_:3 5:1 3:1 1:1 | _:6 | _:3 6:1 4:1 2:1 | _:6 | _:3 5:1 6:1 1':1 | _:6 | _:3 2':1 7:1 5:1 | 1':6", { v: 0.46, layer: 'glint' }).sect('strings', 52, 62, { v: [[52, 0.42], [58, 0.52], [62, 0.2]], sord: 0.6, lo: 55, hi: 74 });
+  S.tempo(0, 0.95).tempo(4, 1).tempo(20, 1.01).tempo(60, 1).tempo(64, 0.8); return S.out('tram');
+}
+
+export function metro(seed) {
+  const S = new Score({ key: 62, bar: 8, u: 0.278, seed, breath: 0, phrase: 8, tail: 5, rest: 45, human: 0.6, mix: { rhodes: { lv: -26.5, pan: -0.12, rev: 0.2, rel: 0.12 }, vibes: { lv: -25, pan: 0.22, rev: 0.42, ped: 1 }, piano: { lv: -28, pan: 0.3, rev: 0.36, ped: 1 }, pad: { lv: -31, rev: 0.3 }, bass: { lv: -26, rev: 0.03, rel: 0.08 }, kick: { lv: -31, rev: 0.03 }, hats: { lv: -39, pan: 0.2, rev: 0.12 }, strings: { lv: -29, rev: 0.35 }, celesta: { lv: -33, pan: 0.45, rev: 0.5, ped: 1 } }, layers: { beat: 'move', low: 'move', glint: 'run', lead: 'on', strings: 'on' } });
+  const a = 'Bm9 | % | Gmaj9 | % | D69 | % | A7sus4 | A', b = 'Gmaj9 | % | F#m7 | % | Em9 | % | A9sus4 | A7', H = [a, a, b, a, b, a]; H.forEach((h, i) => S.harm(i * 8, h)); S.harm(48, 'Bm9 | % | Gmaj9 | %');
+  S.comp('rhodes', 0, 52, "02' . 3 . 1 . 4 2 . 3 . 1 4 . 2 . | . 3 1 . 2 . 4 . 1 3 . 2 . 4 3 .", { v: 0.46, lo: 57, hi: 74, n: 4, div: 0.5, len: 0.9, blo: 40, bhi: 52, human: 0.6 }).pads('pad', 0, 52, { v: 0.5, bass: 0, lo: 57, hi: 78, shimmer: 0.6, att: 1.8 });
+  S.comp('bass', 8, 48, "0' . . 0, . . 0 . | 0 . . 0, . 9 . 0,", { v: 0.62, layer: 'low', len: 1.3, blo: 30, bhi: 42, human: 0.5 }).comp('bass', 4, 8, '0 . . . . . . .', { v: 0.5, layer: 'low', len: 6, blo: 30, bhi: 42 });
+  S.beat('kick', 8, 24, 'kick:.8 . kick:.55 . kick:.75 . kick:.55 .', { v: 0.62, human: 0.5 }).beat('kick', 24, 32, 'kick:.8 . . . . . kick:.5 .', { v: 0.55, human: 0.5 }).beat('kick', 32, 48, 'kick:.8 . kick:.55 . kick:.75 . kick:.55 .', { v: 0.62, human: 0.5 });
+  S.beat('hats', 8, 48, 'shaker:.4 shaker2:.3 brush:.6 shaker2:.35 shaker:.4 shaker2:.3 brush:.7 shaker2:.4', { v: 0.6, human: 0.6 }).beat('hats', 16, 48, '. hat:.35 . hat:.3 . hat:.4 . hat:.3', { v: 0.5, layer: 'glint', human: 0.6 });
+  // her tune, stretched: three quick notes, then a long look out of the window
+  const B1 = "1:1 2:1 3:6 | _:4 5:2 3:2 | 2:1 3:1 5:6 | _:8 | 3:1 5:1 6:6 | _:4 5:2 3:2 | 5:1 6:1 1':6 | _:8", B2 = "6:1 5:1 3:6 | _:4 2:2 3:2 | 5:1 6:1 1':6 | _:8 | 2':1 1':1 6:6 | _:4 5:2 6:2 | 6:1 7:1 1':6 | _:8";
+  S.line('vibes', 8, B1, { v: 0.60 }).line('vibes', 16, B2, { v: 0.62 }).line('celesta', 16, "_:4 3:1 5:1 _:2 | _:8 | _:4 6:1 1':1 _:2 | _:8 | _:4 5:1 3:1 _:2 | _:8 | _:4 5:1 7:1 _:2 | _:8", { v: 0.42, oct: 1, layer: 'glint' });
+  S.line('piano', 24, "3':6 2':2 | 1':4 7:4 | 6:3 5:1 3:4 | -:8 | 2':6 1':2 | 7:4 6:4 | 5:3 6:1 7:4 | 7:4 2':4", { v: 0.52 }).sect('strings', 24, 40, { v: [[24, 0.3], [31, 0.6], [36, 0.62], [40, 0.35]], sord: 0.55, lo: 55, hi: 78 });
+  S.line('vibes', 32, B2, { v: 0.64 }).line('piano', 32, "6:8 | 5:8 | 1':8 | 7:8 | 6:8 | 5:8 | 1':8 | 1':8", { v: 0.40, oct: -1 }).line('vibes', 40, B1, { v: 0.58 }).line('vibes', 48, "1:1 2:1 3:6 | -:8 | 1:1 2:1 3:6 | -:8", { v: 0.46 });
+  S.tempo(48, 1).tempo(52, 0.92); return S.out('metro');
+}
+
+export function river(seed) {
+  // long high notes that let the breath go, then come down the steps to the water
+  const S = new Score({ key: 62, bar: 8, u: 0.50, seed, breath: 0.12, phrase: 4, tail: 8, rest: 50, human: 1.4, mix: { flute: { lv: -23.5, pan: 0.08, rev: 0.55 }, harp: { lv: -28, pan: -0.2, rev: 0.45, ped: 1 }, guitar: { lv: -32, pan: 0.35, rev: 0.4, ped: 1 }, pad: { lv: -32, rev: 0.3 }, strings: { lv: -27.5, rev: 0.45 }, esraj: { lv: -27, pan: -0.25, rev: 0.5 }, bass: { lv: -31, rev: 0.1, rel: 0.4 }, piano: { lv: -28, rev: 0.45, ped: 1, rel: 0.6 } }, layers: { lead: 'on' } });
+  S.harm(0, 'Dsus2 | D').harm(2, 'D | G/D | Cadd9/D | Dsus2').harm(6, 'Bm7 | Gadd9 | D/A | D').harm(10, 'G | D/F# | Em7 | D').harm(14, 'G | Bm7 | Em7:4 A7sus4:4 | Dadd9').harm(18, 'Cadd9/D | Dadd9').harm(20, 'D | G/D | Cadd9/D | Dsus2').harm(24, 'Bm7 | Gmaj7 | Asus4 | Dadd9').harm(28, 'Dsus2 | Dadd9');
+  S.pads('pad', 0, 30, { v: 0.5, lo: 57, hi: 74, shimmer: 0.4, breath: 0.6 }).comp('harp', 0, 30, "0' 9 1 2 3 . . . | 0 9 1 3 2 . 4 . ", { v: 0.44, lo: 57, hi: 79, n: 4, blo: 38, bhi: 50 }).comp('guitar', 10, 28, '. . . . . 1 3 2 | . . . . 2 . 4 3', { v: 0.4, lo: 57, hi: 74 }).comp('bass', 6, 28, '0 . . . . . . .', { v: 0.5, len: 7, blo: 33, bhi: 45 });
+  const one = "5:1 1':5~ 2':2 | 3':4~ 2':1 1':3 | b7:2 6:2~ 5:4 | -:5 _:3", two = "5:1 6:1 1':4^ b7:1 6:1 | 5:3 3:1 5:4 | 4:2 3:1 2:1 3:4~ | -:5 _:3", three = "1':1 2':1 3':3 4':1~ 3':2 | 2':2 1':2 2':4~ | 1':1 b7:1 6:2 5:2 6:2 | 5:6 _:2", four = "3:1 4:1 5:4^ 6:1 5:1 | 3:3 2:1 1:4 | 2:2 3:1~ 2:1 1:1 2:3 | 1:7 _:1";
+  S.line('flute', 2, one, { v: 0.62 }).line('flute', 6, two, { v: 0.60 }).line('flute', 10, three, { v: 0.68 }).line('flute', 14, four, { v: 0.62 }).line('piano', 18, "1':3 7:1 5:4 | -:8", { v: 0.40 }).line('esraj', 20, one, { v: 0.60, oct: -1 }).line('flute', 24, "3':1 5':4~ 4':1 3':2 | 2':3~ 1':1 6:4 | 1':1 2':1 4:2~ 2:4 | 1:7 _:1".replace("1':1 2':1 4:2~ 2:4", "1':1 7:1 5:2~ 4:4"), { v: 0.60 });
+  S.sect('strings', 10, 20, { v: [[10, 0.22], [12, 0.50], [14, 0.58], [18, 0.2]], sord: 0.75, lo: 55, hi: 74 }).sect('strings', 20, 30, { v: [[20, 0.28], [25, 0.55], [28, 0.4], [30, 0.12]], sord: 0.7, lo: 55, hi: 74 });
+  S.tempo(0, 0.94).tempo(2, 1).tempo(5, 0.92).tempo(6, 1.02).tempo(9.5, 0.9).tempo(10, 1.06).tempo(13.5, 0.94).tempo(14, 1.02).tempo(18, 0.86).tempo(20, 1).tempo(27, 0.94).tempo(30, 0.7); return S.out('river');
+}
+
+export function rain(seed) {
+  const S = new Score({ key: 62, bar: 8, u: 0.357, seed, breath: 0.03, tail: 7, rest: 40, mix: { piano: { lv: -26, pan: -0.06, rev: 0.36, ped: 1, rel: 0.5 }, tune: { inst: 'piano', lv: -25.5, pan: 0.05, rev: 0.36, ped: 1, rel: 0.5 }, drop: { lv: -31, pan: 0.36, rev: 0.6 }, esraj: { lv: -25, pan: -0.14, rev: 0.45 }, strings: { lv: -28, rev: 0.4 }, pad: { lv: -32, rev: 0.3 }, bass: { lv: -30, rev: 0.06, rel: 0.3 }, frame: { lv: -36, rev: 0.3 } }, layers: { lead: 'on', beat: 'on' } });
+  const p = 'Bm9 | Gmaj7 | D/F# | A7sus4', m = 'Gadd9 | A7sus4 | Gsus4:2 G:6 | D | Bm7 | Gadd9 | Gm6 | Dadd9', q = 'Em9 | A7sus4 | F#m7 | Bm7 | Gmaj7 | D/F# | Em7 | A7sus4:4 A7:4';
+  S.harm(0, p).harm(4, m).harm(12, p).harm(16, q).harm(24, m).harm(32, 'Bm9 | Gmaj7 | D/F# | Dadd9');
+  // falling sixteenths that never fall the same way twice
+  const fall = ["05' 4 3 2 . 4 3 1 . 3 2 1 . 2 1 9", "0 5 3 . 4 2 . 3 1 . 4 3 2 . 1 .", "0 . 5 4 3 2 4 3 . 2 3 1 . 9 1 .", "05 4 . 3 2 4 3 . 1 3 2 . 1 2 . 9"]; for (let i = 0; i < 9; i++) { const k = Math.floor(S.r() * 4); S.comp('piano', i * 4, i * 4 + 4, [0, 1, 2, 3].map((j) => fall[(j + k) % 4]).join(' | '), { v: i === 0 || i === 8 ? 0.34 : 0.40, lo: 57, hi: 81, n: 5, div: 0.5, blo: 38, bhi: 50 }); }
+  S.line('drop', 0, "_:3 3':1 _:4 | _:5 5':1 _:2 | _:2 1':1 _:3 6:1 _:1 | _:4 2':1 _:3", { v: 0.5 }).line('drop', 12, "_:1 1:1 2:1 3:1 _:4 | _:6 5:1 _:1 | _:1 2:1 3:1 5:1 _:4 | _:3 6:1 _:4", { v: 0.52, oct: 1 }).line('drop', 32, "_:1 1:1 2:1 3:1 _:4 | _:5 3':1 _:2 | _:3 5:1 _:4 | _:2 3':1 _:2 1':1 _:2", { v: 0.46, oct: 1 });
+  const L = "5:4 4:2~ 2:2 | 5:6~ _:2 | b7:2 6:1~ 7:1~ 1':4 | -:6 _:2 | 2':2 1':1 7:1 6:2~ 1':2 | 6:3 5:1~ 4:4 | b3:2~ 4:1 2:1 1:4 | -:6 _:2";
+  S.line('esraj', 4, L, { v: 0.60 }).line('tune', 16, "5:2 6:1 7:1 2':4 | 1':2 7:1 6:1 2:4 | 3:2 5:1 6:1 1':4 | 7:3 6:1 2:4 | 7:2 6:1 5:1 7:4 | 5:3 3:1 2:4 | 4:2 5:1 6:1 2':2 1':2 | 1':2~ 2':2 7:4", { v: 0.58 }).line('esraj', 24, L, { v: 0.66, oct: 0 });
+  S.sect('strings', 16, 24, { v: [[16, 0.26], [21, 0.5], [24, 0.62]], sord: 0.7, lo: 55, hi: 74 }).sect('strings', 24, 34, { v: [[24, 0.56], [30, 0.60], [34, 0.2]], sord: 0.6, lo: 55, hi: 76 }).pads('pad', 0, 36, { v: 0.42, bass: 0, shimmer: 0.8 }).comp('bass', 4, 34, '0 . . . . . . .', { v: 0.5, len: 7, blo: 31, bhi: 43 }).beat('frame', 16, 32, 'frame:.7 . . . . . frame:.4 .', { v: 0.5 });
+  S.tempo(0, 0.95).tempo(4, 1).tempo(23, 1.02).tempo(24, 0.97).tempo(32, 0.97).tempo(36, 0.72); return S.out('rain');
+}

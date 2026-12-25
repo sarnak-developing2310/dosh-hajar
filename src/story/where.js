@@ -1,0 +1,87 @@
+// Named points the story uses. World metres (x east, z south), all checked against the packed map by lab/story/map.mjs:
+// open ground, on the pavement side of the named street. `in` = the id of a place you go into (data/plots.json).
+// yaw is the way a person standing there faces: 0 south, PI north, PI/2 east, -PI/2 west.
+const N = Math.PI, E = Math.PI / 2, W = -Math.PI / 2, S = 0;
+export const WHERE = {
+  // Sealdah and around
+  sealdah:     { x: 640, z: -560, yaw: W, name: 'Sealdah, the forecourt', bn: 'শিয়ালদহ' },
+  sealdah_tea: { x: 628, z: -540, yaw: E, name: 'Tea seller, Sealdah forecourt', bn: 'শিয়ালদহ' },
+  sealdah_por: { x: 646, z: -548, yaw: W, name: 'Porters’ corner, Sealdah', bn: 'শিয়ালদহ' },
+  sealdah_met: { x: 631, z: -426, yaw: N, name: 'Sealdah metro gate', bn: 'শিয়ালদহ মেট্রো' },
+  kole_market: { x: 411, z: -389, yaw: N, name: 'Kole Market', bn: 'কোলে মার্কেট' },
+  fish:        { x: 395, z: -380, yaw: N, name: 'The fish side, Kole Market', bn: 'মাছের বাজার' },
+  bright:      { x: 520, z: -470, yaw: 0, name: 'Bright Future Placement, one flight up', bn: 'ব্রাইট ফিউচার' },
+  moulali:     { x: 629.4, z: 179.1, yaw: 1.302, in: 'youth_moulali', name: 'Youth hostel, Moulali', bn: 'মৌলালি' },
+  // College Street and the north
+  farhad:      { x: -7.7, z: -1540, yaw: E, name: 'Farhad-chacha’s stall, College Street', bn: 'কলেজ স্ট্রিট' },
+  coffee:      { x: -10.3, z: -1512.4, yaw: E, in: 'albert_hall', name: 'Coffee House', bn: 'কফি হাউস' },
+  tram_cs:     { x: 28, z: -1627, yaw: N, name: 'College Street tram stop', bn: 'কলেজ স্ট্রিট' },
+  awning:      { x: 33.7, z: -1603, yaw: S, name: 'The awning at College Street crossing', bn: 'কলেজ স্ট্রিট মোড়' },
+  college_sq:  { x: -58, z: -1350, yaw: E, name: 'College Square', bn: 'কলেজ স্কোয়ার' },
+  medical:     { x: -205, z: -1051, yaw: W, name: 'Medical College gate', bn: 'মেডিক্যাল কলেজ' },
+  mess:        { x: 357, z: -1316, yaw: S, in: 'mess_amherst', name: 'Dutta Mess, Sitaram Ghosh Street', bn: 'দত্ত মেস' },
+  mess_lane:   { x: 372, z: -1318, yaw: W, name: 'Sitaram Ghosh Street', bn: 'সীতারাম ঘোষ স্ট্রিট' },
+  amherst:     { x: 379.8, z: -1288, yaw: E, name: 'Amherst Street', bn: 'আমহার্স্ট স্ট্রিট' },
+  thanthania:  { x: 127.4, z: -1871.5, yaw: E, name: 'Thanthania', bn: 'ঠনঠনিয়া' },
+  hedua:       { x: 466, z: -2787, yaw: E, name: 'Hedua', bn: 'হেদুয়া' },
+  hatibagan:   { x: 724.9, z: -3545.6, yaw: W, name: 'Hatibagan', bn: 'হাতিবাগান' },
+  shyam_tram:  { x: 933.7, z: -4135.2, yaw: W, name: 'Shyambazar tram stop', bn: 'শ্যামবাজার' },
+  fivepoint:   { x: 905, z: -4253, yaw: E, name: 'Shyambazar five-point crossing', bn: 'শ্যামবাজার পাঁচমাথা' },
+  bagbazar:    { x: 229, z: -4662, yaw: N, name: 'Bagbazar', bn: 'বাগবাজার' },
+  // Kumartuli and the river
+  workshop:    { x: -281.3, z: -4095.4, yaw: E, in: 'kumartuli', name: 'Nibaran Pal’s workshop, Kumartuli', bn: 'কুমারটুলি' },
+  kt_lane:     { x: -300, z: -4110, yaw: N, name: 'The lane, Kumartuli', bn: 'কুমারটুলি' },
+  ghat:        { x: -455, z: -4224, yaw: W, name: 'The ghat below Kumartuli', bn: 'কুমারটুলি ঘাট' },
+  bagbazar_gh: { x: 40, z: -4608, yaw: W, name: 'Bagbazar ghat', bn: 'বাগবাজার ঘাট' },
+  ahiritola:   { x: -1075, z: -3730, yaw: W, name: 'Ahiritola ghat', bn: 'আহিরীটোলা ঘাট' },
+  babughat:    { x: -2470, z: -400, yaw: W, name: 'Babughat', bn: 'বাবুঘাট' },
+  prinsep:     { x: -3340, z: 700, yaw: W, name: 'Prinsep Ghat', bn: 'প্রিন্সেপ ঘাট' },
+  howrah_gh:   { x: -2100, z: -2175, yaw: E, name: 'Howrah ferry ghat', bn: 'হাওড়া ফেরিঘাট' },
+  fairlie:     { x: -1880, z: -1430, yaw: W, name: 'Fairlie Place ghat', bn: 'ফেয়ারলি ঘাট' },
+  bridge:      { x: -1851, z: -2516, yaw: E, name: 'Howrah Bridge', bn: 'হাওড়া ব্রিজ' },
+  flowers:     { x: -1532, z: -2315, yaw: W, name: 'Mullick Ghat flower market', bn: 'মল্লিকঘাট ফুলবাজার' },
+  // The old office quarter
+  bablu:       { x: -1366, z: -1046, yaw: W, name: 'Bablu-da’s tea stall, by Mahakaran', bn: 'বাবলুর চা' },
+  laldighi:    { x: -1460, z: -1015, yaw: W, name: 'Lal Dighi', bn: 'লালদিঘি' },
+  esplanade:   { x: -1430, z: -60, yaw: N, name: 'Esplanade tram depot', bn: 'এসপ্ল্যানেড' },
+  maidan:      { x: -1994, z: 731, yaw: S, name: 'The Maidan', bn: 'ময়দান' },
+  // South
+  gariahat:    { x: 250, z: 4697, yaw: N, in: 'cloth_shop', name: 'Saha Brothers, Gariahat', bn: 'গড়িয়াহাট' },
+  gariahat_x:  { x: 175.9, z: 4753.8, yaw: S, name: 'Gariahat crossing', bn: 'গড়িয়াহাট মোড়' },
+  gari_tram:   { x: 179, z: 4213, yaw: N, name: 'Gariahat tram depot', bn: 'গড়িয়াহাট ডিপো' },
+  lakes:       { x: -483, z: 5700, yaw: S, name: 'Rabindra Sarobar', bn: 'রবীন্দ্র সরোবর' },
+  tutor:       { x: -1109, z: 6069, yaw: W, in: 'tutor', name: 'Bubai’s house, Lake Gardens', bn: 'লেক গার্ডেন্স' },
+  maddox:      { x: -956, z: 4020, yaw: S, name: 'Maddox Square', bn: 'ম্যাডক্স স্কোয়ার' },
+  // Workplaces not named above
+  dtp:         { x: 137, z: -1372, yaw: W, in: 'dtp', name: 'Gyanada DTP & Xerox', bn: 'জ্ঞানদা ডিটিপি' },
+  pice:        { x: 150, z: -1501, yaw: E, in: 'pice_hotel', name: 'Annapurna Pice Hotel', bn: 'অন্নপূর্ণা পাইস হোটেল' },
+  sweets:      { x: 683, z: -3543.6, yaw: S, in: 'sweet_shop', name: 'Nirupama Mistanna', bn: 'নিরুপমা মিষ্টান্ন' },
+  godown:      { x: -1150, z: -2087, yaw: N, in: 'godown', name: 'Lokenath Traders', bn: 'লোকনাথ ট্রেডার্স' },
+  calls:       { x: 7037, z: -1066, yaw: W, in: 'call_centre', name: 'BrightLine Support, Sector V', bn: 'সেক্টর ফাইভ' },
+  // Further out: places the notebook and the quiet scenes know
+  parkst:      { x: -1300, z: 860, yaw: E, name: 'Park Street', bn: 'পার্ক স্ট্রিট' },
+  newmarket:   { x: -1230, z: 230, yaw: E, name: 'New Market', bn: 'নিউ মার্কেট' },
+  queensway:   { x: -2160, z: 1690, yaw: S, name: 'Queensway, by the Victoria', bn: 'কুইনসওয়ে' },
+  midmaidan:   { x: -1900, z: 1200, yaw: N, name: 'The middle of the Maidan', bn: 'ময়দান' },
+  nandan:      { x: -2124, z: 2275, yaw: S, name: 'Nandan', bn: 'নন্দন' },
+  secondb:     { x: -3400, z: 820, yaw: W, name: 'Under the second bridge', bn: 'দ্বিতীয় সেতুর নীচে' },
+  kidderpore:  { x: -4830, z: 2640, yaw: N, name: 'Kidderpore dock', bn: 'খিদিরপুর ডক' },
+  bowbazar:    { x: -259, z: -744, yaw: E, name: 'Bowbazar', bn: 'বউবাজার' },
+  zakaria:     { x: -865, z: -1597, yaw: N, name: 'Zakaria Street', bn: 'জাকারিয়া স্ট্রিট' },
+  burrabazar:  { x: -1172, z: -1953, yaw: N, name: 'Burrabazar', bn: 'বড়বাজার' },
+  chitpur:     { x: -560, z: -2720, yaw: N, name: 'Rabindra Sarani, the jatra offices', bn: 'রবীন্দ্র সরণি' },
+  harmonium:   { x: -1086, z: -1172, yaw: E, name: 'The harmonium makers', bn: 'হারমোনিয়াম পট্টি' },
+  circular_bb: { x: 168, z: -4740, yaw: N, name: 'The river railway at Bagbazar', bn: 'বাগবাজার চক্ররেল' },
+  dakshin:     { x: -640, z: -10110, yaw: W, name: 'The river at Dakshineswar', bn: 'দক্ষিণেশ্বর' },
+  airport:     { x: 7032, z: -8678, yaw: E, name: 'The airport wall', bn: 'বিমানবন্দর' },
+  fdpark:      { x: 4941, z: -2395, yaw: S, name: 'A park in Salt Lake', bn: 'সল্ট লেক' },
+  bheri:       { x: 4800, z: 900, yaw: E, name: 'The fish lakes by the bypass', bn: 'চিংড়িঘাটার ভেড়ি' },
+  kalighat:    { x: -2205, z: 4652, yaw: S, name: 'Kalighat', bn: 'কালীঘাট' },
+  chess:       { x: 123, z: 4773, yaw: E, name: 'Under the Gariahat flyover', bn: 'গড়িয়াহাট উড়ালপুলের নীচে' },
+  jadavpur:    { x: 689, z: 7408, yaw: N, name: 'The 8B stand, Jadavpur', bn: 'যাদবপুর ৮বি' },
+  garia:       { x: 1687, z: 10921, yaw: N, name: 'Garia', bn: 'গড়িয়া' },
+  // Beds
+  lodge:       { x: 366, z: -712, yaw: S, in: 'lodge_sealdah', name: 'A lodge near Sealdah', bn: 'লজ' },
+};
+export const dist = (a, b) => Math.hypot(a[0] - b[0], a[a.length - 1] - b[b.length - 1]);
+export const at = (id) => { const w = WHERE[id]; return w ? [w.x, w.y || 0, w.z] : null; };

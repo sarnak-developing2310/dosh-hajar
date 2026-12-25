@@ -1,0 +1,67 @@
+/* Dosh Hajar interface: colour, type, spacing, motion. One idea runs through it: things hang from a fine line,
+   the way Bengali letters hang from their matra and the tram wire hangs over the street. */
+:root {
+  --ink: #1B2340; --ink-2: #4A5170; --ink-3: #7C8199; --paper: #FBF6EA; --paper-2: #F3EBD9; --paper-3: #E6DAC0; --night: #141B45;
+  --taxi: #F7B718; --mari: #F59A1B; --mari-ink: #A85A00; --red: #D42A2F; --oxide: #9C3B2E; --leaf: #2F6B4F; --green: #1E8E4E;
+  --blue: #2468B0; --sky: #9CC9DD; --pist: #BFD8A2; --rose: #E59A8C; --dusk: #C4587E; --ochre: #E8B45A;
+  --hair: rgba(27, 35, 64, .12); --wash: rgba(27, 35, 64, .06); --wash2: rgba(27, 35, 64, .1); --wash3: rgba(27, 35, 64, .22); --card: #FFFEFA;
+  --serif: 'Tiro Bangla', 'Iowan Old Style', 'Bangla MN', Georgia, 'Noto Serif Bengali', serif;
+  --sans: 'Anek Bangla', 'Kohinoor Bangla', 'Noto Sans Bengali', 'Avenir Next', system-ui, sans-serif;
+  --paint: 'Alkatra', 'Anek Bangla', 'Kohinoor Bangla', system-ui, sans-serif;
+  --out: cubic-bezier(.2, .8, .2, 1); --soft: cubic-bezier(.45, .05, .25, 1); --spring: cubic-bezier(.3, 1.45, .5, 1);
+  --glow: 0 .06rem .12rem rgba(14, 19, 52, .62), 0 0 .9rem rgba(14, 19, 52, .42), 0 0 2.4rem rgba(14, 19, 52, .25);
+  --lift: 0 .1rem .2rem rgba(20, 27, 69, .16), 0 .9rem 2.2rem rgba(20, 27, 69, .26);
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #141B45; color: var(--ink); font-family: var(--sans); overscroll-behavior: none; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+#ui { position: fixed; inset: 0; overflow: hidden; pointer-events: none; font: 400 1rem/1.4 var(--sans); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#ui button, #ui input, #ui select, #ui textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+#ui button { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; pointer-events: auto; touch-action: manipulation; }
+#ui button:disabled { cursor: default; }
+#ui p, #ui h1, #ui h2, #ui h3, #ui ul, #ui ol, #ui dl, #ui dd, #ui figure { margin: 0; padding: 0; }
+#ui ul, #ui ol { list-style: none; }
+#ui [hidden] { display: none !important; }
+#ui :focus { outline: none; }
+#ui :focus-visible, html.keys #ui :focus { outline: .14rem solid var(--mari); outline-offset: .16rem; }
+html.pointer #ui :focus:not(input):not(textarea) { outline: none; }
+[lang="bn"] { font-synthesis: none; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* layers, back to front */
+.u { position: absolute; inset: 0; }
+.u-stage > * { pointer-events: auto; }
+.u-fade { background: #0D1230; opacity: 0; visibility: hidden; }
+.u-bars::before, .u-bars::after { content: ''; position: absolute; left: 0; right: 0; height: 10.5vh; background: #0A0E26; transition: transform .7s var(--soft); }
+.u-bars::before { top: 0; transform: translateY(-101%); } .u-bars::after { bottom: 0; transform: translateY(101%); }
+.u-bars.on::before, .u-bars.on::after { transform: none; }
+
+/* the line that Bengali words hang from */
+.thread { position: absolute; height: .1rem; margin-top: -.05rem; background: currentColor; transform-origin: 0 50%; border-radius: 1px; pointer-events: none; }
+
+/* the dim behind sheets and the book: ink, never black */
+.veil { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(20, 27, 69, .30), rgba(13, 18, 48, .72)); pointer-events: auto; }
+
+/* key caps */
+.key { display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; padding: 0 .42em; border-radius: .34em; font: 600 .82em/1 var(--sans); font-stretch: 92%; color: var(--ink); background: linear-gradient(#FFFDF6, #EFE5CE); box-shadow: 0 .12em 0 #B7A882, 0 .2em .5em rgba(20, 27, 69, .35); text-shadow: none; text-transform: none; letter-spacing: 0; }
+html.touch .key { display: none; }
+
+/* buttons on paper */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 2.5rem; padding: .35rem 1.15rem .3rem; border-radius: .35rem; font: 600 1rem/1.15 var(--sans); color: var(--paper); background: var(--ink); transition: background .18s, transform .18s var(--out), box-shadow .18s; box-shadow: 0 .1rem .3rem rgba(20, 27, 69, .25); }
+#ui .btn { padding: .35rem 1.15rem .3rem; text-align: center; color: var(--paper); background: var(--ink); font: 600 1rem/1.15 var(--sans); }
+#ui .btn:hover { background: #2A3563; } #ui .btn:active { transform: translateY(.06rem) scale(.99); }
+#ui .btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 .09rem rgba(27, 35, 64, .32); } #ui .btn.quiet:hover { background: rgba(27, 35, 64, .07); }
+#ui .btn.go { background: var(--mari); color: #2B1A00; } #ui .btn.go:hover { background: #FFAB33; }
+#ui .btn:disabled { opacity: .42; transform: none; }
+
+.scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(27, 35, 64, .28) transparent; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+.scroll::-webkit-scrollbar { width: .4rem; } .scroll::-webkit-scrollbar-thumb { background: rgba(27, 35, 64, .22); border-radius: 1rem; }
+
+html.still *, html.still *::before, html.still *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; }
+
+/* words that only make sense for one kind of hand */
+.on-touch { display: none; } html.touch .on-touch { display: inline; } html.touch .on-keys { display: none; }

@@ -1,0 +1,16 @@
+/* The notebook: a red cloth ledger (khero khata), stitched in white, open on the dim */
+.bk { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1.1rem; padding-bottom: .4rem; }
+.bk-cov { position: relative; perspective: 150rem; filter: drop-shadow(0 1.2rem 2rem rgba(10, 13, 40, .55)); }
+.bk-cov::before { content: ''; position: absolute; inset: -.75rem -.95rem; border-radius: .5rem; background: linear-gradient(90deg, transparent calc(50% - 1.1rem), rgba(60, 8, 30, .5) 50%, transparent calc(50% + 1.1rem)), repeating-linear-gradient(45deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px), linear-gradient(100deg, #C4342E, #A92228 60%, #86202F); box-shadow: inset 0 0 0 .08rem rgba(90, 10, 30, .5); }
+.bk-cov::after { content: ''; position: absolute; inset: -.45rem -.62rem; border: .1rem dashed rgba(255, 244, 222, .75); border-radius: .3rem; pointer-events: none; }
+.bk-block { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 1; }
+.bk-p { position: absolute; top: 0; bottom: 0; width: 50%; cursor: pointer; pointer-events: auto; background: #F3E8CD; } .bk-p.l { left: 0; border-radius: .22rem 0 0 .22rem; overflow: hidden; } .bk-p.r { right: 0; border-radius: 0 .22rem .22rem 0; overflow: hidden; }
+.bk canvas { display: block; width: 100%; height: 100%; } .bk .sp { display: none; }
+/* the leaves beneath: more on the left the further you read */
+.bk .edge { position: absolute; top: .12rem; bottom: -.22rem; width: .5rem; background: repeating-linear-gradient(90deg, #E9DBB8 0 1px, #CDBB90 1px 2px); z-index: 0; } .bk .edge.a { left: 0; transform: translateX(calc(-1 * var(--q, 0) * .42rem)); } .bk .edge.b { right: 0; transform: translateX(calc(var(--a, 1) * .42rem)); }
+.bk-flip { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; z-index: 3; pointer-events: none; } .bk-flip.fw { left: 50%; transform-origin: 0 50%; } .bk-flip.bw { left: 0; transform-origin: 100% 50%; }
+.bk-flip > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; } .bk-flip .b { transform: rotateY(180deg); } .bk-flip .sh { position: absolute; inset: 0; background: linear-gradient(90deg, #2C2658, #6A5F93); opacity: 0; }
+.bk-foot { position: relative; display: flex; align-items: center; gap: 1.4rem; color: var(--paper); text-shadow: var(--glow); } .bk-foot p { display: flex; gap: .9rem; align-items: baseline; } .bk-foot [lang] { font: 400 1.25rem/1 var(--serif); color: #FFD98A; } .bk-foot .num { font: 500 .98rem/1 var(--sans); }
+#ui .bk-go, #ui .bk-x { display: grid; place-items: center; width: 2.7rem; height: 2.4rem; color: var(--paper); border-radius: .35rem; background: rgba(251, 246, 234, .1); } #ui .bk-go:hover, #ui .bk-x:hover { background: rgba(251, 246, 234, .24); } #ui .bk-go:disabled { opacity: .25; } .bk-go svg, .bk-x svg { width: 1.35rem; height: 1.35rem; }
+#ui .bk-x { position: absolute; right: calc(1.2rem + var(--safe-r)); top: calc(1rem + var(--safe-t)); }
+.bk.one .bk-p.l { display: none; } .bk.one .bk-p.r { width: 100%; border-radius: .22rem; } .bk.one .bk-p.over { z-index: 2; pointer-events: none; }

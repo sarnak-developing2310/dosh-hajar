@@ -1,0 +1,62 @@
+# Dosh Hajar · দশ হাজার
+
+**Play it in the browser: https://sarnak-developing2310.github.io/dosh-hajar/**
+
+A 3D life-sim set in Kolkata, autumn 2026, drawn to look like a hand-painted anime film. You are Arko, 22. You get off a train at Sealdah with one bag and ₹10,000, and you have to find a bed, a job and a life in the city.
+
+![Farhad’s book stall on College Street](docs/stall.jpg)
+![A lane in the last light](docs/street.jpg)
+
+## What you can do today
+
+- Walk the real street map of Kolkata. It is 32 km across and holds about 465,000 building outlines: College Street, Sealdah, Esplanade, Park Street, Gariahat, the Maidan and the river.
+- Follow the story from the platform at Sealdah: tea, two accountancy books to sell, a bed before dark, work.
+- Rent any of nine homes, from a hostel bed to a flat in Garia. The mess off Amherst Street and the youth hostel have rooms you can walk through.
+- Ask for work at twelve workplaces, have an interview, get a trial, earn wages.
+- Eat, drink and shop at the stalls and shops, at Kolkata prices and opening hours.
+- Ride the route 5 tram, or stop a yellow taxi and argue about the fare.
+- Use the phone: map, messages, calls, job adverts, rooms to let, wallet, weather, calendar, camera, music.
+
+## Not built yet
+
+The metro and the suburban trains cannot be ridden, and buses and autos only drive past. Work shifts pass as a time-lapse. Durga Puja is still to come. Seven homes have a door and a bed but no rooms to walk through.
+
+## Keys
+
+| Key | |
+|---|---|
+| W A S D, Shift | walk, run |
+| Mouse | look around |
+| E | do the thing in front of you |
+| T | wait: let time pass (hold it to let the day run) |
+| X | sit down, stand up |
+| P, M, N, F | phone, map, notebook, camera |
+| V | change the view |
+| Esc | step back, pause |
+
+There are controls for gamepads and touch screens too, but they have been tested much less. A computer with a real graphics chip is best; Settings has Low, Medium, High and Ultra.
+
+## What is measured and what is made up
+
+Streets, building outlines, parks, water, tram tracks, railway and metro lines, stations and their gates come from OpenStreetMap. Building heights come from satellite measurements. Fares, opening hours and timetables follow published ones where they could be found.
+
+House fronts, shops, stalls and the people in the street are generated in the manner of Kolkata; they are not copies of real ones. Every character, private shop, employer and landlord is invented.
+
+## How it is made
+
+Plain JavaScript and WebGL2, no engine and no libraries. The houses, people, trees, trams, signs, music and sounds are all generated in code; there is not one image, model or sound file in the game.
+
+Run it from the source with any static web server:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. `node --expose-internals tools/pack.mjs` makes the bundled version in `dist/`, and `node tools/pages.mjs <folder>` prepares it for GitHub Pages.
+
+## Credits and licences
+
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License (ODbL) 1.0. The files `data/city-*.json`, `data/plots.json`, `data/streets.json`, `data/transit.json` and `data/raw_transit.json` are derived from it and are available under the same licence.
+- Building heights: Google Research, Open Buildings 2.5D Temporal Dataset, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Type: Tiro Bangla by Tiro Typeworks, Anek Bangla by Ek Type, Alkatra by Suman Bhandary, served by Google Fonts.
+- No licence has been chosen yet for the code, story, drawings and music. Please ask before reusing them.

@@ -1,0 +1,27 @@
+// The painted price board of a stall: enamel on tin, marigolds along the top. Without prices it is a plain card of choices.
+//   await menu(ui, { title, bn, sub, items: [{ id, t, bn, price, sub, icon, disabled }], many, line }) -> id | [ids] | null
+import { h, play, enter, leave, inr, rng, bnNum } from './dom.js';
+import { icon, hasIcon } from './icons.js';
+
+// brushed enamel, a chipped rim, a string of flowers: one picture stretched over whatever size the board came out at
+function tin(w, hh, k, seed) {
+  const c = document.createElement('canvas'), r = rng(seed), g = c.getContext('2d'); c.width = w * k; c.height = hh * k; g.scale(k, k); const base = ['#1C5A78', '#1F6450', '#8E2F2B'][Math.floor(r() * 3)]; g.fillStyle = base; g.fillRect(0, 0, w, hh); const u = w / 100;
+  for (let i = 0; i < 46; i++) { g.globalAlpha = 0.05; g.fillStyle = i % 2 ? '#FFF3D0' : '#0C1440'; const y = r() * hh; g.fillRect(r() * w * 0.3, y, w * (0.4 + r() * 0.6), u * (0.6 + r() * 2.2)); } g.globalAlpha = 1;
+  const G = g.createLinearGradient(0, 0, w, hh); G.addColorStop(0, 'rgba(255,236,180,.17)'); G.addColorStop(0.5, 'rgba(255,236,180,0)'); G.addColorStop(1, 'rgba(18,16,70,.32)'); g.fillStyle = G; g.fillRect(0, 0, w, hh);
+  g.strokeStyle = '#F7C43A'; g.lineWidth = u * 0.7; g.strokeRect(u * 2.2, u * 2.2, w - u * 4.4, hh - u * 4.4); g.strokeStyle = '#F3EBD9'; g.lineWidth = u * 0.22; g.strokeRect(u * 3.2, u * 3.2, w - u * 6.4, hh - u * 6.4);
+  for (let i = 0; i < 16; i++) { const top = r() < 0.5, x = r() * w, y = top ? (r() < 0.5 ? 0 : hh) : r() * hh, X = top ? x : r() < 0.5 ? 0 : w; g.fillStyle = r() < 0.6 ? '#7A3A24' : '#D9CBB0'; g.beginPath(); g.ellipse(X, y, u * (0.5 + r()), u * (0.4 + r() * 0.8), 0, 0, 7); g.fill(); }
+  const n = 5, sag = u * 4.6; for (let s = 0; s < n; s++) for (let i = 0; i <= 13; i++) { const t = i / 13, x = ((s + t) / n) * w, y = -u * 0.4 + Math.sin(t * Math.PI) * sag, q = u * (1.25 + r() * 0.3), col = (i + s) % 4 === 0 ? ['#F6D23A', '#D9A213'] : ['#F28A1C', '#C95B12']; g.fillStyle = col[1]; g.beginPath(); g.arc(x, y + u * 0.25, q, 0, 7); g.fill(); g.fillStyle = col[0]; g.beginPath(); g.arc(x - u * 0.12, y, q * 0.84, 0, 7); g.fill(); g.fillStyle = 'rgba(255,240,170,.55)'; g.beginPath(); g.arc(x - q * 0.3, y - q * 0.3, q * 0.3, 0, 7); g.fill(); }
+  return c;
+}
+export function menu(ui, m = {}) {
+  const items = m.items || [], priced = items.some((q) => q.price !== undefined && q.price !== null), born = performance.now(), picked = new Set(); return new Promise((ok) => {
+    let off, free, open = true; const shut = (v) => { if (!open || performance.now() - born < 260) return; open = false; ui.sfx(v === null ? 'back' : 'ok', 0.7); off(); free(); el.firstChild.style.pointerEvents = 'none'; leave(el, { y: 18, ms: 200 }); ok(v); };
+    const total = h('b.num'), sum = () => { let t = 0; for (const q of items) if (picked.has(q.id)) t += q.price || 0; total.textContent = priced ? inr(t) : String(picked.size); done.disabled = !picked.size; };
+    const B = items.map((q) => { const b = h('button.mn-i', { disabled: !!q.disabled, 'aria-pressed': m.many ? 'false' : null, onclick: () => { if (!m.many) return shut(q.id); const on = !picked.has(q.id); on ? picked.add(q.id) : picked.delete(q.id); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); ui.sfx('tap'); sum(); }, onpointerenter: () => !b.disabled && b.focus({ preventScroll: true }) }, h('span.ic', icon(m.many ? 'check' : hasIcon(q.icon) ? q.icon : 'fwd')), h('span.t', h('span.l', q.bn && h('span', { lang: 'bn' }, q.bn), h('span.en', q.t)), q.sub && h('small', q.sub)), h('i.dots'), q.price !== undefined && q.price !== null ? h('b.num', q.price ? [inr(q.price), h('small', { lang: 'bn' }, '₹' + bnNum(q.price))] : 'free') : null); return b; });
+    const s = ui.g.s || {}, done = h('button.btn.go', { onclick: () => shut([...picked]) }, 'That is all'), none = h('button.btn.pale', { onclick: () => shut(null) }, m.no || (priced ? 'Nothing, thank you' : 'Leave it')), board = h('div.mn-b' + (priced ? '' : '.plain'), h('header', m.bn && h('span.b', { lang: 'bn' }, m.bn), h('h2', m.title || ''), m.sub && h('p', m.sub)), h('div.mn-l.scroll', { class: items.length > 9 && innerWidth > innerHeight ? 'two' : '' }, B));
+    const el = h('section.mn', { role: 'dialog', 'aria-label': m.title || 'Menu' }, h('div.veil', { onclick: () => shut(null) }), board, h('div.mn-f', priced && s.cash !== undefined && h('p', 'In your pocket ', h('b.num', inr(s.cash))), m.many && [total, done], none)); if (m.many) sum();
+    ui.at.stage.append(el); if (priced) { const w = board.offsetWidth, hh = board.offsetHeight; const c = tin(w, hh, Math.min(2, devicePixelRatio || 1), m.title || 'board'); c.className = 'tin'; board.prepend(c); }
+    free = ui.hold('menu'); off = ui.layers.push({ el, first: '.mn-i:not(:disabled)', back: () => shut(null), key: (e) => { const d = e.code.match(/^Digit([1-9])$/); if (d) { const b = B[+d[1] - 1]; if (b && !b.disabled) b.click(); return true; } if (!/^(KeyE|Enter|Space)$/.test(e.code)) return false; const a = document.activeElement; if (e.repeat) return true; if (el.contains(a) && a.click) a.click(); else { const f = B.find((q) => !q.disabled); f && f.focus({ preventScroll: true }); } return true; } });
+    ui.sfx('open'); play(el.firstChild, [{ opacity: 0 }, { opacity: 1 }], { ms: 240 }); play(board, [{ opacity: 0, transform: 'translateY(-26px) rotate(-1.4deg)' }, { opacity: 1, transform: 'none' }], { ms: 460, ease: 'spring' }); enter(el.lastChild, { y: 10, delay: 140 });
+  });
+}
