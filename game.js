@@ -1,6 +1,6 @@
-// Dosh Hajar, packed by tools/pack.mjs from 213 modules
+// Dosh Hajar, packed by tools/pack.mjs from 214 modules
 const __root = new URL("./", document.baseURI), __reg = {}, __url = (p) => new URL(p, __root).href, __imp = (u, from) => { const id = new URL(u, 'file:///' + from).pathname.slice(1); return __reg[id] ? Promise.resolve(__reg[id]) : Promise.reject(new Error('Failed to fetch dynamically imported module: ' + id)); };
-let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212;
+let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212, $213;
 // ---- src/ui/dom.js
 {
 
@@ -464,8 +464,8 @@ function settingsPanel(ui) {
   ]; return h('div.settings', R);
 }
 
-const KEYS = [['W A S D', 'Walk'], ['Shift', 'Run'], ['Mouse', 'Look around'], ['E', 'Do the thing in front of you'], ['P', 'Phone (Tab does the same)'], ['M', 'Map'], ['N', 'Notebook'], ['F', 'Camera'], ['T', 'Wait: let time pass (hold it to let the day run)'], ['X', 'Sit down where you are, or stand up'], ['V', 'Change the view'], ['Esc', 'Step back, or pause']];
-const TOUCH = [['Left thumb', 'Walk. Push further to run'], ['Right thumb', 'Look around'], ['Round button', 'Do the thing in front of you'], ['Phone button', 'Phone, map, notebook'], ['Clock button', 'Wait: let time pass']];
+const KEYS = [['W A S D', 'Walk'], ['Shift', 'Run'], ['Mouse', 'Look around'], ['E', 'Do the thing in front of you'], ['P', 'Phone (Tab does the same)'], ['M', 'Map'], ['N', 'Notebook'], ['F', 'Camera'], ['T', 'Wait: let time pass (hold it to let the day run)'], ['X', 'Sit down where you are, or stand up'], ['Bicycle', 'W pedals, S brakes, A D steer, Shift stands up, Space rings the bell'], ['V', 'Change the view'], ['Esc', 'Step back, or pause']];
+const TOUCH = [['Left thumb', 'Walk. Push further to run'], ['Right thumb', 'Look around'], ['Round button', 'Do the thing in front of you'], ['Phone button', 'Phone, map, notebook'], ['Clock button', 'Wait: let time pass'], ['Bicycle', 'Left thumb up to pedal, down to brake. The jump button rings the bell']];
 const PAD = [['Left stick', 'Walk'], ['Right stick', 'Look'], ['A or cross', 'Do the thing in front of you, choose'], ['B or circle', 'Back, sit'], ['Y or triangle', 'Phone'], ['X or square', 'Map'], ['Left shoulder', 'Wait: let time pass'], ['Options', 'Pause']];
 const keyRow = ([k, t]) => h('div.kr', h('span.ks', k.replace(' (hold)', '').split(/ (?=[A-Z]$| [A-Z])| /).map((c) => h('span.key', c)), /hold/.test(k) && h('small', 'hold')), h('span', t));
 function helpPanel(ui, { short } = {}) {
@@ -1634,11 +1634,11 @@ class MapDraw {
   }
   marks(g, t) {
     const T = this.th, K = this.k, D = this.d; for (const e of D.mine()) { const x = this.X(e.x), y = this.Y(e.z); this.flag(g, x, y, e.kind === 'home' ? '#C4587E' : '#2F6B4F', e.kind); this.shown.push([x, y - 14 * K, 14 * K, e]); }
-    if (this.goal) { const x = this.X(this.goal[0]), y = this.Y(this.goal[1]), r = 6 + 9 * ((t * 0.6) % 1); g.strokeStyle = '#F59A1B'; g.globalAlpha = 1 - ((t * 0.6) % 1); g.lineWidth = 2; g.beginPath(); g.arc(x, y, r * K, 0, 7); g.stroke(); g.globalAlpha = 1; this.flag(g, x, y, '#F59A1B', 'goal'); } if (this.pick) this.flag(g, this.X(this.pick.x), this.Y(this.pick.z), '#D42A2F', 'pin');
+    if (this.goal) { const x = this.X(this.goal[0]), y = this.Y(this.goal[1]), r = 6 + 9 * ((t * 0.6) % 1); g.strokeStyle = '#F59A1B'; g.globalAlpha = 1 - ((t * 0.6) % 1); g.lineWidth = 2; g.beginPath(); g.arc(x, y, r * K, 0, 7); g.stroke(); g.globalAlpha = 1; this.flag(g, x, y, '#F59A1B', 'goal'); } const bk = D.g.bike; if (bk && bk.b && !bk.on) { const q = bk.here ? bk.p : bk.at(0, 0, 0); this.flag(g, this.X(q[0]), this.Y(q[2]), bk.here ? '#1C6F86' : '#7D8AA8', 'cycle'); } /* where he left it, or where one is to be had */ if (this.pick) this.flag(g, this.X(this.pick.x), this.Y(this.pick.z), '#D42A2F', 'pin');
     const P = D.g.player; if (P) { const x = this.X(P.p[0]), y = this.Y(P.p[2]), a = P.yaw, q = g.createRadialGradient(x, y, 2, x, y, 26 * K); q.addColorStop(0, 'rgba(255,205,70,.75)'); q.addColorStop(1, 'rgba(255,205,70,0)'); g.fillStyle = q; g.beginPath(); g.arc(x, y, 26 * K, 0, 7); g.fill(); g.save(); g.translate(x, y); g.rotate(-a); g.fillStyle = this.night ? 'rgba(255,220,130,.5)' : 'rgba(230,120,20,.42)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 24 * K, Math.PI / 2 - 0.52, Math.PI / 2 + 0.52); g.closePath(); g.fill(); g.restore(); g.beginPath(); g.arc(x, y, 7.4 * K, 0, 7); g.fillStyle = '#FFFFFF'; g.fill(); g.beginPath(); g.arc(x, y, 5.2 * K, 0, 7); g.fillStyle = '#E8871A'; g.fill(); }
     void T;
   }
-  flag(g, x, y, col, kind) { const K = this.k; g.save(); g.translate(x, y); g.scale(K, K); g.shadowColor = 'rgba(14,19,52,.35)'; g.shadowBlur = 5; g.shadowOffsetY = 2; g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-3, -6, -11, -9, -11, -18); g.arc(0, -18, 11, Math.PI, 0); g.bezierCurveTo(11, -9, 3, -6, 0, 0); g.fill(); g.shadowColor = 'transparent'; g.fillStyle = '#FFFEF8'; g.strokeStyle = '#FFFEF8'; g.lineWidth = 1.8; if (kind === 'home') { g.fill(new Path2D('M-6-17.6L0-23.4L6-17.6H4.2V-13H1.4V-16.4H-1.4V-13H-4.2V-17.6z')); } else if (kind === 'work') { g.stroke(new Path2D('M-5-20.6H5V-14H-5zM-2-20.6V-22.6H2V-20.6')); } else if (kind === 'goal') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * 0.6283, r = i % 2 ? 2.5 : 5.8; g.lineTo(Math.cos(a) * r, -18 + Math.sin(a) * r); } g.fill(); } else { g.beginPath(); g.arc(0, -18, 4, 0, 7); g.fill(); } g.restore(); }
+  flag(g, x, y, col, kind) { const K = this.k; g.save(); g.translate(x, y); g.scale(K, K); g.shadowColor = 'rgba(14,19,52,.35)'; g.shadowBlur = 5; g.shadowOffsetY = 2; g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-3, -6, -11, -9, -11, -18); g.arc(0, -18, 11, Math.PI, 0); g.bezierCurveTo(11, -9, 3, -6, 0, 0); g.fill(); g.shadowColor = 'transparent'; g.fillStyle = '#FFFEF8'; g.strokeStyle = '#FFFEF8'; g.lineWidth = 1.8; if (kind === 'home') { g.fill(new Path2D('M-6-17.6L0-23.4L6-17.6H4.2V-13H1.4V-16.4H-1.4V-13H-4.2V-17.6z')); } else if (kind === 'work') { g.stroke(new Path2D('M-5-20.6H5V-14H-5zM-2-20.6V-22.6H2V-20.6')); } else if (kind === 'cycle') { g.lineWidth = 1.35; g.beginPath(); g.arc(-4.1, -15.8, 2.9, 0, 7); g.moveTo(7, -15.8); g.arc(4.1, -15.8, 2.9, 0, 7); g.stroke(); g.stroke(new Path2D('M-4.1-15.8L-1.4-20.4H3L0.2-15.8H-4.1M-1.4-20.4L0.2-15.8M4.1-15.8L2.6-22.2H4.6M-2.8-21.6H-0.2')); } else if (kind === 'goal') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * 0.6283, r = i % 2 ? 2.5 : 5.8; g.lineTo(Math.cos(a) * r, -18 + Math.sin(a) * r); } g.fill(); } else { g.beginPath(); g.arc(0, -18, 4, 0, 7); g.fill(); } g.restore(); }
 }
 
 $23 = { DAY: DAY, NIGHT: NIGHT, roadW: roadW, MapDraw: MapDraw }; __reg["src/ui/mapdraw.js"] = $23;
@@ -6861,7 +6861,13 @@ function stairs(K, ph, dir) {
   return K;
 }
 // Pedalling: feet run round the crank, hands on the bars (positions in metres from the hips' ground point)
-function pedal(K, ph, o = {}) { const cy = PI2 * ph, r = 0.165, sx = -0.045; K.hips(0.012 * sin(cy), 0.03 + (o.seat || 0), -0.12, 0.24, 0.02 * sin(cy), 0.03 * sin(cy)); K.spine(0.2, 0, -0.02 * sin(cy), 0.12, 0, -0.012 * sin(cy)); K.head(-0.42, 0, 0); for (let s = 0; s < 2; s++) { const a = cy + s * Math.PI; K.foot(s, sx, 0.285 - r * cos(a), 0.09 + r * sin(a) - 0.02, -0.18 - 0.16 * sin(a + 0.6), 0.02); K.ik(s, 0.25, 1.02, 0.44, { elbow: [0.8, -0.7, -0.4], fing: [-0.25, -0.35, 1], palm: [-0.15, -1, 0.1] }); K.fingers(s, 1.25, 1.1, 0.7); } return K; }
+// On a bicycle. ph turns the crank forwards. o.steer turn of the bars, o.up 0..1 out of the saddle, o.foot 0..1 left foot on the ground
+const FREE = {};
+function pedal(K, ph, o) {
+  o = o || FREE; const cy = PI2 * ph, r = 0.165, up = o.up || 0, dn = o.foot || 0, st = o.steer || 0, sw = 0.012 + 0.03 * up; K.hips(sw * sin(cy) + 0.035 * dn, 0.012 + 0.085 * up - 0.03 * dn, -0.13 + 0.13 * up, 0.24 + 0.12 * up, 0.02 * sin(cy), 0.03 * sin(cy) + 0.05 * up * sin(cy)); K.spine(0.2 + 0.06 * up, 0.1 * st, -0.02 * sin(cy), 0.12, 0.12 * st, -0.012 * sin(cy)); K.head(-0.42 - 0.1 * up, 0.22 * st, 0);
+  for (let s = 0; s < 2; s++) { const a = cy + s * Math.PI, g = s ? 0 : dn, sd = s ? -1 : 1, cs = cos(st), sn = sin(st), X = sd * 0.262, Z = -0.135; K.foot(s, 0.022 + 0.13 * g, (0.285 - r * cos(a)) * (1 - g), (0.07 - r * sin(a)) * (1 - g) + 0.1 * g, (-0.1 + 0.2 * sin(a + 0.6)) * (1 - g), 0.02 + 0.2 * g); K.ik(s, X * cs + Z * sn, 1.038, 0.49 - X * sn + Z * cs, { space: 1, elbow: [0.85, -0.55, -0.45], fing: [0, -0.2, 1], palm: [0, -1, -0.15] }); K.fingers(s, 1.25, 1.1, 0.7); } // the wrists stand behind the grips and turn with the bars
+  return K;
+}
 void LOAD;
 
 $89 = { strideOf: strideOf, WALKS: WALKS, gait: gait, stairs: stairs, pedal: pedal }; __reg["src/people/anim/move.js"] = $89;
@@ -6957,7 +6963,7 @@ const MOVE = {
   walk: { f: (K, ph, v, st) => gait(K, ph, v, st) }, jog: { f: (K, ph, v, st) => gait(K, ph, v, st) }, run: { f: (K, ph, v, st) => gait(K, ph, v, st) },
   carry_walk: { f: (K, ph, v, st) => { gait(K, ph, v, { ...st, ...CW }); hold2(K, ph); } }, load_walk: { f: (K, ph, v) => { gait(K, ph, v, WALKS.load); K.ik(1, 0.17, 1.80, 0.03, { elbow: [1, -0.15, 0.15], fing: [-0.5, 0.85, 0], palm: [-0.9, -0.2, 0.1] }); K.fingers(1, 0.55, 0.5, 0.3); K.shrug(1, 0.08); K.fk(0, 0.12 * -cos(PI2 * ph), 0.2, 0.2, 0.35); } },
   rickshaw: { f: (K, ph, v) => { gait(K, ph, v, RK); for (let s = 0; s < 2; s++) { K.ik(s, 0.27, 0.93, -0.03, { elbow: [0.6, -0.3, -0.9], fing: [0, -0.4, 0.9], palm: [-0.5, 0.8, 0.2] }); K.fingers(s, 1.35, 1.3, 0.8); } } },
-  stairs_up: { stride: 0.62, f: (K, ph) => stairs(K, ph, 1) }, stairs_down: { stride: 0.62, f: (K, ph) => stairs(K, ph, -1) }, cycle: { stride: 4.2, f: (K, ph) => pedal(K, ph) },
+  stairs_up: { stride: 0.62, f: (K, ph) => stairs(K, ph, 1) }, stairs_down: { stride: 0.62, f: (K, ph) => stairs(K, ph, -1) }, cycle: { stride: 4.2, f: (K, ph, v, st, o) => pedal(K, ph, o) },
 };
 const CW = { arms: 0, still: 0.6, bounce: 0.7, stride: 0.88, lean: -0.07 }, RK = { lean: 0.18, still: 0.8, arms: 0, bounce: 0.8 };
 const UP = new Set(Object.keys(ACT).filter((k) => ACT[k].up));
@@ -7174,10 +7180,10 @@ class Actor {
     const want = Math.atan2(dx, dz), dy = wrapPi(want - this.yaw); this.yaw = wrapPi(this.yaw + dy * (1 - Math.exp(-7 * dt))); const v = w.v * (last ? Math.min(1, 0.25 + d * 1.1) : 1) * clamp(1.15 - Math.abs(dy) * 0.6, 0.15, 1); this.play(w.v > 4.3 ? 'run' : w.v > 2.2 ? 'jog' : w.anim, { speed: v }); const s = Math.min(d, this.v * dt); this.p[0] += Math.sin(this.yaw) * s; this.p[2] += Math.cos(this.yaw) * s; this.p[1] = damp(this.p[1], q[1], 10, dt);
   }
   // world place of the root, also inside a vehicle
-  place() { const f = this.frame, w = this.wp, r = this.rot, h = this.yaw / 2; if (f && !this.world) { const Q = f.q, l = this.p, X = Q[0], Y = Q[1], Z = Q[2], W = Q[3], a = 2 * (Y * l[2] - Z * l[1]), b = 2 * (Z * l[0] - X * l[2]), c = 2 * (X * l[1] - Y * l[0]); w[0] = f.p[0] + l[0] + W * a + Y * c - Z * b; w[1] = f.p[1] + l[1] + W * b + Z * a - X * c; w[2] = f.p[2] + l[2] + W * c + X * b - Y * a; const s = Math.sin(h), k = Math.cos(h); r[0] = X * k - Z * s; r[1] = W * s + Y * k; r[2] = Z * k + X * s; r[3] = W * k - Y * s; } else { w[0] = this.p[0]; w[1] = this.p[1]; w[2] = this.p[2]; r[0] = 0; r[1] = Math.sin(h); r[2] = 0; r[3] = Math.cos(h); } }
+  place() { const f = this.frame, w = this.wp, r = this.rot, h = this.yaw / 2; if (f && !this.world) { const Q = f.q, l = this.p, X = Q[0], Y = Q[1], Z = Q[2], W = Q[3], a = 2 * (Y * l[2] - Z * l[1]), b = 2 * (Z * l[0] - X * l[2]), c = 2 * (X * l[1] - Y * l[0]); w[0] = f.p[0] + l[0] + W * a + Y * c - Z * b; w[1] = f.p[1] + l[1] + W * b + Z * a - X * c; w[2] = f.p[2] + l[2] + W * c + X * b - Y * a; const s = Math.sin(h), k = Math.cos(h); r[0] = X * k - Z * s; r[1] = W * s + Y * k; r[2] = Z * k + X * s; r[3] = W * k - Y * s; } else { w[0] = this.p[0]; w[1] = this.p[1]; w[2] = this.p[2]; if (this.tilt) { r[0] = this.tilt[0]; r[1] = this.tilt[1]; r[2] = this.tilt[2]; r[3] = this.tilt[3]; return; } r[0] = 0; r[1] = Math.sin(h); r[2] = 0; r[3] = Math.cos(h); } }
   evalBase(K, dt) {
     const st = this.style, sc = this.scale * (BODIES[this.body].h / 1.73), n = this.base; this.v = damp(this.v, this.vWant || 0, 12, dt); K.reset();
-    if (MOVE[n]) { const m = MOVE[n], v = this.v / sc, S = (m.stride || strideOf(v, st.stride || 1)) * sc; this.ph = (this.ph + (this.v * dt) / S) % 1; if (GAITS.has(n)) { const g = smooth(0.06, 0.55, v); if (g < 1) { ACT.idle.f(P1.reset(), 0.2, this.opt); gait(K, this.ph, Math.max(v, 0.3), st); P1.mix(K, g); K.copy(P1); } else gait(K, this.ph, v, st); } else m.f(K, this.ph, v, st); }
+    if (MOVE[n]) { const m = MOVE[n], v = this.v / sc, S = (m.stride || strideOf(v, st.stride || 1)) * sc; this.ph = (this.ph + (this.v * dt) / S) % 1; if (GAITS.has(n)) { const g = smooth(0.06, 0.55, v); if (g < 1) { ACT.idle.f(P1.reset(), 0.2, this.opt); gait(K, this.ph, Math.max(v, 0.3), st); P1.mix(K, g); K.copy(P1); } else gait(K, this.ph, v, st); } else m.f(K, this.ph, v, st, this.bars); }
     else { this.time += dt; const A = ACT[n], o = this.seat ? { seat: this.seat, h: (this.seat.h ?? 0.45) / sc, ...this.opt } : this.opt; A.f(K, (this.time / A.dur) % 1, o); }
   }
   animate(dt, wind) {
@@ -8466,7 +8472,7 @@ class Crowd {
   }
   // people who work or sit at the places the street builder lists
   post() {
-    const L = this.g.street && this.g.street.posts; if (!L) { for (const p of [...this.staff.values()]) this.remove(p); return; } this.pn = (this.pn || 0) + 1; let left = 3; const S = this.pn;
+    let L = this.g.street && this.g.street.posts; if (L && this.g.posts) L = L.concat(this.g.posts); if (!L) { for (const p of [...this.staff.values()]) this.remove(p); return; } this.pn = (this.pn || 0) + 1; let left = 3; const S = this.pn;
     for (const o of L) {
       if (!o || !o.p) continue; const d = Math.hypot(o.p[0] - this.cx, o.p[2] - this.cz), p = this.staff.get(o.id); if (p) { if (d < 66) p.seen = S; continue; } if (d > 58 || (left <= 0 && !this.fresh) || this.staff.size > 52) continue; if (this.live.length >= CROWD_MAX - 2) { const w = this.live.find((q) => !q.post && !q.lead && !this.seen(q.x, q.z)); if (!w) continue; this.remove(w); }
       const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const n = this.add(look, r, o.p[0], o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; n.role = o.role; n.trade = o.trade || o.look; n.an = [b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')]; this.anim(n, n.an[0], n.an[1]); this.staff.set(o.id, n);
@@ -10467,7 +10473,127 @@ function post() { // traffic signal; the lamps look towards -z, at the drivers w
   const m = new Mesh(); for (let i = 0; i < 6; i++) { flat(m, i & 1 ? 0xf2ead2 : 0x22252c); m.cyl(0, i * 0.4, 0, 0.055, 0.055, 0.4, 8); } m.mat(M.STEEL, 0x59616a); m.cyl(0, 2.4, 0, 0.045, 0.045, 1.1, 8); flat(m, 0x1b2028); m.bbox(0, 2.55, -0.03, 0.32, 0.98, 0.2, 0.04); m.mat(M.PAINT, 0x11151b); for (let k = 0; k < 3; k++) m.box(0, 2.84 + k * 0.3, -0.2, 0.24, 0.025, 0.2); return m;
 }
 
-$131 = { pane: pane, person: person, taxiSign: $130.taxiSign, truck: $130.truck, hatch: hatch, suv: suv, sedan: sedan, cabBand: cabBand, taxiMarks: taxiMarks, auto: auto, bus: bus, mini: mini, stateBus: stateBus, bike: bike, scooter: scooter, rider: rider, cycle: cycle, van: van, rickshaw: rickshaw, handcart: handcart, lens: lens, post: post }; __reg["src/traffic/models.js"] = $131;
+// ---- the bicycle one rides oneself, in the parts that move. Black roadster with two top tubes, a chain case and a stand at the back.
+// Origin on the ground between the wheels, +z forwards. The rider is anim/move.js `pedal`: ball of the foot 0.165 around BB, grips at (0.25, 1.0, 0.44).
+const BIKE = { R: 0.345, rear: [0, 0.345, -0.39], front: [0, 0.345, 0.708], bb: [0, 0.272, 0.07], axis: [0, 0.9272, -0.3746] };
+function bicycleParts(col = 0x1b2f4a) {
+  const { R, rear: H, front: F, bb: B } = BIKE, paint = (m) => m.mat(M.PAINT, col, { r: 0.45 }), steel = (m) => m.mat(M.BRUSHED, 0xd9dde0, { r: 0.6 });
+  const guard = (m, y, z, a0, a1, n) => { for (let k = 0; k < n; k++) { const t = ((a0 + ((a1 - a0) * (k + 0.5)) / n) * Math.PI) / 180, r = R + 0.034; if (k === n - 1) m.mat(M.PAINT, 0xf3efe2, { r: 0.6 }); m.push().move(0, y + r * Math.sin(t), z + r * Math.cos(t)).rotX(Math.PI / 2 - t); m.box(0, 0, 0, 0.074, 0.009, ((a1 - a0) / n / 57.3) * r * 1.08, { c: true }); m.pop(); } };
+  const f = new Mesh(), S = [0, 0.8, -0.075], T = [0, 0.86, 0.5], L = [0, 0.66, 0.581]; paint(f); f.beam(S, [0, 0.83, 0.512], 0.03); f.beam([0, 0.725, -0.052], [0, 0.755, 0.542], 0.026); f.beam(B, L, 0.034); f.beam(B, [0, 0.87, -0.1], 0.03); f.beam([0, 0.875, 0.494], L, 0.044);
+  for (const s of [-1, 1]) { f.beam([s * 0.035, B[1], B[2]], [s * 0.062, H[1], H[2]], 0.018); f.beam([s * 0.03, S[1], S[2]], [s * 0.062, H[1], H[2]], 0.016); } guard(f, H[1], H[2], 38, 196, 11);
+  f.mat(M.PAINT, col, { r: 0.45 }); f.push().move(-0.058, 0.31, -0.16).rotX(0.157); f.box(0, 0, 0, 0.02, 0.095, 0.5, { c: true }); f.pop(); f.push().move(-0.058, B[1], B[2]).rotZ(Math.PI / 2); f.cyl(0, -0.012, 0, 0.108, 0.108, 0.024, 16); f.pop(); f.mat(M.PAINT, 0xe3a83a, { r: 0.6 }); f.push().move(-0.071, 0.31, -0.16).rotX(0.157); f.box(0, 0, 0, 0.004, 0.012, 0.44, { c: true }); f.pop(); f.beam([0, 0.842, 0.2], [0, 0.846, 0.34], 0.024);
+  steel(f); f.box(0, 0.735, -0.47, 0.15, 0.012, 0.36, { c: true }); for (const s of [-1, 1]) f.beam([s * 0.066, 0.735, -0.58], [s * 0.066, H[1], H[2]], 0.01); for (const s of [-1, 1]) f.cyl(s * 0.04, 0.83, -0.2, 0.018, 0.018, 0.05, 8); f.mat(M.RUBBER, 0x6b3a22); f.push().move(0, 0.9, -0.17).scale(1, 0.36, 1.05); f.sphere(0, 0, 0, 0.115, 12, 7); f.pop(); f.push().move(0, 0.902, -0.04).scale(0.42, 0.3, 1.15); f.sphere(0, 0, 0, 0.09, 10, 6); f.pop(); f.mat(M.PAINT, 0xff1c0c, { e: 0.25, night: 1 }); f.box(0, 0.7, -0.655, 0.06, 0.05, 0.02, { c: true });
+  // fork, bars, lamp and bell, around the front hub
+  const k = new Mesh(), q = (x, y, z) => [x, y - F[1], z - F[2]]; paint(k); for (const s of [-1, 1]) k.beam(q(s * 0.055, F[1], F[2]), q(s * 0.05, 0.64, 0.589), 0.02); k.beam(q(-0.06, 0.652, 0.584), q(0.06, 0.652, 0.584), 0.032); guard(k, 0, 0, 24, 150, 9); steel(k); k.beam(q(0, 0.66, 0.581), q(0, 0.985, 0.45), 0.026); k.beam(q(0, 0.985, 0.45), q(0, 1.0, 0.51), 0.026); k.tube([q(-0.262, 0.99, 0.37), q(-0.25, 1.012, 0.5), q(-0.12, 1.008, 0.535), q(0, 1, 0.512), q(0.12, 1.008, 0.535), q(0.25, 1.012, 0.5), q(0.262, 0.99, 0.37)], 0.012, 6);
+  for (const s of [-1, 1]) { k.beam(q(s * 0.225, 0.975, 0.5), q(s * 0.232, 0.96, 0.4), 0.009); } CHROME(k); k.sphere(...q(0.1, 1.044, 0.53), 0.034, 10, 7); k.push().move(...q(0, 0.925, 0.545)).rotX(Math.PI / 2); k.cyl(0, -0.05, 0, 0.034, 0.056, 0.09, 12); k.mat(M.PAINT, 0xfff4dc, { e: 0.6, night: 1 }); k.cyl(0, 0.041, 0, 0.05, 0.05, 0.008, 12); k.pop(); k.mat(M.RUBBER, 0x8a2f26); for (const s of [-1, 1]) k.beam(q(s * 0.252, 1.008, 0.485), q(s * 0.263, 0.989, 0.365), 0.032);
+  const w = new Mesh(); w.push().rotZ(Math.PI / 2); w.mat(M.RUBBER, 0x26262b); w.torus(0, 0, 0, R - 0.018, 0.018, 30, 6); w.mat(M.BRUSHED, 0xdfe2e4, { r: 0.6 }); w.torus(0, 0, 0, R - 0.042, 0.009, 30, 5); w.cyl(0, -0.05, 0, 0.022, 0.022, 0.1, 8); for (let i = 0; i < 9; i++) { const a = (i * Math.PI) / 9, c = Math.cos(a) * (R - 0.045), s = Math.sin(a) * (R - 0.045); w.beam([-c, 0, -s], [c, 0, s], 0.0055); } w.pop();
+  const c = new Mesh(); steel(c); c.push().rotZ(Math.PI / 2); c.cyl(0, -0.075, 0, 0.02, 0.02, 0.15, 8); c.pop(); c.beam([0.07, 0, 0], [0.08, -0.165, 0], 0.02); c.beam([-0.08, 0, 0], [-0.088, 0.165, 0], 0.02); c.mat(M.RUBBER, 0x2a2a2e); c.box(0.128, -0.178, 0, 0.085, 0.022, 0.082, { c: true }); c.box(-0.136, 0.152, 0, 0.085, 0.022, 0.082, { c: true });
+  const d = new Mesh(); steel(d); for (const s of [-1, 1]) d.beam([s * 0.075, 0, 0], [s * 0.115, -0.345, 0.03], 0.014); d.beam([-0.107, -0.28, 0.024], [0.107, -0.28, 0.024], 0.012); return { frame: f, fork: k, wheel: w, crank: c, stand: d };
+}
+// The repair man's corner: bamboo, a blue sheet, old tyres, a basin to find the hole, a pump. Origin on the ground, +z to the street
+function stallMesh() {
+  const m = new Mesh(); m.mat(M.PAINT, 0xc89a56, { r: 0.9 }); for (const x of [-1.05, 1.05]) { m.beam([x, 0, 0.62], [x, 2.52, 0.62], 0.045); m.beam([x, 0, -0.5], [x, 2.3, -0.5], 0.045); } m.beam([-1.05, 2.5, 0.62], [1.05, 2.5, 0.62], 0.04); m.beam([-1.05, 2.0, -0.5], [1.05, 2.0, -0.5], 0.035); m.mat(M.FABRIC, 0x2f7fc4); m.push().move(0, 2.46, 0.08).rotX(-0.17); m.box(0, 0, 0, 2.5, 0.02, 1.5, { c: true }); m.pop();
+  m.mat(M.RUBBER, 0x26262b); for (const [x, y, r] of [[-0.62, 1.62, 0.33], [-0.18, 1.66, 0.31], [0.34, 1.63, 0.33], [0.72, 1.68, 0.3]]) { m.push().move(x, y, -0.5).rotX(Math.PI / 2); m.torus(0, 0, 0, r, 0.022, 24, 6); m.pop(); } m.mat(M.PAINT, 0x8a5a34, { r: 0.8 }); m.box(-0.42, 0.13, 0.12, 0.52, 0.26, 0.32, { c: true }); m.box(-0.42, 0.275, 0.12, 0.56, 0.03, 0.36, { c: true });
+  m.mat(M.BRUSHED, 0xd9dde0, { r: 0.6 }); m.cyl(0.62, 0, 0.5, 0.17, 0.22, 0.11, 16, { open: 1 }); m.mat(M.PAINT, 0x5b8fa8, { r: 0.3 }); m.cyl(0.62, 0.07, 0.5, 0.19, 0.19, 0.008, 16); m.mat(M.PAINT, 0xc3392b, { r: 0.6 }); m.cyl(-0.82, 0, 0.42, 0.03, 0.03, 0.52, 10); m.beam([-0.92, 0.72, 0.42], [-0.72, 0.72, 0.42], 0.026); m.beam([-0.82, 0.5, 0.42], [-0.82, 0.72, 0.42], 0.014); return m;
+}
+
+$131 = { pane: pane, person: person, taxiSign: $130.taxiSign, truck: $130.truck, hatch: hatch, suv: suv, sedan: sedan, cabBand: cabBand, taxiMarks: taxiMarks, auto: auto, bus: bus, mini: mini, stateBus: stateBus, bike: bike, scooter: scooter, rider: rider, cycle: cycle, van: van, rickshaw: rickshaw, handcart: handcart, lens: lens, post: post, BIKE: BIKE, bicycleParts: bicycleParts, stallMesh: stallMesh }; __reg["src/traffic/models.js"] = $131;
+}
+// ---- src/game/bicycle.js
+{
+const Batch = $121.Batch; const bicycleParts = $131.bicycleParts; const stallMesh = $131.stallMesh; const BIKE = $131.BIKE; const qRot = $92.qRot; const qMul = $92.qMul; const qAxis = $92.qAxis; const qEuler = $92.qEuler; const wrapPi = $92.wrapPi; const damp = $92.damp; const clamp = $92.clamp;
+// The bicycle he rides himself: his own, bought second-hand, or hired till midnight, both from the repair stall in Amherst Street.
+//   W pedals, Shift stands up on them, S brakes (and walks it back), A D turn the bars, Space rings the bell, E gets on and off
+// It is one thing in the world with a place of its own, g.s.bike = { p, yaw }, and it stays where he leaves it.
+//   g.bike.get()   g.bike.off()   g.bike.drive(dt) is called by the player instead of walking       g.player.bike is set while riding
+
+
+
+
+const CRUISE = 4.7, SPRINT = 7.4, BASE = BIKE.front[2] - BIKE.rear[2], X = [1, 0, 0], ROW = [-1.75, -1.2, 1.2, 1.75];
+const SHOP = { p: [376.6, 0, -1289], yaw: 1.2 };
+class Bicycle {
+  constructor(g) {
+    this.g = g; this.p = [0, 0, 0]; this.yaw = 0; this.v = 0; this.steer = 0; this.roll = 0; this.pitch = 0; this.phase = 0.2; this.spin = 0; this.up = 0; this.foot = 1; this.mt = 0; this.on = false; this.here = false; this.rec = null; this.t = 0; this.cool = 0; this.clk = 0; this.bars = { steer: 0, up: 0, foot: 1 }; this.b = null;
+    const S = g.spots, P = () => g.player; if (!S) return;
+    S.add({ id: 'bike_on', p: () => (this.here && !this.on ? this.p : null), r: 1.9, prio: 1, label: 'Your bicycle', bn: 'সাইকেল', sub: () => (this.own ? 'Get on' : 'Get on. Hired till midnight'), fn: () => this.get() });
+    S.add({ id: 'bike_off', bike: true, p: () => P().p, r: 3, label: 'Get off', bn: 'নামুন', when: () => Math.abs(this.v) < 1.6, fn: () => this.off() });
+    S.add({ id: 'cycle_shop', p: SHOP.p, r: 2.6, label: 'Cycle repair and hire', bn: 'সাইকেল সারাই ও ভাড়া', sub: () => (this.own ? 'Everything still turning?' : 'From ₹50 a day'), fn: () => this.shop() });
+  }
+  load() {
+    const g = this.g, B = (m, n) => new Batch(m.build(), n, { move: 1 }), a = bicycleParts(), b = bicycleParts(0x2c5a46); this.b = { frame: B(a.frame, 4), fork: B(a.fork, 4), frame2: B(b.frame, 4), fork2: B(b.fork, 4), wheel: B(a.wheel, 14), crank: B(a.crank, 7), stand: B(a.stand, 7), stall: B(stallMesh(), 1) };
+    const s = Math.sin(SHOP.yaw), c = Math.cos(SHOP.yaw), at = (x, y, z) => [SHOP.p[0] + x * c + z * s, SHOP.p[1] + y, SHOP.p[2] - x * s + z * c]; this.at = at; (g.posts || (g.posts = [])).push({ id: 'cycle_shop', p: at(0.25, 0, 0.35), yaw: SHOP.yaw, role: 'seller', anim: 'squat', look: 'labourer', trade: 'cycle' });
+    if (g.boards) g.boards.add({ p: at(0, 2.28, 0.62), yaw: SHOP.yaw, w: 2.1, h: 0.46, art: { key: 'cycle_shop', bg: '#1c6f86', fg: '#fff6df', border: '#f2b632', style: 'enamel', lines: [{ t: 'সাইকেল সারাই ও ভাড়া', s: 0.46, y: 0.36, w: 700 }, { t: 'CYCLE REPAIR & HIRE', s: 0.23, y: 0.77, w: 600 }] } });
+    this.row = ROW.map((x, i) => ({ p: at(x, 0, -0.05), yaw: SHOP.yaw + (i % 2 ? 0.05 : -0.04), steer: [0.35, -0.2, 0.3, -0.4][i], green: i % 2 }));
+  }
+  get inv() { return (this.g.sim && this.g.sim.inv) || null; }
+  get own() { return !!(this.inv && this.inv.has('bicycle')); }
+  get hired() { const x = this.inv && this.inv.x; return !!(x && x.cycleUntil > this.g.clock.t); }
+
+  // ---- where it is
+  put(p, yaw) { const f = this.g.world.floor(p[0], p[2], p[1] + 0.9); this.p = [p[0], f > p[1] - 2 ? f : p[1], p[2]]; this.yaw = yaw; this.v = this.steer = this.roll = this.pitch = 0; this.g.s.bike = this.rec = { p: this.p.slice(), yaw }; this.here = true; }
+  sync() {
+    const s = this.g.s, r = s.bike || null; if (r !== this.rec && this.on && r && Math.hypot(r.p[0] - this.p[0], r.p[2] - this.p[2]) < 8) this.rec = r; // saving makes a copy of everything: he stays in the saddle
+    else if (r !== this.rec) { if (this.on) this.off(true); this.rec = r; if (r) { this.p = r.p.slice(); this.yaw = r.yaw; } } const has = this.own || this.hired;
+    if (has && !r && this.at) this.put(this.at(2.6, 0, 0.9), SHOP.yaw); else if (!has && r && !this.on) { delete s.bike; this.rec = null; if (this.g.mode === 'walk' && this.g.ui && this.g.ui.toast) this.g.ui.toast('The boy from the stall has come for the hired bicycle.'); } this.here = !!s.bike;
+  }
+  async shop() {
+    const g = this.g, U = g.ui, h = g.clock.h, I = this.inv; if (!U || !I) return; if (h < 7 || h >= 21) return U.toast('The repair stall is shut. He opens at seven.'); const cash = g.s.cash, O = [], far = this.here && Math.hypot(this.p[0] - SHOP.p[0], this.p[2] - SHOP.p[2]) > 20;
+    if (!this.own && !this.hired) O.push({ id: 'bicycle_day', t: 'Hire one till midnight', sub: '₹50', disabled: cash < 50 }); if (!this.own) O.push({ id: 'bicycle', t: 'Buy one, second-hand', sub: '₹2,200', disabled: cash < 2200 }); if (far) O.push({ id: 'fetch', t: 'I left it somewhere. Can you bring it?', sub: '₹30', disabled: cash < 30 }); O.push({ id: '', t: O.length ? 'Not today' : 'Only saying hello' });
+    const o = O[await U.choose(this.own ? '“Your chain is dry. Everybody’s chain is dry.”' : '“Hire it, buy it, or only look. Looking is free.”', O)]; if (!o || !o.id) return;
+    if (o.id === 'fetch') { if (g.sim.pay) g.sim.pay(30, 'Bicycle brought back'); else g.s.cash -= 30; this.put(this.at(2.6, 0, 0.9), SHOP.yaw); return U.toast('A boy goes off whistling, and comes back pedalling.'); }
+    const r = I.buy(o.id, { force: true }); if (!r || r.ok === false) return U.toast((r && r.line) || 'Not today.'); this.sync(); U.toast(o.id === 'bicycle' ? 'It is yours. It squeaks a little, so people will hear you coming.' : 'It stands at the kerb. Bring it back by midnight.');
+  }
+
+  // ---- on and off
+  async get() {
+    const g = this.g, P = g.player; if (this.on || !this.here || P.frame) return; const s = Math.sin(this.yaw), c = Math.cos(this.yaw); await P.goTo([this.p[0] + c * 0.5, this.p[1], this.p[2] - s * 0.5], { speed: 2.4, max: 1.6, near: 0.2 }); if (g.mode !== 'walk') return;
+    P.stop(); P.seat = null; P.facing = null; this.on = true; P.bike = this; this.mt = 1; this.side = [P.p[0] - this.p[0], 0, P.p[2] - this.p[2]]; for (let i = 0; i < 3; i++) P.p[i] = this.p[i]; P.vel.fill(0); P.body.vy = 0; P.body.on = true; P.body.step = 0.27; P.body.r = 0.3; P.yaw = this.yaw; this.v = 0; this.foot = 1; g.emit('bike', { on: true });
+    const F = g.s.flags; if (!F.biked) { F.biked = 1; const U = g.ui; if (U && U.toast) U.toast(U.touch && U.touch.on ? 'Stick up to pedal, down to brake, sideways to steer. The jump button rings the bell.' : 'W pedals, S brakes, A and D steer. Shift stands up, Space rings the bell.', { ms: 9000 }); }
+  }
+  off(quiet) {
+    const g = this.g, P = g.player, same = (g.s.bike || null) === this.rec; if (!this.on) return; this.on = false; P.bike = null; P.body.step = 0.42; P.body.r = 0.27; P.speed = 0; P.vel.fill(0); const h = g.people && g.people.hero; if (h) { h.tilt = null; h.bars = null; } this.p = P.p.slice(); this.v = 0; if (same) this.put(P.p, this.yaw); this.up = 0; /* another game was loaded: its bicycle stands where that game left it */ g.emit('bike', { on: false });
+    if (!quiet) { const s = Math.sin(this.yaw), c = Math.cos(this.yaw); P.goTo([this.p[0] + c * 0.62, this.p[1], this.p[2] - s * 0.62], { speed: 2, max: 0.9, near: 0.1 }); }
+  }
+  ring() {
+    if (this.cool > 0) return; this.cool = 0.45; const g = this.g, P = g.player, A = g.audio, C = g.people && g.people.crowd, s = Math.sin(this.yaw), c = Math.cos(this.yaw); if (A && A.play) A.play('cycle_bell', { p: [P.p[0], P.p[1] + 1, P.p[2]] }); if (!C) return;
+    for (const q of C.live) { if (q.state !== 'walk' || q.j === undefined || q.lead) continue; const dx = q.x - P.p[0], dz = q.z - P.p[2], al = dx * s + dz * c, sd = dx * c - dz * s; if (al < 0.5 || al > 11 || Math.abs(sd) > 1.5) continue; const same = Math.cos(q.yaw - this.yaw) > 0 ? 1 : -1; q.j = clamp(q.j + (sd >= 0 ? 1 : -1) * same * 0.75, -0.95, 0.95); } // people on foot make room
+  }
+  knock() { const g = this.g; if (this.cool > 0) return; this.cool = 0.5; if (g.cam) g.cam.shake = Math.min(1, g.cam.shake + 0.45); if (g.audio && g.audio.play) g.audio.play('cycle', { p: [this.g.player.p[0], this.g.player.p[1] + 0.4, this.g.player.p[2]] }); }
+
+  // ---- riding, once a frame
+  drive(dt) {
+    const g = this.g, P = g.player, I = g.input, W = g.world, b = P.body; this.clk += dt; const can = P.free && g.mode === 'walk' && this.mt <= 0, wet = (g.env && g.env.wet) || 0; P.wade = damp(P.wade, clamp((g.flood || 0) * (P.p[1] < 0.4 ? 1 : 0), 0, 1), 3, dt);
+    let mx = 0, my = 0, v = this.v; if (can) [mx, my] = I.move(); const push = my > 0.08, hard = push && I.down('run'), s0 = Math.sin(this.yaw), c0 = Math.cos(this.yaw), top = (hard ? SPRINT : CRUISE) * (1 - 0.55 * P.wade) * (1 - 0.25 * (g.tired || 0)) * clamp(my, 0.35, 1); let lim = this.stairs ? 0 : 99;
+    // nobody is run over: he brakes for whoever is in front of the wheel, and for walls and cars
+    const C = g.people && g.people.crowd; if (C && v > 0.4) for (const q of C.live) { const dx = q.x - P.p[0], dz = q.z - P.p[2], al = dx * s0 + dz * c0; if (al < 0.3 || al > 1.6 + v * 0.9 || Math.abs(q.y - P.p[1]) > 1) continue; if (Math.abs(dx * c0 - dz * s0) < 0.56) lim = Math.min(lim, Math.max(0.8, (al - 1.2) * 1.5)); }
+    if (Math.abs(v) > 0.25) { const d = v > 0 ? 1 : -1, h = W.ray([P.p[0], P.p[1] + 0.5, P.p[2]], [s0 * d, 0, c0 * d], 1.1 + Math.abs(v) * 0.6); if (h) { const free = h.t - (d > 0 ? 0.9 : 0.62); if (free < Math.abs(v) * dt + 0.02) { if (Math.abs(v) > 2.4) this.knock(); v = 0; } else if (d > 0) lim = Math.min(lim, Math.max(0.6, free * 3)); } }
+    let turning = false; if (push && v > -0.05) { if (v < top) { v = Math.min(top, v + (hard ? 2.5 : 1.95) * (1 - (0.6 * Math.max(0, v)) / top) * dt); turning = true; } else { v = damp(v, top, 0.5, dt); turning = v < top + 0.4; } } else if (push) v = Math.min(0, v + 4 * dt); else if (my < -0.08) v = v > 0.05 ? Math.max(0, v - (5 - 1.6 * wet) * dt) : Math.max(-0.9, v - 1.4 * dt); else v -= Math.sign(v) * Math.min(Math.abs(v), (0.26 + 0.018 * v * v + P.wade * 1.2) * dt);
+    if (!can) v = v > 0 ? Math.max(0, v - 3.8 * dt) : 0; v -= 5.4 * Math.sin(this.pitch) * dt * (Math.abs(v) > 0.3 ? 1 : 0); if (v > lim) v = Math.max(lim, v - 7 * dt); v = clamp(v, -0.9, 9.5); if (!push && Math.abs(v) < 0.03) v = 0;
+    // bars, turn and lean
+    const wob = v > 0.15 && v < 1.6 ? Math.sin(this.clk * 4.1) * 0.035 * (1.6 - v) : 0; this.steer = damp(this.steer, (-mx * 0.62) / (1 + 0.115 * v * v) + wob, 7.5, dt); const cap = 3.8 / Math.max(1, Math.abs(v)), w = clamp((v * Math.tan(this.steer)) / BASE, -cap, cap); this.yaw = wrapPi(this.yaw + w * dt); this.roll = damp(this.roll, -Math.atan((v * w) / 9.81) + this.up * 0.07 * Math.sin(this.phase * 2 * Math.PI) - 0.07 * this.foot, 9, dt);
+    const s = Math.sin(this.yaw), c = Math.cos(this.yaw), x0 = P.p[0], z0 = P.p[2], e = Math.abs(v) * dt; b.hit = null; W.walk(b, s * v * dt, c * v * dt, dt); const m = Math.hypot(P.p[0] - x0, P.p[2] - z0); if (e > 1e-4 && m < e * 0.6) { if (Math.abs(v) > 2.6) this.knock(); v *= m / e; } this.v = v; P.surface = W.on;
+    const y1 = W.floor(P.p[0] + s * 0.7, P.p[2] + c * 0.7, P.p[1] + 0.45), y2 = W.floor(P.p[0] - s * 0.4, P.p[2] - c * 0.4, P.p[1] + 0.45), up = y1 - y2; this.stairs = v > 0 && Math.abs(up) > 0.34; this.pitch = damp(this.pitch, Math.abs(up) < 0.7 ? Math.atan2(up, 1.1) : 0, 9, dt);
+    this.spin += (v * dt) / BIKE.R; if (turning) this.phase += (Math.max(0.5, v) * dt) / (hard ? 5 : 4.2); this.up = damp(this.up, hard && v > 1.2 ? 1 : 0, 5, dt); this.foot = damp(this.foot, Math.abs(v) < 0.35 && !push ? 1 : 0, 9, dt); this.cool -= dt; if (can && I.pressed('hop')) this.ring();
+    P.yaw = this.yaw; P.speed = Math.abs(v); P.dist += m; P.idle = 0; P.climb = 0; P.vis[0] = P.p[0]; P.vis[2] = P.p[2]; P.vis[1] = Math.abs(P.p[1] - P.vis[1]) < 1.2 ? damp(P.vis[1], P.p[1], 13, dt) : P.p[1]; this.p = P.p; if (this.rec) { this.rec.yaw = this.yaw; for (let i = 0; i < 3; i++) this.rec.p[i] = P.p[i]; }
+    const h = g.people && g.people.hero; if (h) { const k = this.mt * this.mt * (3 - 2 * this.mt), q = this.q = qEuler(this.yaw, -this.pitch, this.roll); h.p = k > 0 ? [P.vis[0] + this.side[0] * k, P.vis[1], P.vis[2] + this.side[2] * k] : P.vis; h.yaw = this.yaw; h.frame = null; h.tilt = q; this.bars.steer = this.steer; this.bars.up = this.up; this.bars.foot = this.foot; h.bars = this.bars; h.play('cycle', { speed: 0 }); h.ph = this.phase - Math.floor(this.phase); } if (this.mt > 0) this.mt = Math.max(0, this.mt - dt / 0.35);
+  }
+
+  // ---- drawn in its moving parts
+  update(dt) {
+    if (!this.b) return; if ((this.t -= dt) < 0) { this.t = 0.4; this.sync(); } const B = this.b, C = this.g.cam.p; for (const k in B) B[k].clear(); this.solid();
+    const add = (b, p, q, vx, vz) => b.add(p[0], p[1], p[2], 1, q, vx, 0, vz, 0, 1, 1, 1, 0), off = (p, q, o) => { const w = qRot(q, o); return [p[0] + w[0], p[1] + w[1], p[2] + w[2]]; };
+    const one = (o, green) => { const q = o.q, p = o.p, vx = o.vx || 0, vz = o.vz || 0, f = off(p, q, BIKE.front), r = off(p, q, BIKE.rear), qf = qMul(q, qAxis(BIKE.axis, o.steer)), w = qAxis(X, (o.spin || 0) % (2 * Math.PI)); add(green ? B.frame2 : B.frame, p, q, vx, vz); add(green ? B.fork2 : B.fork, f, qf, vx, vz); add(B.wheel, r, qMul(q, w), vx, vz); add(B.wheel, f, qMul(qf, w), vx, vz); add(B.crank, off(p, q, BIKE.bb), qMul(q, qAxis(X, (o.phase || 0) * 2 * Math.PI)), vx, vz); add(B.stand, r, qMul(q, qAxis(X, o.stand ? 0 : 1.5)), vx, vz); };
+    if (this.here && Math.hypot(this.p[0] - C[0], this.p[2] - C[2]) < 260) { const v = this.on ? this.v : 0, P = this.g.player; one({ p: this.on ? P.vis : this.p, q: this.on && this.q ? this.q : qEuler(this.yaw, 0, 0), steer: this.on ? this.steer : 0.3, spin: this.spin, phase: this.phase, stand: !this.on, vx: Math.sin(this.yaw) * v, vz: Math.cos(this.yaw) * v }); }
+    if (this.row && Math.hypot(SHOP.p[0] - C[0], SHOP.p[2] - C[2]) < 170) { add(B.stall, SHOP.p, qEuler(SHOP.yaw, 0, 0), 0, 0); for (const r of this.row) one({ p: r.p, q: qEuler(r.yaw, 0, 0), steer: r.steer, phase: 0.2, stand: 1 }, r.green); }
+  }
+  // nobody walks through it, or through the stall
+  solid() { const W = this.g.world, P = this.g.player; if (!W || !P) return; if (this.here && !this.on && Math.hypot(this.p[0] - P.p[0], this.p[2] - P.p[2]) < 12) W.movers.push(this.box(this.p[0], this.p[1], this.p[2], 0.14, 0.72, this.yaw, 0)); if (Math.hypot(SHOP.p[0] - P.p[0], SHOP.p[2] - P.p[2]) < 14) for (const [i, x, z, hx, hz] of [[1, 0, -0.1, 1.12, 0.5], [2, -1.48, 0.1, 0.42, 0.7], [3, 1.48, 0.1, 0.42, 0.7]]) { const q = this.at(x, 0, z); W.movers.push(this.box(q[0], q[1], q[2], hx, hz, SHOP.yaw, i)); } }
+  box(x, y, z, hx, hz, yaw, i) { const L = this.boxes || (this.boxes = []), b = L[i] || (L[i] = {}); b.x = x; b.z = z; b.hx = hx; b.hz = hz; b.yaw = yaw; b.y0 = y; b.y1 = y + 1.1; return b; }
+  draw(ctx) { if (this.b && !this.g.under) for (const k in this.b) this.b[k].draw(ctx); }
+}
+
+$132 = { SHOP: SHOP, Bicycle: Bicycle }; __reg["src/game/bicycle.js"] = $132;
 }
 // ---- src/world/roads.js
 {
@@ -10756,11 +10882,11 @@ function curve(P, x0, y0, z0, dx0, dz0, x1, y1, z1, dx1, dz1, inner) { const l0 
 const BN = {};
 const __def = Roads;
 
-$132 = { CLASS: CLASS, WALK_SPEED: WALK_SPEED, CYCLE_SPEED: CYCLE_SPEED, TRAFFIC: TRAFFIC, trafficAt: trafficAt, Roads: Roads, greenAt: greenAt, default: __def }; __reg["src/world/roads.js"] = $132;
+$133 = { CLASS: CLASS, WALK_SPEED: WALK_SPEED, CYCLE_SPEED: CYCLE_SPEED, TRAFFIC: TRAFFIC, trafficAt: trafficAt, Roads: Roads, greenAt: greenAt, default: __def }; __reg["src/world/roads.js"] = $133;
 }
 // ---- src/traffic/drive.js
 {
-const trafficAt = $132.trafficAt;
+const trafficAt = $133.trafficAt;
 // Road traffic near the player: who drives where, how fast, and what they stop for. No drawing here.
 // Everyone keeps left on the lanes of g.roads, follows the one in front, waits at red lights and bus stops, and always brakes for people.
 // Positions: s = metres along the lane (or along the curve that joins two lanes), lat = metres to the right of it.
@@ -10864,7 +10990,7 @@ class Drive {
 // place and heading at metre s of a lane or curve; o.k remembers the piece
 function at(P, s, o) { const p = P.p, S = P.s, n = S.length; let k = o.k || 0; if (k > n - 2 || S[k] > s) k = 0; while (k < n - 2 && S[k + 1] < s) k++; o.k = k; const a = k * 3, l = S[k + 1] - S[k] || 1e-6, u = clamp((s - S[k]) / l, 0, 1), dx = p[a + 3] - p[a], dz = p[a + 5] - p[a + 2], h = Math.hypot(dx, dz) || 1; o.x = p[a] + dx * u; o.y = p[a + 1] + (p[a + 4] - p[a + 1]) * u; o.z = p[a + 2] + dz * u; if (h > 0.02) { o.dx = dx / h; o.dz = dz / h; } return o; }
 
-$133 = { lin: lin, KIND: KIND, Drive: Drive }; __reg["src/traffic/drive.js"] = $133;
+$134 = { lin: lin, KIND: KIND, Drive: Drive }; __reg["src/traffic/drive.js"] = $134;
 }
 // ---- src/world/rides.js
 {
@@ -10914,13 +11040,13 @@ class Rides {
   update(dt) {
     const g = this.g, P = g.player, W = g.world; this.cool -= dt; if (!P || g.hold) return; const f = P.frame;
     if (f) { if (f.exit && this.cool < 0 && !P.seat && f.speed < 0.6) { const d = f.exit, w = f.world([d.x + d.side * 0.55, f.y, d.z]), y = W.floor(w[0], w[2], w[1] + 0.45); if (y > w[1] - (f.drop || 0.75)) { P.alight([w[0], y, w[2]]); this.cool = 0.7; } else { P.lp[0] = d.x - d.side * 0.3; } } else if (f.exit && f.speed >= 0.6) P.lp[0] = Math.min(Math.abs(P.lp[0]), Math.abs(f.exit.x) - 0.28) * Math.sign(P.lp[0] || 1); return; }
-    if (this.cool > 0 || g.mode !== 'walk') return; let near = null, nd = 1e9;
+    if (this.cool > 0 || g.mode !== 'walk' || P.bike) return; let near = null, nd = 1e9;
     for (const q of this.frames) { if (q.small || q.noAuto || q.speed > 0.6) continue; if (Math.abs(q.p[0] - P.p[0]) > q.len || Math.abs(q.p[2] - P.p[2]) > q.len) continue; const l = q.local(P.p); if (Math.abs(l[1] - q.y) > 0.75) continue; for (const d of q.doors) { if (d.open < 0.7) continue; const out = (l[0] - d.x) * d.side, along = Math.abs(l[2] - d.z); if (out < 0.62 && out > -0.6 && along < d.w / 2 - 0.05) { const v = qRot(q.iq, P.vel); if (-v[0] * d.side > 0.25 && along < nd) { nd = along; near = [q, d, l]; } } } }
     if (near) { const [q, d, l] = near; P.board(q, [d.x - d.side * 0.32, q.y, l[2]]); this.cool = 0.7; }
   }
 }
 
-$134 = { RideFrame: RideFrame, Rides: Rides }; __reg["src/world/rides.js"] = $134;
+$135 = { RideFrame: RideFrame, Rides: Rides }; __reg["src/world/rides.js"] = $135;
 }
 // ---- src/traffic/tramline.js
 {
@@ -10959,7 +11085,7 @@ class TramTimes {
   stopName(T, i) { const l = T.line, st = l.st[T.d ? l.st.length - 1 - i : i]; return st || null; }
 }
 
-$135 = { CRUISE: CRUISE, ACC: ACC, DWELL: DWELL, LAYOVER: LAYOVER, Path: Path, TramTimes: TramTimes }; __reg["src/traffic/tramline.js"] = $135;
+$136 = { CRUISE: CRUISE, ACC: ACC, DWELL: DWELL, LAYOVER: LAYOVER, Path: Path, TramTimes: TramTimes }; __reg["src/traffic/tramline.js"] = $136;
 }
 // ---- src/traffic/tram_model.js
 {
@@ -11030,11 +11156,11 @@ const FANS = [-1.9, 1.35], POLE_TIP = [0, 5.32, -4.3];
 function fanBlades() { const m = new Mesh(); m.mat(M.PAINT, 0xbfd6cf, { r: 0.8 }); for (let k = 0; k < 4; k++) { m.push().rotY((k * Math.PI) / 2).move(0.13, 0, 0).rotX(0.35); m.box(0, 0, 0, 0.18, 0.008, 0.09, { c: true }); m.pop(); } return m; }
 function sitter() { const m = new Mesh(); person(m, { hip: [0, 0.54, 0], chest: [0, 0.93, -0.08], head: [0, 1.25, -0.03], hands: [[0.12, 0.62, 0.3], [-0.12, 0.62, 0.3]], knees: [[0.11, 0.52, 0.42], [-0.11, 0.52, 0.42]], feet: [[0.11, 0.09, 0.42], [-0.11, 0.09, 0.42]] }, { pant: 0x57504e }); return m; } // sits on a bench, seat 0.45 above y = 0
 
-$136 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $136;
+$137 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $137;
 }
 // ---- src/traffic/trams.js
 {
-const Batch = $121.Batch; const RideFrame = $134.RideFrame; const Mesh = $118.Mesh; const TramTimes = $135.TramTimes; const tramCar = $136.tramCar; const fanBlades = $136.fanBlades; const sitter = $136.sitter; const frameSpec = $136.frameSpec; const FANS = $136.FANS; const SEATS = $136.SEATS; const POLE_TIP = $136.POLE_TIP; const FLOOR = $136.FLOOR; const HALF = $136.HALF; const CEIL = $136.CEIL; const W = $136.W; const person = $131.person; const lin = $133.lin;
+const Batch = $121.Batch; const RideFrame = $135.RideFrame; const Mesh = $118.Mesh; const TramTimes = $136.TramTimes; const tramCar = $137.tramCar; const fanBlades = $137.fanBlades; const sitter = $137.sitter; const frameSpec = $137.frameSpec; const FANS = $137.FANS; const SEATS = $137.SEATS; const POLE_TIP = $137.POLE_TIP; const FLOOR = $137.FLOOR; const HALF = $137.HALF; const CEIL = $137.CEIL; const W = $137.W; const person = $131.person; const lin = $134.lin;
 // The trams you see, hear and ride. Where they are comes from tramline.js (clock only); here they get wheels, people, bells and rooms.
 
 
@@ -11112,7 +11238,7 @@ class Trams {
   }
 }
 
-$137 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $137;
+$138 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $138;
 }
 // ---- src/traffic/cab.js
 {
@@ -11161,13 +11287,14 @@ class Cab {
   }
 }
 
-$138 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $138;
+$139 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $139;
 }
 // ---- src/traffic/index.js
 {
-const Batch = $121.Batch; const V = $131; const Drive = $133.Drive; const KIND = $133.KIND; const lin = $133.lin; const Trams = $137.Trams; const Cab = $138.Cab;
+const Bicycle = $132.Bicycle; const Batch = $121.Batch; const V = $131; const Drive = $134.Drive; const KIND = $134.KIND; const lin = $134.lin; const Trams = $138.Trams; const Cab = $139.Cab;
 // Traffic: everything on wheels in the streets. drive.js moves it, trams.js runs the trams, models.js shapes it; this file draws and lights it.
 //   g.traffic.near(x, z, r) -> the nearest moving vehicle or null     g.traffic.drive.list / .parked     g.traffic.trams.T (tram times)
+
 
 
 
@@ -11184,9 +11311,9 @@ class Traffic {
     const g = this.g; if (!g.roads || !g.data || !g.data.transit) return; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }), step = (v) => { if (on) on(v); return new Promise((r) => setTimeout(r)); };
     this.b = { sedan: B(V.sedan(), 70), marks: B(V.taxiMarks(), 70), hatch: B(V.hatch(), 90), band: B(V.cabBand(), 50), suv: B(V.suv(), 40), auto: B(V.auto(), 40), bike: B(V.bike(), 90), scooter: B(V.scooter(), 40), one: B(V.rider(), 60), two: B(V.rider(1), 50) }; await step(0.4);
     Object.assign(this.b, { bus: B(V.bus(), 24), mini: B(V.mini(), 16), state: B(V.stateBus(), 16), truck: B(V.truck(), 40), cycle: B(V.cycle(), 40), van: B(V.van(), 50), cart: B(V.handcart(), 12), rick: B(V.rickshaw(), 24), post: B(V.post(), 60), lens: B(V.lens(), 420, { noShadow: 1 }) }); await step(0.7);
-    this.trams = new Trams(g); this.drive = new Drive(g); this.drive.setTracks(this.trams.paths()); this.drive.onGone = (v) => this.unboard(v); this.pool = Array.from({ length: 24 }, () => ({ x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 2 })); this.heard = Array.from({ length: 7 }, () => ({ id: 0, kind: 'car', p: [0, 0, 0], v: 0 })); this.say = []; this.q = [0, 0, 0, 1]; this.tm = 0; this.ready = true; if (g.spots) this.cab = new Cab(g, this); await step(1);
+    g.bike = new Bicycle(g); g.bike.load(); this.trams = new Trams(g); this.drive = new Drive(g); this.drive.setTracks(this.trams.paths()); this.drive.onGone = (v) => this.unboard(v); this.pool = Array.from({ length: 24 }, () => ({ x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 2 })); this.heard = Array.from({ length: 7 }, () => ({ id: 0, kind: 'car', p: [0, 0, 0], v: 0 })); this.say = []; this.q = [0, 0, 0, 1]; this.tm = 0; this.ready = true; if (g.spots) this.cab = new Cab(g, this); await step(1);
   }
-  update(dt, g) {
+  update(dt, g) { if (this.ready && this.g.bike) this.g.bike.update(dt);
     if (!this.ready) return; const t = g.clock.t, P = g.player && g.mode !== 'title' ? (g.player.frame ? g.player.frame.p : g.player.p) : g.cam.p, h = (t / 3600) % 24; this.tm += dt; this.night = Math.max(1 - smooth(5.3, 6.1, h), smooth(17.4, 18.3, h), 0.6 * smooth(0.5, 0.95, g.env.cloud || 0) * smooth(0.3, 0.8, g.env.rain || 0));
     this.trams.day = 1 - Math.max(1 - smooth(5, 6.5, h), smooth(17, 18.6, h)); this.trams.update(dt, t); this.drive.trams = this.trams.boxes; this.drive.update(dt, t, P, g.cam); if (this.cab) this.cab.update(dt); this.push(P, dt); this.fill(t);
   }
@@ -11223,7 +11350,7 @@ class Traffic {
       { key: key + 'b', bg: band, lines: [{ t: state ? no : 'হর্ন প্লিজ', s: 0.62, max: 0.62, c: ink, w: 800 }], draw: (x, W, H) => { if (!state) { flower(x, H * 0.5, H / 2, H * 0.2); flower(x, W - H * 0.5, H / 2, H * 0.2); } } }];
   }
   begin(cam) { if (this.ready) this.trams.begin(cam); }
-  draw(ctx) { if (!this.ready || this.g.under) return; for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
+  draw(ctx) { if (!this.ready || this.g.under) return; this.g.bike.draw(ctx); for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
   // head lamps with a beam on the road for the nearest, a soft red behind, and the glow of the signals
   lamps(r) {
     if (!this.ready || this.g.under) return; const n = this.night; this.trams.lamps(r, n); if (n < 0.05) return; let heads = 0, tails = 0; for (const v of this.drive.list) { if (!v.K.snd || !(v.dc < 80)) continue; const S = Math.sin(v.yaw), K = Math.cos(v.yaw), f = v.len / 2 + 0.25, big = v.K.big ? 1.4 : v.wid < 1 ? 0.6 : 1; if (heads < 22) { heads++; r.addLamp(v.x + S * f, v.y + 0.85, v.z + K * f, 19, 26 * n * big, 22 * n * big, 15 * n * big, S * 0.98, -0.2, K * 0.98, 0.8); } if (v.dc < 45 && tails < 14) { tails++; r.addLamp(v.x - S * (f + 0.15), v.y + 0.8, v.z - K * (f + 0.15), 4, (v.brake ? 3.4 : 1.2) * n, 0.12 * n, 0.06 * n); } }
@@ -11232,7 +11359,7 @@ class Traffic {
 }
 const __def = Traffic;
 
-$139 = { default: __def }; __reg["src/traffic/index.js"] = $139;
+$140 = { default: __def }; __reg["src/traffic/index.js"] = $140;
 }
 // ---- src/world/cells.js
 {
@@ -11315,7 +11442,7 @@ class CellSet {
   free() { for (const [id, v] of [...this.live]) this.close(id, v); }
 }
 
-$140 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $140;
+$141 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $141;
 }
 // ---- src/world/bvh.js
 {
@@ -11343,11 +11470,11 @@ function sphereBVH(B, p, r, out) {
 const cp = [0, 0, 0];
 function closest(T, v, p) { const ax = T[v], ay = T[v + 1], az = T[v + 2], abx = T[v + 3] - ax, aby = T[v + 4] - ay, abz = T[v + 5] - az, acx = T[v + 6] - ax, acy = T[v + 7] - ay, acz = T[v + 8] - az, apx = p[0] - ax, apy = p[1] - ay, apz = p[2] - az; const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz; const S = (x, y, z) => { cp[0] = x; cp[1] = y; cp[2] = z; }; if (d1 <= 0 && d2 <= 0) return S(ax, ay, az); const bpx = apx - abx, bpy = apy - aby, bpz = apz - abz, d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz; if (d3 >= 0 && d4 <= d3) return S(ax + abx, ay + aby, az + abz); const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) { const t = d1 / (d1 - d3); return S(ax + abx * t, ay + aby * t, az + abz * t); } const cx = apx - acx, cy = apy - acy, cz = apz - acz, d5 = abx * cx + aby * cy + abz * cz, d6 = acx * cx + acy * cy + acz * cz; if (d6 >= 0 && d5 <= d6) return S(ax + acx, ay + acy, az + acz); const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) { const t = d2 / (d2 - d6); return S(ax + acx * t, ay + acy * t, az + acz * t); } const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const t = (d4 - d3) / (d4 - d3 + (d5 - d6)); return S(ax + abx + (acx - abx) * t, ay + aby + (acy - aby) * t, az + abz + (acz - abz) * t); } const k = 1 / (va + vb + vc), u = vb * k, w = vc * k; S(ax + abx * u + acx * w, ay + aby * u + acy * w, az + abz * u + acz * w); }
 
-$141 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $141;
+$142 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $142;
 }
 // ---- src/world/cell.js
 {
-const Mesh = $118.Mesh; const buildBVH = $141.buildBVH; const M = $120.MAT_IDS;
+const Mesh = $118.Mesh; const buildBVH = $142.buildBVH; const M = $120.MAT_IDS;
 // Kit for spaces people walk through: homes, shops, workplaces, stations, stairs, footbridges, pandals.
 //
 // A Cell is a Mesh (core/mesh.js: mat, box, cyl, lathe, beam, tube, push/move/rotY/pop ...) that also remembers what is
@@ -11523,7 +11650,7 @@ const DOORS = {
 // Rolling shop shutter, `up` 0 closed .. 1 rolled away
 function rollShutter(m, w, h, hex, up = 0) { m.mat(M.TIN, hex, { r: 0.9 }); const y0 = (h - 0.3) * up, n = Math.max(1, Math.round((h - 0.3 - y0) / 0.09)); for (let k = 0; k < n; k++) { const y = y0 + (k * (h - 0.3 - y0)) / n, d = (h - 0.3 - y0) / n; m.poly([[-w / 2, y, 0.012], [w / 2, y, 0.012], [w / 2, y + d * 0.55, 0.03], [-w / 2, y + d * 0.55, 0.03]]); m.poly([[-w / 2, y + d * 0.55, 0.03], [w / 2, y + d * 0.55, 0.03], [w / 2, y + d, 0.012], [-w / 2, y + d, 0.012]]); } m.mat(M.STEEL, 0x767b80); m.box(0, h - 0.3, 0.02, w + 0.1, 0.3, 0.3); if (y0 < h - 0.4) m.box(0, y0, 0.02, w, 0.05, 0.04); for (const s of [-1, 1]) m.box(s * (w / 2 + 0.03), 0, 0.02, 0.06, h - 0.3, 0.07); }
 
-$142 = { Mesh: $118.Mesh, M: $120.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $142;
+$143 = { Mesh: $118.Mesh, M: $120.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $143;
 }
 // ---- src/places/props.js
 {
@@ -11592,11 +11719,11 @@ function lampPost(m, h = 7) { m.mat(M.PAINT, 0x4f6f7a, { r: 0.8, metal: 0.3 }); 
 function waterTank(m, hex = 0x23262b) { m.mat(M.BRICK, 0xffffff); m.box(0, 0, 0, 1.5, 0.5, 1.5); m.mat(M.PAINT, hex, { r: 0.8 }); const p = [[0, 0.5], [0.62, 0.5]]; for (let k = 0; k < 4; k++) p.push([0.65, 0.56 + k * 0.24], [0.65, 0.7 + k * 0.24], [0.62, 0.74 + k * 0.24]); p.push([0.5, 1.62], [0.22, 1.76], [0.22, 1.84], [0, 1.84]); m.lathe(p, { seg: 20, crease: 40 }); }
 function newspaper(m) { m.mat(M.PAINT, 0xe9e3d2, { r: 1.5 }); m.box(0, 0, 0, 0.36, 0.012, 0.27); m.mat(M.PAINT, 0x8a8a88, { r: 1.5 }); m.box(-0.05, 0.012, -0.07, 0.2, 0.001, 0.05); m.box(0.08, 0.012, 0.05, 0.15, 0.001, 0.1); }
 
-$143 = { M: $120.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $143;
+$144 = { M: $120.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $144;
 }
 // ---- src/places/sealdah.js
 {
-const Cell = $142.Cell; const M = $120.MAT_IDS; const P = $143;
+const Cell = $143.Cell; const M = $120.MAT_IDS; const P = $144;
 // Sealdah station: forecourt, front, entrance hall, green-roofed concourse (one cell) and the platforms (another).
 // Both cells share one frame that lies along the real platforms: +z runs from the buffers out to the forecourt,
 // +x is south, 0 is the middle of platform 4/5. Platform and track places come from data/transit.json.
@@ -11777,11 +11904,11 @@ function buildPlatforms() {
   footbridge(c); c.anchor('spawn', 2.0, PH, -94, 0); c.anchor('platform4', -1.6, PH, -70, 0); return c.data();
 }
 
-$144 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $144;
+$145 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $145;
 }
 // ---- src/places/mess.js
 {
-const Cell = $142.Cell; const M = $120.MAT_IDS; const frame = $142.frame; const louvre = $142.louvre; const P = $143;
+const Cell = $143.Cell; const M = $120.MAT_IDS; const frame = $143.frame; const louvre = $143.louvre; const P = $144;
 // Dutta Mess, Sitaram Ghosh Street: a rose-and-green three-storey house of about 1935. Local frame: +z is the street (north),
 // +x is west, 0 the street door. Ground: passage with Mashima's stool, stairs, washing place. First floor: Arko's room
 // at the sunny east end, where a later partition cuts the window in two. Top: the roof.
@@ -11877,11 +12004,11 @@ function top(c) { // roof: head room over the stairs with an open doorway on the
   c.anchor('roof', 4.2, y, -1.0, 0); c.anchor('roof_bench', 5.6, y, -3.0, 0); c.anchor('roof_edge', -5.6, y, -0.5, 0);
 }
 
-$145 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $145;
+$146 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $146;
 }
 // ---- src/places/stalls.js
 {
-const Cell = $142.Cell; const M = $120.MAT_IDS; const P = $143;
+const Cell = $143.Cell; const M = $120.MAT_IDS; const P = $144;
 // The two stalls of the first days: Bablu's tea by Mahakaran and Farhad-chacha's second-hand books on College Street.
 // Local frame: +z looks at the road, 0 is where the seller stands or sits.
 
@@ -11930,11 +12057,11 @@ function buildFarhad() {
   c.push().move(-0.62, G, 0.0); P.stool(c, 0.42, 0x5e3a22); c.soft(() => c.at(0, 0.42, 0, () => { c.mat(M.FABRIC, 0x8a5aa0); c.bbox(0, 0, 0, 0.36, 0.04, 0.26, 0.015); })); c.pop(); c.anchor('stool', -0.62, G, 0, 0); return c.data();
 }
 
-$146 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $146;
+$147 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $147;
 }
 // ---- src/places/hostel.js
 {
-const Cell = $142.Cell; const M = $120.MAT_IDS; const P = $143;
+const Cell = $143.Cell; const M = $120.MAT_IDS; const P = $144;
 // The front of the youth hostel at Moulali: porch, sign, the counter and the man who fills in the form. The rooms upstairs are
 // not built yet; the map's own house stands behind. Local frame: +z looks at the lane, z = 0 is the house wall.
 
@@ -11978,7 +12105,7 @@ function buildHostel() {
   return c.data();
 }
 
-$147 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $147;
+$148 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $148;
 }
 // ---- src/places/doors.js
 {
@@ -12014,11 +12141,11 @@ class HomeDoors {
   }
 }
 
-$148 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $148;
+$149 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $149;
 }
 // ---- src/places/index.js
 {
-const CellSet = $140.CellSet; const SEAL = $144.SEAL; const CABS = $144.CABS; const WAYS = $144.WAYS; const MESS = $145.MESS; const BABLU = $146.BABLU; const FARHAD = $146.FARHAD; const HOSTEL = $147.HOSTEL; const HomeDoors = $148.HomeDoors; const clockArt = $144.clockArt; const departures = $144.departures;
+const CellSet = $141.CellSet; const SEAL = $145.SEAL; const CABS = $145.CABS; const WAYS = $145.WAYS; const MESS = $146.MESS; const BABLU = $147.BABLU; const FARHAD = $147.FARHAD; const HOSTEL = $148.HOSTEL; const HomeDoors = $149.HomeDoors; const clockArt = $145.clockArt; const departures = $145.departures;
 // Places you can walk into. See notes/places.md. Cells come from jobs.js through the city worker; this file decides when,
 // hangs the interactables on them and keeps g.s.in (the place the player is inside) up to date.
 
@@ -12091,11 +12218,11 @@ class Places {
 }
 const __def = Places;
 
-$149 = { default: __def }; __reg["src/places/index.js"] = $149;
+$150 = { default: __def }; __reg["src/places/index.js"] = $150;
 }
 // ---- src/jobs/index.js
 {
-const JOBS = $58.JOBS; const hourAt = $38.hourAt; const sayHour = $47.sayHour; const frontDoor = $148.frontDoor;
+const JOBS = $58.JOBS; const hourAt = $38.hourAt; const sayHour = $47.sayHour; const frontDoor = $149.frontDoor;
 // The doors of work. In front of every workplace there is a place to stand: ask for work there, and later begin your shift.
 // The talk with the employer and all rules are g.sim's (meetBoss, work.now, work.jump). A shift passes as a time-lapse until
 // that job has its own playable shift; a module that brings one registers it: g.jobs.play.set(id, async (job, part) => result).
@@ -12137,7 +12264,7 @@ class Jobs {
 }
 const __def = Jobs;
 
-$150 = { default: __def }; __reg["src/jobs/index.js"] = $150;
+$151 = { default: __def }; __reg["src/jobs/index.js"] = $151;
 }
 // ---- src/story/values.js
 {
@@ -12191,7 +12318,7 @@ const TEXT = {
   greet: (c) => { const h = c.g.clock.h; return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; },
 };
 
-$151 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $151;
+$152 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $152;
 }
 // ---- src/story/run.js
 {
@@ -12296,7 +12423,7 @@ class Run {
 }
 const speaker = (id) => (CAST[id] ? CAST[id].name : id);
 
-$152 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $152;
+$153 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $153;
 }
 // ---- src/story/stage.js
 {
@@ -12374,7 +12501,7 @@ class Stage {
   clear() { const cam = this.g.cam; if (this.g.player && this.g.player.faceTo) this.g.player.faceTo(null); if (this.shotOn && cam) { if (cam.talk) cam.talk(null); if (cam.release) cam.release(1.1); } this.shotOn = false; for (const [k, e] of [...this.A]) if (e.scene) this.leave(k); }
 }
 
-$153 = { Stage: Stage }; __reg["src/story/stage.js"] = $153;
+$154 = { Stage: Stage }; __reg["src/story/stage.js"] = $154;
 }
 // ---- src/story/phone.js
 {
@@ -12425,7 +12552,7 @@ class Phone {
   }
 }
 
-$154 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $154;
+$155 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $155;
 }
 // ---- src/story/book.js
 {
@@ -12506,7 +12633,7 @@ class Book {
   get left() { return 10000 - 108 - 1; }
 }
 
-$155 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $155;
+$156 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $156;
 }
 // ---- src/story/ch1.js
 {
@@ -12829,7 +12956,7 @@ hostel: Dormitory. Two hundred and thirty-six, photo identity, out by ten. The f
 > Everybody on the ferry stood facing the front, not talking, like people about to be photographed.
 `;
 
-$156 = { default: __def }; __reg["src/story/ch1.js"] = $156;
+$157 = { default: __def }; __reg["src/story/ch1.js"] = $157;
 }
 // ---- src/story/ch2.js
 {
@@ -13196,7 +13323,7 @@ farhad: There is something in the boiler inspection for you. It is wet. I have p
 @need mood +8
 `;
 
-$157 = { default: __def }; __reg["src/story/ch2.js"] = $157;
+$158 = { default: __def }; __reg["src/story/ch2.js"] = $158;
 }
 // ---- src/story/ch3.js
 {
@@ -13576,7 +13703,7 @@ raja: What? No. Must be the lizard. He gets a bonus this month.
 @off raja
 `;
 
-$158 = { default: __def }; __reg["src/story/ch3.js"] = $158;
+$159 = { default: __def }; __reg["src/story/ch3.js"] = $159;
 }
 // ---- src/story/ch4.js
 {
@@ -13919,7 +14046,7 @@ raja: How do I say it? “Baba, I bring people their dinner”? He’ll say, for
 @need mood +3
 `;
 
-$159 = { default: __def }; __reg["src/story/ch4.js"] = $159;
+$160 = { default: __def }; __reg["src/story/ch4.js"] = $160;
 }
 // ---- src/story/ch5.js
 {
@@ -14261,7 +14388,7 @@ arko: I’m sorry. The road …
   @need energy -3
 `;
 
-$160 = { default: __def }; __reg["src/story/ch5.js"] = $160;
+$161 = { default: __def }; __reg["src/story/ch5.js"] = $161;
 }
 // ---- src/story/ch6.js
 {
@@ -14640,7 +14767,7 @@ mashima: Four o’clock. Whoever is late will hear it from the third stair.
 @off all
 `;
 
-$161 = { default: __def }; __reg["src/story/ch6.js"] = $161;
+$162 = { default: __def }; __reg["src/story/ch6.js"] = $162;
 }
 // ---- src/story/ch7.js
 {
@@ -14979,7 +15106,7 @@ if cup
 @goal Meet Ma at Sealdah | Friday the sixteenth, 5:50 in the evening | sealdah
 `;
 
-$162 = { default: __def }; __reg["src/story/ch7.js"] = $162;
+$163 = { default: __def }; __reg["src/story/ch7.js"] = $163;
 }
 // ---- src/story/ch8.js
 {
@@ -15406,7 +15533,7 @@ else
 @shot free 1.6
 `;
 
-$163 = { default: __def }; __reg["src/story/ch8.js"] = $163;
+$164 = { default: __def }; __reg["src/story/ch8.js"] = $164;
 }
 // ---- src/story/ch9.js
 {
@@ -16073,7 +16200,7 @@ titir: Have you eaten?
 @shot free
 `;
 
-$164 = { default: __def }; __reg["src/story/ch9.js"] = $164;
+$165 = { default: __def }; __reg["src/story/ch9.js"] = $165;
 }
 // ---- src/story/ch10.js
 {
@@ -16632,7 +16759,7 @@ ma: And what did you see today?
 @shot free
 `;
 
-$165 = { default: __def }; __reg["src/story/ch10.js"] = $165;
+$166 = { default: __def }; __reg["src/story/ch10.js"] = $166;
 }
 // ---- src/story/extra.js
 {
@@ -16958,7 +17085,7 @@ raja.sad: I have not had anybody’s mother’s pickle since Id. That is not a r
 > Marigolds by the arm’s length. A man was asleep on a heap of roses, with his mouth open. He looked as if he would have preferred a mattress.
 `;
 
-$166 = { default: __def }; __reg["src/story/extra.js"] = $166;
+$167 = { default: __def }; __reg["src/story/extra.js"] = $167;
 }
 // ---- src/story/calls.js
 {
@@ -17798,7 +17925,7 @@ arko: Next to it.
 @rel ma +1
 `;
 
-$167 = { default: __def }; __reg["src/story/calls.js"] = $167;
+$168 = { default: __def }; __reg["src/story/calls.js"] = $168;
 }
 // ---- src/story/chat_a.js
 {
@@ -18085,7 +18212,7 @@ On Dashami we stop in the afternoon. The goddess has right of way. She’s the o
 You wrote something on that ticket, once. I saw you. I didn’t punch it.
 `;
 
-$168 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $168;
+$169 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $169;
 }
 // ---- src/story/chat_b.js
 {
@@ -18401,7 +18528,7 @@ You may hold the small brush. I haven’t said that you may use it.
 She has put herself on the signboard. In the same size as me! … I measured.
 `;
 
-$169 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $169;
+$170 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $170;
 }
 // ---- src/story/chat_c.js
 {
@@ -18650,7 +18777,7 @@ I’ve written the hour. You write what it was. I want to see if we were in the 
 Yes, all right. I looked for you too. On the Navami. I looked at everybody’s sleeves.
 `;
 
-$170 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $170;
+$171 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $171;
 }
 // ---- src/story/messages.js
 {
@@ -18975,7 +19102,7 @@ Dear Arko, Shubho Bijoya. Please accept my blessings in place of a visit; I am o
 Shubho Bijoya. Did it fit? A sari always fits. I only like to ask
 `;
 
-$171 = { default: __def }; __reg["src/story/messages.js"] = $171;
+$172 = { default: __def }; __reg["src/story/messages.js"] = $172;
 }
 // ---- src/story/things_1.js
 {
@@ -19388,7 +19515,7 @@ t There was a man with a mattress on his head. He couldn’t look up. His son wa
 + A: I was exactly like that.
 `;
 
-$172 = { default: __def }; __reg["src/story/things_1.js"] = $172;
+$173 = { default: __def }; __reg["src/story/things_1.js"] = $173;
 }
 // ---- src/story/things_2.js
 {
@@ -19813,7 +19940,7 @@ A Before the conch.
 N A man at the station who said he was somebody’s cousin. He wasn’t. 06:38.
 `;
 
-$173 = { default: __def }; __reg["src/story/things_2.js"] = $173;
+$174 = { default: __def }; __reg["src/story/things_2.js"] = $174;
 }
 // ---- src/story/papers.js
 {
@@ -19923,11 +20050,11 @@ const ADVERTS = [
   { id: 'rm_test', kind: 'room', days: [5, 60], title: 'Room for good boy near Park Street, ₹3,000 all inclusive', body: 'I am in the forces, I will not come personally. For my accounts please first send ₹1 and then ₹3,000 for gate pass, it will be refunded in the same second by system. I am sending photo of my identity card.', pay: '₹3,000', phone: 'Messages only', scam: true, tell: 'It is a very good photograph of somebody’s identity card.' },
 ];
 
-$174 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $174;
+$175 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $175;
 }
 // ---- src/story/script.js
 {
-const ch1 = $156.default; const ch2 = $157.default; const ch3 = $158.default; const ch4 = $159.default; const ch5 = $160.default; const ch6 = $161.default; const ch7 = $162.default; const ch8 = $163.default; const ch9 = $164.default; const ch10 = $165.default; const extra = $166.default; const calls = $167.default; const SCENES_A = $168.SCENES_A; const LINES_A = $168.LINES_A; const SCENES_B = $169.SCENES_B; const LINES_B = $169.LINES_B; const SCENES_C = $170.SCENES_C; const LINES_C = $170.LINES_C; const messages = $171.default; const things1 = $172.default; const things2 = $173.default; const PAPERS = $174.PAPERS; const ADVERTS = $174.ADVERTS;
+const ch1 = $157.default; const ch2 = $158.default; const ch3 = $159.default; const ch4 = $160.default; const ch5 = $161.default; const ch6 = $162.default; const ch7 = $163.default; const ch8 = $164.default; const ch9 = $165.default; const ch10 = $166.default; const extra = $167.default; const calls = $168.default; const SCENES_A = $169.SCENES_A; const LINES_A = $169.LINES_A; const SCENES_B = $170.SCENES_B; const LINES_B = $170.LINES_B; const SCENES_C = $171.SCENES_C; const LINES_C = $171.LINES_C; const messages = $172.default; const things1 = $173.default; const things2 = $174.default; const PAPERS = $175.PAPERS; const ADVERTS = $175.ADVERTS;
 // The index of everything that is written. Each file holds one long string in the script format (see parse.js).
 //   SCENES    [file, text]   chapters, calls, small talk, work: all `== scene` files. Order does not matter; `prio` does.
 //   MESSAGES  the telephone     THINGS  the notebook     AMBIENT  overheard lines     QUIPS  lines in the middle of a shift
@@ -19970,11 +20097,11 @@ const AMBIENT = [['chat_a', LINES_A], ['chat_b', LINES_B], ['chat_c', LINES_C]];
 const QUIPS = [];
 
 
-$175 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $174.PAPERS, ADVERTS: $174.ADVERTS }; __reg["src/story/script.js"] = $175;
+$176 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $175.PAPERS, ADVERTS: $175.ADVERTS }; __reg["src/story/script.js"] = $176;
 }
 // ---- src/story/engine.js
 {
-const WHERE = $127.WHERE; const CAST = $126.CAST; const RESIDENTS = $126.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $151.VARS; const SPACES = $151.SPACES; const TEXT = $151.TEXT; const jobKey = $151.jobKey; const Run = $152.Run; const ORDERS = $152.ORDERS; const Stage = $153.Stage; const Phone = $154.Phone; const parseMessages = $154.parseMessages; const Book = $155.Book; const parseBook = $155.parseBook; const SCENES = $175.SCENES; const MESSAGES = $175.MESSAGES; const THINGS = $175.THINGS; const AMBIENT = $175.AMBIENT; const QUIPS = $175.QUIPS; const PAPERS = $174.PAPERS; const ADVERTS = $174.ADVERTS; const CHAPTERS = $175.CHAPTERS;
+const WHERE = $127.WHERE; const CAST = $126.CAST; const RESIDENTS = $126.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $152.VARS; const SPACES = $152.SPACES; const TEXT = $152.TEXT; const jobKey = $152.jobKey; const Run = $153.Run; const ORDERS = $153.ORDERS; const Stage = $154.Stage; const Phone = $155.Phone; const parseMessages = $155.parseMessages; const Book = $156.Book; const parseBook = $156.parseBook; const SCENES = $176.SCENES; const MESSAGES = $176.MESSAGES; const THINGS = $176.THINGS; const AMBIENT = $176.AMBIENT; const QUIPS = $176.QUIPS; const PAPERS = $175.PAPERS; const ADVERTS = $175.ADVERTS; const CHAPTERS = $176.CHAPTERS;
 // The story engine: decides which scene is ready, plays it through the hub's own interfaces, and remembers what has been said.
 // It touches nothing but g (clock, s, ui, sim, people, places, spots, cam, audio), and every one of those may be missing, so the
 // same code lives the 45 days in Node (lab/story/test.mjs).
@@ -20287,7 +20414,7 @@ function softUi(st) {
   };
 }
 
-$176 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $176;
+$177 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $177;
 }
 // ---- src/story/index.js
 {
@@ -20295,7 +20422,7 @@ $176 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $176;
 // The hub imports this file.
 
 
-$177 = { default: $176.default }; __reg["src/story/index.js"] = $177;
+$178 = { default: $177.default }; __reg["src/story/index.js"] = $178;
 }
 // ---- src/audio/names.js
 {
@@ -20670,7 +20797,7 @@ function resolve(name) {
   memo.set(name, r); return r;
 }
 
-$178 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $178;
+$179 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $179;
 }
 // ---- src/audio/bank.js
 {
@@ -20710,11 +20837,11 @@ class Bank {
 }
 const __def = Bank;
 
-$179 = { default: __def }; __reg["src/audio/bank.js"] = $179;
+$180 = { default: __def }; __reg["src/audio/bank.js"] = $180;
 }
 // ---- src/audio/music.js
 {
-const CUES = $178.CUES;
+const CUES = $179.CUES;
 // Plays the scores: struck notes one by one from small buffers, held voices as whole phrases, all through one hall.
 // Deck = one performance of one cue. Music = decks that hand over to each other, and the director who picks when nobody else does.
 
@@ -20794,7 +20921,7 @@ class Music {
 }
 const __def = Music;
 
-$180 = { default: __def }; __reg["src/audio/music.js"] = $180;
+$181 = { default: __def }; __reg["src/audio/music.js"] = $181;
 }
 // ---- src/audio/scene.js
 {
@@ -20854,7 +20981,7 @@ const EVENTS = [
   ['gust', 20, (S) => ramp(0.5, 1, S.wind), 5, 15, 3], ['thunder_far', 26, (S) => ramp(0.5, 0.9, S.rain), 60, 150, 60], ['ferry_horn', 90, (S) => S.river * span(S.hour, 6, 7, 20, 21), 80, 180, 3], ['oar', 12, (S) => (S.river > 0.8 ? 0.7 : 0) * span(S.hour, 5.5, 6.5, 18, 19), 12, 35, 0], ['announce', 55, (S) => (S.place === 'station' ? 1 : 0), 20, 60, 6], ['train_horn', 70, (S) => (S.place === 'station' ? 1 : 0.06), 80, 170, 3], ['firework_far', 12, (S) => (S.festival > 0.2 ? S.festival : 0) * span(S.hour, 18.5, 19.5, 24, 25.5), 120, 158, 60],
 ];
 
-$181 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $181;
+$182 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $182;
 }
 // ---- src/audio/dsp/core.js
 {
@@ -20986,11 +21113,11 @@ function loudness(chans, sr) {
   return { M, I, peak: pk };
 }
 
-$182 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $182;
+$183 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $183;
 }
 // ---- src/audio/dsp/speech.js
 {
-const TAU = $182.TAU; const add = $182.add; const buf = $182.buf; const clamp = $182.clamp; const fades = $182.fades; const lerp = $182.lerp; const rng = $182.rng;
+const TAU = $183.TAU; const add = $183.add; const buf = $183.buf; const clamp = $183.clamp; const fades = $183.fades; const lerp = $183.lerp; const rng = $183.rng;
 // A small vocal tract. Glottal pulses and breath run through five moving resonances; consonants are closures, bursts, hiss and nasal hum.
 // It murmurs: Bengali rhythm, vowels and pitch, never words. People in dialogue, crowds, hawkers, children and loudspeakers all use it.
 
@@ -21065,11 +21192,11 @@ function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); le
 // Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
 function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { heard = true; if (quiet) return new Float32Array(Math.round(sec * sr)); const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
 
-$183 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $183;
+$184 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $184;
 }
 // ---- src/audio/voices.js
 {
-const hash = $182.hash; const rng = $182.rng; const person = $183.person; const phrase = $183.phrase; const words = $183.words;
+const hash = $183.hash; const rng = $183.rng; const person = $184.person; const phrase = $184.phrase; const words = $184.words;
 // Who sounds how, and how a written line becomes a murmur of the same length and shape.
 
 
@@ -21108,11 +21235,11 @@ function line(id, text, mood) {
   const z = parts[parts.length - 1]; return { q, parts, len: z ? z.at + z.dur + 0.05 : 0 };
 }
 
-$184 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $184;
+$185 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $185;
 }
 // ---- src/audio/index.js
 {
-const SOUNDS = $178.SOUNDS; const SETS = $178.SETS; const resolve = $178.resolve; const Bank = $179.default; const Music = $180.default; const Scene = $181.Scene; const ECHO = $181.ECHO; const EVENTS = $181.EVENTS; const line = $184.line;
+const SOUNDS = $179.SOUNDS; const SETS = $179.SETS; const resolve = $179.resolve; const Bank = $180.default; const Music = $181.default; const Scene = $182.Scene; const ECHO = $182.ECHO; const EVENTS = $182.EVENTS; const line = $185.line;
 // g.audio: everything that is heard. Names and use: notes/audio.md. Nothing here may throw or hold up a frame:
 // buffers are made in workers (bank.js), a 45 ms timer does the scheduling, update() only counts footsteps.
 
@@ -21244,7 +21371,7 @@ class Audio {
   }
   level(k, v) { const G = this.grp[k]; if (Math.abs(v - G.k) < 0.01) return; G.duck.gain.setTargetAtTime(v, this.ctx.currentTime, v < G.k ? 0.12 : 0.5); G.k = v; }
   // ears: at the player's head, or at the camera when it is on its own; turned like the picture
-  hear(S) { const g = this.g, C = g.cam, P = g.player, L = this.L, cam = C && C.p && (S.title || C.free || !P), p = cam ? C.p : P ? P.p : null; if (p) { L.p[0] = p[0]; L.p[1] = p[1] + (cam ? 0 : 1.6); L.p[2] = p[2]; } if (C && C.r && C.f) { L.r = C.r; L.f = C.f; } S.foot = P && !P.frame ? P.speed || 0 : 0; }
+  hear(S) { const g = this.g, C = g.cam, P = g.player, L = this.L, cam = C && C.p && (S.title || C.free || !P), p = cam ? C.p : P ? P.p : null; if (p) { L.p[0] = p[0]; L.p[1] = p[1] + (cam ? 0 : 1.6); L.p[2] = p[2]; } if (C && C.r && C.f) { L.r = C.r; L.f = C.f; } S.foot = P && !P.frame ? (P.bike ? 0.6 : 1) * (P.speed || 0) : 0; }
   around(S) {
     const t = this.ctx.currentTime, O = this.sc.beds(this.beds); for (const k in O) { const v = O[k]; let L = this.bedL[k]; if (v > 0.02) { if (!L) this.bedL[k] = L = this.loop(k, { gain: v, fade: this.settled ? 2.5 : 1 }); else L.set({ gain: L.gain + (v - L.gain) * 0.4 }); } else if (L) { L.stop(2.5); delete this.bedL[k]; } } this.settled = true;
     const shut = S.deep ? 2 : S.indoor ? 1 : S.ride ? 0.4 : 0; if (shut !== this.shut) { this.shut = shut; for (const k in this.far) { this.far[k].f.frequency.setTargetAtTime([18000, 1100, 260][shut] || 5200, t, 0.35); this.far[k].q.gain.setTargetAtTime([1, 0.45, 0.08][shut] ?? 0.7, t, 0.35); } }
@@ -21263,14 +21390,14 @@ class Audio {
   update(dt, g) { if (this.on) this.safe(() => this.feet(dt, g || this.g)); }
   feet(dt, g) {
     const P = g.player, b = P && P.body; if (!P || g.mode === 'title' || g.mode === 'sleep') return; const up = b && !b.on && !P.frame; if (up !== !!this.up) { this.up = up; if (up && b.vy > 2) this.play('jump', { gain: 0.6 }); else if (!up) { this.play('land', { gain: 0.6 }); this.walked = 0; } } if (up || P.seat) return; const v = P.speed || 0; if (v < 0.35) { this.walked = Math.min(this.walked + dt * 0.2, 0.45); return; }
-    this.walked += v * dt; const st = Math.abs(P.climb || 0) > 0.35, len = st ? 0.42 : clamp(0.38 + 0.235 * v, 0.45, 1.65); if (this.walked < len) return; this.walked = 0; const S = this.sc.S, wet = S.indoor || S.under || P.frame ? 0 : g.env ? g.env.wet || 0 : 0; this.foot = !this.foot; this.step(this.ground(P, g, S, st), { speed: v, wet, gain: this.foot ? 1 : 0.9 });
+    if (P.bike) return; this.walked += v * dt; const st = Math.abs(P.climb || 0) > 0.35, len = st ? 0.42 : clamp(0.38 + 0.235 * v, 0.45, 1.65); if (this.walked < len) return; this.walked = 0; const S = this.sc.S, wet = S.indoor || S.under || P.frame ? 0 : g.env ? g.env.wet || 0 : 0; this.foot = !this.foot; this.step(this.ground(P, g, S, st), { speed: v, wet, gain: this.foot ? 1 : 0.9 });
   }
   ground(P, g, S, st) { if (P.frame) return FLOOR[P.frame.kind] || 'wood'; if (P.wade > 0.08 || P.surface === 'water') return 'water'; if (st) return 'stairs'; if (S.indoor) return S.place === 'workshop' ? 'dirt' : 'tile'; if (P.surface === 'deck') return S.river > 0.7 ? 'metal' : 'path'; if (P.surface === 'mark') return 'tile'; if (P.surface === 'roof') return 'path'; const w = g.world, r = w && w.road ? w.road(P.p[0], P.p[2], 30) : null, half = r && w.L ? (w.L.lh[r.line * 7 + 3] || 6) / 2 : 3; if (S.place === 'park' && (!r || r.d > half + 5)) return S.wet > 0.6 ? 'mud' : 'grass'; return !r || r.d > half ? 'path' : 'road'; }
   stats() { return { on: this.on, state: this.ctx && this.ctx.state, mb: this.bank ? +(this.bank.bytes / 1e6).toFixed(1) : 0, buffers: this.bank ? this.bank.m.size : 0, made: this.bank ? this.bank.made : 0, waiting: this.bank ? this.bank.wait.size : 0, shots: this.shots.length, loops: [...this.loops].filter((l) => l.n).map((l) => l.id + ' ' + (l.gain * l.q.g).toFixed(2)), cue: this.mus && this.mus.deck ? this.mus.deck.name : null, lost: this.mus ? this.mus.lost : 0, echo: this.echo, place: this.sc.S.place, worst: +this.worst.toFixed(1) }; }
 }
 const __def = Audio;
 
-$185 = { default: __def }; __reg["src/audio/index.js"] = $185;
+$186 = { default: __def }; __reg["src/audio/index.js"] = $186;
 }
 // ---- src/render/clouds.js
 {
@@ -21475,11 +21602,11 @@ class Clouds {
 }
 const T0 = (o) => o.time || 0;
 
-$186 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $186;
+$187 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $187;
 }
 // ---- src/render/sky.js
 {
-const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const SKYLOOK = $82.SKYLOOK; const SHLOOK = $82.SHLOOK; const Clouds = $186.Clouds;
+const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const SKYLOOK = $82.SKYLOOK; const SHLOOK = $82.SHLOOK; const Clouds = $187.Clouds;
 // The painted sky: colour-script gradient, glow, twilight arch, high cloud, closed cloud, sun, moon, stars, and the
 // reflection cube made from all of it. Cumulus clouds live in clouds.js and are drawn on top of this.
 
@@ -21609,11 +21736,11 @@ class Sky {
   }
 }
 
-$187 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $187;
+$188 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $188;
 }
 // ---- src/glsl/passes.js
 {
-const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const SKYLOOK = $82.SKYLOOK; const SHADOW = $82.SHADOW; const BRDF = $82.BRDF; const CLOUDSHADOW = $82.CLOUDSHADOW; const SHLOOK = $82.SHLOOK; const ROOMS = $82.ROOMS; const SKYPAINT = $187.SKYPAINT;
+const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const SKYLOOK = $82.SKYLOOK; const SHADOW = $82.SHADOW; const BRDF = $82.BRDF; const CLOUDSHADOW = $82.CLOUDSHADOW; const SHLOOK = $82.SHLOOK; const ROOMS = $82.ROOMS; const SKYPAINT = $188.SKYPAINT;
 // Full-screen passes: ambient occlusion, reflections, lighting, temporal AA, bloom, grading.
 
 
@@ -21767,7 +21894,7 @@ void main(){float ex=texelFetch(tExpo,ivec2(0),0).r;vec2 rr=uRes.xy;vec2 p=vUv*r
 
 const COPY_FS = `in vec2 vUv;out vec4 o;uniform sampler2D tA;void main(){o=texture(tA,vUv);}`;
 
-$188 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $188;
+$189 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $189;
 }
 // ---- src/render/palette.js
 {
@@ -21949,11 +22076,11 @@ class Palette {
 }
 
 
-$189 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $189;
+$190 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $190;
 }
 // ---- src/render/post.js
 {
-const Program = $69.Program; const target = $69.target; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const REPROJ = $188.REPROJ; const COPY_FS = $188.COPY_FS; const smooth = $92.smooth;
+const Program = $69.Program; const target = $69.target; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const FRAME = $82.FRAME; const UTIL = $82.UTIL; const VIEW = $82.VIEW; const REPROJ = $189.REPROJ; const COPY_FS = $189.COPY_FS; const smooth = $92.smooth;
 // The finish: painterly grouping, eye adaptation, motion blur, glow, sun rays, lens flare, film grade.
 
 
@@ -22045,7 +22172,7 @@ class Post {
   }
 }
 
-$190 = { Post: Post }; __reg["src/render/post.js"] = $190;
+$191 = { Post: Post }; __reg["src/render/post.js"] = $191;
 }
 // ---- src/render/fx.js
 {
@@ -22294,11 +22421,11 @@ class FX {
 const o0 = (p) => Math.min(p[1], 0) + 0.015; // petals come to rest on the street
 
 
-$191 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $191;
+$192 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $192;
 }
 // ---- src/render/renderer.js
 {
-const caps = $69.caps; const initGL = $69.initGL; const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const UBO = $69.UBO; const bindBlocks = $69.bindBlocks; const buffer = $69.buffer; const vao = $69.vao; const FRAME_FIELDS = $82.FRAME_FIELDS; const P = $188; const Sky = $187.Sky; const Palette = $189.Palette; const Post = $190.Post; const FX = $191.FX; const m4Mul = $92.m4Mul; const m4Invert = $92.m4Invert; const viewFromBasis = $92.viewFromBasis; const cross = $92.cross; const norm = $92.norm; const dot = $92.dot; const clamp = $92.clamp; const DEG = $92.DEG; const sat = $92.sat; const smooth = $92.smooth;
+const caps = $69.caps; const initGL = $69.initGL; const Program = $69.Program; const texture = $69.texture; const target = $69.target; const framebuffer = $69.framebuffer; const bindTarget = $69.bindTarget; const fullscreen = $69.fullscreen; const FS_VS = $69.FS_VS; const genMips = $69.genMips; const state = $69.state; const UBO = $69.UBO; const bindBlocks = $69.bindBlocks; const buffer = $69.buffer; const vao = $69.vao; const FRAME_FIELDS = $82.FRAME_FIELDS; const P = $189; const Sky = $188.Sky; const Palette = $190.Palette; const Post = $191.Post; const FX = $192.FX; const m4Mul = $92.m4Mul; const m4Invert = $92.m4Invert; const viewFromBasis = $92.viewFromBasis; const cross = $92.cross; const norm = $92.norm; const dot = $92.dot; const clamp = $92.clamp; const DEG = $92.DEG; const sat = $92.sat; const smooth = $92.smooth;
 // Frame pipeline: shadows -> G-buffer -> AO -> reflections -> clouds -> lighting -> lamps -> effects -> TAA -> post.
 
 
@@ -22445,7 +22572,7 @@ class Renderer {
   }
 }
 
-$192 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $192;
+$193 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $193;
 }
 // ---- src/render/materials.js
 {
@@ -22467,7 +22594,7 @@ class Materials {
   }
 }
 
-$193 = { Materials: Materials }; __reg["src/render/materials.js"] = $193;
+$194 = { Materials: Materials }; __reg["src/render/materials.js"] = $194;
 }
 // ---- src/render/signs.js
 {
@@ -22486,7 +22613,7 @@ function signTexture() {
   return texture({ w: 2048, h: 1024, fmt: 'srgb8', data: c, mips: true, aniso: 8 });
 }
 
-$194 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $194;
+$195 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $195;
 }
 // ---- src/render/boards.js
 {
@@ -22545,11 +22672,11 @@ class Boards {
   }
 }
 
-$195 = { Boards: Boards }; __reg["src/render/boards.js"] = $195;
+$196 = { Boards: Boards }; __reg["src/render/boards.js"] = $196;
 }
 // ---- src/game/environment.js
 {
-const sunTransmittance = $192.sunTransmittance; const DEG = $92.DEG; const damp = $92.damp; const norm = $92.norm; const smooth = $92.smooth; const sat = $92.sat;
+const sunTransmittance = $193.sunTransmittance; const DEG = $92.DEG; const damp = $92.damp; const norm = $92.norm; const smooth = $92.smooth; const sat = $92.sat;
 // Sun, moon, weather and light levels for the renderer. Real sky positions for Kolkata on the game's date.
 
 
@@ -22599,7 +22726,7 @@ class Environment {
   }
 }
 
-$196 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $196;
+$197 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $197;
 }
 // ---- src/world/city.js
 {
@@ -22674,7 +22801,7 @@ class City {
   }
 }
 
-$197 = { City: City }; __reg["src/world/city.js"] = $197;
+$198 = { City: City }; __reg["src/world/city.js"] = $198;
 }
 // ---- src/world/trees.js
 {
@@ -22791,7 +22918,7 @@ class Trees {
   drawTile(t, frac = 1) { if (!t.n) return; $69.gl.bindVertexArray(t.va); $69.gl.drawArraysInstanced($69.gl.TRIANGLE_STRIP, 0, 4, Math.ceil(t.n * frac)); }
 }
 
-$198 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $198;
+$199 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $199;
 }
 // ---- src/world/landmarks/kit.js
 {
@@ -22818,11 +22945,11 @@ const steps = (m, w, n, rise, run, z) => { for (let i = 0; i < n; i++) m.box(0, 
 function arcBlock(m, w, d, y0, y1, o) { const back = o.back || [M.GLASS, 0x30383c, { r: 1 }]; sides(m, w, d, (L, i) => { if (o.only && !o.only.includes(i)) { m.poly([[-L / 2, y0, 0], [L / 2, y0, 0], [L / 2, y1, 0], [-L / 2, y1, 0]]); return; } const n = Math.max(1, Math.round(L / o.bay)); m.arcade(-L / 2, L / 2, y0, y1, { n, w: o.w, h: o.h, sill: o.sill || 0, arch: o.arch !== false, depth: o.depth || 0.5, back, seg: o.seg || 7 }); }); if (o.top !== false) m.box(0, y1 - 0.02, 0, w, 0.02, d, { skip: 'bnsew' }); }
 const figure = (m, x, y, z, s) => { m.lathe([[0.34 * s, 0], [0.30 * s, 0.35 * s], [0.20 * s, 0.85 * s], [0.24 * s, 1.15 * s], [0.20 * s, 1.35 * s], [0.07 * s, 1.45 * s]], { x, y, z, seg: 8, crease: 80 }); m.sphere(x, y + 1.60 * s, z, 0.13 * s, 8, 6); m.beam([x - 0.2 * s, y + 1.3 * s, z], [x - 0.42 * s, y + 0.85 * s, z + 0.1 * s], 0.1 * s); m.beam([x + 0.2 * s, y + 1.3 * s, z], [x + 0.45 * s, y + 1.62 * s, z + 0.1 * s], 0.1 * s); };
 
-$199 = { Mesh: $118.Mesh, M: $120.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $199;
+$200 = { Mesh: $118.Mesh, M: $120.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $200;
 }
 // ---- src/world/landmarks/monuments.js
 {
-const Mesh = $118.Mesh; const M = $120.MAT_IDS; const TAU = $199.TAU; const D2R = $199.D2R; const sides = $199.sides; const cornice = $199.cornice; const column = $199.column; const balustrade = $199.balustrade; const balRect = $199.balRect; const finial = $199.finial; const onion = $199.onion; const dome = $199.dome; const chhatri = $199.chhatri; const pediment = $199.pediment; const steps = $199.steps; const arcBlock = $199.arcBlock; const figure = $199.figure;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS; const TAU = $200.TAU; const D2R = $200.D2R; const sides = $200.sides; const cornice = $200.cornice; const column = $200.column; const balustrade = $200.balustrade; const balRect = $200.balRect; const finial = $200.finial; const onion = $200.onion; const dome = $200.dome; const chhatri = $200.chhatri; const pediment = $200.pediment; const steps = $200.steps; const arcBlock = $200.arcBlock; const figure = $200.figure;
 // Monuments and public buildings, modelled from their real plans and proportions.
 
 const GL = [M.GLASS, 0x3a4348, { r: 1 }], DARK = [M.PAINT, 0x1c1a18, { r: 1.8 }];
@@ -22890,11 +23017,11 @@ function scienceDome() { const m = new Mesh(); m.mat(M.CONCRETE, 0xd8d4c8); m.cy
 function talaTank() { const m = new Mesh(); m.mat(M.STEEL, 0x7d8f86, { r: 1.2 }); m.box(0, 28, 0, 97, 5.5, 97); m.mat(M.STEEL, 0x6d7f76); for (let i = 0; i < 24; i++) for (const s of [-1, 1]) { m.box(-47 + i * 4.1, 28, s * 48.7, 0.25, 5.5, 0.35); m.box(s * 48.7, 28, -47 + i * 4.1, 0.35, 5.5, 0.25); } for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) { const x = -46 + i * 7.67, z = -46 + j * 7.67; m.cyl(x, 0, z, 0.32, 0.32, 28, 6, { open: true }); if (i < 12 && (j === 0 || j === 12)) { m.beam([x, 1, z], [x + 7.67, 27, z], 0.16); m.beam([x + 7.67, 1, z], [x, 27, z], 0.16); } if (j < 12 && (i === 0 || i === 12)) { m.beam([x, 1, z], [x, 27, z + 7.67], 0.16); m.beam([x, 1, z + 7.67], [x, 27, z], 0.16); } } return m; }
 function rajBhavanDome() { const m = new Mesh(); m.mat(M.PLASTER, 0xf4efe2); m.lathe([[9, 0], [9, 5], [9.8, 5.4], [9.8, 6.2], [8.6, 6.4]], { seg: 32, crease: 25 }); for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; column(m, Math.cos(a) * 9.3, 0, -Math.sin(a) * 9.3, 0.38, 5.2, 8, 1); } m.mat(M.STEEL, 0x9aa49c, { r: 0.8 }); m.dome(0, 6.4, 0, 8.7, 6.2, 36, 10, { crease: 80 }); figure(m, 0, 12.5, 0, 1.6); return m; }
 
-$200 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, dakshineswar: dakshineswar, kalighat: kalighat, belurMath: belurMath, nakhoda: nakhoda, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $200;
+$201 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, dakshineswar: dakshineswar, kalighat: kalighat, belurMath: belurMath, nakhoda: nakhoda, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $201;
 }
 // ---- src/world/landmarks/bridges.js
 {
-const Mesh = $118.Mesh; const M = $120.MAT_IDS; const TAU = $199.TAU;
+const Mesh = $118.Mesh; const M = $120.MAT_IDS; const TAU = $200.TAU;
 // The four great river crossings, modelled along their surveyed axes.
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -22952,11 +23079,11 @@ function niveditaSetu() {
   m.mat(M.PAINT, 0xe8e6dc); m.box(0, H, 0, L * 2, 0.7, 1.4); for (let k = 0; k <= n; k++) { const x = -L + k * sp; m.mat(M.CONCRETE, 0xc4c0b5); for (const z of [-4.2, 4.2]) m.bbox(x, -9, z, 4.4, H + 5.8, 3.4, 0.5); m.box(x, -9, 0, 9, 7.4, 18); if (k && k < n) { m.mat(M.CONCRETE, 0xe6e2d6); m.bbox(x, H, 0, 3.0, 14.5, 1.3, 0.3); m.mat(M.PAINT, 0xf0ede0, { r: 0.7 }); for (const d of [-1, 1]) for (let c = 1; c <= 8; c++) m.tube([[x + d * 0.8, H + 6.0 + c * 1.0, 0], [x + d * (12 + c * 5), H + 0.7, 0]], 0.12, 6); m.mat(M.PAINT, 0xffd28a, { e: 0.4, night: 1 }); m.box(x, H + 14.5, 0, 0.5, 0.4, 0.5); } } return m;
 }
 
-$201 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $201;
+$202 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $202;
 }
 // ---- src/world/landmarks/index.js
 {
-const A = $200; const B = $201;
+const A = $201; const B = $202;
 // Where each landmark stands (metres from the origin, degrees clockwise from east) and what the suit's scanner says.
 
 
@@ -22990,11 +23117,11 @@ const PLACES = [
 function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
 const placeRot = (p) => { const a = (-p.a * Math.PI) / 180; return [0, Math.sin(a / 2), 0, Math.cos(a / 2)]; };
 
-$202 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $202;
+$203 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $203;
 }
 // ---- src/world/landmarks/manager.js
 {
-const StaticMesh = $121.StaticMesh; const PLACES = $202.PLACES; const placeRot = $202.placeRot;
+const StaticMesh = $121.StaticMesh; const PLACES = $203.PLACES; const placeRot = $203.placeRot;
 // Loads landmark models from the workers and draws those worth drawing.
 
 
@@ -23005,11 +23132,11 @@ class Landmarks {
   draw(ctx) { const c = ctx.cam.p; for (const s of this.items) { const d = Math.hypot(s.pos[0] - c[0], s.pos[2] - c[2]) - s.r; if (d > (s.place.big ? 15000 : 5200)) continue; if (ctx.pass === 'shadow' && d > ctx.R * 2.2) continue; if (!s.visible(ctx)) continue; s.draw(ctx); } }
 }
 
-$203 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $203;
+$204 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $204;
 }
 // ---- src/world/collide.js
 {
-const rayBVH = $141.rayBVH; const sphereBVH = $141.sphereBVH; const qRot = $92.qRot; const qConj = $92.qConj;
+const rayBVH = $142.rayBVH; const sphereBVH = $142.sphereBVH; const qRot = $92.qRot; const qConj = $92.qConj;
 // Collision world: loaded buildings, registered solid meshes ("marks"), decks (flyovers, raised railway, viaducts),
 // street level with its kerbs, holes in the street (stairs down), and the river.
 //
@@ -23184,7 +23311,7 @@ class CollisionWorld {
 }
 const E = [0, 0, 0], UP = [0, 1, 0], DOWN = [0, -1, 0], SEEN = new Set(), FIVE = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
-$204 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $204;
+$205 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $205;
 }
 // ---- src/game/input.js
 {
@@ -23230,7 +23357,7 @@ class Input {
   end() { this.hit.clear(); this.rel.clear(); this.touchHit.clear(); this.btnHit = [0, 0, 0]; this.wheel = 0; if (this.pad) this.padPrev = this.pad.buttons.map((b) => b.pressed); }
 }
 
-$205 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $205;
+$206 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $206;
 }
 // ---- src/game/player.js
 {
@@ -23250,19 +23377,19 @@ class Player {
   constructor(g) { this.g = g; this.p = [0, 0, 0]; this.vel = [0, 0, 0]; this.yaw = Math.PI; this.speed = 0; this.vis = [0, 0, 0]; this.body = { p: this.p, r: 0.27, h: 1.7, step: 0.42, vy: 0, on: true }; this.frame = null; this.lp = [0, 0, 0]; this.lyaw = 0; this.seat = null; this.free = true; this.auto = null; this.idle = 0; this.dist = 0; this.wade = 0; this.tired = 0; this.sup = 0; this.surface = 'street'; }
   get flat() { return [Math.sin(this.yaw), 0, Math.cos(this.yaw)]; }
   control(v) { this.free = v; }
-  teleport(p, yaw) { const w = this.g.world, q = p.length === 2 ? [p[0], 0, p[1]] : p; this.seat = null; this.frame = null; this.auto = null; this.p[0] = q[0]; this.p[2] = q[2]; this.p[1] = q[1]; const f = w.floor(q[0], q[2], q[1] + 0.8); if (f > q[1] - 3) this.p[1] = f; this.vel.fill(0); this.body.vy = 0; this.body.on = true; this.body.floor = undefined; if (yaw !== undefined) this.yaw = yaw; this.vis = this.p.slice(); this.g.cam && this.g.cam.snap(yaw); this.g.emit('teleport', { p: this.p }); }
-  goTo(p, o = {}) { return new Promise((ok) => { this.auto = { p, o, ok, t: 0, stuck: 0 }; }); }
+  teleport(p, yaw) { if (this.bike) this.bike.off(true); const w = this.g.world, q = p.length === 2 ? [p[0], 0, p[1]] : p; this.seat = null; this.frame = null; this.auto = null; this.p[0] = q[0]; this.p[2] = q[2]; this.p[1] = q[1]; const f = w.floor(q[0], q[2], q[1] + 0.8); if (f > q[1] - 3) this.p[1] = f; this.vel.fill(0); this.body.vy = 0; this.body.on = true; this.body.floor = undefined; if (yaw !== undefined) this.yaw = yaw; this.vis = this.p.slice(); this.g.cam && this.g.cam.snap(yaw); this.g.emit('teleport', { p: this.p }); }
+  goTo(p, o = {}) { if (this.bike) this.bike.off(true); return new Promise((ok) => { this.auto = { p, o, ok, t: 0, stuck: 0 }; }); }
   // turn towards a point or a person: faceTo(actor) until faceTo(null), or faceTo([x,y,z], 0.8) for that many seconds
   faceTo(q, sec) { this.facing = q ? (sec ? { p: q.p || q, once: true, t: sec } : q) : null; }
   stop() { if (this.auto) { const a = this.auto; this.auto = null; a.ok(false); } }
   // ---- riding
-  board(fr, lp, lyaw) { const iq = qConj(fr.q); this.lp = lp ? lp.slice() : qRot(iq, [this.p[0] - fr.p[0], this.p[1] - fr.p[1], this.p[2] - fr.p[2]]); this.lyaw = lyaw ?? wrapPi(this.yaw - yawOf(fr.q)); this.frame = fr; this.seat = null; this.vel.fill(0); this.g.cam && this.g.cam.onBoard(fr); this.ride(0); this.g.emit('board', { kind: fr.kind, line: fr.line, id: fr.id }); if (this.g.mode === 'walk') this.g.setMode('ride'); }
+  board(fr, lp, lyaw) { if (this.bike) this.bike.off(true); const iq = qConj(fr.q); this.lp = lp ? lp.slice() : qRot(iq, [this.p[0] - fr.p[0], this.p[1] - fr.p[1], this.p[2] - fr.p[2]]); this.lyaw = lyaw ?? wrapPi(this.yaw - yawOf(fr.q)); this.frame = fr; this.seat = null; this.vel.fill(0); this.g.cam && this.g.cam.onBoard(fr); this.ride(0); this.g.emit('board', { kind: fr.kind, line: fr.line, id: fr.id }); if (this.g.mode === 'walk') this.g.setMode('ride'); }
   alight(p, yaw) { const fr = this.frame; if (!fr) return; this.frame = null; this.seat = null; const q = p || this.p; this.p[0] = q[0]; this.p[2] = q[2]; const f = this.g.world.floor(q[0], q[2], q[1] + 1.2); this.p[1] = f > q[1] - 2.5 ? f : q[1]; if (yaw !== undefined) this.yaw = yaw; this.body.on = true; this.body.vy = 0; this.vel.fill(0); this.g.cam && this.g.cam.onAlight(fr); this.g.emit('alight', { kind: fr.kind, line: fr.line, id: fr.id, at: fr.at || null }); if (this.g.mode === 'ride') this.g.setMode('walk'); }
-  sit(s) { this.stop(); this.seat = s; this.vel.fill(0); if (s.taken !== undefined) s.taken = true; this.g.emit('sit', s); }
+  sit(s) { if (this.bike) this.bike.off(true); this.stop(); this.seat = s; this.vel.fill(0); if (s.taken !== undefined) s.taken = true; this.g.emit('sit', s); }
   stand() { const s = this.seat; if (!s) return; if (s.taken !== undefined) s.taken = false; this.seat = null; if (s.out) { if (this.frame) this.lp = s.out.slice(); else { this.p[0] = s.out[0]; this.p[1] = s.out[1]; this.p[2] = s.out[2]; } } this.g.emit('stand', s); }
 
   update(dt) {
-    const g = this.g, inp = g.input, cam = g.cam; this.idle = this.speed > 0.2 || this.auto ? 0 : this.idle + dt; const walkable = this.free && (g.mode === 'walk' || g.mode === 'ride');
+    if (this.bike) return this.bike.drive(dt); const g = this.g, inp = g.input, cam = g.cam; this.idle = this.speed > 0.2 || this.auto ? 0 : this.idle + dt; const walkable = this.free && (g.mode === 'walk' || g.mode === 'ride');
     let mx = 0, my = 0, pace = 1; if (walkable) [mx, my] = inp.move(); if (this.auto) [mx, my, pace] = this.steer(dt); const push = Math.hypot(mx, my);
     let rose = false; if (this.seat) { if (walkable && (push > 0.4 || inp.pressed('sit')) && !this.seat.fixed) { this.stand(); rose = true; } else return this.seated(dt); }
     if (!rose && walkable && !this.frame && !this.auto && inp.pressed('sit') && this.body.on && this.speed < 0.6 && !(this.wade > 0.1)) { this.sit({ p: this.p.slice(), yaw: this.yaw, h: 0.02, anim: 'sit_ground', kind: 'ground' }); return this.seated(dt); } // where he stands, on the ground
@@ -23303,7 +23430,7 @@ class Player {
   async perform(name, sec = 1.6, o = {}) { const h = this.g.people && this.g.people.hero, f = this.free; this.free = false; this.act = name; if (h && h.play) h.play(name, { loop: false, ...o }); await this.g.wait(sec); this.act = null; this.free = f; }
 }
 
-$206 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $206;
+$207 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $207;
 }
 // ---- src/game/camera.js
 {
@@ -23332,7 +23459,8 @@ class Camera {
     const first = riding ? this.rideFirst && !this.outside : this.first; if (this.two) return this.talking(dt); if (first) return this.eyes(dt, P); if (riding && this.outside) return this.chase(dt, P.frame);
     // how open is it here? closer and lower indoors, wider under the sky
     this.tOver -= dt; if (this.tOver < 0) { this.tOver = 0.25; const y = g.world.over(P.p[0], P.p[1] + 1.2, P.p[2], 30); this.over = y - P.p[1]; } const indoor = riding ? 1 : 1 - smooth(3.2, 9, Math.min(12, this.over)); this.indoor = damp(this.indoor ?? indoor, indoor, 3, dt);
-    const run = sat((P.speed - 3) / 3), D = lerp(3.9, 2.25, this.indoor) * this.zoom * (1 + 0.12 * run) * (riding ? 0.7 : 1); this.dist = damp(this.dist, D, 3, dt);
+    if (P.bike && this.still > 0.55 && P.bike.v > 0.7) { const k = 1 - Math.exp(-Math.min(2.6, 0.5 + P.bike.v * 0.5) * dt); this.yaw = wrapPi(this.yaw + wrapPi(P.yaw - this.yaw) * k); this.pitch += (-0.1 - this.pitch) * k * 0.6; } // behind the bicycle, unless he looks about
+    const run = sat((P.speed - 3) / 3), D = lerp(3.9, 2.25, this.indoor) * this.zoom * (1 + 0.12 * run) * (riding ? 0.7 : P.bike ? 1.12 : 1); this.dist = damp(this.dist, D, 3, dt);
     const crouch = P.seat ? -0.42 : 0, head = [P.vis[0], P.vis[1] + 1.46 + crouch, P.vis[2]]; this.piv = this.piv && !this.jump ? damp3(this.piv, head, riding ? 60 : 13, dt) : head; this.jump = false;
     const cp = Math.cos(this.pitch), n = this.hand(0.0035 + 0.004 * run); const f = [Math.sin(this.yaw + n[0]) * cp, Math.sin(this.pitch + n[1]), Math.cos(this.yaw + n[0]) * cp]; this.basis(norm(f), n[2]);
     const sd = this.side * Math.min(1, this.dist / 2.4) * lerp(1, 0.75, this.indoor), T = mad(this.piv, this.r, 0.0001); let s = sd; if (!riding) { const h = g.world.ray(T, this.r, sd + 0.3); if (h) s = Math.max(0, h.t - 0.3); } this.sd = damp(this.sd ?? s, s, 8, dt); const base = mad(this.piv, this.r, this.sd); base[1] += 0.10;
@@ -23346,7 +23474,7 @@ class Camera {
   settle(dt) { if (this.blend > 0) { this.blend = Math.max(0, this.blend - dt / this.blendSec); const k = EASE.io(1 - this.blend), o = this.old; this.p = mix3(o.p, this.p, k); this.fov = lerp(o.fov, this.fov, k); this.basis(norm(mix3(o.f, this.f, k))); } }
   eyes(dt, P) {
     const g = this.g, fr = P.frame; if (fr) { const q = qRot(fr.q, [0, 0, 1]), y = Math.atan2(q[0], q[2]); if (this.fy !== undefined && fr === this.ff) this.yaw = wrapPi(this.yaw + wrapPi(y - this.fy)); this.fy = y; this.ff = fr; } else this.fy = undefined;
-    const bob = Math.sin(P.dist * 4.4) * 0.018 * sat(P.speed / 3), h = P.seat && P.seat.kind !== 'stand' ? 1.13 : 1.6, cp = Math.cos(this.pitch), n = this.hand(0.0022); const f = [Math.sin(this.yaw + n[0]) * cp, Math.sin(this.pitch + n[1]), Math.cos(this.yaw + n[0]) * cp]; this.basis(norm(f), n[2] + (P.sway ? P.sway[0] * 0.25 : 0)); this.p = [P.vis[0] + Math.sin(P.yaw) * 0.08, P.vis[1] + h + bob, P.vis[2] + Math.cos(P.yaw) * 0.08]; this.fov = damp(this.fov, 66, 5, dt); this.near = 0.05; this.near3 = 5; this.focus = P.vis.slice(); this.hero(false); this.settle(dt); void g;
+    const bob = P.bike ? 0 : Math.sin(P.dist * 4.4) * 0.018 * sat(P.speed / 3), h = P.seat && P.seat.kind !== 'stand' ? 1.13 : 1.6, cp = Math.cos(this.pitch), n = this.hand(0.0022); const f = [Math.sin(this.yaw + n[0]) * cp, Math.sin(this.pitch + n[1]), Math.cos(this.yaw + n[0]) * cp]; this.basis(norm(f), n[2] + (P.sway ? P.sway[0] * 0.25 : 0)); this.p = [P.vis[0] + Math.sin(P.yaw) * 0.08, P.vis[1] + h + bob, P.vis[2] + Math.cos(P.yaw) * 0.08]; this.fov = damp(this.fov, 66, 5, dt); this.near = 0.05; this.near3 = 5; this.focus = P.vis.slice(); this.hero(false); this.settle(dt); void g;
   }
   // from outside, beside or behind the vehicle
   chase(dt, fr) { const L = fr.len || 9, c = [fr.p[0], fr.p[1] + (fr.h || 2.6) * 0.7, fr.p[2]], D = (L * 0.75 + 4.5) * this.zoom, cp = Math.cos(this.pitch - 0.12); const f = [Math.sin(this.yaw) * cp, Math.sin(this.pitch - 0.12), Math.cos(this.yaw) * cp]; this.basis(norm(f)); const d = this.g.world.clear(c, mul(this.f, -1), D, 0.4); this.cd = d < this.cd ? d : damp(this.cd, d, 2.5, dt); this.p = mad(c, this.f, -this.cd); const gy = this.g.world.groundY(this.p[0], this.p[2]); if (this.p[1] < gy + 0.4 && gy > -2) this.p[1] = gy + 0.4; if (gy <= -2 && this.p[1] < -2.2) this.p[1] = -2.2; this.fov = damp(this.fov, 55, 3, dt); this.focus = this.g.player.vis.slice(); this.hero(true); this.settle(dt); }
@@ -23370,7 +23498,7 @@ class Camera {
   fly(dt) { const F = this.free, inp = this.g.input; if (!F.fixed) { const c = Math.cos(this.pitch), f = [Math.sin(this.yaw) * c, Math.sin(this.pitch), Math.cos(this.yaw) * c]; this.basis(norm(f), F.roll || 0); const [mx, my] = inp.move(), s = (inp.down('run') ? 14 : 3) * dt; F.p = add(F.p, add(mul(this.f, my * s), mul(this.r, mx * s))); F.p[1] += ((inp.down('hop') ? 1 : 0) - (inp.down('up') ? 1 : 0)) * s; if (F.reach) { const o = this.g.player.p, d = sub(F.p, o), L = len(d); if (L > F.reach) F.p = mad(o, d, F.reach / L); } if (inp.wheel) F.fov = clamp((F.fov || 50) + inp.wheel * 2.5, 12, 100); } this.p = F.p.slice(); this.fov = F.fov || 50; this.focus = F.focus || (this.g.player ? this.g.player.vis.slice() : this.p); this.near = 0.08; this.hero(true); }
 }
 
-$207 = { Camera: Camera }; __reg["src/game/camera.js"] = $207;
+$208 = { Camera: Camera }; __reg["src/game/camera.js"] = $208;
 }
 // ---- src/game/spots.js
 {
@@ -23386,13 +23514,13 @@ class Spots {
   show(s) { if (s === this.current) return; this.current = s; this.g.emit('spot', s); }
   update(dt) {
     const g = this.g, P = g.player; if (!P || this.busy || !P.free || (g.mode !== 'walk' && g.mode !== 'ride')) { this.show(null); return; }
-    this.t -= dt; if (this.t <= 0) { this.t = 0.09; let best = null, bs = 1e9; const p = P.p, f = P.flat, c = g.cam.f, cl = Math.hypot(c[0], c[2]) || 1; for (const s of this.all.values()) { const q = this.where(s); if (!q) continue; const dx = q[0] - p[0], dz = q[2] - p[2], d = Math.hypot(dx, dz); if (d > s.r || Math.abs(q[1] - p[1]) > (s.dy || 1.9)) continue; const a = d > 0.3 ? (dx * f[0] + dz * f[2]) / d : 1, b = d > 0.3 ? (dx * c[0] + dz * c[2]) / d / cl : 1, face = Math.max(a, b); if (d > 0.6 && face < 0.1) continue; let ok = true; if (s.when) try { ok = s.when(g); } catch (e) { ok = false; if (!s.bad) { s.bad = 1; console.error('spot', s.id, e); } } if (!ok) continue; const k = d - face * 0.7 - (typeof s.prio === 'function' ? s.prio() : s.prio) * 1.5 - (s === this.current ? 0.25 : 0); if (k < bs) { bs = k; best = s; } } this.show(best); }
+    this.t -= dt; if (this.t <= 0) { this.t = 0.09; let best = null, bs = 1e9; const p = P.p, f = P.flat, c = g.cam.f, cl = Math.hypot(c[0], c[2]) || 1; for (const s of this.all.values()) { if (!!P.bike !== !!s.bike) continue; const q = this.where(s); if (!q) continue; const dx = q[0] - p[0], dz = q[2] - p[2], d = Math.hypot(dx, dz); if (d > s.r || Math.abs(q[1] - p[1]) > (s.dy || 1.9)) continue; const a = d > 0.3 ? (dx * f[0] + dz * f[2]) / d : 1, b = d > 0.3 ? (dx * c[0] + dz * c[2]) / d / cl : 1, face = Math.max(a, b); if (d > 0.6 && face < 0.1) continue; let ok = true; if (s.when) try { ok = s.when(g); } catch (e) { ok = false; if (!s.bad) { s.bad = 1; console.error('spot', s.id, e); } } if (!ok) continue; const k = d - face * 0.7 - (typeof s.prio === 'function' ? s.prio() : s.prio) * 1.5 - (s === this.current ? 0.25 : 0); if (k < bs) { bs = k; best = s; } } this.show(best); }
     if (this.current && g.input.pressed('act')) this.run(this.current);
   }
   async run(s) { if (this.busy) return; this.busy = true; this.show(null); this.g.audio && this.g.audio.play && this.g.audio.play('ui_ok', { gain: 0.5 }); try { await s.fn(this.g, s); } catch (e) { console.error('spot', s.id, e); } this.busy = false; this.t = 0.15; }
 }
 
-$208 = { Spots: Spots }; __reg["src/game/spots.js"] = $208;
+$209 = { Spots: Spots }; __reg["src/game/spots.js"] = $209;
 }
 // ---- src/core/packed.js
 {
@@ -23405,11 +23533,11 @@ async function loadPacked(name, parts, on) {
   const lane = async () => { while (next < parts) { const i = next++; out[i] = await get(i); done++; on && on(done / parts); } }; await Promise.all(Array.from({ length: Math.min(parts, 32) }, lane)); let n = 0; for (const p of out) n += p.length; const all = new Uint8Array(n); let k = 0; for (const p of out) { all.set(p, k); k += p.length; } return all.buffer;
 }
 
-$209 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $209;
+$210 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $210;
 }
 // ---- src/game/hub.js
 {
-const Renderer = $192.Renderer; const Materials = $193.Materials; const signTexture = $194.signTexture; const Boards = $195.Boards; const Environment = $196.Environment; const City = $197.City; const Trees = $198.Trees; const Landmarks = $203.Landmarks; const PLACES = $202.PLACES; const placeRot = $202.placeRot; const CollisionWorld = $204.CollisionWorld; const matTextures = $121.matTextures; const meshPrograms = $121.meshPrograms; const Input = $205.Input; const Player = $206.Player; const Camera = $207.Camera; const Spots = $208.Spots; const Rides = $134.Rides; const loadPacked = $209.loadPacked; const bring = $209.bring; const pendingPrograms = $69.pendingPrograms; const caps = $69.caps; const mem = $69.mem; const rng = $92.rng; const clamp = $92.clamp; const smooth = $92.smooth; const damp = $92.damp;
+const Renderer = $193.Renderer; const Materials = $194.Materials; const signTexture = $195.signTexture; const Boards = $196.Boards; const Environment = $197.Environment; const City = $198.City; const Trees = $199.Trees; const Landmarks = $204.Landmarks; const PLACES = $203.PLACES; const placeRot = $203.placeRot; const CollisionWorld = $205.CollisionWorld; const matTextures = $121.matTextures; const meshPrograms = $121.meshPrograms; const Input = $206.Input; const Player = $207.Player; const Camera = $208.Camera; const Spots = $209.Spots; const Rides = $135.Rides; const loadPacked = $210.loadPacked; const bring = $210.bring; const pendingPrograms = $69.pendingPrograms; const caps = $69.caps; const mem = $69.mem; const rng = $92.rng; const clamp = $92.clamp; const smooth = $92.smooth; const damp = $92.damp;
 // The hub: owns the world, loads every module, runs the frame, and is the one object ("g") all parts share.
 
 
@@ -23499,7 +23627,7 @@ const TITLE = { p: [-1396, 24, -2226], yaw: Math.PI + 0.93, pitch: 0.06 };
 function stubClock(g) { const c = { stub: true, t: g.s.t, rate: 3, lapse: false, get day() { return Math.floor(c.t / 86400); }, get h() { return (c.t % 86400) / 3600; }, get dow() { return (1 + c.day) % 7; }, get str() { const m = Math.floor((c.t % 86400) / 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, set(d, h) { c.t = d * 86400 + h * 3600; }, update(dt) { c.t += dt * c.rate; }, skip(s) { c.t += s; return Promise.resolve(); } }; return c; }
 void damp;
 
-$210 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $210;
+$211 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $211;
 }
 // ---- src/game/debug.js
 {
@@ -23523,11 +23651,11 @@ function debugApi(g) {
   return A;
 }
 
-$211 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $211;
+$212 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $212;
 }
 // ---- src/game/main.js
 {
-const Hub = $210.Hub; const debugApi = $211.debugApi;
+const Hub = $211.Hub; const debugApi = $212.debugApi;
 // Entry point. URL options are listed in DESIGN.md section 11.
 
 
@@ -23542,5 +23670,5 @@ g.boot().then(async () => {
   if (skip) await window.dh.tp(num('x', -1120), num('z', -260), num('yaw', Math.PI), Q.has('y') ? num('y', 0) : undefined); else if (g.ui && g.ui.title) g.ui.title(); else g.setMode('title'); window.dhReady = true;
 }).catch((e) => { console.error(e); const m = /WebGL|graphics|float/i.test(e.message) ? e.message : 'Something went wrong while loading: ' + e.message; if (g.ui && g.ui.error) g.ui.error(m); else root.textContent = m; window.dhError = String(e.stack || e); });
 
-$212 = {  }; __reg["src/game/main.js"] = $212;
+$213 = {  }; __reg["src/game/main.js"] = $213;
 }
