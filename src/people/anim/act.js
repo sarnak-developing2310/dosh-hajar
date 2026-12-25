@@ -86,7 +86,7 @@ export const MOVE = {
   walk: { f: (K, ph, v, st) => gait(K, ph, v, st) }, jog: { f: (K, ph, v, st) => gait(K, ph, v, st) }, run: { f: (K, ph, v, st) => gait(K, ph, v, st) },
   carry_walk: { f: (K, ph, v, st) => { gait(K, ph, v, { ...st, ...CW }); hold2(K, ph); } }, load_walk: { f: (K, ph, v) => { gait(K, ph, v, WALKS.load); K.ik(1, 0.17, 1.80, 0.03, { elbow: [1, -0.15, 0.15], fing: [-0.5, 0.85, 0], palm: [-0.9, -0.2, 0.1] }); K.fingers(1, 0.55, 0.5, 0.3); K.shrug(1, 0.08); K.fk(0, 0.12 * -cos(PI2 * ph), 0.2, 0.2, 0.35); } },
   rickshaw: { f: (K, ph, v) => { gait(K, ph, v, RK); for (let s = 0; s < 2; s++) { K.ik(s, 0.27, 0.93, -0.03, { elbow: [0.6, -0.3, -0.9], fing: [0, -0.4, 0.9], palm: [-0.5, 0.8, 0.2] }); K.fingers(s, 1.35, 1.3, 0.8); } } },
-  stairs_up: { stride: 0.62, f: (K, ph) => stairs(K, ph, 1) }, stairs_down: { stride: 0.62, f: (K, ph) => stairs(K, ph, -1) }, cycle: { stride: 4.2, f: (K, ph) => pedal(K, ph) },
+  stairs_up: { stride: 0.62, f: (K, ph) => stairs(K, ph, 1) }, stairs_down: { stride: 0.62, f: (K, ph) => stairs(K, ph, -1) }, cycle: { stride: 4.2, f: (K, ph, v, st, o) => pedal(K, ph, o) },
 };
 const CW = { arms: 0, still: 0.6, bounce: 0.7, stride: 0.88, lean: -0.07 }, RK = { lean: 0.18, still: 0.8, arms: 0, bounce: 0.8 };
 export const UP = new Set(Object.keys(ACT).filter((k) => ACT[k].up));

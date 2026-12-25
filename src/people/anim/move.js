@@ -46,5 +46,11 @@ export function stairs(K, ph, dir) {
   return K;
 }
 // Pedalling: feet run round the crank, hands on the bars (positions in metres from the hips' ground point)
-export function pedal(K, ph, o = {}) { const cy = PI2 * ph, r = 0.165, sx = -0.045; K.hips(0.012 * sin(cy), 0.03 + (o.seat || 0), -0.12, 0.24, 0.02 * sin(cy), 0.03 * sin(cy)); K.spine(0.2, 0, -0.02 * sin(cy), 0.12, 0, -0.012 * sin(cy)); K.head(-0.42, 0, 0); for (let s = 0; s < 2; s++) { const a = cy + s * Math.PI; K.foot(s, sx, 0.285 - r * cos(a), 0.09 + r * sin(a) - 0.02, -0.18 - 0.16 * sin(a + 0.6), 0.02); K.ik(s, 0.25, 1.02, 0.44, { elbow: [0.8, -0.7, -0.4], fing: [-0.25, -0.35, 1], palm: [-0.15, -1, 0.1] }); K.fingers(s, 1.25, 1.1, 0.7); } return K; }
+// On a bicycle. ph turns the crank forwards. o.steer turn of the bars, o.up 0..1 out of the saddle, o.foot 0..1 left foot on the ground
+const FREE = {};
+export function pedal(K, ph, o) {
+  o = o || FREE; const cy = PI2 * ph, r = 0.165, up = o.up || 0, dn = o.foot || 0, st = o.steer || 0, sw = 0.012 + 0.03 * up; K.hips(sw * sin(cy) + 0.035 * dn, 0.012 + 0.085 * up - 0.03 * dn, -0.13 + 0.13 * up, 0.24 + 0.12 * up, 0.02 * sin(cy), 0.03 * sin(cy) + 0.05 * up * sin(cy)); K.spine(0.2 + 0.06 * up, 0.1 * st, -0.02 * sin(cy), 0.12, 0.12 * st, -0.012 * sin(cy)); K.head(-0.42 - 0.1 * up, 0.22 * st, 0);
+  for (let s = 0; s < 2; s++) { const a = cy + s * Math.PI, g = s ? 0 : dn, sd = s ? -1 : 1, cs = cos(st), sn = sin(st), X = sd * 0.262, Z = -0.135; K.foot(s, 0.022 + 0.13 * g, (0.285 - r * cos(a)) * (1 - g), (0.07 - r * sin(a)) * (1 - g) + 0.1 * g, (-0.1 + 0.2 * sin(a + 0.6)) * (1 - g), 0.02 + 0.2 * g); K.ik(s, X * cs + Z * sn, 1.038, 0.49 - X * sn + Z * cs, { space: 1, elbow: [0.85, -0.55, -0.45], fing: [0, -0.2, 1], palm: [0, -1, -0.15] }); K.fingers(s, 1.25, 1.1, 0.7); } // the wrists stand behind the grips and turn with the bars
+  return K;
+}
 void LOAD;

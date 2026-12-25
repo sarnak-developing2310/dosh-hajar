@@ -1,5 +1,6 @@
 // Traffic: everything on wheels in the streets. drive.js moves it, trams.js runs the trams, models.js shapes it; this file draws and lights it.
 //   g.traffic.near(x, z, r) -> the nearest moving vehicle or null     g.traffic.drive.list / .parked     g.traffic.trams.T (tram times)
+import { Bicycle } from '../game/bicycle.js';
 import { Batch } from '../world/meshes.js';
 import * as V from './models.js';
 import { Drive, KIND, lin } from './drive.js';
@@ -16,9 +17,9 @@ export default class Traffic {
     const g = this.g; if (!g.roads || !g.data || !g.data.transit) return; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }), step = (v) => { if (on) on(v); return new Promise((r) => setTimeout(r)); };
     this.b = { sedan: B(V.sedan(), 70), marks: B(V.taxiMarks(), 70), hatch: B(V.hatch(), 90), band: B(V.cabBand(), 50), suv: B(V.suv(), 40), auto: B(V.auto(), 40), bike: B(V.bike(), 90), scooter: B(V.scooter(), 40), one: B(V.rider(), 60), two: B(V.rider(1), 50) }; await step(0.4);
     Object.assign(this.b, { bus: B(V.bus(), 24), mini: B(V.mini(), 16), state: B(V.stateBus(), 16), truck: B(V.truck(), 40), cycle: B(V.cycle(), 40), van: B(V.van(), 50), cart: B(V.handcart(), 12), rick: B(V.rickshaw(), 24), post: B(V.post(), 60), lens: B(V.lens(), 420, { noShadow: 1 }) }); await step(0.7);
-    this.trams = new Trams(g); this.drive = new Drive(g); this.drive.setTracks(this.trams.paths()); this.drive.onGone = (v) => this.unboard(v); this.pool = Array.from({ length: 24 }, () => ({ x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 2 })); this.heard = Array.from({ length: 7 }, () => ({ id: 0, kind: 'car', p: [0, 0, 0], v: 0 })); this.say = []; this.q = [0, 0, 0, 1]; this.tm = 0; this.ready = true; if (g.spots) this.cab = new Cab(g, this); await step(1);
+    g.bike = new Bicycle(g); g.bike.load(); this.trams = new Trams(g); this.drive = new Drive(g); this.drive.setTracks(this.trams.paths()); this.drive.onGone = (v) => this.unboard(v); this.pool = Array.from({ length: 24 }, () => ({ x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 2 })); this.heard = Array.from({ length: 7 }, () => ({ id: 0, kind: 'car', p: [0, 0, 0], v: 0 })); this.say = []; this.q = [0, 0, 0, 1]; this.tm = 0; this.ready = true; if (g.spots) this.cab = new Cab(g, this); await step(1);
   }
-  update(dt, g) {
+  update(dt, g) { if (this.ready && this.g.bike) this.g.bike.update(dt);
     if (!this.ready) return; const t = g.clock.t, P = g.player && g.mode !== 'title' ? (g.player.frame ? g.player.frame.p : g.player.p) : g.cam.p, h = (t / 3600) % 24; this.tm += dt; this.night = Math.max(1 - smooth(5.3, 6.1, h), smooth(17.4, 18.3, h), 0.6 * smooth(0.5, 0.95, g.env.cloud || 0) * smooth(0.3, 0.8, g.env.rain || 0));
     this.trams.day = 1 - Math.max(1 - smooth(5, 6.5, h), smooth(17, 18.6, h)); this.trams.update(dt, t); this.drive.trams = this.trams.boxes; this.drive.update(dt, t, P, g.cam); if (this.cab) this.cab.update(dt); this.push(P, dt); this.fill(t);
   }
@@ -55,7 +56,7 @@ export default class Traffic {
       { key: key + 'b', bg: band, lines: [{ t: state ? no : 'হর্ন প্লিজ', s: 0.62, max: 0.62, c: ink, w: 800 }], draw: (x, W, H) => { if (!state) { flower(x, H * 0.5, H / 2, H * 0.2); flower(x, W - H * 0.5, H / 2, H * 0.2); } } }];
   }
   begin(cam) { if (this.ready) this.trams.begin(cam); }
-  draw(ctx) { if (!this.ready || this.g.under) return; for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
+  draw(ctx) { if (!this.ready || this.g.under) return; this.g.bike.draw(ctx); for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
   // head lamps with a beam on the road for the nearest, a soft red behind, and the glow of the signals
   lamps(r) {
     if (!this.ready || this.g.under) return; const n = this.night; this.trams.lamps(r, n); if (n < 0.05) return; let heads = 0, tails = 0; for (const v of this.drive.list) { if (!v.K.snd || !(v.dc < 80)) continue; const S = Math.sin(v.yaw), K = Math.cos(v.yaw), f = v.len / 2 + 0.25, big = v.K.big ? 1.4 : v.wid < 1 ? 0.6 : 1; if (heads < 22) { heads++; r.addLamp(v.x + S * f, v.y + 0.85, v.z + K * f, 19, 26 * n * big, 22 * n * big, 15 * n * big, S * 0.98, -0.2, K * 0.98, 0.8); } if (v.dc < 45 && tails < 14) { tails++; r.addLamp(v.x - S * (f + 0.15), v.y + 0.8, v.z - K * (f + 0.15), 4, (v.brake ? 3.4 : 1.2) * n, 0.12 * n, 0.06 * n); } }

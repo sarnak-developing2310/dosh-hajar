@@ -15,6 +15,7 @@ A 3D life-sim set in Kolkata, autumn 2026, drawn to look like a hand-painted ani
 - Ask for work at twelve workplaces, have an interview, get a trial, earn wages.
 - Eat, drink and shop at the stalls and shops, at Kolkata prices and opening hours.
 - Ride the route 5 tram, or stop a yellow taxi and argue about the fare.
+- Hire a bicycle for ₹50 a day, or buy an old one, at the repair stall in Amherst Street, and ride it yourself: W pedals, S brakes, A and D steer, Shift stands up on the pedals, Space rings the bell, E gets on and off.
 - Use the phone: map, messages, calls, job adverts, rooms to let, wallet, weather, calendar, camera, music.
 
 ## Not built yet

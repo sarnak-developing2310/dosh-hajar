@@ -43,7 +43,7 @@ export class Rides {
   update(dt) {
     const g = this.g, P = g.player, W = g.world; this.cool -= dt; if (!P || g.hold) return; const f = P.frame;
     if (f) { if (f.exit && this.cool < 0 && !P.seat && f.speed < 0.6) { const d = f.exit, w = f.world([d.x + d.side * 0.55, f.y, d.z]), y = W.floor(w[0], w[2], w[1] + 0.45); if (y > w[1] - (f.drop || 0.75)) { P.alight([w[0], y, w[2]]); this.cool = 0.7; } else { P.lp[0] = d.x - d.side * 0.3; } } else if (f.exit && f.speed >= 0.6) P.lp[0] = Math.min(Math.abs(P.lp[0]), Math.abs(f.exit.x) - 0.28) * Math.sign(P.lp[0] || 1); return; }
-    if (this.cool > 0 || g.mode !== 'walk') return; let near = null, nd = 1e9;
+    if (this.cool > 0 || g.mode !== 'walk' || P.bike) return; let near = null, nd = 1e9;
     for (const q of this.frames) { if (q.small || q.noAuto || q.speed > 0.6) continue; if (Math.abs(q.p[0] - P.p[0]) > q.len || Math.abs(q.p[2] - P.p[2]) > q.len) continue; const l = q.local(P.p); if (Math.abs(l[1] - q.y) > 0.75) continue; for (const d of q.doors) { if (d.open < 0.7) continue; const out = (l[0] - d.x) * d.side, along = Math.abs(l[2] - d.z); if (out < 0.62 && out > -0.6 && along < d.w / 2 - 0.05) { const v = qRot(q.iq, P.vel); if (-v[0] * d.side > 0.25 && along < nd) { nd = along; near = [q, d, l]; } } } }
     if (near) { const [q, d, l] = near; P.board(q, [d.x - d.side * 0.32, q.y, l[2]]); this.cool = 0.7; }
   }
