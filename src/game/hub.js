@@ -15,7 +15,7 @@ import { Player } from './player.js';
 import { Camera } from './camera.js';
 import { Spots } from './spots.js';
 import { Rides } from '../world/rides.js';
-import { loadPacked } from '../core/packed.js';
+import { loadPacked, bring } from '../core/packed.js';
 import { pendingPrograms, caps, mem, gl } from '../core/gl.js';
 import { rng, clamp, smooth, damp } from '../core/math.js';
 
@@ -42,7 +42,7 @@ export class Hub {
   async boot() {
     const P = (f, t) => this.progress(f, t); P(0.01, ''); await this.module('ui'); if (this.ui && this.ui.load) await this.ui.load(() => {}); P(0.02, 'দাঁড়ান একটু'); await yieldFrame();
     const S = this.settings, R = (this.R = new Renderer(this.view, S.quality)); this.env = new Environment(); this.trees = new Trees(); this.city = new City(this.trees); this.world = new CollisionWorld(this.city); meshPrograms(); this.boards = new Boards(); this.lm = new Landmarks(this.city); const mats = (this.mats = new Materials(512, R.q.detail >= 1 ? 256 : 192)); this.cam = new Camera(this); this.player = new Player(this);
-    let got = 0; const map = loadPacked('city', 32, (f) => { got = f; P(0.02 + 0.2 * f, 'Unfolding the map'); }), json = Promise.all(['transit', 'streets', 'plots'].map((n) => fetch('data/' + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null))); const names = Object.keys(MODS).filter((n) => n !== 'ui'); const modP = Promise.all(names.map((n) => import(MODS[n]).catch(() => null)));
+    let got = 0; const map = loadPacked('city', 32, (f) => { got = f; P(0.02 + 0.2 * f, 'Unfolding the map'); }), json = Promise.all(['transit', 'streets', 'plots'].map((n) => bring('data/' + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null))); const names = Object.keys(MODS).filter((n) => n !== 'ui'); const modP = Promise.all(names.map((n) => import(MODS[n]).catch(() => null)));
     R.sky.bake && R.sky.bake(); for (const f of mats.bake()) { P(0.1 + 0.18 * f, 'Mixing the paints'); await yieldFrame(); } matTextures.m0 = mats.m0; matTextures.m1 = mats.m1; this.city.mats = mats; await Promise.race([document.fonts ? document.fonts.load('800 60px "Baloo Da 2"', 'চা Tea') : 0, new Promise((r) => setTimeout(r, 1800))]).catch(() => {});
     this.city.signs = signTexture(); this.city.fine = R.q.detail >= 0.8; this.trees.bake(mats.m0);
     this.city.onLandmark = (m) => { this.lm.got(m); const p = PLACES[m.k]; if (m.bvh) this.world.addMark(p, m, placeRot(p)); R.hgt.stale = true; }; this.city.onTile = (t) => this.emit('tile', t); this.city.onDrop = (t) => this.emit('tiledrop', t);
