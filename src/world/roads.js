@@ -217,16 +217,18 @@ export class Roads {
     if (out.length < 6) { const m = Math.min(L, Math.max(0, (r0 + end) / 2)); return this._at(a, m, off, out); } return out;
   }
   _at(a, s, off, out) { const { X, Z, Y, e0, e1 } = this, e = a >> 1, d = a & 1, inc = d ? -1 : 1; let k = d ? e1[e] : e0[e]; const last = d ? e0[e] : e1[e]; let c = 0; while (k !== last) { const q = k + inc, dx = X[q] - X[k], dz = Z[q] - Z[k], l = Math.hypot(dx, dz) || 1e-6; if (c + l >= s || q === last) { const u = Math.max(0, Math.min(1, (s - c) / l)), tx = dx / l, tz = dz / l; out.length = 0; for (const v of [Math.max(0, u - 0.25 / l), Math.min(1, u + 0.25 / l)]) out.push(X[k] + dx * v - tz * off, (Y[k] + (Y[q] - Y[k]) * v) / 8, Z[k] + dz * v + tx * off); return out; } c += l; k = q; } return out; }
+  // on the inside of a sharp bend a line moved sideways can run back over itself: those points go
+  _unfold(q) { for (let k = 3; k + 5 < q.length; ) { const ax = q[k] - q[k - 3], az = q[k + 2] - q[k - 1], bx = q[k + 3] - q[k], bz = q[k + 5] - q[k + 2]; if (ax * bx + az * bz < 0) { q.splice(k, 3); k = Math.max(3, k - 3); } else k += 3; } return q; }
   _radius(n) { return this.nS[n + 1] - this.nS[n] > 2 ? (this.J[this.nK[n]] || 16) / 8 : 0; }
   // how many lanes an arc has, and how far lane i lies from the middle of the road (negative = left of travel)
   // the width that is really paved on edge e: where houses crowd a street the kerbs come closer, on both sides alike
   wide(e) { const M = this._wide || (this._wide = new Float32Array(this.eL.length)); if (M[e]) return M[e]; const o = this.eL[e] * 7, w = this.lh[o + 3]; let m = w; if (this.CL && this.lh[o] <= 5 && !this.lh[o + 2]) for (let k = this.e0[e]; k <= this.e1[e]; k++) if (this.CL[k]) m = Math.min(m, (this.CL[k] / 8 - 0.15) * 2); return (M[e] = Math.max(m, Math.min(w, this.lh[o] <= 3 ? 5 : 2.6))); }
-  laneCount(a, t) { const o = this.eL[a >> 1] * 7, c = this.lh[o], open = this.open(t)[this.eR[a >> 1]]; if (!((open >> (a & 1)) & 1) || !(this.eF[a >> 1] & 1)) return 0; const W0 = this.wide(a >> 1), W = open === 3 ? W0 / 2 : W0; return c >= 4 ? 1 : Math.max(1, Math.min(4, Math.round(W / 3.3))); }
+  laneCount(a, t) { const o = this.eL[a >> 1] * 7, c = this.lh[o], open = this.open(t)[this.eR[a >> 1]]; if (!((open >> (a & 1)) & 1) || !(this.eF[a >> 1] & 1)) return 0; const W0 = this.wide(a >> 1), W = open === 3 ? W0 / 2 : W0; return c >= 4 ? 1 : Math.max(1, Math.min(4, Math.floor((W + 0.45) / 3.2))); }
   laneOffset(a, i, n, t) { const w = this.wide(a >> 1), both = this.open(t)[this.eR[a >> 1]] === 3, W = both ? w / 2 : w, lw = W / n; return -(w / 2) + lw * (i + 0.5); }
   // lane(arc, i, t) -> { arc, i, n, line, c, w, off, v (m/s), p: Float32Array [x,y,z,...], s: Float32Array metres, len, stop, sig, from, to }. Kept once made (until the one-way hour flips).
   lane(a, i = 0, t) {
     const n = this.laneCount(a, t); if (!n) return null; i = Math.min(i, n - 1); const code = this.open(t)[this.eR[a >> 1]], key = a * 64 + i * 4 + code; const M = (this._lanes = this._lanes || new Map()); let l = M.get(key); if (l) return l; if (M.size > 6000) M.clear();
-    const e = a >> 1, d = a & 1, from = d ? this.eB[e] : this.eA[e], to = d ? this.eA[e] : this.eB[e], off = this.laneOffset(a, i, n, t), c = this.eC[e]; const p = Float32Array.from(this._offset(a, off, this._radius(from), this._radius(to))), s = new Float32Array(p.length / 3); for (let k = 1; k < s.length; k++) s[k] = s[k - 1] + Math.hypot(p[k * 3] - p[k * 3 - 3], p[k * 3 + 2] - p[k * 3 - 1]);
+    const e = a >> 1, d = a & 1, from = d ? this.eB[e] : this.eA[e], to = d ? this.eA[e] : this.eB[e], off = this.laneOffset(a, i, n, t), c = this.eC[e]; const r0 = this._radius(from), r1 = this._radius(to), E = this.eLen[e], p = Float32Array.from(this._unfold(E - r0 - r1 < 1.5 ? this._at(a, Math.max(0, Math.min(E, (r0 + E - r1) / 2)), off, []) : this._offset(a, off, r0, r1))), s = new Float32Array(p.length / 3); for (let k = 1; k < s.length; k++) s[k] = s[k - 1] + Math.hypot(p[k * 3] - p[k * 3 - 3], p[k * 3 + 2] - p[k * 3 - 1]);
     const len = s[s.length - 1], sg = this.arcSig ? this.arcSig.get(a) : null; l = { arc: a, i, n, line: this.eL[e], c, w: this.wide(e), off, v: V0[c] * KMH, p, s, len, stop: Math.max(0, len - (sg ? 1.6 : 0.8)), sig: sg ? sg[0] : -1, grp: sg ? sg[1] : 0, from, to, yield: !sg && this.nS[to + 1] - this.nS[to] > 2 && this.nC[to] < c }; M.set(key, l); return l;
   }
   // lanes(line, t) -> every lane of a line, both ways, junction piece by junction piece
@@ -238,7 +240,9 @@ export class Roads {
   }
   // connector(laneA, laneB) -> { p: [x,y,z,...], s, len }: smooth curve from the end of one lane to the start of the next. Same shape every time.
   connector(A, B) {
-    const M = (this._con = this._con || new Map()), key = A.arc * 8 + A.i + '>' + (B.arc * 8 + B.i); let c = M.get(key); if (c) return c; if (M.size > 6000) M.clear(); const p = [], a = A.p, b = B.p, n = a.length; curve(p, a[n - 3], a[n - 2], a[n - 1], a[n - 3] - a[n - 6], a[n - 1] - a[n - 4], b[0], b[1], b[2], b[3] - b[0], b[5] - b[2]); const s = new Float32Array(p.length / 3); for (let k = 1; k < s.length; k++) s[k] = s[k - 1] + Math.hypot(p[k * 3] - p[k * 3 - 3], p[k * 3 + 2] - p[k * 3 - 1]); c = { p: Float32Array.from(p), s, len: s[s.length - 1] }; M.set(key, c); return c;
+    const M = (this._con = this._con || new Map()), key = A.arc * 8 + A.i + '>' + (B.arc * 8 + B.i); let c = M.get(key); if (c) return c; if (M.size > 6000) M.clear(); const p = [], a = A.p, b = B.p, n = a.length; const ux = a[n - 3] - a[n - 6], uz = a[n - 1] - a[n - 4], ul = Math.hypot(ux, uz) || 1, gx = b[0] - a[n - 3], gz = b[2] - a[n - 1], g = Math.hypot(gx, gz), wx = b[3] - b[0], wz = b[5] - b[2];
+    if (g < 6 && (ux * gx + uz * gz) / ul < g * 0.6 && ux * wx + uz * wz > 0.3 * ul * Math.hypot(wx, wz)) p.push(b[0], b[1], b[2], b[0], b[1], b[2]); // the next lane begins beside or behind the end of this one: straight over to it, no hook
+    else { curve(p, a[n - 3], a[n - 2], a[n - 1], ux, uz, b[0], b[1], b[2], wx, wz); this._unfold(p); } const s = new Float32Array(p.length / 3); for (let k = 1; k < s.length; k++) s[k] = s[k - 1] + Math.hypot(p[k * 3] - p[k * 3 - 3], p[k * 3 + 2] - p[k * 3 - 1]); c = { p: Float32Array.from(p), s, len: s[s.length - 1] }; M.set(key, c); return c;
   }
   // drive(arcs, { lane, t, from, to }) -> { pts: [[x, z, y]], len, stops: [[s, signal, group]] }: one smooth driving line through a list of arcs, in lane `lane` (0 = kerb). Used for buses, autos and taxis.
   drive(arcs, o = {}) {
@@ -263,7 +267,7 @@ export class Roads {
     });
   }
   // light(i, group, t) -> 'g' | 'a' | 'r'; also sets this.left, the seconds until that light changes (for countdown boards)
-  light(i, g, t) { const S = this.signals[i]; if (!S || S.groups < 2) { this.left = 0; return 'g'; } const w = phase(S.groups), u = ((((t + S.shift) % S.cycle) + S.cycle) % S.cycle) / S.cycle; const a = w[g] * S.cycle, b = w[g + 1] * S.cycle - 6, x = u * S.cycle; if (x >= a && x < b) { this.left = b - x; return 'g'; } if (x >= b && x < b + 4) { this.left = b + 4 - x; return 'a'; } this.left = x < a ? a - x : S.cycle - x + a; return 'r'; }
+  light(i, g, t) { const S = this.signals[i]; if (!S || S.groups < 2) { this.left = 0; return 'g'; } const w = phase(S.groups), u = ((((t + S.shift) % S.cycle) + S.cycle) % S.cycle) / S.cycle; const a = w[g] * S.cycle, b = w[g + 1] * S.cycle - 6, x = u * S.cycle; this.span = b - a; if (x >= a && x < b) { this.left = b - x; return 'g'; } if (x >= b && x < b + 4) { this.left = b + 4 - x; return 'a'; } this.left = x < a ? a - x : S.cycle - x + a; return 'r'; }
 }
 // The packed city leaves out roads tagged as tunnels or below ground (underpasses at Ultadanga and Dum Dum station, some mistagged lanes).
 // streets.links brings them back for routing: [class, oneway, width, name, [x, z, x, z, ...]]. They become extra lines after the city's own; nothing is drawn for them.

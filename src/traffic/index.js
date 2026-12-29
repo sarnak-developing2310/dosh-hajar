@@ -28,7 +28,7 @@ export default class Traffic {
   save() { return { wheel: this.wheel ? this.wheel.keep() : null }; } restore(d) { if (this.wheel) this.wheel.back(d && d.wheel); }
   update(dt, g) { if (this.ready && this.g.bike) this.g.bike.update(dt); if (this.wheel && this.wheel.again && g.mode === 'walk' && !g.hold && !g.player.frame) { this.wheel.again = false; this.wheel.get(); }
     if (!this.ready) return; const t = g.clock.t, P = g.player && g.mode !== 'title' ? (g.player.frame ? g.player.frame.p : g.player.p) : g.cam.p, h = (t / 3600) % 24; this.tm += dt; this.night = Math.max(1 - smooth(5.3, 6.1, h), smooth(17.4, 18.3, h), 0.6 * smooth(0.5, 0.95, g.env.cloud || 0) * smooth(0.3, 0.8, g.env.rain || 0));
-    this.trams.day = 1 - Math.max(1 - smooth(5, 6.5, h), smooth(17, 18.6, h)); this.trams.update(dt, t); this.drive.trams = this.trams.boxes; this.drive.rider = this.ride.v; this.drive.car = this.wheel.car; this.drive.update(dt, t, P, g.cam); this.ride.update(dt); this.wheel.update(dt); if (this.cab) this.cab.update(dt); this.aboard.aside(dt); this.aboard.yieldTo(dt); this.aboard.update(dt); this.push(P, dt); this.railings.update(); this.fill(t);
+    this.trams.day = 1 - Math.max(1 - smooth(5, 6.5, h), smooth(17, 18.6, h)); this.trams.update(dt, t); this.drive.trams = this.trams.boxes; this.drive.rider = this.ride.v; this.drive.car = this.wheel.on ? this.wheel.car : null; this.drive.left = this.wheel.on ? null : this.wheel.car; this.drive.update(dt, t, P, g.cam); this.ride.update(dt); this.wheel.update(dt); if (this.cab) this.cab.update(dt); this.aboard.aside(dt); this.aboard.yieldTo(dt); this.aboard.update(dt); this.push(P, dt); this.railings.update(); this.fill(t);
   }
   // boxes that hold people back, and what the ears get
   push(P, dt) {

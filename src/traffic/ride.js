@@ -28,7 +28,7 @@ export class Ride {
     const g = this.g, R = g.roads, t = g.clock.t, D = this.tr.drive; let w = null; try { w = R.route([v.x, v.z], [q.x, q.z], { mode: 'car', t, ...o }); } catch (e) { console.error('ride', e); } if (!w || !w.arcs || !w.arcs.length || w.len < 60) return false;
     const A = w.arcs, n = R.laneCount(A[0], t); if (!n) return false; let L = null, b = null; for (let i = 0; i < n; i++) { const l = R.lane(A[0], i, t), h = near(R, l, v.x, v.z); if (!b || h.d < b.d) { b = h; L = l; } } if (!L || b.d > 16) return false;
     if (v.still) { D.parked = D.parked.filter((p) => p !== v); const K = KIND[v.kind]; v = { kind: v.kind, K, k: 0, latT: 0, v: 0, len: K.len, wid: K.wid, x: v.x, y: v.y, z: v.z, dx: v.dx, dz: v.dz, yaw: v.yaw, pitch: 0, a: 0, wait: 0, pass: 0, hold: 0, stopAt: -1, turn: '', seed: v.seed, mood: 1, col: v.col, col2: v.col, two: false, vx: 0, vz: 0, blink: 0, id: ++D.n, bd: null, route: null }; D.list.push(v); }
-    v.L = L; v.con = null; v.s = b.s; v.k = 0; v.lat = clamp(b.lat, -3.5, 3.5); v.latT = 0; v.plan = A; v.pi = 0; v.goal = [q.x, q.z]; v.mood = 1.08; v.hold = 0; v.gone = 0; v.mine = 1; v.jump = 6; if (!L._t) D.study(L, D.stopsNear(L)); D.enter(v); const G = R.lane(A[A.length - 1], 0, t); this.end = G ? Math.max(0, G.len - near(R, G, q.x, q.z).s) : 0; this.len = w.len; return v;
+    v.latT = 0; v.plan = A; v.pi = 0; v.goal = [q.x, q.z]; v.mood = 1.08; v.hold = 0; v.gone = 0; v.mine = 1; if (!L._t) D.study(L, D.stopsNear(L)); D.put(v, L, b.s, clamp(b.lat, -3.5, 3.5)); const G = R.lane(A[A.length - 1], 0, t); this.end = G ? Math.max(0, G.len - near(R, G, q.x, q.z).s) : 0; this.len = w.len; return v;
   }
   // he gets in and is driven to q = { x, z, t, yaw, sec, km }. Resolves when he stands on the pavement again
   async go(v, q, o = {}) {
@@ -42,8 +42,8 @@ export class Ride {
   update(dt) {
     const g = this.g, D = this.tr.drive, P = g.player; if (!this.v) return this.look(dt); const v = this.v; if (P.frame !== this.f) return this.drop(); this.set(dt); if (this.over) return;
     if (!D.list.includes(v)) { this.end = 0; return this.skip(); } // the road ended under him (one-way hours): the rest passes in a fade
-    this.stuck = v.v < 0.3 && !v.red && !(v.hold > 0 && v.hold < 1e3) ? this.stuck + dt : 0; const last = v.pi >= v.plan.length - 1 && !v.con && v.stopAt > 0;
-    if (v.hold > 1e3 || (last && v.stopAt - v.s < 22 && this.stuck > 1.5)) return this.finish(); if (this.stuck > 7) { v.jump = 5; this.stuck = 0; }
+    this.stuck = v.v < 0.3 && !v.rq && !(v.hold > 0 && v.hold < 1e3) ? this.stuck + dt : 0; const last = v.pi >= v.plan.length - 1 && !v.con && v.stopAt > 0;
+    if (v.hold > 1e3 || (last && v.stopAt - v.s < 22 && this.stuck > 1.5)) return this.finish(); if (this.stuck > 9) { D.unjam(v); this.stuck = 4; }
   }
   // the vehicle goes back to being one of many
   drop() { const v = this.v, f = this.f; this.v = null; this.f = null; this.over = false; if (v) { v.mine = 0; v.plan = null; v.roll = 0; v.stopAt = -1; v.hold = v.K.big ? 3 : 1.8; if (this.tr.drive.list.includes(v) && !v.con) this.tr.drive.enter(v), (v.hold = 1.8); } if (f && this.g.rides) this.g.rides.frames.delete(f); const ok = this.ok; this.ok = null; if (ok) ok(true); }
@@ -141,7 +141,7 @@ export class Wheel {
   // the hire is paid for: it is kept with the life, where it stands, and he is back at the wheel if he was driving
   keep() { const c = this.car; return c ? { k: this.kind, x: c.x, y: c.y, z: c.z, yaw: c.yaw, u: this.until, on: this.on ? 1 : 0 } : null; }
   back(q) { if (this.on) this.off(true); this.leave(); this.again = false; if (!q || !HIRE[q.k] || ![q.x, q.y, q.z, q.yaw, q.u].every(Number.isFinite) || q.u <= this.g.s.t) return; this.until = q.u; this.make(q.k, [q.x, q.z, q.yaw]); this.car.y = this.ys = q.y; this.seat(q.yaw, q.x, q.y, q.z); this.again = !!q.on; }
-  horn() { this.hooted = true; const g = this.g, c = this.car, C = g.people && g.people.crowd, s = Math.sin(c.yaw), k = Math.cos(c.yaw); if (this.cool > 0) return; this.cool = 0.5; if (g.audio && g.audio.play) g.audio.play(this.K.horn, { p: [c.x, c.y + 1, c.z] }); for (const v of this.tr.drive.list) { const dx = v.x - c.x, dz = v.z - c.z, al = dx * s + dz * k; if (al > 0 && al < 16 && Math.abs(dx * k - dz * s) < 2.4) v.jump = 1.5; } if (C) for (const q of C.live) { if (q.state !== 'walk' || q.j === undefined || q.lead) continue; const dx = q.x - c.x, dz = q.z - c.z, al = dx * s + dz * k, sd = dx * k - dz * s; if (al < 0.5 || al > 16 || Math.abs(sd) > 2.1) continue; q.j = clamp(q.j + (sd >= 0 ? 1 : -1) * (Math.cos(q.yaw - c.yaw) > 0 ? 1 : -1) * 0.8, -0.95, 0.95); } }
+  horn() { this.hooted = true; const g = this.g, c = this.car, C = g.people && g.people.crowd, s = Math.sin(c.yaw), k = Math.cos(c.yaw); if (this.cool > 0) return; this.cool = 0.5; if (g.audio && g.audio.play) g.audio.play(this.K.horn, { p: [c.x, c.y + 1, c.z] }); for (const v of this.tr.drive.list) { const dx = v.x - c.x, dz = v.z - c.z, al = dx * s + dz * k; if (al > 0 && al < 16 && Math.abs(dx * k - dz * s) < 2.4) v.hoot = 1.5; } if (C) for (const q of C.live) { if (q.state !== 'walk' || q.j === undefined || q.lead) continue; const dx = q.x - c.x, dz = q.z - c.z, al = dx * s + dz * k, sd = dx * k - dz * s; if (al < 0.5 || al > 16 || Math.abs(sd) > 2.1) continue; q.j = clamp(q.j + (sd >= 0 ? 1 : -1) * (Math.cos(q.yaw - c.yaw) > 0 ? 1 : -1) * 0.8, -0.95, 0.95); } }
   bump(e) { const g = this.g; if (this.cool > 0) return; this.cool = 0.5; this.knocks++; g.cam.shake = Math.min(1, g.cam.shake + 0.25 + e * 0.06); this.dp += -e * 0.16; if (g.audio && g.audio.play) g.audio.play('book_thud', { p: [this.car.x, this.car.y + 0.6, this.car.z], gain: 1.6 }); }
 
   // ---- once a frame, in place of walking
