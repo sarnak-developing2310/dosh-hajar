@@ -1,6 +1,6 @@
-// Dosh Hajar, packed by tools/pack.mjs from 241 modules
+// Dosh Hajar, packed by tools/pack.mjs from 246 modules
 const __root = new URL("./", document.baseURI), __reg = {}, __url = (p) => new URL(p, __root).href, __imp = (u, from) => { const id = new URL(u, 'file:///' + from).pathname.slice(1); return __reg[id] ? Promise.resolve(__reg[id]) : Promise.reject(new Error('Failed to fetch dynamically imported module: ' + id)); };
-let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212, $213, $214, $215, $216, $217, $218, $219, $220, $221, $222, $223, $224, $225, $226, $227, $228, $229, $230, $231, $232, $233, $234, $235, $236, $237, $238, $239, $240;
+let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212, $213, $214, $215, $216, $217, $218, $219, $220, $221, $222, $223, $224, $225, $226, $227, $228, $229, $230, $231, $232, $233, $234, $235, $236, $237, $238, $239, $240, $241, $242, $243, $244, $245;
 // ---- src/ui/dom.js
 {
 
@@ -464,7 +464,7 @@ function settingsPanel(ui) {
   ]; return h('div.settings', R);
 }
 
-const KEYS = [['W A S D', 'Walk'], ['Shift', 'Run'], ['Mouse', 'Look around'], ['E', 'Do the thing in front of you'], ['P', 'Phone (Tab does the same)'], ['M', 'Map'], ['N', 'Notebook'], ['F', 'Camera'], ['T', 'Wait: let time pass (hold it to let the day run)'], ['X', 'Sit down where you are, or stand up'], ['Bicycle', 'W pedals, S brakes, A D steer, Shift stands up, C hops, Space rings the bell'], ['V', 'Change the view'], ['Esc', 'Step back, or pause']];
+const KEYS = [['W A S D', 'Walk'], ['Shift', 'Run'], ['Mouse', 'Look around'], ['E', 'Do the thing in front of you'], ['P', 'Phone (Tab does the same)'], ['M', 'Map'], ['N', 'Notebook'], ['F', 'Camera'], ['T', 'Wait: let time pass (hold it to let the day run)'], ['X', 'Sit down where you are, or stand up'], ['Bicycle', 'W pedals, S brakes, A D steer, Shift stands up, C hops, Space rings the bell'], ['Driving', 'W drives, S brakes and reverses, A D steer, Shift full throttle, C handbrake, Space the horn'], ['V', 'Change the view'], ['Esc', 'Step back, or pause']];
 const TOUCH = [['Left thumb', 'Walk. Push further to run'], ['Right thumb', 'Look around'], ['Round button', 'Do the thing in front of you'], ['Phone button', 'Phone, map, notebook'], ['Clock button', 'Wait: let time pass'], ['Bicycle', 'Left thumb up to pedal, down to brake. The jump button rings the bell']];
 const PAD = [['Left stick', 'Walk'], ['Right stick', 'Look'], ['A or cross', 'Do the thing in front of you, choose'], ['B or circle', 'Back, sit'], ['Y or triangle', 'Phone'], ['X or square', 'Map'], ['Left shoulder', 'Wait: let time pass'], ['Options', 'Pause']];
 const keyRow = ([k, t]) => h('div.kr', h('span.ks', k.replace(' (hold)', '').split(/ (?=[A-Z]$| [A-Z])| /).map((c) => h('span.key', c)), /hold/.test(k) && h('small', 'hold')), h('span', t));
@@ -555,7 +555,7 @@ class Hud {
   // The hub hands over the best thing in reach; it can also be read from g.spots.
   prompt(s) { this.given = true; this.spot = s || null; }
   promptTick() {
-    const g = this.ui.g; let s = this.given ? this.spot : g.spots && (typeof g.spots.best === 'function' ? null : g.spots.best || g.spots.current); if (!this.on || this.ui.layers.top?.modal) s = null; const e = this.promptEl; const kv = (v) => (typeof v === 'function' ? v() : v); const key = s ? [s.id, kv(s.label), kv(s.sub)].join('|') : '';
+    const g = this.ui.g; let s = this.given ? this.spot : g.spots && (typeof g.spots.best === 'function' ? null : g.spots.best || g.spots.current); if (!this.on || this.ui.layers.top?.modal) s = null; if (s && s.when && !s.when(g)) s = null; /* gone since the last look, so its words may be gone too */ const e = this.promptEl; const kv = (v) => (typeof v === 'function' ? v() : v); const key = s ? [s.id, kv(s.label), kv(s.sub)].join('|') : '';
     if (key !== this.last.pk) { this.last.pk = key; if (!s) e.hidden = true; else { const val = (v) => (typeof v === 'function' ? v() : v); e.replaceChildren(h('div.ringd'), node('<svg class="thread" viewBox="0 0 34 30" preserveAspectRatio="none" fill="none"><path pathLength="1" d="M0 30L24 0H34" stroke="#FBF6EA" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>'), h('button.tag', { tabindex: -1, onclick: () => this.ui.use(s) }, h('span.key', s.key || 'E'), h('span.t', val(s.label), s.bn && h('span', { lang: 'bn' }, val(s.bn))), h('span.s', val(s.sub) || ''))); e.hidden = false; e.low = undefined; play(e.querySelector('.tag'), [{ clipPath: 'inset(-10% 100% -30% 0)', opacity: 0.2 }, { clipPath: 'inset(-10% -6% -30% -4%)', opacity: 1 }], { ms: 260 }); play(e.querySelector('.ringd'), [{ transform: 'scale(2.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], { ms: 260 }); } }
     if (!s) return; const p = s.p && this.project(s.p, this._pq || (this._pq = {})), W = innerWidth, H = innerHeight, px = this.ui.rem; const low = !p || p.z < 0.2 || p.x < W * 0.06 || p.x > W * 0.94 || p.y < H * 0.12 || p.y > H * 0.86; if (low !== e.low) { e.low = low; e.classList.toggle('low', low); if (low) e.style.transform = ''; } if (!low) { const l = p.x > W - px * 20; if (l !== e.lf) { e.lf = l; e.classList.toggle('left', l); } e.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; }
   }
@@ -1858,14 +1858,15 @@ class MiniMap {
   constructor(ui) {
     this.ui = ui; this.cv = h('canvas'); this.sp = h('b.num'); this.br = h('i'); this.spd = h('div.mm-s', { hidden: true }, this.sp, h('small', 'km/h'), h('span.mm-b', this.br)); this.far = h('div.mm-d.num', { hidden: true }); this.el = h('div.mm', { hidden: true, 'aria-hidden': 'true' }, this.cv, this.spd, this.far); ui.hud.el.append(this.el); this.t = 0; this.wait = 5; this.s = 0.62;
   }
-  want() { const k = this.ui.settings.get('mini'), P = this.ui.g.player, G = this.ui.guide.plan; if (!P || P.frame && P.frame.closed && !G || this.ui.g.s.in || this.ui.g.under) return false; if (k === 'off') return false; return k === 'on' && !(this.ui.touch && this.ui.touch.on) ? true : !!(P.bike || G); }
+  rails(g) { const a = g.traffic && g.traffic.trams && g.traffic.trams.hand, b = g.rail && g.rail.driver; return a && a.q ? a : b && b.q ? b : null; } // a tram or train he drives
+  want() { const k = this.ui.settings.get('mini'), P = this.ui.g.player, G = this.ui.guide.plan; if (!P || P.frame && P.frame.closed && !G || this.ui.g.s.in || this.ui.g.under) return false; if (k === 'off') return false; return k === 'on' && !(this.ui.touch && this.ui.touch.on) ? true : !!(P.bike || G || this.rails(this.ui.g)); }
   async load() {
     if (this.up) return; this.up = true; const K = await mapKit(this.ui), D = K.data, was = D.onHouses; this.m = new MapDraw(D); const mine = D.onHouses; D.onHouses = () => { if (was) was(); mine(); }; this.k = K; // the big map keeps its own painter
     const T = (this.ui.g.data && this.ui.g.data.transit) || {}; this.stands = (T.stands || []).filter((q) => q.k !== 'prepaid'); this.metro = D.stops.filter((q) => q.kind === 'metro' || q.kind === 'rail'); this.ready = true;
   }
   update(dt) {
     if (!this.up) { const m = this.ui.g.mode; if (m === 'walk' && this.ui.settings.get('mini') !== 'off' && (this.wait -= dt) < 0) this.load().catch((e) => console.warn('small map', e)); return; } if (!this.ready) return; const on = this.ui.hudOn() && this.want(); if (on !== this.on) { this.on = on; this.el.hidden = !on; } if (!on) return;
-    const g = this.ui.g, P = g.player, V = P.bike, m = this.m, R = 72 * (this.ui.rem / 16), dpr = Math.min(2, devicePixelRatio || 1), v = V ? Math.abs(V.v || 0) : 0; const step = V ? (V.K ? (v > 9 || (this.zs === 0.3 && v > 6) ? 0.3 : 0.42) : 0.5) : 0.62; this.zs = step; this.s += (step - this.s) * Math.min(1, dt * 2.4); if (Math.abs(this.s - step) < 0.004) this.s = step;
+    const g = this.ui.g, P = g.player, V = P.bike || this.rails(g), m = this.m, R = 72 * (this.ui.rem / 16), dpr = Math.min(2, devicePixelRatio || 1), v = V ? Math.abs(V.v || 0) : 0; const step = V ? (V.K ? (v > 9 || (this.zs === 0.3 && v > 6) ? 0.3 : 0.42) : 0.5) : 0.62; this.zs = step; this.s += (step - this.s) * Math.min(1, dt * 2.4); if (Math.abs(this.s - step) < 0.004) this.s = step;
     if (this.R !== R || this.dpr !== dpr) { this.R = R; this.dpr = dpr; this.cv.width = this.cv.height = Math.ceil(R * 2 * dpr); m.size(R * 2.9, R * 2.9, dpr); }
     const kmh = Math.round(v * 3.6); if (!!V !== this.hv) { this.hv = !!V; this.spd.hidden = !V; } if (V && kmh !== this.lk) { this.lk = kmh; this.sp.textContent = kmh; } if (V && V.breath !== undefined) { const b = Math.round(V.breath * 20); if (b !== this.lb) { this.lb = b; this.br.style.transform = `scaleX(${b / 20})`; this.br.parentNode.style.opacity = b < 20 ? 1 : 0; } } else if (this.lb !== -1) { this.lb = -1; this.br.parentNode.style.opacity = 0; }
     m.theme(g.clock.h > 18.4 || g.clock.h < 5.4); const s0 = m.v.s; m.v.x = P.p[0]; m.v.z = P.p[2]; m.v.s = this.s; if (s0 !== this.s && this.s !== step) m.zoomed = performance.now(); m.work(1.6); if ((this.t -= dt) > 0) return; this.t = 0.03; this.paint(g, P);
@@ -2757,9 +2758,11 @@ float ln(float d,float w){float f=fwidth(d)*.75+1e-4;return (1.-smoothstep(w-f,w
 float pe(float x,float t){float w=.018+fwidth(x)*.7;return smoothstep(t-w,t+w,x);}
 float rim(float x,float t){return 1.-smoothstep(.0,.045+fwidth(x),abs(x-t));}
 Mt tint(Mt m,vec3 c){m.a*=c;return m;}
+// takes the orange out of a surface: footpaths, cement and trodden earth here are grey-brown, not sand
+Mt grey(Mt m,float t,float k){m.a=mix(m.a,vec3(dot(m.a,vec3(.34,.50,.16)))*vec3(1.03,1.,.95),t)*k;return m;}
 // open land between houses: worn concrete where the quarter is dense, trodden earth, and grass where there is air
 Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g))*smoothstep(.03,.22,lc.r),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=.07+lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
-  Mt e=tint(mt2(p,6.,9.,.35*k),vec3(.98,.95,.93)),g=mt2(p,6.,8.,.4*k),c=tint(mt(p,5.,2.),vec3(.80,.76,.74));float cg=pe(cs,.40);gr=pe(gs,.10);
+  Mt e=grey(mt2(p,6.,9.,.35*k),.52,.88),g=mt2(p,6.,8.,.4*k),c=grey(mt(p,5.,2.),.60,.74);float cg=pe(cs,.40);gr=pe(gs,.10);
   Mt m=mx(e,c,cg);m.a*=1.-.20*rim(cs,.40)*(1.-gr);m=mx(m,g,gr);m.a*=1.-.22*rim(gs,.085);m.a*=mix(vec3(.88,.86,.96),vec3(1.07,1.04,.98),smoothstep(.35,.6,n3));return m;}
 // distance between the two nearest cell borders: the net of cracks in tired asphalt
 float vor(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j),r=g+hash22(n+g)*.9-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}
@@ -2826,9 +2829,10 @@ void main(){
   else if(c==10u||c==11u){m=mt2(p,7.,6.,k*.5);m.a*=1.35;float u=vU.x,v=vU.y,hw=float(vC.y)/8.;float pt=0.;if(c==10u){pt=ln(u,.45)*step(fract(v/50.),.6);pt=max(pt,ln(abs(u)-hw+1.,.45));}else m.a=mix(m.a,vec3(.6,.42,.05),ln(u,.12));m.a=mix(m.a,vec3(.62),pt*.8);float rb=exp(-pow(abs(u)/9.,2.))*.5;m.a*=1.-rb*step(9.5,float(c));}
   else if(c==14u){float d=max(vU.x,0.),b=vU.y,sd=float(vSd)/255.;float ca=cos(vAn),sa=sin(vAn);vec2 q=mat2(ca,-sa,sa,ca)*p;float n3=texture(tM0,vec3(p/8.7+.4,12.),TB).r;
     // four real pavement kinds by street: grey cement squares, cream and red blocks, large cement slabs, worn brick-red tiles
-    if(sd<.42)m=mt(q,2.4,7.);else if(sd<.66){m=mt(q,2.4,7.);vec2 h=floor(q/1.2);m.a*=mod(h.x+h.y,2.)<.5?vec3(1.12,1.04,.90):vec3(1.02,.66,.54);}else if(sd<.88){m=tint(mt(q,5.,2.),vec3(.80,.76,.74));}else m=tint(mt(q,2.0,7.),vec3(1.06,.74,.62));
+    if(sd<.50)m=grey(mt(q,2.4,7.),.68,sd<.25?.84:.72);else if(sd<.68){m=grey(mt(q,2.4,7.),.62,.86);vec2 h=floor(q/1.2);m.a*=mod(h.x+h.y,2.)<.5?vec3(1.02,.99,.93):vec3(.90,.66,.58);}else if(sd<.90){m=grey(mt(q,5.,2.),.60,.76);}else m=tint(grey(mt(q,2.0,7.),.55,.86),vec3(1.02,.74,.64));
+    if(vC.y==6u)m=tint(mt(q,sd<.5?3.:2.2,sd<.72?2.:9.),sd<.3?vec3(.86,.83,.82):sd<.6?vec3(.74,.72,.73):sd<.72?vec3(.86,.62,.52):vec3(.92,.89,.86)); // the low edge of a lane: cement, stone, or red oxide
     m.a*=mix(vec3(.90,.88,.96),vec3(1.09,1.05,.99),pe(n3,.49));
-    float br2=.6*nz2+.4*n3,bk=pe(br2,.60);Mt e=tint(mt(p,6.,9.),vec3(.92,.88,.88));m=mx(m,e,bk);m.a*=1.-.25*rim(br2,.60);
+    float br2=.6*nz2+.4*n3,bk=pe(br2,.60);Mt e=grey(mt(p,6.,9.),.50,.80);m=mx(m,e,bk);m.a*=1.-.25*rim(br2,.60);
     // damp, dust and moss at the foot of the wall, kerb stone at the other edge
     float w1=smoothstep(.95,.10,b+(n3-.5)*1.1)*step(b,3.);m.a*=mix(vec3(1.),vec3(.66,.63,.70),w1);m.a=mix(m.a,vec3(.095,.135,.050),pe(.55*nz2+.45*n3-.25*smoothstep(.05,.45,b),.44)*w1*.75);
     float f=fwidth(d)+.004,kb=1.-smoothstep(.15-f,.15+f,d);m.a=mix(m.a,vec3(.44,.42,.41)*(.82+.36*n3),kb);m.a*=1.-.45*(1.-smoothstep(.012,.012+f,abs(d-.17)))*min(1.,.02/f);
@@ -9130,7 +9134,7 @@ class Hubs {
   }
   // ---- a bus or tram has stopped: some get in, some get out
   board() {
-    const C = this.C, G = this.g.traffic; if (!G || !G.drive) return; const V = this.halts || (this.halts = []); V.length = 0; for (const v of G.drive.list) if (v.K && v.K.big && v.kind !== 'lorry') { if (v.hold > 1.5) V.push(v); else if (!(v.hold > 0)) v.let = 0; }
+    const C = this.C, G = this.g.traffic; if (!G || !G.drive) return; const V = this.halts || (this.halts = []); V.length = 0; for (const v of G.drive.list) if (v.K && v.K.big && v.kind !== 'lorry') { if (v.hold > 1.5) V.push(v); else if (!(v.hold > 0)) v.let = 0; } const w = G.wheel; if (w && w.on && w.K.big) { if (w.car.hold > 1.5) V.push(w.car); else w.car.let = 0; } // the bus he drives himself
     if (G.trams && G.trams.live) for (const q of G.trams.live.values()) if (!q.hide && q.d < 90) for (const c of q.cars) { const v = c.stop || (c.stop = { tram: 1, x: 0, z: 0, yaw: 0, len: 12, wid: 2.1, hold: 0, v: 0, let: 0 }); v.x = c.p[0]; v.z = c.p[2]; v.yaw = c.yaw; v.v = q.spd; v.hold = q.state === 'dwell' ? 9 : 0; if (v.hold) V.push(v); else v.let = 0; }
     for (const v of V) {
       if (Math.hypot(v.x - C.cx, v.z - C.cz) > 72) continue; const h = this.near.find((q) => (v.tram ? q.k === 'tram' : q.k === 'bus') && q.l && Math.hypot(q.x - v.x, q.z - v.z) < 17); if (!h) continue; const D = [door(v, 0), door(v, 1)];
@@ -9140,7 +9144,7 @@ class Hubs {
   }
   boarding(p, dt) {
     const C = this.C, v = p.bus, D = v && door(v, p.door), gone = !v || !(v.hold > 0) || v.v > 0.5 || (p.t -= dt) < 0; if (gone) { p.state = 'stand'; p.bus = null; p.t = 20 + C.rnd() * 60; if (p.sp) { p.tx = p.sp.x; p.tz = p.sp.z; p.yw = p.sp.yaw; } return; }
-    const dx = D[0] - p.x, dz = D[1] - p.z, d = Math.hypot(dx, dz); if (d < 0.42) { this.buses++; return C.remove(p); } const s = Math.min(d, 1.9 * dt); p.x += (dx / d) * s; p.z += (dz / d) * s; const y = this.g.world.groundY(p.x, p.z); if (y > -1) p.y += (y - p.y) * Math.min(1, 9 * dt); C.turn(p, Math.atan2(dx, dz), 8, dt); C.anim(p, 'brisk', p.arm);
+    const dx = D[0] - p.x, dz = D[1] - p.z, d = Math.hypot(dx, dz); if (d < 0.42) { this.buses++; if (v.own) this.g.traffic.wheel.ticket(); return C.remove(p); } const s = Math.min(d, 1.9 * dt); p.x += (dx / d) * s; p.z += (dz / d) * s; const y = this.g.world.groundY(p.x, p.z); if (y > -1) p.y += (y - p.y) * Math.min(1, 9 * dt); C.turn(p, Math.atan2(dx, dz), 8, dt); C.anim(p, 'brisk', p.arm);
   }
 }
 // the two doors are on the left side, where the pavement is
@@ -9243,7 +9247,7 @@ class Crowd {
     let L = this.g.street && this.g.street.posts; if (L && this.g.posts) L = L.concat(this.g.posts); if (!L) { for (const p of [...this.staff.values()]) this.remove(p); return; } this.pn = (this.pn || 0) + 1; let left = 3; const S = this.pn;
     for (const o of L) {
       if (!o || !o.p) continue; const d = Math.hypot(o.p[0] - this.cx, o.p[2] - this.cz), p = this.staff.get(o.id); if (p) { if (d < 66) p.seen = S; continue; } if ((this.deep && o.p[1] > -1) || d > 58 || (left <= 0 && !this.fresh) || this.staff.size > 52) continue; if (this.live.length >= CROWD_MAX - 2) { const w = this.live.find((q) => !q.post && !q.lead && !this.seen(q.x, q.z)); if (!w) continue; this.remove(w); }
-      const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const n = this.add(look, r, o.p[0], o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; n.role = o.role; n.trade = o.trade || o.look; n.an = [b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')]; this.anim(n, n.an[0], n.an[1]); this.staff.set(o.id, n);
+      const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const gy = this.g.world.groundY(o.p[0], o.p[2]), n = this.add(look, r, o.p[0], gy > o.p[1] && gy - o.p[1] < 0.3 ? gy : o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; n.role = o.role; n.trade = o.trade || o.look; n.an = [b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')]; this.anim(n, n.an[0], n.an[1]); this.staff.set(o.id, n);
     }
     for (const [id, p] of this.staff) if (p.seen !== S) { this.remove(p); this.staff.delete(id); }
   }
@@ -9255,7 +9259,7 @@ class Crowd {
   // under the ground there is no street: only who is in the station or the train
   below(dt) {
     this.wt = (this.wt || 0) + dt; if (this.wt > 2.5 && !this.wiped) { this.wiped = true; for (const p of this.live.slice()) if (p.on && !p.r && !p.post && !p.lead) this.remove(p); this.walkers = 0; } this.last[0] = this.cx; this.last[1] = this.cz; if ((this.tPlan -= dt) <= 0) { this.tPlan = 0.6; this.post(); }
-    const R = this.g.rail && this.g.rail.riders; for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; p.moved = 0; if (p.r && R) R.move(p, dt); } for (const p of this.live) this.pose(p, dt);
+    const R = this.g.rail && this.g.rail.riders; for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; p.moved = 0; if (p.r && p.r.own) p.r.move(p, dt); else if (p.r && R) R.move(p, dt); } for (const p of this.live) this.pose(p, dt);
   }
   // ---- each frame
   step(dt, cam) {
@@ -9268,7 +9272,7 @@ class Crowd {
     let over = this.walkers - this.want - 10; for (let i = this.live.length - 1; i >= 0; i--) { const p = this.live[i]; if (!p || p.post || p.lead || p.r) continue; p.d = Math.hypot(p.x - this.cx, p.z - this.cz); if (p.d > RANGE + 9) this.remove(p); else if (over > 0 && !p.sp && p.d > NEAR && !this.seen(p.x, p.z)) { over -= 1 + p.members.length; this.walkers -= 1 + p.members.length; this.remove(p); } }
     // things to walk round: the player and everybody with a name
     this.near.length = 0; if (pl && !pl.frame) this.near.push(pl.p); for (const a of this.P.actors) if (a !== this.P.hero && a.visible && !a.frame) this.near.push(a.wp);
-    for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; if (p.state === 'post') { p.moved = 0; continue; } if (p.r) { p.moved = 0; if (G.rail) G.rail.riders.move(p, dt); continue; } if (p.state === 'stand') this.standing(p, dt); else if (p.state === 'board') this.hubs.boarding(p, dt); else this.walking(p, dt); p.moved = Math.hypot(p.x - p.px, p.z - p.pz); }
+    for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; if (p.state === 'post') { p.moved = 0; continue; } if (p.r) { p.moved = 0; if (p.r.own) p.r.move(p, dt); else if (G.rail) G.rail.riders.move(p, dt); continue; } if (p.state === 'stand') this.standing(p, dt); else if (p.state === 'board') this.hubs.boarding(p, dt); else this.walking(p, dt); p.moved = Math.hypot(p.x - p.px, p.z - p.pz); }
     for (const p of this.live) this.pose(p, dt);
   }
   turn(p, yaw, k, dt) { p.yaw = wrapPi(p.yaw + wrapPi(yaw - p.yaw) * (1 - Math.exp(-k * dt))); }
@@ -10765,7 +10769,7 @@ const lights = (m, x, y, zf, zr, r = 0.105) => { for (const s of [-1, 1]) { m.ma
 function taxiSign() { const m = new Mesh(); m.mat(M.PAINT, 0xffe9a0, { e: 0.30, night: 1 }); m.bbox(0, 1.59, -0.2, 0.42, 0.13, 0.15, 0.02); m.mat(M.PAINT, 0x101010); m.box(0, 1.625, -0.12, 0.28, 0.055, 0.012); m.mat(M.STEEL, 0x888888); return m; }
 function hatch() { const m = new Mesh(); PAINT(m); loft(m, [[-1.86, 0.66, 0.36, 0.92, 5], [-1.76, 0.77, 0.28, 1.0, 5], [-0.8, 0.82, 0.24, 0.98, 5.5], [0.6, 0.82, 0.24, 0.95, 5.5], [1.35, 0.79, 0.26, 0.86, 4.6], [1.78, 0.70, 0.30, 0.74, 4], [1.88, 0.56, 0.36, 0.62, 3.4]], 20); GLASS(m); loft(m, [[-1.72, 0.60, 0.9, 1.05, 6], [-1.48, 0.68, 0.9, 1.40, 6], [-0.5, 0.70, 0.9, 1.50, 6], [0.25, 0.69, 0.9, 1.44, 6], [1.10, 0.60, 0.88, 0.93, 6]], 18); PAINT(m); loft(m, [[-1.60, 0.60, 1.38, 1.42, 3.2], [-1.2, 0.68, 1.42, 1.525, 3.4], [-0.4, 0.695, 1.44, 1.545, 3.4], [0.22, 0.65, 1.42, 1.48, 3.2]], 16); for (const s of [-1, 1]) { m.beam([s * 0.70, 0.95, 1.02], [s * 0.66, 1.44, 0.22], 0.05, 0.06); m.beam([s * 0.71, 0.95, -0.35], [s * 0.69, 1.47, -0.35], 0.04, 0.08); m.beam([s * 0.70, 0.95, -1.5], [s * 0.66, 1.42, -1.42], 0.05, 0.16); } m.mat(M.RUBBER, 0xffffff); m.box(0, 0.40, 1.86, 1.1, 0.14, 0.06, { c: true }); lights(m, 0.58, 0.68, 1.79, -1.84, 0.11); for (const s of [-1, 1]) for (const z of [1.18, -1.18]) wheel(m, s * 0.72, z, 0.30, 0.19); return m; }
 function suv() { const m = new Mesh(); PAINT(m); loft(m, [[-2.10, 0.74, 0.46, 1.10, 6], [-2.0, 0.86, 0.36, 1.18, 6], [-0.8, 0.90, 0.32, 1.16, 6.5], [0.7, 0.90, 0.32, 1.13, 6.5], [1.6, 0.87, 0.34, 1.06, 5.5], [2.02, 0.80, 0.38, 0.96, 5], [2.12, 0.68, 0.44, 0.84, 4]], 20); GLASS(m); loft(m, [[-1.98, 0.70, 1.08, 1.3, 7], [-1.80, 0.77, 1.08, 1.66, 7], [-0.4, 0.78, 1.08, 1.72, 7], [0.35, 0.76, 1.08, 1.66, 7], [1.10, 0.68, 1.06, 1.10, 7]], 18); PAINT(m); loft(m, [[-1.95, 0.70, 1.63, 1.68, 3.6], [-1.6, 0.77, 1.66, 1.765, 3.6], [-0.3, 0.78, 1.68, 1.785, 3.6], [0.36, 0.72, 1.65, 1.70, 3.4]], 16); for (const s of [-1, 1]) { m.beam([s * 0.79, 1.1, 1.02], [s * 0.74, 1.67, 0.34], 0.06, 0.07); for (const z of [-0.2, -1.1]) m.beam([s * 0.80, 1.1, z], [s * 0.77, 1.69, z], 0.05, 0.09); m.beam([s * 0.78, 1.1, -1.9], [s * 0.74, 1.66, -1.78], 0.06, 0.16); m.mat(M.STEEL, 0x909090); m.beam([s * 0.6, 1.83, 0.2], [s * 0.6, 1.83, -1.6], 0.035); PAINT(m); } m.mat(M.GRILLE, 0x808080); m.box(0, 0.78, 2.09, 0.9, 0.22, 0.05, { c: true }); lights(m, 0.66, 0.84, 2.02, -2.08, 0.12); for (const s of [-1, 1]) for (const z of [1.36, -1.36]) wheel(m, s * 0.79, z, 0.36, 0.23); return m; }
-function auto() { const m = new Mesh(); m.mat(M.PAINT, 0x1c7a57, { r: 0.8 }); loft(m, [[-1.22, 0.58, 0.32, 0.96, 6], [-1.12, 0.64, 0.28, 1.0, 6], [-0.2, 0.64, 0.26, 0.74, 6], [0.35, 0.50, 0.28, 0.66, 5], [0.85, 0.30, 0.34, 1.02, 4], [1.16, 0.17, 0.42, 0.96, 3], [1.25, 0.09, 0.52, 0.86, 2.6]], 18); m.mat(M.FABRIC, 0xf3cf3c); loft(m, [[-1.20, 0.60, 1.0, 1.60, 5], [-1.0, 0.66, 1.50, 1.70, 4], [-0.2, 0.67, 1.60, 1.76, 4], [0.45, 0.60, 1.60, 1.70, 4], [0.66, 0.50, 1.55, 1.62, 3]], 16); m.mat(M.RUBBER, 0xffffff); m.box(0, 0.74, -0.75, 1.1, 0.5, 0.18); m.box(0, 0.62, -0.5, 1.1, 0.14, 0.5); m.box(0, 0.66, 0.22, 0.5, 0.10, 0.34); GLASS(m); m.poly([[-0.46, 1.0, 0.84], [0.46, 1.0, 0.84], [0.44, 1.56, 0.62], [-0.44, 1.56, 0.62]]); m.poly([[0.46, 1.0, 0.83], [-0.46, 1.0, 0.83], [-0.44, 1.56, 0.61], [0.44, 1.56, 0.61]]); m.mat(M.STEEL, 0x303030); for (const s of [-1, 1]) { m.beam([s * 0.48, 0.95, 0.85], [s * 0.46, 1.6, 0.62], 0.04); m.beam([s * 0.62, 0.8, -0.35], [s * 0.62, 1.62, -0.35], 0.035); } m.mat(M.PAINT, 0xfff4dc, { e: 0.6, night: 1 }); m.push().move(0, 0.80, 1.24).rotX(Math.PI / 2); m.lathe([[0.01, 0.05], [0.10, 0]], { seg: 10 }); m.pop(); m.mat(M.PAINT, 0xff1c0c, { e: 0.34, night: 1 }); for (const s of [-1, 1]) m.box(s * 0.5, 0.62, -1.235, 0.12, 0.1, 0.04, { c: true }); m.mat(M.PAINT, 0x1c1a18, { r: 1.6 }); m.box(0, 0.8, 0.2, 0.34, 0.5, 0.26); m.sphere(0, 1.44, 0.22, 0.12, 8, 6); wheel(m, 0, 0.92, 0.22, 0.11); for (const s of [-1, 1]) wheel(m, s * 0.56, -0.82, 0.22, 0.12); return m; }
+function auto() { const m = new Mesh(); m.mat(M.PAINT, 0x1c7a57, { r: 0.8 }); loft(m, [[-1.22, 0.58, 0.32, 0.96, 6], [-1.12, 0.64, 0.28, 1.0, 6], [-0.2, 0.64, 0.26, 0.74, 6], [0.35, 0.50, 0.28, 0.66, 5], [0.85, 0.30, 0.34, 1.02, 4], [1.16, 0.17, 0.42, 0.96, 3], [1.25, 0.09, 0.52, 0.86, 2.6]], 18); m.mat(M.FABRIC, 0xf3cf3c); loft(m, [[-1.20, 0.60, 1.0, 1.60, 5], [-1.0, 0.66, 1.50, 1.70, 4], [-0.2, 0.67, 1.60, 1.76, 4], [0.45, 0.60, 1.60, 1.70, 4], [0.66, 0.50, 1.55, 1.62, 3]], 16); m.mat(M.RUBBER, 0xffffff); m.box(0, 0.74, -0.75, 1.1, 0.5, 0.18); m.box(0, 0.62, -0.5, 1.1, 0.14, 0.5); m.box(0, 0.66, 0.22, 0.5, 0.10, 0.34); GLASS(m); m.poly([[-0.46, 1.0, 0.84], [0.46, 1.0, 0.84], [0.44, 1.56, 0.62], [-0.44, 1.56, 0.62]]); m.poly([[0.46, 1.0, 0.83], [-0.46, 1.0, 0.83], [-0.44, 1.56, 0.61], [0.44, 1.56, 0.61]]); m.mat(M.STEEL, 0x303030); for (const s of [-1, 1]) { m.beam([s * 0.48, 0.95, 0.85], [s * 0.46, 1.6, 0.62], 0.04); m.beam([s * 0.62, 0.8, -0.35], [s * 0.62, 1.62, -0.35], 0.035); } m.mat(M.PAINT, 0xfff4dc, { e: 0.6, night: 1 }); m.push().move(0, 0.80, 1.24).rotX(Math.PI / 2); m.lathe([[0.01, 0.05], [0.10, 0]], { seg: 10 }); m.pop(); m.mat(M.PAINT, 0xff1c0c, { e: 0.34, night: 1 }); for (const s of [-1, 1]) m.box(s * 0.5, 0.62, -1.235, 0.12, 0.1, 0.04, { c: true }); wheel(m, 0, 0.92, 0.22, 0.11); for (const s of [-1, 1]) wheel(m, s * 0.56, -0.82, 0.22, 0.12); return m; }
 function truck() { const m = new Mesh(); m.mat(M.PAINT, 0xe05a20, { r: 0.8 }); loft(m, [[1.7, 1.05, 0.6, 2.45, 9], [1.85, 1.08, 0.55, 2.5, 9], [3.0, 1.08, 0.55, 2.42, 8], [3.35, 1.0, 0.6, 1.7, 6]], 20); GLASS(m); m.poly([[-0.92, 1.62, 3.30], [0.92, 1.62, 3.30], [0.9, 2.28, 3.10], [-0.9, 2.28, 3.10]]); for (const s of [-1, 1]) m.box(s * 1.085, 1.55, 2.5, 0.02, 0.6, 0.8); PAINT(m); m.box(0, 1.0, -0.95, 2.3, 1.35, 5.0, { skip: 't' }); m.mat(M.DIRT, 0xc8b08a); m.box(0, 2.0, -0.95, 2.2, 0.2, 4.9); m.mat(M.PAINT, 0xf2c21a); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) m.box(s * 1.16, 1.0, -3.3 + i * 0.78, 0.05, 1.35, 0.1); m.mat(M.STEEL, 0x3a3a3a); m.box(0, 0.62, -0.6, 0.9, 0.3, 6.2); lights(m, 0.78, 0.95, 3.34, -3.45, 0.12); for (const s of [-1, 1]) for (const z of [2.5, -1.9]) wheel(m, s * 0.95, z, 0.46, 0.3); return m; }
 
 
@@ -10799,8 +10803,8 @@ function person(m, J, o = {}) {
     if (o.lungi) { m.mat(M.FABRIC, o.lungi); T([h, mid(h, k, [0, 0, 0]), k], [0.1, 0.105, 0.1]); flat(m, SKIN); T([k, f], [0.05, 0.035]); } else { m.mat(M.FABRIC, o.pant || 0x4a5468); T([h, k, f], [0.092, 0.07, 0.052]); }
     m.mat(M.RUBBER, 0x5a4334); m.box(f[0], f[1] - 0.06, f[2] + 0.05, 0.09, 0.07, 0.24); }
   const c = J.chest; m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); m.push(); T([[J.hip[0], J.hip[1] - 0.06, J.hip[2]], mid(J.hip, c, [0, 0, 0]), c, [c[0], c[1] + 0.12, c[2]], [c[0], c[1] + 0.17, c[2]]], [0.145, 0.15, 0.185, 0.13, 0.05], 9); m.pop();
-  for (const i of [0, 1]) { const s = i ? -1 : 1, sh = [c[0] + s * 0.18, c[1] + 0.07, c[2]], h = J.hands[i], e = J.elbows ? J.elbows[i] : mid(sh, h, [s * 0.07, -0.09, -0.02]); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); T([sh, mid(sh, e, [0, 0, 0]), e], [0.062, 0.056, 0.052]); flat(m, SKIN); T([e, h], [0.04, 0.034]); m.sphere(...h, 0.045, 6, 4); }
-  const d = J.head; flat(m, SKIN); T([[c[0], c[1] + 0.12, c[2]], [d[0], d[1] - 0.06, d[2]]], 0.05); m.push().move(...d); m.scale(0.88, 1.08, 0.98); m.sphere(0, 0, 0, 0.112, 12, 9);
+  for (const i of [0, 1]) { const s = i ? -1 : 1, sh = [c[0] + s * 0.18, c[1] + 0.07, c[2]], h = J.hands[i], e = J.elbows ? J.elbows[i] : mid(sh, h, [s * 0.07, -0.09, -0.02]); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); T([sh, mid(sh, e, [0, 0, 0]), e], [0.062, 0.056, 0.052]); m.sphere(...e, 0.053, 6, 4); flat(m, SKIN); T([e, h], [0.04, 0.034]); m.sphere(...h, 0.045, 6, 4); }
+  const d = J.head; flat(m, SKIN); T([[c[0], c[1] + 0.12, c[2]], [d[0], d[1] - 0.06, d[2]]], 0.05); m.push().move(...d); m.scale(0.88, 1.08, 0.98); m.sphere(0, 0, 0, 0.112, 12, 9); if (!o.blank) { m.sphere(0, -0.018, 0.112, 0.017, 6, 5); for (const s of [-1, 1]) m.sphere(s * 0.111, -0.005, -0.005, 0.02, 6, 4); flat(m, 0x2a1c18); for (const s of [-1, 1]) { m.sphere(s * 0.04, 0.012, 0.098, 0.0125, 6, 5); m.beam([s * 0.022, 0.041, 0.106], [s * 0.062, 0.044, 0.092], 0.009, 0.007); } if (o.must !== 0) m.beam([-0.03, -0.044, 0.103], [0.03, -0.044, 0.103], 0.013, 0.012); flat(m, 0x8a4038); m.beam([-0.024, -0.063, 0.096], [0.024, -0.063, 0.096], 0.008, 0.008); }
   if (o.helmet) { flat(m, o.helmet, { r: 0.5 }); m.sphere(0, 0.03, -0.012, 0.142, 12, 8); m.mat(M.PAINT, 0x23303e, { r: 0.3 }); m.box(0, 0.0, 0.128, 0.17, 0.09, 0.03, { c: true }); } else { flat(m, HAIR, { r: 1.9 }); m.push().move(0, 0.035, -0.022); m.sphere(0, 0, 0, 0.12, 10, 7); m.pop(); if (o.gamcha) { m.mat(M.FABRIC, 0xc8452f); m.torus(0, 0.05, 0, 0.115, 0.028, 10, 5); } }
   m.pop();
 }
@@ -10834,9 +10838,10 @@ function taxiMarks() { // Ambassador: badge ring on the rear doors, roof carrier
   m.mat(M.FABRIC, 0xf59a1b); for (let k = 0; k < 9; k++) { const u = k / 8 * 2 - 1; m.sphere(u * 0.32, 0.6 + u * u * 0.24, 2.17, 0.036, 6, 4); } m.add(taxiSign()); return m;
 }
 // ---- auto-rickshaw: body from the old model, with a real driver, white side stripe and a fringe on the hood
-function auto() {
+function auto(empty) { // empty: without its driver, for the one who drives it himself
   const m = new Mesh(); m.add(autoBody()); flat(m, 0xf4f1e2); for (const s of [-1, 1]) m.box(s * 0.645, 0.62, -0.68, 0.012, 0.07, 0.86, { c: true });
   m.mat(M.FABRIC, 0x20232a); m.box(0, 1.60, -0.25, 1.33, 0.035, 1.75, { c: true });
+  if (empty) return m;
   person(m, { hip: [0, 0.78, 0.12], chest: [0, 1.12, 0.14], head: [0, 1.42, 0.2], hands: [[0.24, 0.98, 0.62], [-0.24, 0.98, 0.62]], knees: [[0.16, 0.74, 0.5], [-0.16, 0.74, 0.5]], feet: [[0.15, 0.42, 0.62], [-0.15, 0.42, 0.62]] }); m.mat(M.STEEL, 0x404048); m.beam([-0.28, 0.98, 0.64], [0.28, 0.98, 0.64], 0.035); return m;
 }
 // ---- buses. L length, one or two doors on the left, a broad band for the painted route names
@@ -10849,7 +10854,9 @@ function busShell(o) {
   for (const s of [-1, 1]) {
     m.mat(M.PAINT, band, { r: 0.8 }); m.box(s * (W + 0.004), (yb + yt) / 2, 0, 0.02, yt - yb, L - 0.16, { c: true }); flat(m, 0xb02c28); m.box(s * (W + 0.01), yb + 0.01, 0, 0.02, 0.03, L - 0.16, { c: true }); m.box(s * (W + 0.01), yt - 0.01, 0, 0.02, 0.03, L - 0.16, { c: true });
     const n = Math.round((L - 1.0) / 0.92), p = (L - 0.9) / n; for (let i = 0; i < n; i++) { const z0 = -h + 0.4 + i * p, zc = z0 + p / 2; if (s > 0 && doors.some((d) => Math.abs(d - zc) < p * 0.62)) continue; pane(m, s, s * (W - 0.02), yt + 0.05, yw - 0.06, z0 + 0.06, z0 + p - 0.06, 0.13);
-      if ((i * 7 + (s > 0 ? 3 : 1)) % 5 < 3) { flat(m, [0x4a2b22, 0x3a2620, 0x55352a][i % 3]); m.sphere(s * (W - 0.05), yt + 0.36, zc - 0.1, 0.12, 8, 6); m.mat(M.FABRIC, [0xb8423a, 0x3f7f8c, 0xd9a23c, 0x7a5a96, 0xe9e2d0][(i * 3 + (s > 0 ? 1 : 0)) % 5]); m.box(s * (W - 0.05), yt + 0.05, zc - 0.1, 0.09, 0.22, 0.38); }
+      if (!o.empty && (i * 7 + (s > 0 ? 3 : 1)) % 5 < 3) { // somebody at the window: neck, head, hair, shoulders
+        const k = i * 3 + (s > 0 ? 1 : 0), x = s * (W - 0.075), y = yt + 0.37 + (k % 3) * 0.015, zh = zc - 0.1; flat(m, [0x9a6242, 0x84502f, 0xb07a52][i % 3]); m.push().move(x, y, zh).scale(0.9, 1.12, 1); m.sphere(0, 0, 0, 0.098, 10, 8); m.sphere(0, -0.012, 0.098, 0.016, 5, 4); m.pop(); m.cyl(x, y - 0.18, zh, 0.045, 0.042, 0.1, 8); flat(m, k % 5 === 2 ? 0xa8a4a0 : HAIR, { r: 1.9 }); m.push().move(x, y + 0.034, zh - 0.022).scale(0.95, 1.06, 1); m.sphere(0, 0, 0, 0.104, 10, 7); m.pop(); if (k % 3 === 1) { m.sphere(x, y - 0.03, zh - 0.1, 0.055, 8, 6); }
+        m.mat(M.FABRIC, [0xb8423a, 0x3f7f8c, 0xd9a23c, 0x7a5a96, 0xe9e2d0][k % 5]); m.bbox(x, yt + 0.0, zh - 0.01, 0.13, 0.215, 0.36, 0.05); }
       m.mat(M.PAINT, up, { r: 0.8 }); m.box(s * (W - 0.004), yt, z0, 0.03, yw - yt, 0.1); m.mat(M.STEEL, 0xb7c0c4); for (const y of [0.2, 0.34]) m.box(s * (W + 0.012), yt + y, zc, 0.02, 0.018, p - 0.06, { c: true }); }
     m.mat(M.PAINT, low, { r: 0.7 }); for (let z = -h + 0.5; z < h - 0.3; z += 0.46) m.box(s * (W + 0.006), 0.78, z, 0.02, 0.34, 0.025, { c: true });
   }
@@ -10864,9 +10871,9 @@ function busShell(o) {
   for (const z of [h - 2.0, -h + 2.2]) for (const s of [-1, 1]) { m.mat(M.PAINT, 0x14171d, { r: 1.4 }); m.push().move(s * (W - 0.02), 0.5, z).scale(0.1, 1, 1); m.sphere(0, 0, 0, 0.56, 14, 8); m.pop(); wheel(m, s * (W - 0.1), z, 0.46, 0.28); }
   return m;
 }
-const bus = () => busShell({ L: 9.8, W: 1.24, H: 3.06, low: 0x2a74a8, band: 0xf0ae45, up: 0x2f7cb0, roof: 0x7d9db4, grille: 0xf0ae45, doors: [3.55, -2.3] });
-const mini = () => busShell({ L: 7.2, W: 1.12, H: 2.72, low: 0xa3161a, band: 0xf6bb03, up: 0xa81a1c, roof: 0xb9402f, grille: 0xf6bb03, doors: [2.2] });
-const stateBus = () => busShell({ L: 10.6, W: 1.27, H: 3.12, low: 0x1e88c9, band: 0xf4f3ec, up: 0xf2f2ee, roof: 0xdfe5e6, grille: 0x1e88c9, doors: [3.9, -1.2] });
+const bus = (empty) => busShell({ empty, L: 9.8, W: 1.24, H: 3.06, low: 0x2a74a8, band: 0xf0ae45, up: 0x2f7cb0, roof: 0x7d9db4, grille: 0xf0ae45, doors: [3.55, -2.3] });
+const mini = (empty) => busShell({ empty, L: 7.2, W: 1.12, H: 2.72, low: 0xa3161a, band: 0xf6bb03, up: 0xa81a1c, roof: 0xb9402f, grille: 0xf6bb03, doors: [2.2] });
+const stateBus = (empty) => busShell({ empty, L: 10.6, W: 1.27, H: 3.12, low: 0x1e88c9, band: 0xf4f3ec, up: 0xf2f2ee, roof: 0xdfe5e6, grille: 0x1e88c9, doors: [3.9, -1.2] });
 
 // ---- two wheels
 const seated = (o) => ({ hip: [0, o.h, o.z], chest: [0, o.h + 0.4, o.z + (o.lean ?? 0.1)], head: [0, o.h + 0.73, o.z + (o.lean ?? 0.1) + 0.07], hands: [[0.29, o.bar, o.bz], [-0.29, o.bar, o.bz]], knees: [[0.17, o.h - 0.06, o.z + 0.42], [-0.17, o.h - 0.06, o.z + 0.42]], feet: [[0.15, o.f, o.z + 0.3], [-0.15, o.f, o.z + 0.3]] });
@@ -11644,22 +11651,118 @@ function tramCar(front) {
     m.mat(M.PAINT, WHITE, { r: 0.8 }); for (const y of [0.98, 1.16]) for (const s of [-1, 1]) { m.beam([s * 0.7, y + 0.27, HALF + 0.028], [0, y - 0.12, HALF + 0.028], 0.02, 0.07); m.beam([s * (W + 0.012), y + 0.46, e], [s * 0.735, y + 0.28, HALF + 0.012], 0.03, 0.07); }
     m.push().move(0, 1.31, HALF + 0.03).rotX(Math.PI / 2); m.mat(M.BRUSHED, 0xf0f0ea, { r: 0.7 }); m.cyl(0, -0.03, 0, 0.17, 0.15, 0.09, 18); m.mat(M.PAINT, 0xfff2cc, { r: 0.5, e: 0.7, night: 1 }); m.cyl(0, 0.055, 0, 0.13, 0.13, 0.015, 18); m.pop();
     m.mat(M.STEEL, 0x3b4048); for (let k = 0; k < 9; k++) m.beam([-0.8 + k * 0.2, 0.34, HALF + 0.1], [-0.8 + k * 0.2, 0.12, HALF + 0.42], 0.025); m.beam([-0.86, 0.12, HALF + 0.42], [0.86, 0.12, HALF + 0.42], 0.04); m.mat(M.STEEL, 0xb8c0c2); for (let k = 0; k < 6; k++) m.beam([-0.66 + k * 0.115, SILL + 0.04, HALF + 0.03], [-0.66 + k * 0.115, HEAD, HALF + 0.03], 0.01); for (let k = 0; k < 7; k++) m.beam([-0.7, SILL + 0.1 + k * 0.125, HALF + 0.032], [-0.03, SILL + 0.1 + k * 0.125, HALF + 0.032], 0.01);
-    P(0x3d6a5c); m.cyl(-0.2, FLOOR, HALF - 0.42, 0.16, 0.16, 0.92, 12); m.mat(M.BRUSHED, 0xe8c877, { r: 0.6 }); m.cyl(-0.2, FLOOR + 0.92, HALF - 0.42, 0.17, 0.14, 0.06, 12); m.beam([-0.2, FLOOR + 1.02, HALF - 0.42], [0.02, FLOOR + 1.02, HALF - 0.5], 0.03); P(0xc22a2a); m.torus(0.42, FLOOR + 0.95, HALF - 0.45, 0.15, 0.018, 14, 5); m.mat(M.STEEL, 0x565c64); m.beam([0.42, FLOOR, HALF - 0.45], [0.42, FLOOR + 0.95, HALF - 0.45], 0.05);
-    m.push().move(-0.12, FLOOR, HALF - 0.85); person(m, { hip: [0, 0.9, 0], chest: [0, 1.28, 0.02], head: [0, 1.6, 0.05], hands: [[0.2, 1.05, 0.38], [-0.14, 1.05, 0.38]], knees: [[0.1, 0.5, 0.03], [-0.1, 0.5, 0.03]], feet: [[0.1, 0.09, 0], [-0.1, 0.09, 0]] }); m.pop(); m.mat(M.BRUSHED, 0xe6e6e0); m.beam([-W + 0.1, FLOOR + 0.95, HALF - 1.08], [0.4, FLOOR + 0.95, HALF - 1.08], 0.03);
+    P(0x3d6a5c); m.cyl(-0.2, FLOOR, HALF - 0.42, 0.16, 0.16, 1.04, 12); m.mat(M.BRUSHED, 0xe8c877, { r: 0.6 }); m.cyl(-0.2, FLOOR + 1.04, HALF - 0.42, 0.17, 0.14, 0.06, 12); P(0xc22a2a); m.torus(0.42, FLOOR + 1.08, HALF - 0.45, 0.17, 0.018, 18, 6); m.mat(M.STEEL, 0x565c64); for (const [x, z] of [[1, 0], [0, 1]]) m.beam([0.42 - x * 0.17, FLOOR + 1.08, HALF - 0.45 - z * 0.17], [0.42 + x * 0.17, FLOOR + 1.08, HALF - 0.45 + z * 0.17], 0.018); m.mat(M.STEEL, 0x565c64); m.beam([0.42, FLOOR, HALF - 0.45], [0.42, FLOOR + 1.08, HALF - 0.45], 0.05); m.push().move(0.12, FLOOR + 1.12, HALF - 0.2).rotX(-1.1); m.mat(M.BRUSHED, 0xe8c877, { r: 0.5 }); m.cyl(0, -0.03, 0, 0.1, 0.1, 0.05, 18); m.mat(M.PAINT, 0xf5efdc, { e: 0.2, night: 1 }); m.cyl(0, 0.021, 0, 0.085, 0.085, 0.008, 18); m.mat(M.PAINT, 0x23262b); for (let q = 0; q <= 8; q++) { const a = -2.2 + (4.4 * q) / 8; m.beam([Math.sin(a) * 0.062, 0.03, Math.cos(a) * 0.062], [Math.sin(a) * 0.078, 0.03, Math.cos(a) * 0.078], 0.005, 0.002); } m.pop(); m.mat(M.STEEL, 0x30343c); m.beam([0.12, FLOOR + 0.6, HALF - 0.12], [0.12, FLOOR + 1.1, HALF - 0.17], 0.04);
+    m.mat(M.BRUSHED, 0xe6e6e0); m.beam([-W + 0.1, FLOOR + 0.95, HALF - 1.42], [0.36, FLOOR + 0.95, HALF - 1.42], 0.03);
     m.mat(M.WOOD, 0x8a6a48); m.box(0, CEIL + 0.47, -0.4, 0.5, 0.08, 1.0); m.mat(M.STEEL, 0x4c525a); m.cyl(0, CEIL + 0.55, -0.4, 0.12, 0.08, 0.16, 10); m.tube([[0, CEIL + 0.7, -0.4], POLE_TIP], [0.034, 0.02], 7); m.mat(M.BRUSHED, 0xd9a860); m.sphere(...POLE_TIP, 0.06, 8, 5); m.mat(M.RUBBER, 0xb8a27a); m.beam([0, 5.0, -3.85], [0.3, 1.9, -HALF - 0.06], 0.012);
   } else { m.mat(M.PAINT, 0xff2a16, { r: 0.6, e: 0.36, night: 1 }); m.box(0.5, 1.2, -HALF - 0.03, 0.13, 0.13, 0.04, { c: true }); }
   return m;
 }
+// the driver: at the controller, or beside it with his hands behind his back
+function motorman(idle) { const m = new Mesh(); person(m, { hip: [0, 0.9, 0], chest: [0, 1.28, 0.02], head: [0, 1.6, 0.05], hands: idle ? [[0.1, 0.92, -0.2], [-0.1, 0.92, -0.2]] : [[0.2, 1.05, 0.38], [-0.14, 1.05, 0.38]], knees: [[0.1, 0.5, 0.03], [-0.1, 0.5, 0.03]], feet: [[0.1, 0.09, 0], [-0.1, 0.09, 0]] }); return m; }
+// the brass handle on the controller; it turns about its own y axis
+function handle() { const m = new Mesh(); m.mat(M.BRUSHED, 0xe8c877, { r: 0.5 }); m.cyl(0, 0, 0, 0.035, 0.03, 0.09, 10); m.beam([0, 0.07, -0.05], [0, 0.07, 0.2], 0.028, 0.02); m.mat(M.WOOD, 0x4a2f22); m.cyl(0, 0.08, 0.18, 0.02, 0.024, 0.09, 10); return m; }
+// his own forearm: the hand at the origin, the sleeve along +z
+function arm() { const m = new Mesh(); m.mat(M.PAINT, 0x9a6242, { r: 0.8 }); m.push().scale(1, 0.8, 1.15); m.sphere(0, 0, 0, 0.043, 10, 7); m.pop(); for (let k = 0; k < 4; k++) m.beam([(k - 1.5) * 0.02, 0.004, -0.03], [(k - 1.5) * 0.021, -0.034, -0.052], 0.016); m.tube([[0, 0, 0.02], [0, -0.004, 0.12], [0, -0.01, 0.25]], [0.028, 0.034, 0.042], 8); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); m.tube([[0, -0.008, 0.21], [0, -0.012, 0.46]], [0.052, 0.066], 9); return m; }
+const NOTCH = [-0.2, FLOOR + 1.1, HALF - 0.42], WHEEL = [0.42, FLOOR + 1.08, HALF - 0.45];
 const FANS = [-1.9, 1.35], POLE_TIP = [0, 5.32, -4.3];
 function fanBlades() { const m = new Mesh(); m.mat(M.PAINT, 0xbfd6cf, { r: 0.8 }); for (let k = 0; k < 4; k++) { m.push().rotY((k * Math.PI) / 2).move(0.13, 0, 0).rotX(0.35); m.box(0, 0, 0, 0.18, 0.008, 0.09, { c: true }); m.pop(); } return m; }
 function sitter() { const m = new Mesh(); person(m, { hip: [0, 0.54, 0], chest: [0, 0.93, -0.08], head: [0, 1.25, -0.03], hands: [[0.12, 0.62, 0.3], [-0.12, 0.62, 0.3]], knees: [[0.11, 0.52, 0.42], [-0.11, 0.52, 0.42]], feet: [[0.11, 0.09, 0.42], [-0.11, 0.09, 0.42]] }, { pant: 0x57504e }); return m; } // sits on a bench, seat 0.45 above y = 0
 
-$144 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $144;
+$144 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, motorman: motorman, handle: handle, arm: arm, NOTCH: NOTCH, WHEEL: WHEEL, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $144;
+}
+// ---- src/traffic/hand.js
+{
+const FLOOR = $144.FLOOR; const HALF = $144.HALF; const W = $144.W; const clamp = $37.clamp;
+// The tram in his hands. The driver steps aside at the front platform and lets him work the controller: power, coast, brake, foot gong.
+// The rails do the steering. While he drives, the car has its own place on the line; when he gives it back it goes on by the clock from
+// where it stands (q.shift). It never runs into anybody: for people and vehicles on the rails it brakes by itself.
+
+
+
+const TOP = 11.2, AT = [-0.05, FLOOR, HALF - 1.12], o1 = [0, 0], o2 = [0, 0];
+class Hand {
+  constructor(g, tr) {
+    this.g = g; this.tr = tr; this.q = null; this.s = 0; this.v = 0; this.a = 0; this.turn = 2.6; this.wind = 0.4; const S = g.spots, P = () => g.player; if (!S) return;
+    S.add({ id: 'tram_take', r: 2.4, prio: 1, p: () => { const f = this.front(); return f ? f.world([AT[0], FLOOR + 0.9, AT[2]]) : null; }, label: 'Take the controller', bn: 'ট্রাম চালান', sub: () => 'The driver would like his tea', when: () => !this.q && !!this.front() && !(g.story && g.story.run) && !!g.sim, fn: () => this.take() });
+    S.add({ id: 'tram_give', r: 3, prio: 1, p: () => (this.q ? P().p : null), label: () => (this.done() ? 'End of the line' : 'Give it back'), bn: 'ফেরত দিন', sub: () => this.say(), when: () => !!this.q, fn: () => this.give() });
+  }
+  front() { const P = this.g.player, f = P && P.frame; if (!f || f.kind !== 'tram' || f.car !== 0) return null; const l = f.local(P.p); return l[2] > 1.2 ? f : null; }
+  last() { const H = this.q.T.H; return H[H.length - 1].s; }
+  done() { return this.q && this.s > this.last() - 3; }
+  // the stop he comes to next, and how far it is
+  ahead() { if (!this.q) return null; const H = this.q.T.H; for (const h of H) if (h.i >= 0 && h.s > this.s + (this.v < 0.3 ? 14 : -4)) return h; return H[H.length - 1]; }
+  say() { const h = this.ahead(); if (!h) return ''; const n = this.tr.T.stopName(this.q.T, h.i); return n ? `${n.n}, ${Math.max(0, Math.round((h.s - this.s) / 10) * 10)} m` : ''; }
+  take() {
+    const g = this.g, f = this.front(), q = f && this.tr.live.get(f.trip.key); if (!q) return; const o = this.tr.T.pos(q.T, g.clock.t + (q.shift || 0), {}); this.q = q; q.hand = this; q.shift = 0; this.s = o.s; this.v = o.v * 3; this.a = 0; this.gong = 0; if (this.tr.ride) this.tr.ride.paid = true;
+    const P = g.player; P.sit({ p: AT.slice(), yaw: 0, h: 0, kind: 'stand', anim: 'idle', fixed: true, taken: false }); g.cam.yaw = f.yaw; g.cam.pitch = -0.19; g.cam.rideFirst = true; g.cam.outside = false; g.emit('drive', { on: true, kind: 'tram' });
+    const F = g.s.flags; if (g.ui && g.ui.toast) g.ui.toast(F && F.trammed ? '“Slowly, slowly.”' : g.ui.touch && g.ui.touch.on ? 'Stick up for power, down to brake. The up arrow is the gong.' : 'W gives power, S brakes, Space is the gong, V looks from outside or inside. Stop at the stops, people are waiting.', { sub: '“She is older than both of us. Slowly.”', ms: F && F.trammed ? 4000 : 11000, icon: 'tram' }); if (F) F.trammed = 1;
+  }
+  // back to the clock: the moment of the timetable at which the car would stand where it stands now
+  give() {
+    const q = this.q, g = this.g, T = q && q.T; if (!q) return; const H = T.H; let k = 0; while (k < H.length - 1 && H[k + 1].s <= this.s + 1.5) k++; let t = H[k].a + 4; if (this.s > H[k].s + 2 && k < H.length - 1) { let a = H[k].d, b = H[k + 1].a; const o = {}; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (this.tr.T.pos(T, m, o).s < this.s) a = m; else b = m; } t = (a + b) / 2; }
+    q.hand = null; q.shift = t - g.clock.t; this.q = null; const P = g.player, f = P.frame; if (f && P.seat && P.seat.fixed) { P.seat = null; P.lp = [0.25, FLOOR, 2.4]; } g.emit('drive', { on: false }); if (g.ui && g.ui.toast) g.ui.toast('The driver wipes the brass handle before he takes it.', { icon: 'tram' });
+  }
+  // what stands on the rails ahead: the distance to it from the front of the car
+  clear(path, far) {
+    const g = this.g, X = this.X || (this.X = []); X.length = 0; const c = this.q.cars[0].p, R = far + 8, put = (x, z, r) => { const dx = x - c[0], dz = z - c[2]; if (dx * dx + dz * dz < R * R) X.push(x, z, r); }; if (g.people && g.people.crowd) for (const p of g.people.crowd.live) if (Math.abs(p.y) < 1) put(p.x, p.z, 0.3);
+    const D = this.tr.g.traffic.drive; if (D) { const cars = (v) => { const h = Math.max(0, v.len / 2 - v.wid / 2); put(v.x + v.dx * h, v.z + v.dz * h, v.wid / 2); put(v.x - v.dx * h, v.z - v.dz * h, v.wid / 2); if (v.len > 6) put(v.x, v.z, v.wid / 2); }; for (const v of D.list) cars(v); for (const v of D.parked) cars(v); const w = g.traffic.wheel; if (w && w.car) cars(w.car); } for (const q of this.tr.live.values()) if (q !== this.q && !q.hide) { const b = q.cars[1].p; put(b[0], b[2], 1.2); }
+    if (!X.length) return 99; for (let u = 0.5; u < far; u += 1) { path.at(Math.min(path.len, this.s + u), o1); for (let i = 0; i < X.length; i += 3) { const dx = X[i] - o1[0], dz = X[i + 1] - o1[1], r = W + 0.12 + X[i + 2]; if (dx * dx + dz * dz < r * r) return u; } } return 99;
+  }
+  // one frame at the controller; o is filled as the timetable would fill it
+  steer(q, path, o, dt) {
+    const g = this.g, I = g.input, H = q.T.H, P = g.player; if (!P.frame || P.frame.trip !== q.T) { this.give(); return this.tr.T.pos(q.T, g.clock.t + q.shift, o); } const can = P.free && (g.mode === 'ride' || g.mode === 'walk'); let my = 0; if (can) my = I.move()[1]; const wet = (g.env && g.env.wet) || 0;
+    let a = my > 0.06 ? 1.15 * my * clamp((TOP - this.v) / 2, 0, 1) : my < -0.06 ? 1.9 * my : -0.1; if (can && I.down('stroll')) a = -2.4; if (!can) a = -1.4; const far = 6 + (this.v * this.v) / 2.4; this.tc = (this.tc || 0) - dt; if (this.tc <= 0) { this.tc = 0.1; this.free = this.clear(path, far); } else this.free = Math.max(0, (this.free ?? 99) - this.v * dt); const lim = Math.min(Math.sqrt(2 * 1.7 * Math.max(0, this.free - 1.6)), Math.sqrt(2 * 1.2 * Math.max(0, this.last() - this.s)));
+    let v = clamp(this.v + a * (1 - 0.25 * wet) * dt, 0, TOP); if (v > lim) v = Math.max(lim, this.v - 3.2 * dt, 0); if (v < 0.03 && my < 0.06) v = 0; this.turn += ((my > 0.06 ? 0.5 + 0.5 * (1 - my) : my < -0.06 ? 3.0 : 2.2) - this.turn) * Math.min(1, dt * 7); this.wind += ((my < -0.06 ? 1.1 : -0.3) - this.wind) * Math.min(1, dt * 5); this.a = (v - this.v) / Math.max(dt, 1e-3); this.v = v; this.s = Math.min(this.last(), this.s + v * dt);
+    this.gong -= dt; if (can && I.pressed('hop') && this.gong <= 0) { this.gong = 0.35; const c = q.cars[0].p, A = g.audio; if (A && A.play) A.play('tram_bell', { p: [c[0], 1.5, c[2]], gain: 1.2 }); const D = g.traffic.drive, s = Math.sin(q.cars[0].yaw), k = Math.cos(q.cars[0].yaw); for (const w of D.list) { const dx = w.x - c[0], dz = w.z - c[2], al = dx * s + dz * k; if (al > 0 && al < 24 && Math.abs(dx * k - dz * s) < 3) w.jump = 1.5; } }
+    let b = 0, bd = 1e9; for (let i = 0; i < H.length; i++) if (H[i].i >= 0 && Math.abs(H[i].s - this.s) < bd) { bd = Math.abs(H[i].s - this.s); b = i; } o.s = this.s; o.v = v / 3; o.halt = clamp(b, 1, Math.max(1, H.length - 2)); o.state = v < 0.05 ? 'dwell' : 'run'; o.stop = v < 0.05 && bd < 16 ? H[b].i : -1; const n = this.ahead(); o.next = n.i; o.left = my < -0.3 && v > 2 ? 5 : 99; void o2; return o;
+  }
+}
+
+$145 = { Hand: Hand }; __reg["src/traffic/hand.js"] = $145;
+}
+// ---- src/rail/cab_model.js
+{
+const Mesh = $28.Mesh; const M = $30.MAT_IDS;
+// The driver's end of a metro and of a local train, seen from the driving seat. Origin: the floor in the middle of the front wall, +z ahead, +x left.
+
+
+
+const SEAT_AT = [0.42, 0, 0.36], DESK = 0.77, DIAL = { metro: [0.42, DESK + 0.075, 0.935, -0.62, 0.085], rail: [0.42, DESK + 0.075, 0.935, -0.62, 0.095] }, NOTCH = [0.08, 0.79, 0.76], VALVE = [0.78, 0.79, 0.76];
+const flat = (m, c, o) => m.mat(M.PAINT, c, { r: 0.9, ...o }), cloth = (m, c) => m.mat(M.FABRIC, c, { r: 1 });
+function cab(kind) {
+  const m = new Mesh(), tr = kind === 'metro', W = tr ? 1.38 : 1.5, H = tr ? 2.1 : 2.24, D = 1.2, wall = tr ? 0xe4e7ea : 0xf0ead2, low = tr ? 0xaeb7bf : 0x5f8f7a, dark = tr ? 0x3a424e : 0x3c4a46, c = { c: true };
+  flat(m, 0x34373d); m.box(0, -0.05, D / 2, W * 2, 0.05, D); flat(m, wall); m.box(0, H, D / 2, W * 2, 0.05, D + 0.1); m.box(0, 0, 0.0, W * 2, H, 0.05); flat(m, low); m.box(0, 0.02, 0.03, W * 2 - 0.1, 0.86, 0.012);
+  flat(m, tr ? 0xcdd3d8 : 0xe2d7b4); m.box(-0.42, 0.02, 0.045, 0.7, 1.94, 0.03); flat(m, dark); for (const x of [-0.78, -0.06]) m.box(x, 0, 0.05, 0.03, 1.98, 0.04); m.box(-0.42, 1.97, 0.05, 0.75, 0.03, 0.04); m.mat(M.STEEL, 0xc4c9ce); m.box(-0.14, 0.98, 0.09, 0.03, 0.16, 0.05); m.mat(M.GLASS, 0x6f8896, { r: 0.4 }); m.box(-0.42, 1.24, 0.066, 0.36, 0.5, 0.01);
+  flat(m, 0xc9372c); m.cyl(0.35, 0.95, 0.1, 0.065, 0.065, 0.42, 12); flat(m, 0x17181c); m.cyl(0.35, 1.37, 0.1, 0.022, 0.03, 0.07, 8); flat(m, 0xf4f1e6); m.box(0.8, 1.2, 0.035, 0.5, 0.36, 0.012); flat(m, 0x46505a); for (let k = 0; k < 6; k++) m.box(0.8, 1.25 + k * 0.048, 0.043, 0.42, 0.009, 0.004); // the fire bottle, and the working timetable pinned to the wall
+  for (const s of [-1, 1]) { flat(m, low); m.box(s * W, 0, D / 2, 0.06, 0.9, D); flat(m, wall); m.box(s * W, 1.72, D / 2, 0.06, H - 1.72, D); m.box(s * W, 0.9, 0.09, 0.06, 0.82, 0.16); m.box(s * W, 0.9, D - 0.05, 0.075, 0.82, 0.11); m.mat(M.STEEL, 0xb9bfc4); m.box(s * (W - 0.035), 0.9, D / 2, 0.03, 0.03, D); m.beam([s * (W - 0.07), 0.95, 0.22], [s * (W - 0.07), 1.6, 0.22], 0.025); }
+  // the front: a breast wall, the window frame, the header with the lamp switches
+  flat(m, low); m.box(0, 0, D, W * 2, 0.86, 0.06); flat(m, wall); m.box(0, tr ? 1.82 : 1.78, D, W * 2, H - (tr ? 1.82 : 1.78), 0.07); flat(m, 0x1a1c20); m.box(0, 0.86, D, W * 2, 0.03, 0.08); m.box(0, tr ? 1.79 : 1.75, D, W * 2, 0.035, 0.08); if (tr) m.box(-0.62, 0.86, D, 0.045, 0.96, 0.06); else { flat(m, wall); m.box(0, 0.86, D, 0.12, 0.94, 0.08); }
+  m.mat(M.RUBBER, 0x1c1c1e); if (tr) m.beam([0.42, 0.94, D + 0.06], [-0.1, 1.4, D + 0.06], 0.02); else for (const s of [-1, 1]) m.beam([s * 1.1, 0.94, D + 0.06], [s * 0.6, 1.28, D + 0.06], 0.018); flat(m, 0x202329); m.push().move(0.42, tr ? 1.71 : 1.67, D - 0.1).rotX(0.5); m.box(0, 0, 0, 0.62, 0.17, 0.012, c); m.pop();
+  for (let k = 0; k < 7; k++) { flat(m, 0x22252b); m.box(0.78 - k * 0.1, 1.93, D - 0.05, 0.06, 0.09, 0.03); m.mat(M.PAINT, [0x7fe08a, 0x7fe08a, 0xffc34a, 0x7fe08a, 0xff5a44, 0x7fe08a, 0x9ad0ff][k], { e: 0.5 }); m.box(0.78 - k * 0.1, 1.985, D - 0.07, 0.022, 0.022, 0.012); }
+  // the desk
+  flat(m, dark); m.bbox(0, 0, 0.99, W * 2 - 0.12, DESK - 0.1, 0.36, 0.04); m.push().move(0, DESK, 0.92).rotX(-0.62); flat(m, tr ? 0x4a5360 : 0x4a5a54); m.box(0, 0, 0, W * 2 - 0.14, 0.05, 0.46, c); const dial = (x, z, r, max) => { m.mat(M.STEEL, 0xc2c6ca); m.cyl(x, 0.02, z, r + 0.012, r + 0.01, 0.022, 22); m.mat(M.PAINT, tr ? 0x10151c : 0xf6f0dc, { e: tr ? 0.05 : 0.28 }); m.cyl(x, 0.036, z, r, r, 0.01, 22); m.mat(M.PAINT, tr ? 0xdfeefa : 0x23262b, { e: tr ? 0.6 : 0.1 }); for (let k = 0; k <= max; k++) { const a = -2.2 + (4.4 * k) / max, s = Math.sin(a), q = Math.cos(a); m.beam([x + s * r * 0.8, 0.048, z + q * r * 0.8], [x + s * r * 0.94, 0.048, z + q * r * 0.94], k % 2 ? 0.003 : 0.006, 0.003); } };
+  dial(0.42, 0.06, tr ? 0.1 : 0.11, 10); if (tr) { for (const [x, a] of [[-0.06, 0x1d3f58], [-0.46, 0x1c342d]]) { flat(m, 0x101216); m.box(x, 0.035, 0.05, 0.36, 0.03, 0.27, c); m.mat(M.PAINT, a, { e: 0.2, r: 0.4 }); m.box(x, 0.053, 0.05, 0.32, 0.006, 0.23, c); m.mat(M.PAINT, 0xbcd0dc, { e: 0.4 }); for (let k = 0; k < 5; k++) m.box(x - 0.1 + (k % 3) * 0.02, 0.058, 0.13 - k * 0.04, 0.16 - (k % 3) * 0.05, 0.003, 0.012, c); m.mat(M.PAINT, 0x5fc07c, { e: 0.35 }); for (let k = 0; k < 6; k++) m.box(x + 0.12, 0.058, -0.03 + k * 0.03, 0.035, 0.003, 0.016, c); } } else { for (const [x, r] of [[0.19, 0.07], [0.0, 0.07], [0.66, 0.07], [-0.2, 0.055]]) { dial(x, 0.07, r, 8); m.mat(M.PAINT, 0xb5362b); m.box(x + r * 0.2, 0.052, 0.07 + r * 0.25, r * 0.12, 0.004, r * 0.75, c); } }
+  for (let k = 0; k < 8; k++) { flat(m, [0xc23a2a, 0x2a8a4a, 0xe0b030, 0xdadad4, 0x3a6ac0, 0xdadad4, 0xe0b030, 0x2a8a4a][k]); m.cyl(-0.62 - k * 0.075, 0.025, -0.08, 0.02, 0.02, 0.025, 10); m.cyl(-0.62 - k * 0.075, 0.025, 0.02, 0.02, 0.02, 0.025, 10); } flat(m, 0xd8372a); m.cyl(-1.12, 0.03, 0.15, 0.045, 0.05, 0.045, 14); m.pop();
+  for (const p of [NOTCH, VALVE]) { flat(m, 0x1c1f24); m.cyl(p[0], 0.6, p[2], 0.09, 0.08, p[1] - 0.6, 16); } m.mat(M.STEEL, 0x9aa0a6); m.tube([[1.0, 0.74, 0.82], [1.0, 0.86, 0.8], [1.0, 0.94, 0.74]], 0.012, 6); flat(m, 0x17181c); m.sphere(1.0, 0.96, 0.72, 0.035, 10, 7);
+  // the seat
+  cloth(m, tr ? 0x3b4a66 : 0x5a3a34); m.bbox(SEAT_AT[0], 0.36, 0.34, 0.46, 0.1, 0.4, 0.04); m.push().move(SEAT_AT[0], 0.5, 0.15).rotX(-0.08); m.bbox(0, 0, 0, 0.44, 0.5, 0.07, 0.03); m.pop(); m.mat(M.STEEL, 0x6d7278); m.cyl(SEAT_AT[0], 0, 0.34, 0.12, 0.05, 0.36, 12);
+  if (!tr) { const x = 0, y = 1.62, z = D - 0.06; m.mat(M.PAINT, 0xb8322e, { e: 0.1 }); m.box(x, y - 0.16, z, 0.13, 0.17, 0.012); m.mat(M.PAINT, 0xf2c24a, { e: 0.2 }); m.sphere(x, y - 0.07, z - 0.012, 0.032, 9, 7); m.mat(M.FABRIC, 0xf08a1c); for (let k = 0; k < 11; k++) { const u = k / 5 - 1; m.sphere(x + u * 0.09, y + 0.03 - (1 - u * u) * 0.2, z - 0.02, 0.013, 6, 4); } } else { m.mat(M.PAINT, 0xf2c24a, { e: 0.15 }); m.box(-0.62, 1.0, D - 0.045, 0.05, 0.07, 0.008); m.mat(M.FABRIC, 0xf08a1c); m.torus(-0.62, 1.09, D - 0.06, 0.03, 0.009, 10, 5); }
+  return m;
+}
+// a handle that turns about its own y axis: dark, with a round knob
+function lever() { const m = new Mesh(); m.mat(M.STEEL, 0xb4b9be); m.cyl(0, 0, 0, 0.035, 0.03, 0.05, 12); m.beam([0, 0.045, -0.04], [0, 0.045, 0.15], 0.026, 0.02); flat(m, 0x17181c); m.cyl(0, 0.045, 0.14, 0.019, 0.023, 0.06, 10); m.sphere(0, 0.112, 0.14, 0.026, 10, 7); return m; }
+// the needle of a dial of radius 1, along +z, turning about y
+function needle() { const m = new Mesh(); m.mat(M.PAINT, 0xe0301c, { e: 0.3 }); m.beam([0, 0, -0.2], [0, 0, 0.82], 0.07, 0.03); m.mat(M.PAINT, 0x15171b); m.cyl(0, -0.02, 0, 0.12, 0.12, 0.06, 12); return m; }
+
+$146 = { SEAT_AT: SEAT_AT, DESK: DESK, DIAL: DIAL, NOTCH: NOTCH, VALVE: VALVE, cab: cab, lever: lever, needle: needle }; __reg["src/rail/cab_model.js"] = $146;
 }
 // ---- src/traffic/trams.js
 {
-const Batch = $36.Batch; const RideFrame = $142.RideFrame; const Mesh = $28.Mesh; const TramTimes = $143.TramTimes; const tramCar = $144.tramCar; const fanBlades = $144.fanBlades; const sitter = $144.sitter; const frameSpec = $144.frameSpec; const FANS = $144.FANS; const SEATS = $144.SEATS; const POLE_TIP = $144.POLE_TIP; const FLOOR = $144.FLOOR; const HALF = $144.HALF; const CEIL = $144.CEIL; const W = $144.W; const person = $137.person; const lin = $141.lin;
+const Batch = $36.Batch; const RideFrame = $142.RideFrame; const Mesh = $28.Mesh; const TramTimes = $143.TramTimes; const Hand = $145.Hand; const qEuler = $37.qEuler; const qMul = $37.qMul; const qAxis = $37.qAxis; const needle = $146.needle; const tramCar = $144.tramCar; const motorman = $144.motorman; const handle = $144.handle; const arm = $144.arm; const NOTCH = $144.NOTCH; const WHEEL = $144.WHEEL; const fanBlades = $144.fanBlades; const sitter = $144.sitter; const frameSpec = $144.frameSpec; const FANS = $144.FANS; const SEATS = $144.SEATS; const POLE_TIP = $144.POLE_TIP; const FLOOR = $144.FLOOR; const HALF = $144.HALF; const CEIL = $144.CEIL; const W = $144.W; const person = $137.person; const lin = $141.lin;
 // The trams you see, hear and ride. Where they are comes from tramline.js (clock only); here they get wheels, people, bells and rooms.
+
+
+
 
 
 
@@ -11675,8 +11778,8 @@ const rnd = (a, b) => { let h = Math.imul(a + 17, 0x9e3779b1) ^ Math.imul(b + 5,
 
 class Trams {
   constructor(g) {
-    this.g = g; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }); this.b = { front: B(tramCar(1), 14), rear: B(tramCar(0), 14), fan: B(fanBlades(), 24, { noShadow: 1 }), sit: B(sitter(), 90), stand: B(conductor(), 12) };
-    this.T = new TramTimes(g.data.transit.tram, g.roads); this.now = []; this.live = new Map(); this.boxes = []; this.o = {}; this.a = [0, 0]; this.c = [0, 0]; this.ride = null; this.snd = [];
+    this.g = g; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }); this.b = { front: B(tramCar(1), 14), rear: B(tramCar(0), 14), fan: B(fanBlades(), 24, { noShadow: 1 }), sit: B(sitter(), 90), stand: B(conductor(), 12), man: B(motorman(0), 14), idle: B(motorman(1), 2), notch: B(handle(), 14, { noShadow: 1 }), arm: B(arm(), 2, { noShadow: 1 }), needle: B(needle(), 14, { noShadow: 1 }) };
+    this.T = new TramTimes(g.data.transit.tram, g.roads); this.now = []; this.live = new Map(); this.boxes = []; this.o = {}; this.a = [0, 0]; this.c = [0, 0]; this.ride = null; this.snd = []; this.hand = new Hand(g, this);
   }
   paths() { return this.T.lines.flatMap((l) => l.path); }
   body(T) { // everything that belongs to one trip while it is on the road
@@ -11691,11 +11794,11 @@ class Trams {
   sits(T, k, i) { return rnd(T.key * 2 + k, i) < 0.16 + 0.42 * (this.crowd ?? 0.5); }
 
   update(dt, t) {
-    const g = this.g, P = g.player ? g.player.p : g.cam.p, mine = g.player && g.player.frame, o = this.o; this.crowd = 0.5; if (g.sim && g.sim.traffic) { const v = g.sim.traffic(t); if (Number.isFinite(v)) this.crowd = Math.min(1, v); } this.T.active(t, this.now); this.boxes.length = 0; this.tick = (this.tick || 0) + 1; for (const k in this.b) this.b[k].clear();
+    const g = this.g, P = g.player ? g.player.p : g.cam.p, mine = g.player && g.player.frame, o = this.o; this.crowd = 0.5; if (g.sim && g.sim.traffic) { const v = g.sim.traffic(t); if (Number.isFinite(v)) this.crowd = Math.min(1, v); } this.T.active(t, this.now); for (const q of this.live.values()) if ((q.hand || (q.shift && t + q.shift < q.T.t1)) && !this.now.some((n) => n.key === q.T.key)) this.now.push(q.T); /* the one he drives, or has driven, keeps its own time */ this.boxes.length = 0; this.tick = (this.tick || 0) + 1; for (const k in this.b) this.b[k].clear();
     for (const T of this.now) {
-      let q = this.live.get(T.key); if (!q) this.live.set(T.key, (q = this.body(T))); q.seen = this.tick; this.T.pos(T, t, o); const path = T.line.path[T.d]; const was = q.state; q.state = o.state; q.spd = o.v * 3; q.stop = o.stop; q.next = o.next;
+      let q = this.live.get(T.key); if (!q) this.live.set(T.key, (q = this.body(T))); q.seen = this.tick; const path = T.line.path[T.d]; if (q.hand) q.hand.steer(q, path, o, dt); else this.T.pos(T, t + (q.shift || 0), o); const was = q.state; q.state = o.state; q.spd = o.v * 3; q.stop = o.stop; q.next = o.next;
       const d0 = this.place(q.cars[0], path, o.s - HALF, dt, q), d = Math.hypot(q.cars[0].p[0] - P[0], q.cars[0].p[2] - P[2]); this.place(q.cars[1], path, o.s - HALF - SPACING, dt, q); q.d = d; q.hide = false;
-      if (o.halt === 0 || o.halt === T.H.length - 1) for (const b of this.boxes) if (Math.hypot(b.x - q.cars[0].p[0], b.z - q.cars[0].p[2]) < 9 && !(q.near && (mine === q.cars[0].frame || mine === q.cars[1].frame))) q.hide = true; // two trams at one terminus: the later one waits in the depot
+      if (!q.hand && (o.halt === 0 || o.halt === T.H.length - 1)) for (const b of this.boxes) if (Math.hypot(b.x - q.cars[0].p[0], b.z - q.cars[0].p[2]) < 9 && !(q.near && (mine === q.cars[0].frame || mine === q.cars[1].frame))) q.hide = true; // two trams at one terminus: the later one waits in the depot
       if (d < NEAR && !q.near && !q.hide) this.open(q); else if (q.near && (d > NEAR + 40 || q.hide)) this.close(q); if (q.hide || d > 900) continue;
       const fast = Math.hypot(...q.cars[0].v) > 25, name = o.state === 'dwell' && o.stop >= 0 ? this.T.stopName(T, o.stop) : null;
       for (const c of q.cars) { const B = c.box; B.x = c.p[0]; B.z = c.p[2]; B.dx = Math.sin(c.yaw); B.dz = Math.cos(c.yaw); B.v = q.spd; if (!fast) this.boxes.push(B); if (c.frame) { c.frame.set(c.p, c.q, c.v); c.frame.at = name ? name.n : null; if (!fast && c.frame !== mine) { const M = c.mover; M.x = c.p[0]; M.z = c.p[2]; M.yaw = c.yaw; g.world.movers.push(M); } } this.draw(c, q, d, t); }
@@ -11709,10 +11812,12 @@ class Trams {
     const a = path.at(s + BOGIE, this.a), b = path.at(s - BOGIE, this.c), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, k = 1 / Math.max(dt, 1e-3), vx = (x - c.p[0]) * k, vz = (z - c.p[2]) * k; if (c.fresh || Math.abs(vx) + Math.abs(vz) > 4000) { c.v[0] = c.v[2] = 0; c.fresh = false; } else { c.v[0] = vx; c.v[2] = vz; } c.p[0] = x; c.p[2] = z; c.yaw = Math.atan2(a[0] - b[0], a[1] - b[1]);
     const u = s * 0.55 + c.k * 2, m = Math.min(1, q.spd / 6), r = (Math.sin(u) * 0.006 + Math.sin(u * 2.3) * 0.003) * m, h = c.yaw / 2, sh = Math.sin(h), ch = Math.cos(h), sr = Math.sin(r), cr = Math.cos(r); c.p[1] = Math.abs(Math.sin(u * 3.1)) * 0.006 * m; c.q[0] = sh * sr * 1; c.q[1] = sh * cr; c.q[2] = ch * sr; c.q[3] = ch * cr; return 0; // the old cars roll a little on their springs
   }
+  arm(c, a, b) { const w = this.w, v = c.v; this.at(c, ...a, w); const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], q = qEuler(c.yaw + Math.atan2(x, z), -Math.atan2(y, Math.hypot(x, z)), 0); this.b.arm.add(w[0], w[1], w[2], 1, q, v[0], 0, v[2], 0, 0.82, 0.8, 0.74, 0); }
   at(c, x, y, z, out) { const s = Math.sin(c.yaw), k = Math.cos(c.yaw); out[0] = c.p[0] + x * k + z * s; out[1] = c.p[1] + y; out[2] = c.p[2] - x * s + z * k; return out; }
   draw(c, q, d, t) {
-    const B = this.b, v = c.v, p = c.p, T = q.T, w = (this.w = this.w || [0, 0, 0]); (c.k ? B.rear : B.front).add(p[0], p[1], p[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); if (d > 130) return;
-    for (let i = 0; i < SEATS.length; i++) if (this.sits(T, c.k, i)) { const [x, z] = SEATS[i]; this.at(c, x, FLOOR - 0.05, z, w); B.sit.add(w[0], w[1], w[2], 0.96 + rnd(i, T.key) * 0.07, c.q, v[0], 0, v[2], 0, ...CLOTH[(rnd(T.key + i * 3, c.k) * CLOTH.length) | 0], 0); }
+    const B = this.b, v = c.v, p = c.p, T = q.T, w = (this.w = this.w || [0, 0, 0]); (c.k ? B.rear : B.front).add(p[0], p[1], p[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); if (!c.k && d < 320) { if (q.hand) { this.at(c, 0.66, FLOOR, HALF - 1.45, w); B.idle.add(w[0], w[1], w[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); } else { this.at(c, -0.12, FLOOR, HALF - 0.85, w); B.man.add(w[0], w[1], w[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); } }
+    if (!c.k && d < 60) { this.at(c, ...NOTCH, w); const a = (c.yaw + (q.hand ? q.hand.turn : q.state === 'run' ? 1.5 : 2.6)) / 2; (this.nq = this.nq || [0, 0, 0, 1])[1] = Math.sin(a); this.nq[3] = Math.cos(a); B.notch.add(w[0], w[1], w[2], 1, this.nq, v[0], 0, v[2], 0, ...WHITE, 0); this.at(c, 0.12, FLOOR + 1.136, HALF - 0.175, w); B.needle.add(w[0], w[1], w[2], 0.08, qMul(qEuler(c.yaw, -1.1, 0), qAxis([0, 1, 0], 2.2 - 4.4 * Math.min(1, (q.spd || 0) / 12.5))), v[0], 0, v[2], 0, ...WHITE, 0); const C = this.g.cam; if (q.hand && C.rideFirst && !C.outside && !C.free && !C.sc) { const h = q.hand.turn; this.arm(c, [NOTCH[0] + Math.sin(h) * 0.18, NOTCH[1] + 0.15, NOTCH[2] + Math.cos(h) * 0.18], [-0.44, FLOOR + 1.0, HALF - 1.12]); const b = q.hand.wind; this.arm(c, [WHEEL[0] + Math.sin(b) * 0.17, WHEEL[1] + 0.025, WHEEL[2] - Math.cos(b) * 0.17], [0.3, FLOOR + 0.98, HALF - 1.12]); } } if (d > 130) return;
+    const real = this.g.traffic.aboard && this.g.traffic.aboard.has(c); if (!real) for (let i = 0; i < SEATS.length; i++) if (this.sits(T, c.k, i)) { const [x, z] = SEATS[i]; this.at(c, x, FLOOR - 0.05, z, w); B.sit.add(w[0], w[1], w[2], 0.96 + rnd(i, T.key) * 0.07, c.q, v[0], 0, v[2], 0, ...CLOTH[(rnd(T.key + i * 3, c.k) * CLOTH.length) | 0], 0); }
     this.at(c, -0.12, FLOOR, -3.2, w); B.stand.add(w[0], w[1], w[2], 1.0, c.q, v[0], 0, v[2], 0, ...KHAKI, 0);
     if (d < 45) for (const z of FANS) { this.at(c, -0.12, CEIL - 0.28, z, w); const a = (c.yaw + this.g.env.time * 21 + z) / 2; (this.fq = this.fq || [0, 0, 0, 1])[1] = Math.sin(a); this.fq[3] = Math.cos(a); B.fan.add(w[0], w[1], w[2], 1, this.fq, v[0], 0, v[2], 0, ...WHITE, 0); }
   }
@@ -11725,7 +11830,7 @@ class Trams {
   // the conductor comes round after about twenty seconds. ₹6 up to four kilometres, ₹7 beyond (transit.json fares.tram)
   fare(dt, mine) {
     const R = this.ride; if (!mine || !mine.trip || mine.kind !== 'tram') { this.ride = null; return; } if (!R || R.id !== mine.trip.id) { this.ride = { id: mine.trip.id, t: 0, paid: false, stop: mine.at }; return; } if (R.paid) return; R.t += dt; if (R.t < 20 || this.g.mode === 'talk') return; R.paid = true;
-    const T = mine.trip, q = this.live.get(T.key), left = (T.H[T.H.length - 1].s - this.T.pos(T, this.g.clock.t, this.o).s) / 1000, tab = this.g.data.transit.fares.tram, rs = (tab.find(([km]) => left <= km) || tab[tab.length - 1])[1], g = this.g; if (g.audio && g.audio.play) g.audio.play('tram_cord'); const ok = g.sim && g.sim.pay ? g.sim.pay(rs, `Tram ${T.line.no} ticket`, { from: 'cash' }) : true; if (!ok && g.ui && g.ui.toast) g.ui.toast('“Next time,” says the conductor, and looks out of the window.', { icon: 'tram' }); if (q) q.fared = true;
+    const T = mine.trip, q = this.live.get(T.key), left = (T.H[T.H.length - 1].s - (q && q.hand ? q.hand.s : this.T.pos(T, this.g.clock.t + ((q && q.shift) || 0), this.o).s)) / 1000, tab = this.g.data.transit.fares.tram, rs = (tab.find(([km]) => left <= km) || tab[tab.length - 1])[1], g = this.g; if (g.audio && g.audio.play) g.audio.play('tram_cord'); const ok = g.sim && g.sim.pay ? g.sim.pay(rs, `Tram ${T.line.no} ticket`, { from: 'cash' }) : true; if (!ok && g.ui && g.ui.toast) g.ui.toast('“Next time,” says the conductor, and looks out of the window.', { icon: 'tram' }); if (q) q.fared = true;
   }
   begin(cam) { // the two nearest trams have rooms, so that inside is shaded and the lamps stay in
     const R = this.g.R, day = this.day ?? 1; for (const q of this.live.values()) { for (const c of q.cars) c.room = 0; if (!q.near || q.d > 45 || q.hide) continue; for (const c of q.cars) { this.ro = this.ro || []; c.r = c.r || { x: 0, y: 0, z: 0, hx: W - 0.03, hy: (CEIL - FLOOR) / 2 + 0.02, hz: HALF - 0.05, yaw: 0, amb: [0, 0, 0], sky: 0.62 }; const r = c.r; r.x = c.p[0]; r.y = c.p[1] + (CEIL + FLOOR) / 2; r.z = c.p[2]; r.yaw = c.yaw; r.amb[0] = 0.02 + 0.1 * day; r.amb[1] = 0.017 + 0.085 * day; r.amb[2] = 0.016 + 0.075 * day; c.room = R.addRoom(r); } }
@@ -11736,7 +11841,7 @@ class Trams {
   }
 }
 
-$145 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $145;
+$147 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $147;
 }
 // ---- src/traffic/cab.js
 {
@@ -11771,7 +11876,7 @@ class Cab {
   async hail() {
     const g = this.g, U = g.ui, v = this.v, k0 = v.kind; let L = this.places(); if (!U || !U.menu) return; this.busy = true;
     try {
-      if (v.rank) { const w = await U.menu({ title: 'Taxi stand', bn: 'ট্যাক্সি স্ট্যান্ড', items: [{ id: 'sit', t: 'Sit in the back', sub: 'Say where, agree on a price' }, { id: 'drive', t: this.tr.wheel.car ? 'About the ' + this.tr.wheel.K.t.toLowerCase() : 'Take the wheel yourself', sub: this.tr.wheel.car ? 'Give it back, or keep it longer' : 'Cab, auto, scooter or motorbike by the hour' }], no: 'Only looking' }); if (!w) return; if (w === 'drive') return await this.tr.wheel.hire(v); }
+      if (v.rank) { const w = await U.menu({ title: 'Taxi stand', bn: 'ট্যাক্সি স্ট্যান্ড', items: [{ id: 'sit', t: 'Sit in the back', sub: 'Say where, agree on a price' }, { id: 'drive', t: this.tr.wheel.car ? 'About the ' + this.tr.wheel.K.t.toLowerCase() : 'Take the wheel yourself', sub: this.tr.wheel.car ? 'Give it back, or keep it longer' : 'Cab, car, auto, motorbike, even a bus, by the hour' }], no: 'Only looking' }); if (!w) return; if (w === 'drive') return await this.tr.wheel.hire(v); }
       if (k0 === 'auto') L = L.filter((q) => q.km < 6.5); if (k0 === 'rick') L = L.filter((q) => q.km < 2.4); if (!L.length) return U.toast(k0 === 'rick' ? '“Too far for these legs, babu.”' : '“That is not my side of the city.”');
       const id = await U.menu({ title: 'Where to?', bn: 'কোথায় যাবেন?', items: L.map((q) => ({ id: q.id, t: q.t, sub: q.km < 10 ? q.km.toFixed(1) + ' km' : Math.round(q.km) + ' km' })), no: 'Nowhere, sorry' }), at = L.find((o) => o.id === id); if (!at) return; const q = this.stop(at), W = this.way(q, g.clock.h); q.km = W.km; q.sec = W.sec;
       const h = g.clock.h, rain = (g.env && g.env.rain) || 0, seed = Math.abs(Math.sin(Math.floor(g.clock.t / 900) * 12.9898 + (this.v ? this.v.seed || 0 : 0) * 78.2)) % 1, near = Math.hypot(g.player.p[0] - 640, g.player.p[2] + 560) < 220, A = taxiAsk(q.km, { t: g.clock.t, rain, station: near, seed }); if (k0 === 'auto' || k0 === 'rick') { const f = k0 === 'auto' ? fareFor('auto', q.km) * 4 : fareFor('rickshaw', q.km); A.ask = Math.ceil((f * 1.25) / 10) * 10; A.floor = f; A.meter = null; } let pay = 0; v.hold = Math.max(v.hold || 0, 60);
@@ -11789,7 +11894,7 @@ class Cab {
   }
 }
 
-$146 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $146;
+$148 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $148;
 }
 // ---- src/traffic/cabin.js
 {
@@ -11813,38 +11918,83 @@ function cabin(ride) {
   // seats of red rexine under white towels
   const bench = (z, w, x = 0) => { cloth(m, V); m.bbox(x, 0.42, z, w, 0.2, 0.52, 0.05); m.push().move(x, 0.8, z - 0.3).rotX(-0.14); m.bbox(0, -0.26, 0, w, 0.5, 0.12, 0.05); cloth(m, 0xe9e2cf); m.box(0, 0.12, -0.002, w * 0.86, 0.262, 0.134, { c: true }); m.pop(); }; bench(-0.93, 1.28); bench(-0.14, 0.56, 0.35); bench(-0.14, 0.56, -0.35);
   // dashboard, dials, meter, a garland and a small brass bell
-  flat(m, D); m.bbox(0, 0.72, 0.66, 1.36, 0.27, 0.3, 0.05); flat(m, C); m.box(0, 0.86, 0.505, 1.2, 0.05, 0.012, { c: true }); for (const [x, r] of [[-0.44, 0.06], [-0.3, 0.06], [-0.18, 0.035]]) { m.push().move(x, 0.93, 0.505).rotX(-Math.PI / 2 - 0.25); m.mat(M.PAINT, 0xf5efdc, { e: 0.25, night: 1 }); m.cyl(0, 0, 0, r, r, 0.012, 16); flat(m, 0xb5362b); m.box(0, 0.016, r * 0.35, 0.006, 0.004, r * 0.8, { c: true }); m.pop(); }
+  flat(m, D); m.bbox(0, 0.72, 0.66, 1.36, 0.27, 0.3, 0.05); flat(m, C); m.box(0, 0.86, 0.505, 1.2, 0.05, 0.012, { c: true }); for (const [x, r] of [[-0.44, 0.06], [-0.3, 0.06], [-0.18, 0.035]]) { m.push().move(x, 0.93, 0.505).rotX(-Math.PI / 2 - 0.25); m.mat(M.PAINT, 0xf5efdc, { e: 0.25, night: 1 }); m.cyl(0, 0, 0, r, r, 0.012, 16); flat(m, 0x2a2d33); for (let q = 0; q <= 8; q++) { const a = -2.2 + (4.4 * q) / 8; m.beam([Math.sin(a) * r * 0.76, 0.014, Math.cos(a) * r * 0.76], [Math.sin(a) * r * 0.93, 0.014, Math.cos(a) * r * 0.93], r * 0.06, 0.002); } if (ride || x > -0.4) { flat(m, 0xb5362b); m.box(0, 0.016, r * 0.35, 0.006, 0.004, r * 0.8, { c: true }); } m.pop(); }
   if (ride) { flat(m, 0x1d1f24); m.bbox(0.22, 0.98, 0.6, 0.2, 0.14, 0.12, 0.015); m.mat(M.PAINT, 0xff4a2a, { e: 0.7 }); m.box(0.22, 1.05, 0.535, 0.14, 0.05, 0.01, { c: true }); }
   m.mat(M.FABRIC, 0xf59a1b); for (let k = 0; k < 15; k++) { const u = k / 7 - 1; m.sphere(u * 0.5, 1.37 - (1 - u * u) * 0.055, 0.4, 0.019, 6, 4); } m.mat(M.STEEL, 0xd9a441); m.cyl(0, 1.24, 0.41, 0.026, 0.01, 0.045, 10); flat(m, 0x17181c); m.bbox(0, 1.31, 0.34, 0.24, 0.065, 0.025, 0.01); m.mat(M.PAINT, 0x9db4c2, { r: 0.3 }); m.box(0, 1.345, 0.324, 0.215, 0.045, 0.004, { c: true });
   if (ride) { person(m, { hip: [-0.36, 0.66, -0.14], chest: [-0.36, 1.0, -0.2], head: [-0.36, 1.3, -0.14], hands: [[-0.22, 0.97, 0.24], [-0.5, 0.97, 0.24]], knees: [[-0.27, 0.72, 0.26], [-0.45, 0.72, 0.26]], feet: [[-0.27, 0.44, 0.5], [-0.45, 0.44, 0.5]] }); m.push().move(-0.36, 0.95, 0.3).rotX(-1.0); helm(m); m.pop(); }
   return m;
 }
+// a small or tall modern car: dark plastic, grey cloth, a screen in the middle, lemon and chillies under the mirror, a small Ganesh who looks ahead.
+// up, w = how much higher and wider a tall car is; ride = with somebody at the wheel
+function carCabin(ride, up = 0, w = 1, C = 0x6f757e) {
+  const m = new Mesh(), D = 0x25282d, G = 0x3b3f46, L = 0xd9d8d2; m.push().move(0, up, 0).scale(w, 1, 1); flat(m, 0x1f2125); m.box(0, 0.34, -0.15, 1.46, 0.04, 2.5);
+  for (const s of [-1, 1]) { flat(m, D); m.box(s * 0.75, 0.6, -0.3, 0.05, 0.6, 2.2, { c: true }); cloth(m, C); m.box(s * 0.722, 0.72, -0.2, 0.012, 0.2, 0.86, { c: true }); m.box(s * 0.722, 0.72, -1.02, 0.012, 0.2, 0.5, { c: true }); flat(m, G); m.bbox(s * 0.715, 0.54, -0.12, 0.07, 0.05, 0.5, 0.015); m.box(s * 0.74, 0.905, -0.3, 0.07, 0.05, 2.2, { c: true }); m.mat(M.STEEL, 0xc7cbd0); for (const z of [0.12, -0.78]) m.box(s * 0.712, 0.8, z, 0.02, 0.028, 0.13, { c: true }); flat(m, 0x101216); m.cyl(s * 0.725, 0.42, 0.32, 0.09, 0.09, 0.012, 14);
+    flat(m, G); m.beam([s * 0.66, 0.95, 0.98], [s * 0.61, 1.42, 0.24], 0.05, 0.06); m.beam([s * 0.64, 1.43, 0.24], [s * 0.64, 1.44, -1.15], 0.045, 0.045); m.beam([s * 0.69, 0.92, -0.36], [s * 0.64, 1.43, -0.36], 0.05, 0.1); m.beam([s * 0.66, 0.92, -1.42], [s * 0.6, 1.4, -1.3], 0.05, 0.16); m.mat(M.STEEL, 0x9aa0a6); m.beam([s * 0.6, 1.36, -0.6], [s * 0.6, 1.36, -0.82], 0.016); }
+  cloth(m, L); m.box(0, 1.43, -0.42, 1.3, 0.02, 1.5, { c: true }); m.beam([-0.61, 1.425, 0.25], [0.61, 1.425, 0.25], 0.05, 0.035); m.mat(M.PAINT, 0xfff4dc, { e: 0.12, night: 1 }); m.box(0, 1.412, -0.1, 0.16, 0.012, 0.1, { c: true }); for (const s of [-1, 1]) { cloth(m, L); m.push().move(s * 0.34, 1.405, 0.13).rotX(0.1); m.box(0, 0, 0, 0.46, 0.014, 0.17, { c: true }); m.pop(); }
+  // seats with head rests
+  const seat = (x, z, W) => { cloth(m, C); m.bbox(x, 0.4, z, W, 0.19, 0.5, 0.05); m.push().move(x, 0.78, z - 0.27).rotX(-0.2); m.bbox(0, -0.24, 0, W * 0.94, 0.56, 0.13, 0.06); flat(m, G); for (const s of [-1, 1]) m.bbox(s * W * 0.44, -0.24, 0.02, 0.07, 0.5, 0.15, 0.03); cloth(m, C); m.bbox(0, 0.37, 0.01, 0.27, 0.17, 0.1, 0.04); m.pop(); }; seat(0.36, -0.16, 0.52); seat(-0.36, -0.16, 0.52); cloth(m, C); m.bbox(0, 0.4, -0.98, 1.26, 0.19, 0.5, 0.05); m.push().move(0, 0.78, -1.24).rotX(-0.2); m.bbox(0, -0.24, 0, 1.24, 0.52, 0.13, 0.06); for (const s of [-1, 1]) m.bbox(s * 0.38, 0.29, 0.01, 0.25, 0.13, 0.09, 0.04); m.pop(); flat(m, D); m.box(0, 0.915, -1.46, 1.24, 0.02, 0.36, { c: true });
+  // dashboard: a soft top, a hood over the dials, vents, the screen with its map, knobs, glove box
+  flat(m, D); m.bbox(0, 0.62, 0.72, 1.4, 0.3, 0.44, 0.08); flat(m, 0xa9a59c); m.box(0, 0.735, 0.494, 1.34, 0.09, 0.012, { c: true }); flat(m, D); m.bbox(-0.36, 0.9, 0.62, 0.42, 0.095, 0.24, 0.045); m.mat(M.PAINT, 0x0d1118, { r: 0.4 }); m.box(-0.36, 0.93, 0.505, 0.33, 0.075, 0.012, { c: true }); for (const x of [-0.44, -0.28]) { m.push().move(x, 0.93, 0.497).rotX(-Math.PI / 2); m.mat(M.PAINT, 0xcfe4f0, { e: 0.35 }); m.torus(0, 0, 0, 0.031, 0.003, 18, 4); if (ride || x > -0.4) { m.mat(M.PAINT, 0xff5a3a, { e: 0.5 }); m.box(0.008, 0.002, 0.008, 0.004, 0.003, 0.034, { c: true }); } m.pop(); }
+  flat(m, 0x101216); m.bbox(0, 0.8, 0.5, 0.27, 0.165, 0.03, 0.012); m.mat(M.PAINT, 0x2f4d63, { e: 0.3, r: 0.4 }); m.box(0, 0.885, 0.482, 0.235, 0.125, 0.004, { c: true }); m.mat(M.PAINT, 0xe9e2c8, { e: 0.42 }); m.beam([-0.09, 0.84, 0.479], [-0.02, 0.88, 0.479], 0.007); m.beam([-0.02, 0.88, 0.479], [0.03, 0.94, 0.479], 0.007); m.mat(M.PAINT, 0x5fa0e8, { e: 0.5 }); m.beam([-0.02, 0.88, 0.478], [0.1, 0.86, 0.478], 0.01); for (const x of [-0.62, 0.62, -0.19, 0.19]) { flat(m, 0x101216); m.bbox(x, 0.83, 0.492, 0.1, 0.075, 0.02, 0.01); m.mat(M.STEEL, 0x8d9298); for (let k = 0; k < 3; k++) m.box(x, 0.848 + k * 0.02, 0.48, 0.085, 0.005, 0.006, { c: true }); } for (const x of [-0.07, 0, 0.07]) { m.push().move(x, 0.7, 0.482).rotX(-Math.PI / 2); m.mat(M.STEEL, 0xb9bdc2); m.cyl(0, 0, 0, 0.022, 0.019, 0.02, 12); m.pop(); } flat(m, G); m.box(0.4, 0.64, 0.49, 0.42, 0.1, 0.012, { c: true });
+  flat(m, D); m.bbox(0, 0.38, 0.05, 0.2, 0.15, 0.8, 0.03); m.mat(M.STEEL, 0xc4c8cc); m.beam([0, 0.52, 0.22], [0, 0.66, 0.2], 0.014); flat(m, 0x101216); m.sphere(0, 0.68, 0.2, 0.027, 10, 7); m.beam([0.02, 0.54, -0.12], [0.02, 0.63, 0.06], 0.026); m.mat(M.PAINT, 0x5fa0c8, { r: 0.4 }); m.cyl(0.05, 0.53, 0.02, 0.032, 0.032, 0.16, 10);
+  m.mat(M.STEEL, 0xe0a83c); m.sphere(0.02, 0.965, 0.66, 0.026, 9, 7); m.sphere(0.02, 1.0, 0.658, 0.019, 9, 7); for (const s of [-1, 1]) m.sphere(0.02 + s * 0.02, 1.0, 0.66, 0.012, 6, 5); m.mat(M.FABRIC, 0xf08a1c); m.torus(0.02, 0.942, 0.66, 0.034, 0.009, 12, 5);
+  flat(m, 0x15171b); m.bbox(0, 1.32, 0.28, 0.23, 0.06, 0.025, 0.012); m.mat(M.PAINT, 0x9db4c2, { r: 0.3 }); m.box(0, 1.351, 0.265, 0.205, 0.042, 0.004, { c: true }); flat(m, 0x15171b); m.beam([0, 1.38, 0.29], [0, 1.42, 0.3], 0.016); flat(m, 0xe8d84a); m.sphere(0, 1.262, 0.29, 0.016, 8, 6); for (let k = 0; k < 5; k++) { flat(m, k % 2 ? 0x3f8a3a : 0x4f9a42); m.beam([0, 1.24 - k * 0.013, 0.29], [(k % 2 ? 1 : -1) * 0.026, 1.215 - k * 0.013, 0.292], 0.008); }
+  if (ride) { person(m, { hip: [-0.36, 0.64, -0.16], chest: [-0.36, 0.98, -0.22], head: [-0.36, 1.28, -0.16], hands: [[-0.22, 0.95, 0.22], [-0.5, 0.95, 0.22]], knees: [[-0.27, 0.7, 0.24], [-0.45, 0.7, 0.24]], feet: [[-0.27, 0.42, 0.48], [-0.45, 0.42, 0.48]] }); m.push().move(-0.36, 0.95, 0.3).rotX(-1.0); helm(m); m.pop(); }
+  m.pop(); return m;
+}
 function helm(m) { flat(m, 0x17181c, { r: 0.7 }); m.torus(0, 0, 0, 0.19, 0.013, 26, 6); m.mat(M.STEEL, 0xb9bcc0); for (const a of [0, 2.1, 4.2]) m.beam([0, -0.02, 0], [Math.sin(a) * 0.185, 0, Math.cos(a) * 0.185], 0.018); m.cyl(0, -0.04, 0, 0.045, 0.04, 0.05, 12); }
 // the steering wheel with two hands on it; turns about its own y axis
 function steering() { const m = new Mesh(); helm(m); for (const s of [-1, 1]) { flat(m, 0x9a6242); m.sphere(s * 0.185, 0.012, 0.03, 0.04, 8, 6); m.tube([[s * 0.185, 0.02, 0.0], [s * 0.2, 0.03, -0.1], [s * 0.23, -0.03, -0.26]], [0.03, 0.034, 0.04], 7); cloth(m, 0xffffff); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); m.tube([[s * 0.222, -0.015, -0.22], [s * 0.25, -0.1, -0.44]], [0.05, 0.062], 8); } return m; }
-// a private bus: wooden floor, green seats in twos, rails to hold, a few people already sitting
-function busCabin(L = 9.8, W = 1.24) {
-  const m = new Mesh(), h = L / 2, y = 0.92; m.mat(M.WOOD, 0x8a6a48); m.box(0, y - 0.02, 0, W * 2 - 0.1, 0.04, L - 0.3); for (const s of [-1, 1]) { flat(m, 0x5f9b86); m.box(s * (W - 0.05), 1.18, 0, 0.04, 0.52, L - 0.3, { c: true }); flat(m, 0xe9e2cc); m.box(s * (W - 0.05), 2.42, 0, 0.05, 0.14, L - 0.3, { c: true }); const n = Math.round((L - 1) / 0.92), p = (L - 0.9) / n; for (let i = 0; i <= n; i++) { flat(m, 0xe9e2cc); m.box(s * (W - 0.05), 1.9, -h + 0.4 + i * p, 0.05, 0.96, 0.06, { c: true }); } m.mat(M.STEEL, 0xc4cbd0); for (const q of [1.62, 1.76]) m.beam([s * (W - 0.04), q, -h + 0.4], [s * (W - 0.04), q, h - 0.5], 0.018); m.beam([s * 0.42, 2.34, -h + 0.5], [s * 0.42, 2.34, h - 1.6], 0.03); for (let z = -h + 1; z < h - 1.6; z += 1.8) m.beam([s * 0.42, y, z], [s * 0.42, 2.34, z], 0.03); }
-  cloth(m, 0xf0ead6); m.box(0, L < 8 ? 2.44 : 2.6, 0, W * 2 - 0.1, 0.03, L - 0.3, { c: true }); const SH = [0xb8423a, 0x3f7f8c, 0xd9a23c, 0x7a5a96, 0xe9e2d0, 0x5f8fb8]; let k = 0; const row = (z, s) => { m.mat(M.FABRIC, 0x2f6d58, { r: 1 }); m.bbox(s * 0.8, y + 0.34, z, 0.74, 0.1, 0.42, 0.03); m.bbox(s * 0.8, y + 0.44, z - 0.22, 0.74, 0.54, 0.07, 0.03); m.mat(M.STEEL, 0xc4cbd0); m.beam([s * 0.45, y + 1.03, z - 0.22], [s * 1.15, y + 1.03, z - 0.22], 0.025); m.beam([s * 0.5, y, z], [s * 0.5, y + 0.38, z], 0.03); };
-  const man = (x, z, c, pant) => { const J = { hip: [x, y + 0.5, z], chest: [x, y + 0.86, z - 0.05], head: [x, y + 1.17, z], hands: [[x + 0.13, y + 0.6, z + 0.26], [x - 0.13, y + 0.6, z + 0.26]], knees: [[x + 0.1, y + 0.5, z + 0.4], [x - 0.1, y + 0.5, z + 0.4]], feet: [[x + 0.1, y + 0.08, z + 0.42], [x - 0.1, y + 0.08, z + 0.42]] }; const f = m.mat.bind(m); m.mat = (a, b, o) => f(a, b === 0xffffff && o && o.tint ? c : b, o && o.tint ? {} : o); person(m, J, { pant }); m.mat = f; };
-  for (let z = -h + 0.9; z < h - 2.1; z += 0.86) for (const s of [-1, 1]) { if (s > 0 && ((z > h - 2.4 && L > 9) || Math.abs(z + (L > 9 ? 2.3 : -9)) < 0.7)) continue; row(z, s); k++; if (Math.abs(z - BUS_SEAT(L)) > 0.5 || s < 0) { if (k % 3) man(s * 0.62, z, SH[k % 6], k % 2 ? 0x4a5468 : 0x7a6a52); if (k % 4 === 1) man(s * 0.98, z, SH[(k + 2) % 6], 0x3d4660); } }
-  // the driver behind his wheel, on the right, and the painted partition with its garland
-  man(-0.66, h - 1.35, 0xb9a982, 0x6b6250); m.push().move(-0.66, y + 0.72, h - 0.82).rotX(-0.55).scale(1.25); helm(m); m.pop(); flat(m, 0x26282d); m.bbox(0, y + 0.42, h - 0.42, W * 1.8, 0.5, 0.34, 0.05); m.mat(M.FABRIC, 0xf59a1b); for (let i = 0; i < 21; i++) { const u = i / 10 - 1; m.sphere(u * 0.95, 2.3 - (1 - u * u) * 0.12, h - 0.22, 0.03, 6, 4); }
+// handlebars with his hands on them: of an auto, or of a scooter and a motorbike with their mirrors and the clock in the middle
+function bars(auto) {
+  const m = new Mesh(), w = auto ? 0.27 : 0.33; m.mat(M.STEEL, 0x8d949c); m.tube([[-w, 0, -0.05], [-w * 0.45, 0.004, 0], [w * 0.45, 0.004, 0], [w, 0, -0.05]], 0.013, 8); flat(m, 0x1d1e22); m.beam([0, 0, 0], [0, -0.16, 0.05], 0.06); for (const s of [-1, 1]) {
+    flat(m, 0x1d1e22); m.beam([s * (w - 0.1), 0.002, -0.034], [s * (w + 0.03), 0, -0.056], 0.034); m.mat(M.STEEL, 0xb9bcc0); m.beam([s * (w - 0.02), 0.002, 0.012], [s * w * 0.42, 0.002, 0.038], 0.012);
+    const x = s * (w - 0.045); flat(m, 0x9a6242); m.push().move(x, 0.02, -0.045).scale(1.15, 0.8, 1); m.sphere(0, 0, 0, 0.041, 9, 7); m.pop(); for (let k = 0; k < 4; k++) m.tube([[x + (k - 1.5) * 0.019, 0.024, -0.03], [x + (k - 1.5) * 0.019, 0.017, 0.0], [x + (k - 1.5) * 0.019, -0.012, 0.004]], 0.0092, 6); m.tube([[x, 0.012, -0.06], [x + s * 0.012, -0.005, -0.15], [x + s * 0.02, -0.05, -0.27]], [0.027, 0.03, 0.036], 8); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); m.tube([[x + s * 0.018, -0.036, -0.23], [x + s * 0.03, -0.12, -0.46]], [0.047, 0.06], 8);
+    if (!auto) { m.mat(M.STEEL, 0x33363c); m.beam([s * w * 0.62, 0.006, 0.0], [s * w * 0.98, 0.17, 0.05], 0.011); m.push().move(s * w * 1.02, 0.2, 0.05).rotX(-Math.PI / 2 + 0.08).scale(1.35, 1, 0.9); flat(m, 0x1d1e22); m.cyl(0, -0.02, 0, 0.044, 0.05, 0.018, 16); m.mat(M.PAINT, 0x9db4c2, { r: 0.3 }); m.cyl(0, -0.002, 0, 0.044, 0.044, 0.002, 16); m.pop(); }
+  }
+  if (!auto) { flat(m, 0x24262b); m.bbox(0, 0.005, 0.03, 0.17, 0.05, 0.1, 0.02); m.push().move(0, 0.062, 0.02).rotX(-0.8); flat(m, 0x1d1e22); m.cyl(0, -0.03, 0, 0.056, 0.058, 0.032, 18); m.mat(M.PAINT, 0xf5efdc, { e: 0.25, night: 1 }); m.cyl(0, 0.002, 0, 0.05, 0.05, 0.003, 18); flat(m, 0x2a2d33); for (let q = 0; q <= 8; q++) { const a = -2.2 + (4.4 * q) / 8; m.beam([Math.sin(a) * 0.037, 0.006, Math.cos(a) * 0.037], [Math.sin(a) * 0.046, 0.006, Math.cos(a) * 0.046], 0.003, 0.002); } m.pop(); }
   return m;
 }
+// what hangs and stands in front of an auto driver: a shelf, the meter, a garland and the small picture every one of them has
+function autoShelf(m) {
+  flat(m, 0x20242a); m.bbox(0, 0.93, 0.72, 0.8, 0.07, 0.16, 0.02); flat(m, 0x16181c); m.bbox(0.25, 1.0, 0.71, 0.17, 0.11, 0.08, 0.015); m.mat(M.PAINT, 0xff5a3a, { e: 0.6 }); m.box(0.25, 1.045, 0.667, 0.125, 0.036, 0.004, { c: true }); m.push().move(-0.2, 1.002, 0.7).rotX(-1.1); flat(m, 0x1d1e22); m.cyl(0, -0.012, 0, 0.056, 0.058, 0.014, 18); m.mat(M.PAINT, 0xf5efdc, { e: 0.25, night: 1 }); m.cyl(0, 0.002, 0, 0.05, 0.05, 0.003, 18); flat(m, 0x2a2d33); for (let q = 0; q <= 8; q++) { const a = -2.2 + (4.4 * q) / 8; m.beam([Math.sin(a) * 0.037, 0.006, Math.cos(a) * 0.037], [Math.sin(a) * 0.046, 0.006, Math.cos(a) * 0.046], 0.003, 0.002); } m.pop();
+  m.mat(M.FABRIC, 0xf59a1b); for (let k = 0; k < 13; k++) { const u = k / 6 - 1; m.sphere(u * 0.42, 1.55 - (1 - u * u) * 0.045, 0.6, 0.016, 6, 4); } m.mat(M.FABRIC, 0xc8322e); m.box(0, 1.485, 0.598, 0.085, 0.07, 0.004, { c: true }); m.mat(M.PAINT, 0xffd23f); m.sphere(0, 1.485, 0.594, 0.02, 8, 6); return m;
+}
+// a private bus: wooden floor, green seats in twos, rails to hold, a few people already sitting
+function busCabin(L = 9.8, W = 1.24, drive = 0) {
+  const m = new Mesh(), h = L / 2, y = 0.92; m.mat(M.WOOD, 0x8a6a48); m.box(0, y - 0.02, 0, W * 2 - 0.1, 0.04, L - 0.3); for (const s of [-1, 1]) { flat(m, 0x5f9b86); m.box(s * (W - 0.05), 1.18, 0, 0.04, 0.52, L - 0.3, { c: true }); flat(m, 0xe9e2cc); m.box(s * (W - 0.05), 2.42, 0, 0.05, 0.14, L - 0.3, { c: true }); const n = Math.round((L - 1) / 0.92), p = (L - 0.9) / n; for (let i = 0; i <= n; i++) { flat(m, 0xe9e2cc); m.box(s * (W - 0.05), 1.9, -h + 0.4 + i * p, 0.05, 0.96, 0.06, { c: true }); } m.mat(M.STEEL, 0xc4cbd0); for (const q of [1.62, 1.76]) m.beam([s * (W - 0.04), q, -h + 0.4], [s * (W - 0.04), q, h - 0.5], 0.018); m.beam([s * 0.42, 2.34, -h + 0.5], [s * 0.42, 2.34, h - 1.6], 0.03); for (let z = -h + 1; z < h - 1.6; z += 1.8) m.beam([s * 0.42, y, z], [s * 0.42, 2.34, z], 0.03); }
+  cloth(m, 0xf0ead6); m.box(0, L < 8 ? 2.44 : 2.6, 0, W * 2 - 0.1, 0.03, L - 0.3, { c: true }); const row = (z, s) => { m.mat(M.FABRIC, 0x2f6d58, { r: 1 }); m.bbox(s * 0.8, y + 0.34, z, 0.74, 0.1, 0.42, 0.03); m.bbox(s * 0.8, y + 0.44, z - 0.22, 0.74, 0.54, 0.07, 0.03); m.mat(M.STEEL, 0xc4cbd0); m.beam([s * 0.45, y + 1.03, z - 0.22], [s * 1.15, y + 1.03, z - 0.22], 0.025); m.beam([s * 0.5, y, z], [s * 0.5, y + 0.38, z], 0.03); };
+  const man = (x, z, c, pant) => { const J = { hip: [x, y + 0.5, z], chest: [x, y + 0.86, z - 0.05], head: [x, y + 1.17, z], hands: [[x + 0.13, y + 0.6, z + 0.26], [x - 0.13, y + 0.6, z + 0.26]], knees: [[x + 0.1, y + 0.5, z + 0.4], [x - 0.1, y + 0.5, z + 0.4]], feet: [[x + 0.1, y + 0.08, z + 0.42], [x - 0.1, y + 0.08, z + 0.42]] }; const f = m.mat.bind(m); m.mat = (a, b, o) => f(a, b === 0xffffff && o && o.tint ? c : b, o && o.tint ? {} : o); person(m, J, { pant }); m.mat = f; };
+  for (let z = -h + 0.9; z < h - 2.1; z += 0.86) for (const s of [-1, 1]) { if (s > 0 && ((z > h - 2.4 && L > 9) || Math.abs(z + (L > 9 ? 2.3 : -9)) < 0.7)) continue; row(z, s); }
+  // the driver behind his wheel, on the right, and the painted partition with its garland
+  if (!drive) { man(-0.66, h - 1.35, 0xb9a982, 0x6b6250); m.push().move(-0.66, y + 0.72, h - 0.82).rotX(-0.55).scale(1.25); helm(m); m.pop(); } else front(m, W, h, y); flat(m, 0x26282d); m.bbox(0, y + 0.42, h - 0.42, W * 1.8, 0.5, 0.34, 0.05); m.mat(M.FABRIC, 0xf59a1b); for (let i = 0; i < 21; i++) { const u = i / 10 - 1; m.sphere(u * 0.95, 2.3 - (1 - u * u) * 0.12, h - 0.22, 0.03, 6, 4); }
+  return m;
+}
+// what the driver of a bus has before him: pillars and visor of the split windscreen, dials, the engine under its quilt, a long gear lever, mirrors, his gods
+function front(m, W, h, y) {
+  const P = (c) => flat(m, c); P(0xe9e2cc); for (const s of [-1, 1]) m.beam([s * W * 0.93, 1.42, h - 0.04], [s * W * 0.9, 2.42, h - 0.09], 0.1, 0.09); m.beam([0, 1.44, h - 0.03], [0, 2.38, h - 0.07], 0.045, 0.05); P(0x2f6f9c); { const c = h < 4 ? 2.45 : 2.61; m.box(0, (2.33 + c) / 2, h - 0.17, W * 1.86, c - 2.33, 0.05, { c: true }); P(0xf0ae45); m.box(0, 2.345, h - 0.2, W * 1.86, 0.03, 0.012, { c: true }); } m.box(0, 1.38, h - 0.05, W * 1.86, 0.08, 0.08, { c: true }); m.mat(M.RUBBER, 0x2a2a2c); m.beam([-0.2, 1.47, h + 0.0], [-0.74, 1.62, h - 0.01], 0.014); m.beam([0.75, 1.47, h + 0.0], [0.22, 1.62, h - 0.01], 0.014);
+  for (const [x, r] of [[-0.86, 0.06], [-0.7, 0.075], [-0.52, 0.06], [-0.38, 0.04]]) { m.push().move(x, y + 0.9, h - 0.56).rotX(-0.9); m.mat(M.STEEL, 0xb9bcc0); m.cyl(0, 0, 0, r + 0.01, r + 0.01, 0.02, 18); m.mat(M.PAINT, 0xf5efdc, { e: 0.25, night: 1 }); m.cyl(0, 0.012, 0, r, r, 0.012, 18); P(0x23262b); for (let q = 0; q <= 8; q++) { const a = -2.2 + (4.4 * q) / 8; m.beam([Math.sin(a) * r * 0.74, 0.026, Math.cos(a) * r * 0.74], [Math.sin(a) * r * 0.92, 0.026, Math.cos(a) * r * 0.92], r * 0.05, 0.002); } if (x !== -0.7) { P(0xb5362b); m.box(0, 0.027, r * 0.3, 0.007, 0.004, r * 0.85, { c: true }); } m.pop(); } for (let k = 0; k < 5; k++) { P([0xc23a2a, 0x2a8a4a, 0xe0b030, 0xd8d8d2, 0x3a6ac0][k]); m.cyl(-0.2 + k * 0.07, y + 0.925, h - 0.54, 0.012, 0.012, 0.035, 8); }
+  m.mat(M.FABRIC, 0x8a2f3a, { r: 1.2 }); m.bbox(0.12, y, h - 1.15, 0.7, 0.5, 1.0, 0.12); m.mat(M.FABRIC, 0xd9a441); for (let k = 0; k < 4; k++) m.box(0.12, y + 0.502, h - 1.5 + k * 0.23, 0.6, 0.012, 0.05, { c: true }); m.mat(M.STEEL, 0x30343a); m.beam([-0.3, y, h - 0.95], [-0.24, y + 0.62, h - 1.02], 0.022); P(0xf2eee0); m.sphere(-0.24, y + 0.65, h - 1.02, 0.038, 12, 8);
+  cloth(m, 0x3b4a5c); m.bbox(-0.66, y + 0.32, h - 1.42, 0.52, 0.12, 0.5, 0.04); m.push().move(-0.66, y + 0.72, h - 1.7).rotX(-0.12); m.bbox(0, -0.3, 0, 0.5, 0.62, 0.09, 0.04); m.mat(M.FABRIC, 0xe9e2cf); m.box(0, 0.16, 0.0, 0.44, 0.3, 0.1, { c: true }); m.pop(); m.mat(M.STEEL, 0x8d9298); m.beam([-1.0, y + 0.95, h - 1.85], [-0.3, y + 0.95, h - 1.85], 0.03); m.beam([-0.3, y, h - 1.85], [-0.3, y + 0.95, h - 1.85], 0.03);
+  P(0x17181c); m.bbox(-0.3, 2.14, h - 0.24, 0.46, 0.11, 0.03, 0.012); m.mat(M.PAINT, 0x9db4c2, { r: 0.3 }); m.box(-0.3, 2.195, h - 0.257, 0.43, 0.085, 0.004, { c: true }); for (const s of [-1, 1]) { P(0x17181c); m.beam([s * W * 0.95, 1.9, h - 0.02], [s * (W + 0.24), 1.95, h + 0.1], 0.02); m.bbox(s * (W + 0.26), 1.66, h + 0.1, 0.17, 0.32, 0.035, 0.015); m.mat(M.PAINT, 0xa9c0cc, { r: 0.3 }); m.box(s * (W + 0.26), 1.82, h + 0.08, 0.145, 0.29, 0.004, { c: true }); }
+  m.mat(M.PAINT, 0xb8322e, { e: 0.12 }); m.box(0.3, 2.14, h - 0.17, 0.2, 0.15, 0.015, { c: true }); m.mat(M.PAINT, 0xf2c24a, { e: 0.2 }); m.sphere(0.3, 2.15, h - 0.185, 0.034, 9, 7); m.mat(M.FABRIC, 0xd8352a); for (let k = 0; k < 9; k++) { const u = k / 4 - 1; m.sphere(0.3 + u * 0.12, 2.24 - (1 - u * u) * 0.17, h - 0.19, 0.015, 6, 4); } P(0xe8d84a); m.sphere(-0.02, 2.06, h - 0.2, 0.024, 8, 6); for (let k = 0; k < 6; k++) { P(0x3f8a3a); m.beam([-0.02, 2.03 - k * 0.018, h - 0.2], [-0.02 + (k % 2 ? 1 : -1) * 0.038, 1.99 - k * 0.018, h - 0.2], 0.011); }
+}
+// where people sit in a bus of this length: [x, z]; all = every seat, in the order they fill
+function busPeople(L, all) { const h = L / 2, O = []; let k = 0; for (let z = -h + 0.9; z < h - 2.1; z += 0.86) for (const s of [-1, 1]) { if (s > 0 && ((z > h - 2.4 && L > 9) || Math.abs(z + (L > 9 ? 2.3 : -9)) < 0.7)) continue; k++; if (all) { O.push([s * 0.62, z], [s * 0.98, z]); continue; } if (k % 3) O.push([s * 0.62, z]); if (k % 4 === 1) O.push([s * 0.98, z]); } return all ? O.map((q, i) => [q, (i * 7) % O.length]).sort((a, b) => a[1] - b[1]).map((q) => q[0]) : O; }
 const BUS_SEAT = (L) => { const h = L / 2; let b = 0; for (let z = -h + 0.9; z < h - 2.1; z += 0.86) if (!(L > 9 && Math.abs(z + 2.3) < 0.7) && z < 0.6) b = z; return b; };
 // the round-topped enamel sign of a taxi or auto stand: post, plate, and a small bench with a water pot
 function standPost() { const m = new Mesh(); m.mat(M.STEEL, 0x59636b); m.cyl(0, 0, 0, 0.035, 0.035, 2.72, 10); m.cyl(0, 0, 0, 0.13, 0.1, 0.12, 12); flat(m, 0xf4c21c, { r: 0.6 }); m.bbox(0, 2.02, 0, 1.0, 0.67, 0.074, 0.012); flat(m, 0x17181c); m.box(0, 2.0, 0, 1.02, 0.035, 0.08, { c: true }); m.box(0, 2.71, 0, 1.02, 0.035, 0.08, { c: true }); return m; }
 
-$147 = { opened: opened, clearAuto: clearAuto, cabin: cabin, steering: steering, busCabin: busCabin, BUS_SEAT: BUS_SEAT, standPost: standPost }; __reg["src/traffic/cabin.js"] = $147;
+$149 = { opened: opened, clearAuto: clearAuto, cabin: cabin, carCabin: carCabin, steering: steering, bars: bars, autoShelf: autoShelf, busCabin: busCabin, busPeople: busPeople, BUS_SEAT: BUS_SEAT, standPost: standPost }; __reg["src/traffic/cabin.js"] = $149;
 }
 // ---- src/traffic/ride.js
 {
-const RideFrame = $142.RideFrame; const fareFor = $60.fareFor; const taxiAsk = $60.taxiAsk; const KIND = $141.KIND; const lin = $141.lin; const BUS_SEAT = $147.BUS_SEAT; const qEuler = $37.qEuler; const qRot = $37.qRot; const qMul = $37.qMul; const qAxis = $37.qAxis; const wrapPi = $37.wrapPi; const damp = $37.damp; const clamp = $37.clamp;
+const RideFrame = $142.RideFrame; const fareFor = $60.fareFor; const taxiAsk = $60.taxiAsk; const KIND = $141.KIND; const lin = $141.lin; const BUS_SEAT = $149.BUS_SEAT; const qEuler = $37.qEuler; const qRot = $37.qRot; const qMul = $37.qMul; const qAxis = $37.qAxis; const wrapPi = $37.wrapPi; const damp = $37.damp; const clamp = $37.clamp;
 // Vehicles with him inside.
 //   Ride   he is a passenger: the taxi, auto, rickshaw or bus stays a real vehicle of the traffic (it waits at lights, brakes for people),
 //          only its way is no longer left to chance but follows the road graph to the place he named.
-//   Wheel  he drives: a car, an auto, a scooter or a motorbike, hired at a taxi stand by the hour. Weight on springs, grip that ends,
+//   Wheel  he drives: a car, an auto, a scooter, a motorbike or a bus, hired by the hour at a taxi stand, from the owner of a parked car, or from the
+//          driver of a bus at its stop. Weight on springs, grip that ends,
 //          brakes that need room. Nobody is ever run over: he brakes for people by himself. An empty taxi is waved at; fares are his.
 
 
@@ -11861,7 +12011,7 @@ class Ride {
   constructor(g, tr) {
     this.g = g; this.tr = tr; this.v = null; const S = g.spots, P = () => g.player; if (!S) return;
     S.add({ id: 'ride_ask', p: () => (this.v && !this.over ? P().p : null), r: 3, label: () => 'To ' + this.to.t, sub: () => this.left(), bn: 'চলুন', when: () => !!this.v && !this.over, fn: () => this.ask() });
-    S.add({ id: 'bus_on', r: 4.6, prio: 0.2, p: () => (this.bus ? this.door(this.bus) : null), label: () => 'Bus ' + this.bus.route.no, bn: 'বাস', sub: () => 'towards ' + this.bus.head, when: () => !!this.bus && this.bus.hold > 0.6 && !P().seat && !P().frame && !(g.story && g.story.run) && !!g.sim, fn: () => this.getOn() });
+    S.add({ id: 'bus_on', r: 4.6, prio: 0.2, p: () => (this.bus ? this.door(this.bus) : null), label: () => (this.bus ? 'Bus ' + this.bus.route.no : 'Bus'), bn: 'বাস', sub: () => (this.bus ? 'towards ' + this.bus.head : ''), when: () => !!this.bus && this.bus.hold > 0.6 && !P().seat && !P().frame && !(g.story && g.story.run) && !!g.sim, fn: () => this.getOn() });
   }
   left() { const v = this.v; if (!v) return ''; const m = this.metres(); return m > 950 ? (m / 1000).toFixed(1) + ' km more' : Math.round(m / 50) * 50 + ' m more'; }
   metres() { const v = this.v, R = this.g.roads; let m = v.con ? v.con.len - v.s : v.L.len - v.s; for (let i = v.pi + (v.con ? 1 : 1); i < v.plan.length; i++) m += R.eLen[v.plan[i] >> 1]; const L = v.plan.length > 1 ? this.end : 0; return Math.max(0, m - L); }
@@ -11913,7 +12063,7 @@ class Ride {
   }
   async getOn() {
     const g = this.g, v = this.bus, U = g.ui; if (!v) return; v.hold = Math.max(v.hold, 30); const st = v.route.type && /AC/.test(v.route.type), L = v.stops, step = Math.max(1, Math.ceil(L.length / 12)), S = L.filter((_, i) => i < 4 || i % step === 0 || i === L.length - 1).slice(0, 14).map((s, i) => ({ ...s, id: i + 1, fare: Math.round(fareFor('bus', s.km, { t: g.clock.t }) * (st ? 2 : 1)) }));
-    const id = await U.menu({ title: 'Bus ' + v.route.no, bn: v.stops[v.stops.length - 1].bn, sub: '“Come, come, get in! Where to?” The conductor folds a ticket.', items: S.map((s) => ({ id: s.id, t: s.t, price: s.fare, sub: s.km.toFixed(1) + ' km' })), no: 'Stay here' }), q = S.find((s) => s.id === id); v.hold = 1.5; if (!q || !this.tr.drive.list.includes(v)) return; if (!g.sim.eco.pay(q.fare, `Bus ${v.route.no}, ${q.t}`)) return U.toast('Not enough money for the ticket.');
+    const id = await U.menu({ title: 'Bus ' + v.route.no, bn: v.stops[v.stops.length - 1].bn, sub: '“Come, come, get in! Where to?” The conductor folds a ticket.', items: [...S.map((s) => ({ id: s.id, t: s.t, price: s.fare, sub: s.km.toFixed(1) + ' km' })), ...(this.tr.wheel && !this.tr.wheel.car ? [{ id: 'drive', t: '“Let me drive her, dada.”', sub: 'Two hours at the wheel. The fares are yours', price: HIRE[v.kind].price, disabled: g.s.cash < HIRE[v.kind].price }] : [])], no: 'Stay here' }), q = S.find((s) => s.id === id); v.hold = 1.5; if (id === 'drive') return this.tr.wheel.lendBus(v); if (!q || !this.tr.drive.list.includes(v)) return; if (!g.sim.eco.pay(q.fare, `Bus ${v.route.no}, ${q.t}`)) return U.toast('Not enough money for the ticket.');
     const R = g.roads, P = v.route.dir[v.dirn], own = new Set(); let u = 0; for (let k = 0; k < P.length - 1 && u < q.u + 40; k++) { const l = Math.hypot(P[k + 1][0] - P[k][0], P[k + 1][1] - P[k][1]); if (u + l > v.at - 40) for (let s = 0; s < l; s += 22) { const x = P[k][0] + ((P[k + 1][0] - P[k][0]) * s) / l, z = P[k][1] + ((P[k + 1][1] - P[k][1]) * s) / l, n = R.near(x, z, { max: 24, main: true }); if (n) own.add(n.e); } u += l; }
     const ok = await this.go(v, { ...q, sec: (q.km / 13) * 3600 }, { bias: (e) => (own.has(e) ? 1 : 3) }); if (ok === false) { g.sim.eco.earn(q.fare, 'Ticket back', { quiet: true }); U.toast('“Not this one, dada. The road is dug up. Take the next.”'); }
   }
@@ -11922,48 +12072,68 @@ class Ride {
 // ------------------------------------------------------------------ at the wheel
 // base = wheelbase, acc m/s2, pow = m2/s3 (what the engine has left at speed), top, brk, grip m/s2, turn = full lock, soft = springs, eye
 const HIRE = {
-  amb: { t: 'Yellow Ambassador', sub: 'heavy, soft, floats like a boat', price: 160, base: 2.62, acc: 2.5, pow: 23, top: 18, brk: 6.6, grip: 5.8, turn: 0.62, soft: 1.25, eye: [-0.36, 1.24, -0.1], snd: 'taxi', horn: 'horn_taxi', closed: 1, cab: 1 },
-  ntaxi: { t: 'Small yellow cab', sub: 'light and quick', price: 180, base: 2.4, acc: 3.1, pow: 30, top: 21, brk: 7.4, grip: 6.8, turn: 0.6, soft: 0.85, eye: [-0.36, 1.24, -0.1], snd: 'taxi', horn: 'horn_taxi', closed: 1, cab: 1 },
-  auto: { t: 'Auto-rickshaw', sub: 'three wheels, turns anywhere', price: 120, base: 1.95, acc: 2.2, pow: 14, top: 13, brk: 5.6, grip: 4.7, turn: 0.78, soft: 1.5, eye: [0, 1.4, 0.24], snd: 'auto', horn: 'horn_auto', cab: 1 },
-  scoot: { t: 'Scooter', sub: 'for one, through any gap', price: 80, base: 1.2, acc: 2.8, pow: 22, top: 17, brk: 6.2, grip: 6.2, turn: 0.6, soft: 0.5, eye: [0, 1.62, 0.12], snd: 'bike', horn: 'horn_bike', two: 1 },
-  bike: { t: 'Motorbike', sub: 'strong, and it knows it', price: 110, base: 1.32, acc: 4.2, pow: 48, top: 24, brk: 7.2, grip: 7.2, turn: 0.55, soft: 0.5, eye: [0, 1.62, 0.12], snd: 'bike', horn: 'horn_bike', two: 1 },
+  amb: { t: 'Yellow Ambassador', sub: 'heavy, soft, floats like a boat', price: 160, base: 2.62, acc: 2.5, pow: 23, top: 18, brk: 6.6, grip: 5.8, turn: 0.62, soft: 1.25, eye: [-0.36, 1.24, -0.1], dial: [-0.44, 0.9256, 0.4876, -1.8208, 0.058, 27.8], snd: 'taxi', horn: 'horn_taxi', closed: 1, cab: 1 },
+  ntaxi: { t: 'Small yellow cab', sub: 'light and quick', price: 180, base: 2.4, acc: 3.1, pow: 30, top: 21, brk: 7.4, grip: 6.8, turn: 0.6, soft: 0.85, eye: [-0.36, 1.24, -0.1], dial: [-0.44, 0.9256, 0.4876, -1.8208, 0.058, 27.8], snd: 'taxi', horn: 'horn_taxi', closed: 1, cab: 1 },
+  car: { t: 'Small car', sub: 'light, modern, with cold air', price: 200, base: 2.45, acc: 3.4, pow: 40, top: 24, brk: 7.9, grip: 7.3, turn: 0.6, soft: 0.7, eye: [-0.36, 1.21, -0.08], dial: [-0.44, 0.93, 0.492, -1.5708, 0.031, 27.8], snd: 'car', horn: 'horn_car', closed: 1, cab: 1 },
+  suv: { t: 'Big car', sub: 'tall and heavy, looks over the others', price: 280, base: 2.7, acc: 3.1, pow: 44, top: 24, brk: 7.4, grip: 6.4, turn: 0.58, soft: 1.15, eye: [-0.4, 1.4, -0.08], dial: [-0.484, 1.1, 0.492, -1.5708, 0.031, 27.8], hands: [-0.396, 1.12, 0.3, -1.0, 1], far: 1.7, snd: 'car', horn: 'horn_car', closed: 1, cab: 1 },
+  auto: { t: 'Auto-rickshaw', sub: 'three wheels, turns anywhere', price: 120, base: 1.95, acc: 2.2, pow: 14, top: 13, brk: 5.6, grip: 4.7, turn: 0.78, soft: 1.5, eye: [0, 1.42, 0.02], bar: [0, 1.055, 0.6], dial: [-0.2, 1.0075, 0.694, -1.1, 0.044, 16.7], snd: 'auto', horn: 'horn_auto', cab: 1 },
+  scoot: { t: 'Scooter', sub: 'for one, through any gap', price: 80, base: 1.2, acc: 2.8, pow: 22, top: 17, brk: 6.2, grip: 6.2, turn: 0.6, soft: 0.5, eye: [0, 1.6, 0.0], bar: [0, 1.2, 0.6], dial: [0, 1.266, 0.6158, -0.8, 0.044, 22.2], snd: 'bike', horn: 'horn_bike', two: 1 },
+  bike: { t: 'Motorbike', sub: 'strong, and it knows it', price: 110, base: 1.32, acc: 4.2, pow: 48, top: 24, brk: 7.2, grip: 7.2, turn: 0.55, soft: 0.5, eye: [0, 1.6, 0.0], bar: [0, 1.2, 0.6], dial: [0, 1.266, 0.6158, -0.8, 0.044, 33.3], snd: 'bike', horn: 'horn_bike', two: 1 },
+  mini: { t: 'Minibus', sub: 'thin, red, always late. The fares are yours', price: 320, base: 3.7, acc: 1.75, pow: 17, top: 16, brk: 5.8, grip: 4.8, turn: 0.64, soft: 1.5, eye: [-0.6, 2.16, 2.3], dial: [-0.7, 1.8386, 3.014, -0.9, 0.073, 22.2], hands: [-0.6, 1.79, 2.74, -0.62, 1.2], far: 2.5, up: 1.1, door: [2.2, -2.3], snd: 'bus', horn: 'horn_bus', closed: 1, big: 1, seats: 9 },
+  bus: { t: 'Private bus', sub: 'ten metres of blue and yellow. The fares are yours', price: 400, base: 5.1, acc: 1.4, pow: 13, top: 15, brk: 5.2, grip: 4.5, turn: 0.68, soft: 1.8, eye: [-0.66, 2.18, 3.6], dial: [-0.7, 1.8386, 4.314, -0.9, 0.073, 22.2], hands: [-0.66, 1.8, 4.04, -0.62, 1.2], far: 3.1, up: 1.4, door: [3.55, -2.3], snd: 'bus', horn: 'horn_bus', closed: 1, big: 1, seats: 10 },
+  state: { t: 'State bus', sub: 'long, cold inside. The fares are yours', price: 450, base: 5.6, acc: 1.45, pow: 14, top: 15, brk: 5.4, grip: 4.7, turn: 0.7, soft: 1.6, eye: [-0.66, 2.18, 4.0], dial: [-0.7, 1.8386, 4.714, -0.9, 0.073, 22.2], hands: [-0.66, 1.8, 4.44, -0.62, 1.2], far: 3.3, up: 1.4, door: [3.9, -1.2], snd: 'bus', horn: 'horn_bus', closed: 1, big: 1, seats: 25 },
 };
-const HOURS = 2, SHIRT = lin(0x5b9bb5), YELLOW = lin(0xf2ac18), BODY = { amb: YELLOW, ntaxi: lin(0xf4c61c), auto: SHIRT, scoot: lin(0x2f8f86), bike: lin(0xa92b2f) };
+const HOURS = 2, SHIRT = lin(0x5b9bb5), YELLOW = lin(0xf2ac18), BODY = { car: lin(0xc23b34), suv: lin(0xe9eaea), mini: SHIRT, bus: SHIRT, state: SHIRT, amb: YELLOW, ntaxi: lin(0xf4c61c), auto: SHIRT, scoot: lin(0x2f8f86), bike: lin(0xa92b2f) };
 class Wheel {
   constructor(g, tr) {
     this.g = g; this.tr = tr; this.on = false; this.car = null; this.v = 0; this.F = { p: [0, 0, 0], step: 0.23, h: 1.5, on: true, vy: 0 }; this.R = { p: [0, 0, 0], step: 0.23, h: 1.5, on: true, vy: 0 }; this.box = { x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 1.5 }; this.cool = 0; const S = g.spots, P = () => g.player; if (!S) return;
-    S.add({ id: 'wheel_on', p: () => (this.car && !this.on ? [this.car.x, this.car.y + 0.9, this.car.z] : null), r: 2.9, prio: 1.2, label: () => this.K.t, bn: 'গাড়ি', sub: () => `Drive. Yours for ${this.mins()} more`, when: () => !P().frame && !P().seat, fn: () => this.get() });
-    S.add({ id: 'wheel_off', bike: true, p: () => (this.on ? P().p : null), r: 3, label: 'Get out', bn: 'নামুন', when: () => this.on && Math.abs(this.v) < 0.8 && !(this.fare && this.fare.near), fn: () => this.off() });
+    S.add({ id: 'wheel_on', p: () => (this.car && !this.on ? this.sill() : null), r: 2.9, prio: 1.2, label: () => this.K.t, bn: 'গাড়ি', sub: () => `Drive. Yours for ${this.mins()} more`, when: () => !P().frame && !P().seat, fn: () => this.get() });
+    S.add({ id: 'wheel_lent', r: 2.7, prio: -0.3, p: () => (this.lent && !this.car ? [this.lent.x, this.lent.y + 0.9, this.lent.z] : null), label: () => HIRE[this.lent.kind].t, bn: 'গাড়ি', sub: () => `Hire it, ${rs(HIRE[this.lent.kind].price)} for two hours`, when: () => !!this.lent && !this.car && !P().frame && !P().seat && !P().bike && !!g.sim && !(g.story && g.story.run), fn: () => this.lend(this.lent) });
+    S.add({ id: 'wheel_off', bike: true, p: () => (this.on ? P().p : null), r: 3, label: () => (this.K.big ? 'Get down' : 'Get out'), bn: 'নামুন', when: () => this.on && Math.abs(this.v) < 0.8 && !(this.fare && this.fare.near), fn: () => this.off() });
     S.add({ id: 'wheel_fare', bike: true, prio: 2, p: () => (this.on ? P().p : null), r: 3, label: () => (this.fare.who ? 'Take them along' : 'Set them down'), sub: () => `${this.fare.t}, ${rs(this.fare.pay)}`, when: () => this.on && this.fare && this.fare.near && Math.abs(this.v) < 0.8, fn: () => (this.fare.who ? this.pickup() : this.arrive()) });
   }
   mins() { const m = Math.max(0, (this.until - this.g.clock.t) / 60); return m > 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)} min` : `${Math.round(m)} min`; }
   get eye() { return this.q && this.K.eye; }
   get lean() { return -this.sr * (this.K.two ? 0.42 : 0.8); }
   get kmh() { return Math.abs(this.v) * 3.6; }
+  // where one gets in: his own door on the right, the front door of a bus on the left
+  sill() { const c = this.car, K = this.K; return K.big ? this.beside(1, K.door[0], 0.35) : [c.x, c.y + 0.9, c.z]; }
+  beside(e, z, d) { const c = this.car, s = Math.sin(c.yaw), k = Math.cos(c.yaw), x = e * (c.wid / 2 + d); return [c.x + x * k + z * s, c.y + 0.9, c.z - x * s + z * k]; }
+  // the owner of a car at the kerb, or the driver of a bus at its stop, lets him have it
+  async lend(v) { const g = this.g, U = g.ui, K = HIRE[v.kind]; if (this.car) return; const id = await U.menu({ title: K.t, bn: 'গাড়ি', sub: '“Mine, yes. Two hours, and not one scratch.” The owner is already looking for the key.', items: [{ id: 'go', t: 'Take it for two hours', sub: K.sub, price: K.price, disabled: g.s.cash < K.price }], no: 'Only admiring it' }); if (id !== 'go' || this.car || !g.sim.eco.pay(K.price, K.t + ', two hours')) return; this.until = g.clock.t + HOURS * 3600; this.make(v.kind, v); await this.get(); }
+  async lendBus(v) { const g = this.g, D = this.tr.drive, K = HIRE[v.kind], i = D.list.indexOf(v); if (this.car || i < 0 || !g.sim.eco.pay(K.price, K.t + ', two hours')) return; this.until = g.clock.t + HOURS * 3600; D.list.splice(i, 1); this.tr.unboard(v); this.make(v.kind, [v.x, v.z, v.yaw], v.route); g.ui.toast('“Clutch bites late. Stop where people wait, the conductor does the rest.”', { sub: 'The driver goes for tea' }); await this.get(); }
+  // a bus needs a street to stand in: it is brought round to the left side of the nearest one
+  async bring(kind, at) { const g = this.g, U = g.ui, D = this.tr.drive, n = g.roads.near(at.x, at.z, { max: 90, main: true }); if (!n) return false; await U.fade(1, 0.5); const p = g.player.p, H = KIND[kind].len / 2, one = n.w < 6, sd = one ? 1 : (p[0] - n.x) * n.dz - (p[2] - n.z) * n.dx > 0 ? 1 : -1, spot = (q, s) => { const dx = q.dx * s, dz = q.dz * s, o = Math.max(0, q.w / 2 - KIND[kind].wid / 2 - 0.35); return { x: q.x + dz * o, z: q.z - dx * o, dx, dz }; }, A = spot(n, sd);
+    let S = A; for (const d of [0, 9, 18, 27, 36, 46, 56, -14, -26, -40]) { const q = g.roads.near(A.x + A.dx * d, A.z + A.dz * d, { max: 9, main: true }); if (!q || q.w < n.w - 2) continue; const c = q.dx * A.dx + q.dz * A.dz; if (Math.abs(c) < 0.9) continue; const B = spot(q, c > 0 ? 1 : -1); if (D.parked.some((v) => { const ex = v.x - B.x, ez = v.z - B.z, f = ex * B.dx + ez * B.dz; return f > -H - 3 && f < H + 17 && Math.abs(ex * B.dz - ez * B.dx) < 2.7; })) continue; S = B; break; } // she stops where the road before her is free of parked cabs
+    const { x, z, dx, dz } = S; for (const v of D.list.slice()) if (Math.hypot(v.x - x, v.z - z) < 9) { if (D.onGone) D.onGone(v); D.list.splice(D.list.indexOf(v), 1); } D.parked = D.parked.filter((q) => Math.hypot(q.x - x, q.z - z) > 7.5); this.make(kind, [x, z, Math.atan2(dx, dz)]); const d = this.beside(1, this.K.door[0], 0.9); g.player.teleport([d[0], 0.3, d[2]], Math.atan2(-dz, dx)); await this.get(); await U.fade(0, 0.7); return true; }
+  // tickets of those who got in at this stop: counted while the doors are open, paid out when the bus moves off
+  ticket() { this.tk = (this.tk || 0) + 1; }
   // the stand's owner lets out whatever stands in his yard
   async hire(at) {
     const g = this.g, U = g.ui, cash = g.s.cash; if (this.car) { const id = await U.menu({ title: this.K.t, bn: 'গাড়ি', sub: `Yours for ${this.mins()} more.`, items: [{ id: 'back', t: 'Give it back' }, { id: 'more', t: 'Two hours more', price: this.K.price, disabled: cash < this.K.price }], no: 'Never mind' }); if (id === 'back') { this.end(); U.toast('He walks round it once, looking for scratches, and nods.'); } else if (id === 'more' && g.sim.eco.pay(this.K.price, this.K.t + ', two hours')) this.until += HOURS * 3600; return; }
-    const id = await U.menu({ title: 'Drive yourself', bn: 'নিজে চালান', sub: `“You have a licence? Good. Two hours, and bring it back washed.” What you earn with a cab is yours.`, items: Object.entries(HIRE).map(([k, q]) => ({ id: k, t: q.t, sub: q.sub, price: q.price, disabled: cash < q.price })), no: 'Not today' }); if (!id) return; if (!g.sim.eco.pay(HIRE[id].price, HIRE[id].t + ', two hours')) return; this.until = g.clock.t + HOURS * 3600; this.make(id, at); await this.get();
+    const id = await U.menu({ title: 'Drive yourself', bn: 'নিজে চালান', sub: `“You have a licence? Good. Two hours, and bring it back washed.” What you earn with a cab or a bus is yours.`, items: Object.entries(HIRE).map(([k, q]) => ({ id: k, t: q.t, sub: q.sub, price: q.price, disabled: cash < q.price })), no: 'Not today' }); if (!id) return; if (!g.sim.eco.pay(HIRE[id].price, HIRE[id].t + ', two hours')) return; this.until = g.clock.t + HOURS * 3600; if (HIRE[id].big) { if (!(await this.bring(id, at))) { g.sim.eco.earn(HIRE[id].price, 'Money back', { quiet: true }); U.toast('“No street here is wide enough for her.”'); } return; } this.make(id, at); await this.get();
   }
   // v = the standing car it takes the place of, or [x, z, yaw]
-  make(kind, v) {
+  make(kind, v, route) {
     const D = this.tr.drive, K = (this.K = HIRE[kind]), k = KIND[kind]; let x, z, yaw; if (Array.isArray(v)) [x, z, yaw] = v; else { ({ x, z, yaw } = v); D.parked = D.parked.filter((p) => p !== v); } const y = this.g.world.floor(x, z, (v.y || this.g.player.p[1] || 0) + 1); this.gone = Array.isArray(v) ? null : [x, z];
-    this.car = { kind, K: k, x, y, z, yaw, dx: Math.sin(yaw), dz: Math.cos(yaw), len: k.len, wid: k.wid, v: 0, seed: 0.5, col: BODY[kind], col2: SHIRT, two: false, vx: 0, vz: 0, pitch: 0, roll: 0, own: 1, me: 1, brake: false, ind: 0 }; this.kind = kind; this.v = 0; this.vel = [0, 0]; this.st = this.w = 0; this.sr = this.sp = this.dr = this.dp = 0; this.hb = 0; this.ys = y; this.pu = 0; this.ph = 0; this.lift = 0; this.knocks = 0; this.tf = 14; void K; this.seat(yaw, x, y, z);
+    this.car = { kind, K: k, x, y, z, yaw, dx: Math.sin(yaw), dz: Math.cos(yaw), len: k.len, wid: k.wid, v: 0, seed: 0.5, col: (v && v.col) || BODY[kind], col2: SHIRT, route: route || null, hold: 0, let: 0, two: false, vx: 0, vz: 0, pitch: 0, roll: 0, own: 1, me: 1, brake: false, ind: 0 }; this.kind = kind; this.v = 0; this.vel = [0, 0]; this.st = this.w = 0; this.sr = this.sp = this.dr = this.dp = 0; this.hb = 0; this.ys = y; this.pu = 0; this.ph = 0; this.lift = 0; this.knocks = 0; this.tf = 14; this.tk = 0; this.load = K.big ? 3 : 0; if (K.big && !route && kind !== 'mini') { const L = this.g.data.transit.bus || [], ac = kind === 'state', q = L.filter((r) => r.st && r.st.length > 3 && /^(AC|S)/.test(r.no) === ac); this.car.route = q[(Math.random() * q.length) | 0] || null; } this.seat(yaw, x, y, z);
   }
-  seat(yaw, x, y, z) { const c = this.car, r = (this.r = Math.min(0.8, c.wid / 2)), o = (this.o = c.len / 2 - r), s = Math.sin(yaw), k = Math.cos(yaw); for (const [b, e] of [[this.F, 1], [this.R, -1]]) { b.r = r; b.p[0] = x + s * o * e; b.p[1] = y; b.p[2] = z + k * o * e; b.vy = 0; b.on = true; b.drop = 0.5; } }
+  seat(yaw, x, y, z) { const c = this.car, big = this.K.big, r = (this.r = big ? c.wid / 2 - 0.1 : Math.min(0.8, c.wid / 2)), o = (this.o = c.len / 2 - r), s = Math.sin(yaw), k = Math.cos(yaw); for (const [b, e] of [[this.F, 1], [this.R, -1]]) { b.r = r; b.h = big ? 2.4 : 1.5; b.p[0] = x + s * o * e; b.p[1] = y; b.p[2] = z + k * o * e; b.vy = 0; b.on = true; b.drop = 0.5; } const n = big ? Math.ceil(o / r) - 1 : 0; this.M = Array.from({ length: n }, (_, i) => { const e = 1 - (2 * (i + 1)) / (n + 1); return { e, r, h: 2.4, step: 0.23, on: true, vy: 0, drop: 0.5, p: [x + s * o * e, y, z + k * o * e] }; }); }
   async get() {
-    const g = this.g, P = g.player, c = this.car; if (this.on || !c || P.frame) return; const s = Math.sin(c.yaw), k = Math.cos(c.yaw), sd = -(c.wid / 2 + 0.45); if (Math.hypot(P.p[0] - c.x, P.p[2] - c.z) < 7) await P.goTo([c.x + sd * k, c.y, c.z - sd * s], { speed: 2.6, max: 2.2, near: 0.3 }); if (g.mode !== 'walk') return; P.stop(); P.seat = null; P.facing = null; P.sway = null; this.on = true; P.bike = this; this.v = 0; this.vel = [0, 0]; P.vel.fill(0); P.p[0] = c.x; P.p[1] = c.y; P.p[2] = c.z; P.yaw = c.yaw; g.cam.yaw = c.yaw; g.cam.pitch = -0.12; g.cam.piv = null; const A = g.audio; if (A && A.play) { if (this.K.closed) A.play('car_door', { p: P.p }); A.play('engine_start', { p: P.p }); }
-    g.emit('drive', { on: true, kind: this.kind }); const F = g.s.flags; if (F && !F.drove && g.ui && g.ui.toast) { F.drove = 1; g.ui.toast(g.ui.touch && g.ui.touch.on ? 'Stick up to drive, down to brake and reverse, sideways to steer. The runner is full throttle, the down arrow the handbrake, the up arrow the horn. Keep left.' : 'W drives, S brakes and reverses, A and D steer. Shift is full throttle, C the handbrake, Space the horn, V looks from inside. Keep left.', { ms: 11000 }); }
+    const g = this.g, P = g.player, c = this.car; if (this.on || !c || P.frame) return; const K = this.K, dr = K.big ? this.beside(1, K.door[0], 0.45) : this.beside(-1, 0, 0.45); if (Math.hypot(P.p[0] - dr[0], P.p[2] - dr[2]) < 7) await P.goTo([dr[0], c.y, dr[2]], { speed: 2.6, max: 2.2, near: 0.3 }); if (g.mode !== 'walk') return; P.stop(); P.seat = null; P.facing = null; P.sway = null; this.on = true; P.bike = this; this.v = 0; this.vel = [0, 0]; P.vel.fill(0); P.p[0] = c.x; P.p[1] = c.y; P.p[2] = c.z; P.yaw = c.yaw; g.cam.yaw = c.yaw; g.cam.pitch = K.big ? -0.2 : -0.12; g.cam.piv = null; this.eyes0 = g.cam.first; if (!K.two) g.cam.first = this.inn !== false; const A = g.audio; if (A && A.play) { if (this.K.closed) A.play('car_door', { p: P.p }); A.play('engine_start', { p: P.p }); }
+    g.emit('drive', { on: true, kind: this.kind }); const F = g.s.flags; if (F && !F.drove && g.ui && g.ui.toast) { F.drove = 1; g.ui.toast(g.ui.touch && g.ui.touch.on ? 'Stick up to drive, down to brake and reverse, sideways to steer. The runner is full throttle, the down arrow the handbrake, the up arrow the horn. Keep left.' : 'W drives, S brakes and reverses, A and D steer. Shift is full throttle, C the handbrake, Space the horn, V looks from outside or inside. Keep left.', { ms: 11000 }); }
   }
   off(quiet) {
-    const g = this.g, P = g.player, c = this.car; if (!this.on) return; this.on = false; P.bike = null; P.speed = 0; P.vel.fill(0); this.v = 0; this.vel = [0, 0]; c.v = c.vx = c.vz = 0; c.brake = false; const h = g.people && g.people.hero; if (h) { h.tilt = null; h.bars = null; h.visible = true; } P.body.on = true; P.body.vy = 0; if (this.fare) this.lose(); g.emit('drive', { on: false });
-    if (!quiet) { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), C = g.people && g.people.crowd && g.people.crowd.lanes, W = g.world; let q = null; for (const e of [-1, 1, -1.5, 1.5]) { const d = e * (c.wid / 2 + 0.5), p = [c.x + d * k, c.y, c.z - d * s]; p[1] = W.floor(p[0], p[2], c.y + 0.6); if (p[1] < c.y - 1.5) continue; if (!q) q = p; if (!C || !C.blocked(p[0], p[1], p[2], 0.3)) { q = p; break; } } if (!q) { const d = W.shore(c.x, c.z) || [c.x, c.z]; q = [d[0], c.y, d[1]]; } for (let i = 0; i < 3; i++) P.p[i] = q[i]; P.vis = P.p.slice(); g.cam.snap(c.yaw); if (g.audio && g.audio.play && this.K.closed) g.audio.play('car_door', { p: P.p }); }
+    const g = this.g, P = g.player, c = this.car, K = this.K; if (!this.on) return; this.on = false; if (!K.two) { this.inn = g.cam.first; g.cam.first = this.eyes0; } this.pay(); c.hold = 0; P.bike = null; P.speed = 0; P.vel.fill(0); this.v = 0; this.vel = [0, 0]; c.v = c.vx = c.vz = 0; c.brake = false; const h = g.people && g.people.hero; if (h) { h.tilt = null; h.bars = null; h.visible = true; } P.body.on = true; P.body.vy = 0; if (this.fare) this.lose(); g.emit('drive', { on: false });
+    if (!quiet) { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), C = g.people && g.people.crowd && g.people.crowd.lanes, W = g.world; let q = null; for (const [e, z] of K.big ? [[1, K.door[0]], [1.4, K.door[0]], [1, K.door[1]], [1, 0], [-1, 0]] : [[-1, 0], [1, 0], [-1.5, 0], [1.5, 0]]) { const d = Math.sign(e) * (c.wid / 2 + 0.5 * Math.abs(e)) + (K.big ? 0 : (Math.abs(e) - 1) * Math.sign(e) * c.wid / 2), p = [c.x + d * k + z * s, c.y, c.z - d * s + z * k]; p[1] = W.floor(p[0], p[2], c.y + 0.6); if (p[1] < c.y - 1.5) continue; if (!q) q = p; if (!C || !C.blocked(p[0], p[1], p[2], 0.3)) { q = p; break; } } if (!q) { const d = W.shore(c.x, c.z) || [c.x, c.z]; q = [d[0], c.y, d[1]]; } for (let i = 0; i < 3; i++) P.p[i] = q[i]; P.vis = P.p.slice(); g.cam.snap(c.yaw); if (g.audio && g.audio.play && this.K.closed) g.audio.play('car_door', { p: P.p }); }
   }
-  end() { if (this.on) this.off(); this.car = null; }
+  end() { if (this.on) this.off(); this.leave(); }
+  leave() { if (this.car) this.tr.unboard(this.car); this.car = null; }
+  pay() { const n = this.tk, K = this.K; this.tk = 0; if (!n || !K.big) return; const g = this.g, m = n * K.seats; g.sim.eco.earn(m, `${n} ticket${n > 1 ? 's' : ''}, ${K.t.toLowerCase()}`); this.sold = (this.sold || 0) + n; this.load = Math.min(22, Math.round((this.load || 0) * 0.7) + n); if (g.ui && g.ui.toast) g.ui.toast(`${n} got in`, { sub: `${rs(m)} in tickets. The conductor bangs twice on the side: go`, icon: 'bus' }); if (g.sim.skills && g.sim.skills.gain) g.sim.skills.gain('roads', 1); }
   // the hire is paid for: it is kept with the life, where it stands, and he is back at the wheel if he was driving
   keep() { const c = this.car; return c ? { k: this.kind, x: c.x, y: c.y, z: c.z, yaw: c.yaw, u: this.until, on: this.on ? 1 : 0 } : null; }
-  back(q) { if (this.on) this.off(true); this.car = null; this.again = false; if (!q || !HIRE[q.k] || ![q.x, q.y, q.z, q.yaw, q.u].every(Number.isFinite) || q.u <= this.g.s.t) return; this.until = q.u; this.make(q.k, [q.x, q.z, q.yaw]); this.car.y = this.ys = q.y; this.seat(q.yaw, q.x, q.y, q.z); this.again = !!q.on; }
-  horn() { const g = this.g, c = this.car, C = g.people && g.people.crowd, s = Math.sin(c.yaw), k = Math.cos(c.yaw); if (this.cool > 0) return; this.cool = 0.5; if (g.audio && g.audio.play) g.audio.play(this.K.horn, { p: [c.x, c.y + 1, c.z] }); for (const v of this.tr.drive.list) { const dx = v.x - c.x, dz = v.z - c.z, al = dx * s + dz * k; if (al > 0 && al < 16 && Math.abs(dx * k - dz * s) < 2.4) v.jump = 1.5; } if (C) for (const q of C.live) { if (q.state !== 'walk' || q.j === undefined || q.lead) continue; const dx = q.x - c.x, dz = q.z - c.z, al = dx * s + dz * k, sd = dx * k - dz * s; if (al < 0.5 || al > 16 || Math.abs(sd) > 2.1) continue; q.j = clamp(q.j + (sd >= 0 ? 1 : -1) * (Math.cos(q.yaw - c.yaw) > 0 ? 1 : -1) * 0.8, -0.95, 0.95); } }
+  back(q) { if (this.on) this.off(true); this.leave(); this.again = false; if (!q || !HIRE[q.k] || ![q.x, q.y, q.z, q.yaw, q.u].every(Number.isFinite) || q.u <= this.g.s.t) return; this.until = q.u; this.make(q.k, [q.x, q.z, q.yaw]); this.car.y = this.ys = q.y; this.seat(q.yaw, q.x, q.y, q.z); this.again = !!q.on; }
+  horn() { this.hooted = true; const g = this.g, c = this.car, C = g.people && g.people.crowd, s = Math.sin(c.yaw), k = Math.cos(c.yaw); if (this.cool > 0) return; this.cool = 0.5; if (g.audio && g.audio.play) g.audio.play(this.K.horn, { p: [c.x, c.y + 1, c.z] }); for (const v of this.tr.drive.list) { const dx = v.x - c.x, dz = v.z - c.z, al = dx * s + dz * k; if (al > 0 && al < 16 && Math.abs(dx * k - dz * s) < 2.4) v.jump = 1.5; } if (C) for (const q of C.live) { if (q.state !== 'walk' || q.j === undefined || q.lead) continue; const dx = q.x - c.x, dz = q.z - c.z, al = dx * s + dz * k, sd = dx * k - dz * s; if (al < 0.5 || al > 16 || Math.abs(sd) > 2.1) continue; q.j = clamp(q.j + (sd >= 0 ? 1 : -1) * (Math.cos(q.yaw - c.yaw) > 0 ? 1 : -1) * 0.8, -0.95, 0.95); } }
   bump(e) { const g = this.g; if (this.cool > 0) return; this.cool = 0.5; this.knocks++; g.cam.shake = Math.min(1, g.cam.shake + 0.25 + e * 0.06); this.dp += -e * 0.16; if (g.audio && g.audio.play) g.audio.play('book_thud', { p: [this.car.x, this.car.y + 0.6, this.car.z], gain: 1.6 }); }
 
   // ---- once a frame, in place of walking
@@ -11982,12 +12152,14 @@ class Wheel {
     // the body turns, its way follows only as fast as the rubber holds: that is a slide
     const c1 = Math.cos(turn), s1 = Math.sin(turn), f1 = vf * c1 + vl * s1, l1 = vl * c1 - vf * s1; vf = f1; const hold = grip * (hand ? 0.45 : 1.25) * dt; vl = Math.abs(l1) <= hold ? 0 : l1 - Math.sign(l1) * hold; this.slide = Math.abs(vl); const S = Math.sin(yaw), Kc = Math.cos(yaw), vx = vf * S + vl * Kc, vz = vf * Kc - vl * S, nx = c.x + vx * dt, nz = c.z + vz * dt;
     // two round bodies under the axles meet kerbs, walls and other cars; the car lies between them
-    for (const [b, e] of [[F, 1], [R, -1]]) { b.hit = null; W.walk(b, nx + S * this.o * e - b.p[0], nz + Kc * this.o * e - b.p[2], dt); } const ax = F.p[0] - R.p[0], az = F.p[2] - R.p[2], al = Math.hypot(ax, az); const y2 = al > 0.3 ? Math.atan2(ax, az) : yaw, cx = (F.p[0] + R.p[0]) / 2, cz = (F.p[2] + R.p[2]) / 2, want2 = Math.hypot(vx, vz) * dt, off = Math.hypot(cx - nx, cz - nz) + Math.abs(wrapPi(y2 - yaw)) * this.o; yaw = c.yaw + clamp(wrapPi(y2 - c.yaw), -2.6 * dt, 2.6 * dt);
+    for (const [b, e] of [[F, 1], [R, -1]]) { b.hit = null; W.walk(b, nx + S * this.o * e - b.p[0], nz + Kc * this.o * e - b.p[2], dt); }
+    for (const b of this.M) { const u = (1 + b.e) / 2, tx = R.p[0] + (F.p[0] - R.p[0]) * u, tz = R.p[2] + (F.p[2] - R.p[2]) * u; b.p[1] = (F.p[1] + R.p[1]) / 2; W.walk(b, tx - b.p[0], tz - b.p[2], dt); const ex = b.p[0] - tx, ez = b.p[2] - tz; if (ex * ex + ez * ez > 1e-4) { F.p[0] += ex; F.p[2] += ez; R.p[0] += ex; R.p[2] += ez; } } // the long flank of a bus
+    const ax = F.p[0] - R.p[0], az = F.p[2] - R.p[2], al = Math.hypot(ax, az); const y2 = al > 0.3 ? Math.atan2(ax, az) : yaw, cx = (F.p[0] + R.p[0]) / 2, cz = (F.p[2] + R.p[2]) / 2, want2 = Math.hypot(vx, vz) * dt, off = Math.hypot(cx - nx, cz - nz) + Math.abs(wrapPi(y2 - yaw)) * this.o; yaw = c.yaw + clamp(wrapPi(y2 - c.yaw), -2.6 * dt, 2.6 * dt);
     const ox = c.x, oz = c.z; c.x = cx; c.z = cz; if (off > 0.012 + want2 * 0.25) { const g2 = clamp(1 - off / Math.max(want2, 0.02), 0, 1), e = Math.abs(vf) * (1 - g2); if (e > 1.6) this.bump(e); vf *= Math.max(0, g2 * 0.9); vl *= 0.3; } const S2 = Math.sin(yaw), K2 = Math.cos(yaw); this.vel[0] = vf * S2 + vl * K2; this.vel[1] = vf * K2 - vl * S2; this.v = vf; for (const [b, e] of [[F, 1], [R, -1]]) { b.p[0] = cx + S2 * this.o * e; b.p[2] = cz + K2 * this.o * e; }
     // springs: nose down when braking, over to the outside in a bend, and the road itself
     const m = Math.hypot(cx - ox, cz - oz); this.ph += m; const y = (F.p[1] + R.p[1]) / 2, up = Math.atan2(F.p[1] - R.p[1], this.o * 2), real = (vf - v0) / dt; this.pu = damp(this.pu, up, 10, dt); this.ys = Math.abs(y - this.ys) > 1 ? y : damp(this.ys, y, 14, dt); if (Math.abs(y - (this.yl ?? y)) > 0.05) { this.dp += (y - this.yl) * 1.3 * Math.min(1, m * 8); this.dr += (Math.random() - 0.5) * 0.3; g.cam.shake = Math.min(1, g.cam.shake + 0.1); } this.yl = y;
     const rough = (Math.sin(this.ph * 1.7) + Math.sin(this.ph * 3.9 + 2) * 0.6 + Math.sin(this.ph * 0.53) * 0.8) * 0.0035 * Math.min(1, Math.abs(vf) / 6), lat = clamp(vf * this.w, -8, 8), k1 = 70 / K.soft, k2 = 9; const tr = K.two ? -Math.atan(lat / 9.81) : lat * 0.0085 * K.soft + rough * 1.5, tp = clamp(-real, -7, 9) * 0.0062 * K.soft * (K.two ? 0.5 : 1) + rough; this.dr += ((tr - this.sr) * k1 - this.dr * k2 * (K.two ? 1.6 : 1)) * dt; this.sr += this.dr * dt; this.dp += ((tp - this.sp) * k1 - this.dp * k2) * dt; this.sp += this.dp * dt; this.sr = clamp(this.sr, -0.8, 0.8); this.sp = clamp(this.sp, -0.16, 0.16);
-    c.yaw = yaw; c.dx = S2; c.dz = K2; c.v = Math.abs(vf); c.vx = this.vel[0]; c.vz = this.vel[1]; c.y = this.ys + rough * 1.2; c.pitch = -this.pu + this.sp; c.roll = this.sr; c.brake = brake && Math.abs(vf) > 0.05; c.ind = Math.abs(this.st) > 0.2 && c.v < 9 ? (this.st > 0 ? -1 : 1) : 0; this.q = qEuler(c.yaw, c.pitch, c.roll);
+    c.yaw = yaw; c.dx = S2; c.dz = K2; c.v = Math.abs(vf); c.vx = this.vel[0]; c.vz = this.vel[1]; c.y = this.ys + rough * 1.2; c.pitch = -this.pu + this.sp; c.roll = this.sr; c.brake = brake && Math.abs(vf) > 0.05; if (K.big) { c.hold = c.v < 0.15 ? 9 : 0; if (c.v > 1.2 && this.tk) this.pay(); } c.ind = Math.abs(this.st) > 0.2 && c.v < 9 ? (this.st > 0 ? -1 : 1) : 0; this.q = qEuler(c.yaw, c.pitch, c.roll);
     P.p[0] = c.x; P.p[1] = c.y; P.p[2] = c.z; P.vis[0] = c.x; P.vis[1] = c.y; P.vis[2] = c.z; P.yaw = yaw; P.speed = c.v; P.idle = 0; P.climb = 0; const h = g.people && g.people.hero; if (h) { h.p = P.vis; h.yaw = yaw; h.frame = null; h.tilt = null; } this.work(dt);
   }
 
@@ -12006,19 +12178,127 @@ class Wheel {
   async pickup() { const g = this.g, f = this.fare, C = g.people.crowd; C.remove(f.who); f.who = null; f.near = false; f.p = [f.q.x, 0.2, f.q.z]; f.t0 = g.clock.t; this.knocks = 0; if (g.audio && g.audio.play) g.audio.play('car_door', { p: g.player.p }); this.unmark(); this.mark('Drive to ' + f.t, `${f.km.toFixed(1)} km, ${rs(f.pay)}`, 3); if (g.ui.road) g.ui.road([f.q.x, f.q.z], f.t, { fare: true }); this.tf = 1; }
   async arrive() { const g = this.g, f = this.fare, slow = (g.clock.t - f.t0) / Math.max(240, f.sec), tip = this.knocks === 0 && slow < 1.7 ? pick([10, 10, 20]) : 0; if (g.audio && g.audio.play) g.audio.play('car_door', { p: g.player.p }); this.unmark(); this.fare = null; this.tf = 14; g.sim.eco.earn(f.pay + tip, 'Fare to ' + f.t); g.ui.toast(tip ? '“Smooth, dada. Keep the change.”' : this.knocks > 2 ? '“I have been on quieter boats.”' : '“Here is fine.”', { sub: `${rs(f.pay + tip)} earned`, icon: 'taxi' }); if (g.sim.skills && g.sim.skills.gain) g.sim.skills.gain('roads', 1); }
 
+  // the car at the kerb he stands beside, if its owner would let him have it
+  kerb(dt) { if ((this.tk2 = (this.tk2 || 0) - dt) > 0) return; this.tk2 = 0.3; const p = this.g.player && this.g.player.p; this.lent = null; if (!p || !this.tr.drive) return; let m = 2.6; for (const v of this.tr.drive.parked) { if (v.rank || !HIRE[v.kind]) continue; const d = Math.hypot(v.x - p[0], v.z - p[2]); if (d < m && Math.abs(v.y - p[1]) < 1.5) { m = d; this.lent = v; } } }
+
   // ---- standing by, and the end of the two hours
   update(dt) {
-    const g = this.g, c = this.car; if (!c) return; if (!this.on) { const b = this.box, P = g.player; if (Math.hypot(P.p[0] - c.x, P.p[2] - c.z) < 16) { b.x = c.x; b.z = c.z; b.hx = c.wid / 2; b.hz = c.len / 2; b.yaw = c.yaw; b.y0 = c.y; b.y1 = c.y + 1.5; g.world.movers.push(b); } }
-    if ((this.tu = (this.tu || 0) - dt) > 0) return; this.tu = 2; if (g.clock.t > this.until && !this.fare) { const U = g.ui; if (this.on) { if (g.s.cash >= this.K.price / 2 && g.sim.eco.pay(this.K.price / 2, this.K.t + ', one hour more')) { this.until += 3600; U.toast('The two hours are over. One more hour, half the price.'); } else if (Math.abs(this.v) < 1) { this.end(); U.toast('The owner’s boy has come for the ' + this.K.t.toLowerCase() + '.'); } } else if (Math.hypot(g.player.p[0] - c.x, g.player.p[2] - c.z) > 40) { this.car = null; U.toast('The owner’s boy has taken the ' + this.K.t.toLowerCase() + ' back.'); } }
+    const g = this.g, c = this.car; if (!c) return this.kerb(dt); if (!this.on) { const b = this.box, P = g.player; if (Math.hypot(P.p[0] - c.x, P.p[2] - c.z) < 16) { b.x = c.x; b.z = c.z; b.hx = c.wid / 2; b.hz = c.len / 2; b.yaw = c.yaw; b.y0 = c.y; b.y1 = c.y + (this.K.big ? 3 : 1.5); g.world.movers.push(b); } }
+    if ((this.tu = (this.tu || 0) - dt) > 0) return; this.tu = 2; if (g.clock.t > this.until && !this.fare) { const U = g.ui; if (this.on) { if (g.s.cash >= this.K.price / 2 && g.sim.eco.pay(this.K.price / 2, this.K.t + ', one hour more')) { this.until += 3600; U.toast('The two hours are over. One more hour, half the price.'); } else if (Math.abs(this.v) < 1) { this.end(); U.toast('The owner’s boy has come for the ' + this.K.t.toLowerCase() + '.'); } } else if (Math.hypot(g.player.p[0] - c.x, g.player.p[2] - c.z) > 40) { this.leave(); U.toast('The owner’s boy has taken the ' + this.K.t.toLowerCase() + ' back.'); } }
   }
 }
 void qRot; void qMul; void qAxis;
 
-$148 = { near: near, Ride: Ride, HIRE: HIRE, Wheel: Wheel }; __reg["src/traffic/ride.js"] = $148;
+$150 = { near: near, Ride: Ride, HIRE: HIRE, Wheel: Wheel }; __reg["src/traffic/ride.js"] = $150;
+}
+// ---- src/traffic/aboard.js
+{
+const qRot = $37.qRot; const busPeople = $149.busPeople; const SEATS = $144.SEATS; const FLOOR = $144.FLOOR; const W = $144.W;
+// Who sits with him: in the tram car or bus he is in, the simple figures of the models give way to real people of the crowd (people/crowd.js),
+// each in his or her seat, with a phone, a newspaper, a bag. p.r is set, so the crowd leaves them to us. Everybody else in the city keeps the simple figures.
+// And whoever stands on the rails before a tram gets out of its way.
+
+
+
+
+class Aboard {
+  constructor(g, tr) { this.g = g; this.tr = tr; this.L = []; this.key = null; this.car = null; this.t = 0; }
+  get C() { return this.g.people && this.g.people.crowd; }
+  // the vehicle he is in: { key, place, seats: [x, y, z, yaw, how], n, at() -> [p, q, yaw] }
+  host() {
+    const g = this.g, P = g.player, T = this.tr, W = T.wheel, R = T.ride; if (!P) return null;
+    if (P.frame && P.frame.kind === 'tram') { const q = T.trams.live.get(P.frame.trip.key), c = q && q.cars[P.frame.car]; if (!c) return null; return { key: `t${q.T.key}/${c.k}`, place: 'tram', c, seats: () => SEATS.map(([x, z], i) => [x, FLOOR - 0.05, z, 0, 'sit', i]).filter((s) => T.trams.sits(q.T, c.k, s[5])), p: c.p, q: c.q, yaw: c.yaw }; }
+    if (R.v && R.f && P.frame === R.f && R.v.K.big) { const v = R.v, mine = P.seat && P.seat.p; return { key: `b${v.id}`, place: 'bus', seats: () => busPeople(v.len - 0.1).filter((s) => !mine || Math.hypot(s[0] - mine[0], s[1] - mine[2]) > 0.32).map(([x, z]) => [x, 0.92, z, 0, 'sit']), p: R.f.p, q: R.f.q, yaw: v.yaw }; }
+    if (W.on && W.K.big && W.q) { const v = W.car; this.wp = this.wp || [0, 0, 0]; this.wp[0] = v.x; this.wp[1] = v.y; this.wp[2] = v.z; return { key: 'own', place: 'bus', n: W.load || 0, seats: () => busPeople(v.len - 0.1, 1).map(([x, z]) => [x, 0.92, z, 0, 'sit']), p: this.wp, q: W.q, yaw: v.yaw }; }
+    return null;
+  }
+  has(c) { return this.car === c && this.L.length > 0; }
+  drop() { const C = this.C; for (const r of this.L) if (r.p.r === r) { r.p.r = null; if (C) C.remove(r.p); } this.L.length = 0; this.key = null; this.car = null; this.S = null; }
+  update(dt) {
+    const C = this.C, h = C && this.g.people.ready ? this.host() : null; if (!h) { if (this.key) this.drop(); return; } if (h.key !== this.key) { this.drop(); this.key = h.key; this.car = h.c || null; this.S = h.seats(); this.max = this.S.length; this.t = 0; } this.h = h;
+    if (this.L.some((r) => r.dead || !r.p.on || r.p.r !== r)) this.L = this.L.filter((r) => (r.p.on && r.p.r === r) || (this.S.push(r.l), false)); // the crowd was cleared: others take the seats
+    const want = Math.min(this.max, h.n ?? 99); if ((this.t -= dt) <= 0 && this.L.length < want) { for (let k = this.first === this.key ? 2 : want; k-- > 0 && this.L.length < want && this.S.length; ) { const s = this.S.shift(); if (!this.seat(s)) { this.S.push(s); break; } } this.first = this.key; this.t = 0.3; } while (h.n !== undefined && this.L.length > want) { const r = this.L.pop(); this.S.unshift(r.l); r.p.r = null; C.remove(r.p); }
+    for (const r of this.L) this.put(r);
+  }
+  seat(s) {
+    const C = this.C, h = this.h, w = qRot(h.q, s), p = C.rider(h.place, Math.random, h.p[0] + w[0], h.p[1] + w[1], h.p[2] + w[2], h.yaw + s[3]); if (!p) return false; const r = { p, l: s, own: this, move: (q) => { q.moved = 0; } }; p.r = r; this.L.push(r); const k = Math.random(), st = /^student/.test(p.kind); C.hold(p, ''); if (k < 0.34) C.hold(p, 'phone'); else if (k < 0.44) C.hold(p, st ? 'book' : 'newspaper'); C.anim(p, 'sit', p.prop ? p.arm : k > 0.92 ? 'talk1' : ''); this.put(r); p.px = p.x; p.py = p.y; p.pz = p.z; return true;
+  }
+  put(r) { const h = this.h, p = r.p, w = qRot(h.q, r.l); p.x = h.p[0] + w[0]; p.y = h.p[1] + w[1]; p.z = h.p[2] + w[2]; p.yaw = h.yaw + r.l[3]; p.d = 0; }
+  // people in front of the wheels he turns: they let him pass when he waits for them, quicker when he sounds the horn
+  yieldTo(dt) {
+    const C = this.C, w = this.tr.wheel, c = w.car; if (!C || !w.on || !this.g.world) return; const s = Math.sin(c.yaw), k = Math.cos(c.yaw), back = w.v < -0.05 ? -1 : 1, h = c.len / 2, lim = c.wid / 2 + 0.56; this.hoot = w.hooted ? 2.6 : Math.max(0, (this.hoot || 0) - dt); w.hooted = false; const slow = Math.abs(w.v) < 2.5 ? 1 : 0.35, sp = (this.hoot > 0 ? 2.1 : 1.15) * slow;
+    for (const p of C.live) { if (p.r || Math.abs(p.y - c.y) > 1) continue; const dx = p.x - c.x, dz = p.z - c.z, al = (dx * s + dz * k) * back; if (al < h - 0.6 || al > h + (this.hoot > 0 ? 11 : 5)) continue; const la = dx * k - dz * s; if (Math.abs(la) > lim) continue; const e = la >= 0 ? 1 : -1, v = Math.min(lim - Math.abs(la) + 0.02, sp * dt), nx = p.x + k * e * v, nz = p.z - s * e * v; if (!p.lead && C.lanes.blocked(nx, p.y, nz, 0.25)) { const ox = p.x - k * e * v * 1.5, oz = p.z + s * e * v * 1.5; if (C.lanes.blocked(ox, p.y, oz, 0.25)) continue; p.x = ox; p.z = oz; continue; } p.x = nx; p.z = nz; }
+  }
+  // people between the rails, or closer to them than a hand, step aside for the tram that comes; those who wait for one stay behind the line
+  aside(dt) {
+    const C = this.C, w = this.g.world; if (!C || !w) return; for (const q of this.tr.trams.live.values()) {
+      if (q.hide || !(q.d < 80)) continue; const c = q.cars[0], s = Math.sin(c.yaw), k = Math.cos(c.yaw), far = 4.3 + 3.2 + q.spd * 2.6 + (q.hand ? 3 : 0), lim = W + 0.62;
+      for (const p of C.live) { if (p.r || Math.abs(p.y) > 1) continue; const dx = p.x - c.p[0], dz = p.z - c.p[2], al = dx * s + dz * k; if (al < -13 || al > far) continue; const la = dx * k - dz * s; if (la > lim || la < -lim) continue; const e = la >= 0 ? 1 : -1, v = Math.min(lim - Math.abs(la) + 0.02, 1.9 * dt * (p.d > 30 ? 2 : 1)), nx = p.x + k * e * v, nz = p.z - s * e * v; if (p.lead) { p.x = nx; p.z = nz; continue; } if (C.lanes.blocked(nx, p.y, nz, 0.25)) continue; p.x = nx; p.z = nz; if (p.tx != null) { const tl = (p.tx - c.p[0]) * k - (p.tz - c.p[2]) * s; if (Math.abs(tl) < lim) { const m = e * lim - tl; p.tx += k * m; p.tz -= s * m; } } }
+    }
+  }
+}
+
+$151 = { Aboard: Aboard }; __reg["src/traffic/aboard.js"] = $151;
+}
+// ---- src/world/railings.js
+{
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const Batch = $36.Batch;
+// The iron railings between footpath and carriageway: blue and white panels with pointed bars, along main roads and most of all where they meet.
+// They leave gaps at crossings, lane mouths, bus and tram stops, taxi stands and station stairs, and now and then for no reason at all.
+// Each panel is solid: people, bicycles and cars go round it (CollisionWorld.fence).
+
+
+
+
+const LEN = 2.4, H = 0.9, TS = 512, HALF = 16384, NEAR = 42, FAR = 150, WINDOW = 26;
+const BLUE = [0.045, 0.155, 0.44], GREEN = [0.05, 0.24, 0.13], SKY = [0.12, 0.36, 0.6];
+const hash = (a, b) => { let h = Math.imul(a ^ 0x5bd1e995, 0x27d4eb2d) ^ Math.imul(b + 0x9e37, 0x165667b1); h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
+
+function panel(far) {
+  const m = new Mesh(), col = () => m.mat(M.PAINT, 0xffffff, { tint: 'A', r: 1.2 }), white = () => m.mat(M.PAINT, 0xe9e8e0, { r: 1.3 }), n = far ? 7 : 13, w = far ? 0.042 : 0.02;
+  col(); for (const y of [0.16, 0.74]) m.box(0, y, 0, LEN, 0.04, 0.03, { c: true });
+  for (let k = 0; k < n; k++) { const x = -LEN / 2 + 0.1 + ((LEN - 0.2) * k) / (n - 1), top = k & 1 ? 0.82 : 0.88; if (k & 1) col(); else white(); m.box(x, 0.05, 0, w, top - 0.05, w); if (!far) m.cyl(x, top, 0, 0.018, 0.002, 0.06, 4, { open: true }); }
+  for (const x of far ? [-LEN / 2] : [-LEN / 2, LEN / 2 - 0.001]) { white(); m.box(x, -0.12, 0, 0.055, H + 0.12, 0.055); col(); m.box(x, 0.36, 0, 0.06, 0.16, 0.06); if (!far) m.cyl(x, H, 0, 0.034, 0.003, 0.09, 4, { open: true }); }
+  return m;
+}
+
+class Railings {
+  constructor(g) { this.g = g; this.tiles = new Map(); this.at = [1e9, 0]; this.b = { near: new Batch(panel().build(), 420), far: new Batch(panel(1).build(), 900, { noShadow: 1 }) }; g.on('tile', (t) => { this.queue.push(t.id); }); g.on('tiledrop', (t) => this.drop(t.id)); this.queue = [...g.city.tiles.keys()]; }
+  // places with free passage: stops, stands, stairs
+  open(x, z) {
+    if (!this.gaps) { this.gaps = new Map(); const put = (x, z, r) => { const k = (Math.floor(x / 64) + 4096) * 8192 + Math.floor(z / 64) + 4096; if (!this.gaps.has(k)) this.gaps.set(k, []); this.gaps.get(k).push([x, z, r * r]); }, D = this.g.data || {}, T = D.transit || {}; for (const q of (D.streets && D.streets.stops) || []) put(q.x, q.z, 13); for (const q of T.stands || []) put(q.x, q.z, 14); for (const l of T.tram || []) for (const s of l.st || []) for (const p of s.p || []) put(p[0], p[1], 10); for (const n of T.nodes || []) for (const p of (n && n.p) || []) put(p[0], p[1], 11); }
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const q of this.gaps.get((Math.floor(x / 64) + i + 4096) * 8192 + Math.floor(z / 64) + j + 4096) || []) if ((q[0] - x) ** 2 + (q[1] - z) ** 2 < q[2]) return true; return false;
+  }
+  drop(id) { const L = this.tiles.get(id); if (!L) return; this.g.world.fence(id, null); this.tiles.delete(id); this.at[0] = 1e9; }
+  // all panels of one tile, from the city's own road lines
+  lay(id) {
+    const g = this.g, t = g.city.tiles.get(id), W = g.world, R = W.L; this.drop(id); if (!t || !t.gh || !t.gh.d || !R) return; const { lh, x: X, z: Z, y: Y, j: J, c: CL } = R, seen = new Set(), out = [], x0 = t.x - TS / 2, z0 = t.z - TS / 2, cell = (v) => Math.floor((v + HALF) / 64);
+    for (let a = cell(x0 + 1); a <= cell(x0 + TS - 1); a++) for (let b = cell(z0 + 1); b <= cell(z0 + TS - 1); b++) for (const v of W.near.get(a * 1024 + b) || []) {
+      if (seen.has(v)) continue; seen.add(v); const i = v % 262144, k = Math.floor(v / 262144), o = i * 7, c = lh[o]; if (c > 2 || lh[o + 2] || Y[k] > 2 || Y[k + 1] > 2) continue; const hw = lh[o + 3] / 2, s0 = lh[o + 5]; if (CL && Math.min(CL[k], CL[k + 1]) < hw + 1.75) continue;
+      const dx = X[k + 1] - X[k], dz = Z[k + 1] - Z[k], L = Math.hypot(dx, dz), n = Math.floor(L / LEN); if (!n) continue; const ux = dx / L, uz = dz / L, pad = (L - n * LEN) / 2; let s = 0; for (let q = s0; q < k; q++) s += Math.hypot(X[q + 1] - X[q], Z[q + 1] - Z[q]);
+      // metres to the next junction on this line, either way
+      let ja = 1e3, jb = 1e3, d = 0; for (let q = k; q >= s0 && d < 60; q--) { if (J[q] > 0) { ja = d; break; } if (q > s0) d += Math.hypot(X[q] - X[q - 1], Z[q] - Z[q - 1]); } d = 0; for (let q = k + 1; q < s0 + lh[o + 6] && d < 60; q++) { if (J[q] > 0) { jb = d; break; } if (q < s0 + lh[o + 6] - 1) d += Math.hypot(X[q + 1] - X[q], Z[q + 1] - Z[q]); }
+      const yaw = Math.atan2(ux, uz) - Math.PI / 2; for (let e = -1; e <= 1; e += 2) for (let p = 0; p < n; p++) {
+        const m = pad + (p + 0.5) * LEN, jd = Math.min(ja + m, jb + L - m); if (jd < 8.5) continue; const w = Math.floor((s + m) / WINDOW), into = (s + m) - w * WINDOW, h = hash(i * 2 + (e > 0 ? 1 : 0), w); if (into < 4.9 || h > (jd < 45 ? 0.72 : c === 0 ? 0.3 : 0.42)) continue;
+        const off = e * (hw + 0.24), x = X[k] + ux * m + uz * off, z = Z[k] + uz * m - ux * off; if (x < x0 || z < z0 || x >= x0 + TS || z >= z0 + TS) continue;
+        let ok = true; for (let q = -1; q <= 1 && ok; q++) { const ax = x + ux * q * 1.15, az = z + uz * q * 1.15; ok = W.groundY(ax + uz * e * 0.7, az - ux * e * 0.7) > 0.11 && W.groundY(ax - uz * e * 1.1, az + ux * e * 1.1) < 0.06 && !(q && W.groundY(ax + uz * e * 1.5, az - ux * e * 1.5) < 0.05); } if (!ok || this.open(x, z)) continue;
+        const y = Y[k] / 8 + 0.14, r = hash(i, 77); out.push({ x, z, y, yaw, hx: LEN / 2, hz: 0.05, y0: y - 0.1, y1: y + H, c: r < 0.72 ? BLUE : r < 0.88 ? SKY : GREEN });
+      }
+    }
+    if (out.length) { this.tiles.set(id, out); W.fence(id, out); } this.at[0] = 1e9;
+  }
+  update() {
+    if (!this.g.world.L) return; if (this.queue.length) this.lay(this.queue.shift()); const c = this.g.cam.p; if (Math.hypot(c[0] - this.at[0], c[2] - this.at[1]) < 6) return; this.at = [c[0], c[2]]; const { near, far } = this.b; near.clear(); far.clear(); if (c[1] > 160) return;
+    for (const [id, L] of this.tiles) { const t = this.g.city.tiles.get(id); if (!t || Math.max(Math.abs(t.x - c[0]), Math.abs(t.z - c[2])) > 256 + FAR) continue; for (const p of L) { const d = Math.hypot(p.x - c[0], p.z - c[2]); if (d < FAR) (d < NEAR ? near : far).add(p.x, p.y, p.z, 1, [0, Math.sin(p.yaw / 2), 0, Math.cos(p.yaw / 2)], 0, 0, 0, 0, p.c[0], p.c[1], p.c[2], 0); } }
+  }
+  draw(ctx) { this.b.near.draw(ctx); this.b.far.draw(ctx); }
+}
+
+$152 = { Railings: Railings }; __reg["src/world/railings.js"] = $152;
 }
 // ---- src/traffic/index.js
 {
-const Bicycle = $139.Bicycle; const Batch = $36.Batch; const V = $137; const Drive = $141.Drive; const KIND = $141.KIND; const lin = $141.lin; const Trams = $145.Trams; const Cab = $146.Cab; const Ride = $148.Ride; const Wheel = $148.Wheel; const cabin = $147.cabin; const steering = $147.steering; const busCabin = $147.busCabin; const standPost = $147.standPost; const opened = $147.opened; const clearAuto = $147.clearAuto; const qEuler = $37.qEuler; const qMul = $37.qMul; const qAxis = $37.qAxis; const qRot = $37.qRot;
+const Bicycle = $139.Bicycle; const Batch = $36.Batch; const V = $137; const Drive = $141.Drive; const KIND = $141.KIND; const lin = $141.lin; const Trams = $147.Trams; const Cab = $148.Cab; const Ride = $150.Ride; const Wheel = $150.Wheel; const Aboard = $151.Aboard; const Railings = $152.Railings; const needle = $146.needle; const cabin = $149.cabin; const carCabin = $149.carCabin; const steering = $149.steering; const bars = $149.bars; const autoShelf = $149.autoShelf; const busCabin = $149.busCabin; const standPost = $149.standPost; const opened = $149.opened; const clearAuto = $149.clearAuto; const qEuler = $37.qEuler; const qMul = $37.qMul; const qAxis = $37.qAxis; const qRot = $37.qRot;
 // Traffic: everything on wheels in the streets. drive.js moves it, trams.js runs the trams, models.js shapes it; this file draws and lights it.
 //   g.traffic.near(x, z, r) -> the nearest moving vehicle or null     g.traffic.drive.list / .parked     g.traffic.trams.T (tram times)
 
@@ -12035,18 +12315,21 @@ const BN = '০১২৩৪৫৬৭৮৯', num = (s) => s.replace(/AC-?/, 'এ
 
 
 
+
+
+
 class Traffic {
   constructor(g) { this.g = g; this.ready = false; }
   async load(on) {
     const g = this.g; if (!g.roads || !g.data || !g.data.transit) return; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }), step = (v) => { if (on) on(v); return new Promise((r) => setTimeout(r)); };
     this.b = { sedan: B(V.sedan(), 70), marks: B(V.taxiMarks(), 70), hatch: B(V.hatch(), 90), band: B(V.cabBand(), 50), suv: B(V.suv(), 40), auto: B(V.auto(), 40), bike: B(V.bike(), 90), scooter: B(V.scooter(), 40), one: B(V.rider(), 60), two: B(V.rider(1), 50) }; await step(0.4);
-    Object.assign(this.b, { bus: B(V.bus(), 24), mini: B(V.mini(), 16), state: B(V.stateBus(), 16), truck: B(V.truck(), 40), cycle: B(V.cycle(), 40), van: B(V.van(), 50), cart: B(V.handcart(), 12), rick: B(V.rickshaw(), 24), post: B(V.post(), 60), lens: B(V.lens(), 420, { noShadow: 1 }), cabR: B(cabin(1), 1, { noShadow: 1 }), cabD: B(cabin(0), 1, { noShadow: 1 }), helm: B(steering(), 1, { noShadow: 1 }), busIn: B(busCabin(), 1, { noShadow: 1 }), stateIn: B(busCabin(10.6, 1.27), 1, { noShadow: 1 }), miniIn: B(busCabin(7.2, 1.12), 1, { noShadow: 1 }), stand: B(standPost(), 60), sedanIn: B(opened(V.sedan(), -1.7, 0.8, 0.8, 1.12, 0.9), 1), hatchIn: B(opened(V.hatch(), -1.8, 0.62, 0.8, 1.12, 0.9), 1), busX: B(opened(V.bus(), -4.8, 4.75, 1.2, 1.62, 1.3, 2.2, 3.2), 1), stateX: B(opened(V.stateBus(), -5.2, 5.1, 1.2, 1.62, 1.35, 2.2, 3.2), 1), autoX: B(clearAuto(V.auto()), 1), miniX: B(opened(V.mini(), -3.5, 3.45, 1.2, 1.62, 1.2, 2.2, 3.2), 1) }); await step(0.7);
-    g.bike = new Bicycle(g); g.bike.load(); this.trams = new Trams(g); this.drive = new Drive(g); this.drive.setTracks(this.trams.paths()); this.drive.onGone = (v) => this.unboard(v); this.pool = Array.from({ length: 24 }, () => ({ x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 2 })); this.heard = Array.from({ length: 7 }, () => ({ id: 0, kind: 'car', p: [0, 0, 0], v: 0 })); this.say = []; this.q = [0, 0, 0, 1]; this.tm = 0; this.ready = true; this.ride = new Ride(g, this); this.wheel = new Wheel(g, this); if (g.spots) this.cab = new Cab(g, this); this.signs(); await step(1);
+    Object.assign(this.b, { bus: B(V.bus(), 24), mini: B(V.mini(), 16), state: B(V.stateBus(), 16), truck: B(V.truck(), 40), cycle: B(V.cycle(), 40), van: B(V.van(), 50), cart: B(V.handcart(), 12), rick: B(V.rickshaw(), 24), post: B(V.post(), 60), lens: B(V.lens(), 420, { noShadow: 1 }), cabR: B(cabin(1), 1, { noShadow: 1 }), cabD: B(cabin(0), 1, { noShadow: 1 }), helm: B(steering(), 1, { noShadow: 1 }), barA: B(bars(1), 1, { noShadow: 1 }), barM: B(bars(), 1, { noShadow: 1 }), autoE: B(autoShelf(clearAuto(V.auto(1))), 1), busIn: B(busCabin(), 1, { noShadow: 1 }), stateIn: B(busCabin(10.6, 1.27), 1, { noShadow: 1 }), miniIn: B(busCabin(7.2, 1.12), 1, { noShadow: 1 }), stand: B(standPost(), 60), needle: B(needle(), 3, { noShadow: 1 }), carR: B(carCabin(1), 1, { noShadow: 1 }), carD: B(carCabin(0), 1, { noShadow: 1 }), suvR: B(carCabin(1, 0.17, 1.1, 0xb9a98c), 1, { noShadow: 1 }), suvD: B(carCabin(0, 0.17, 1.1, 0xb9a98c), 1, { noShadow: 1 }), busD: B(busCabin(9.8, 1.24, 1), 1, { noShadow: 1 }), stateD: B(busCabin(10.6, 1.27, 1), 1, { noShadow: 1 }), miniD: B(busCabin(7.2, 1.12, 1), 1, { noShadow: 1 }), suvIn: B(opened(V.suv(), -2.0, 0.62, 0.95, 1.3, 0.95), 1), sedanIn: B(opened(V.sedan(), -1.7, 0.8, 0.8, 1.12, 0.9), 1), hatchIn: B(opened(V.hatch(), -1.8, 0.62, 0.8, 1.12, 0.9), 1), busX: B(opened(V.bus(1), -4.8, 4.75, 1.2, 1.62, 1.3, 2.2, 3.2), 1), stateX: B(opened(V.stateBus(1), -5.2, 5.1, 1.2, 1.62, 1.35, 2.2, 3.2), 1), autoX: B(clearAuto(V.auto()), 1), miniX: B(opened(V.mini(1), -3.5, 3.45, 1.2, 1.62, 1.2, 2.2, 3.2), 1) }); await step(0.7);
+    g.bike = new Bicycle(g); g.bike.load(); this.trams = new Trams(g); this.drive = new Drive(g); this.drive.setTracks(this.trams.paths()); this.drive.onGone = (v) => this.unboard(v); this.pool = Array.from({ length: 24 }, () => ({ x: 0, z: 0, hx: 1, hz: 1, yaw: 0, y0: 0, y1: 2 })); this.heard = Array.from({ length: 7 }, () => ({ id: 0, kind: 'car', p: [0, 0, 0], v: 0 })); this.say = []; this.q = [0, 0, 0, 1]; this.tm = 0; this.ready = true; this.ride = new Ride(g, this); this.aboard = new Aboard(g, this); this.wheel = new Wheel(g, this); this.railings = new Railings(g); if (g.spots) this.cab = new Cab(g, this); this.signs(); await step(1);
   }
   save() { return { wheel: this.wheel ? this.wheel.keep() : null }; } restore(d) { if (this.wheel) this.wheel.back(d && d.wheel); }
   update(dt, g) { if (this.ready && this.g.bike) this.g.bike.update(dt); if (this.wheel && this.wheel.again && g.mode === 'walk' && !g.hold && !g.player.frame) { this.wheel.again = false; this.wheel.get(); }
     if (!this.ready) return; const t = g.clock.t, P = g.player && g.mode !== 'title' ? (g.player.frame ? g.player.frame.p : g.player.p) : g.cam.p, h = (t / 3600) % 24; this.tm += dt; this.night = Math.max(1 - smooth(5.3, 6.1, h), smooth(17.4, 18.3, h), 0.6 * smooth(0.5, 0.95, g.env.cloud || 0) * smooth(0.3, 0.8, g.env.rain || 0));
-    this.trams.day = 1 - Math.max(1 - smooth(5, 6.5, h), smooth(17, 18.6, h)); this.trams.update(dt, t); this.drive.trams = this.trams.boxes; this.drive.rider = this.ride.v; this.drive.car = this.wheel.car; this.drive.update(dt, t, P, g.cam); this.ride.update(dt); this.wheel.update(dt); if (this.cab) this.cab.update(dt); this.push(P, dt); this.fill(t);
+    this.trams.day = 1 - Math.max(1 - smooth(5, 6.5, h), smooth(17, 18.6, h)); this.trams.update(dt, t); this.drive.trams = this.trams.boxes; this.drive.rider = this.ride.v; this.drive.car = this.wheel.car; this.drive.update(dt, t, P, g.cam); this.ride.update(dt); this.wheel.update(dt); if (this.cab) this.cab.update(dt); this.aboard.aside(dt); this.aboard.yieldTo(dt); this.aboard.update(dt); this.push(P, dt); this.railings.update(); this.fill(t);
   }
   // boxes that hold people back, and what the ears get
   push(P, dt) {
@@ -12061,19 +12344,20 @@ class Traffic {
     const B = this.b, D = this.drive, C = this.g.cam, cx = C.p[0], cz = C.p[2], q = this.q, blink = (this.tm * 2.8) % 1 < 0.55, inn = this.within(); for (const k in B) B[k].clear();
     const hid = this.g.city.hidden, put = (v) => {
       const d = Math.hypot(v.x - cx, v.z - cz); v.dc = d; if (d > 330 || (d > 40 && hid.cell(C.p, v.x, v.y, v.z, 3.4))) return; const h = v.yaw / 2, p = (v.pitch || 0) / 2, s = Math.sin(h), c = Math.cos(h), sp = Math.sin(p), cp = Math.cos(p); q[0] = c * sp; q[1] = s * cp; q[2] = -s * sp; q[3] = c * cp; if (v.roll) { const e = qEuler(v.yaw, v.pitch || 0, v.roll); for (let i = 0; i < 4; i++) q[i] = e[i]; } const [r, g, b] = v.col, vx = v.still ? 0 : v.vx, vz = v.still ? 0 : v.vz, sc = v.still && v.kind === 'cycle' ? 1 : 0.985 + v.seed * 0.03;
-      const M = MODEL[v.kind], In = v === inn && (B[M[0] + 'In'] && !v.K.big ? B[M[0] + 'In'] : B[M[0] + 'X']); (In || B[M[0]]).add(v.x, v.y, v.z, sc, q, vx, 0, vz, v.seed, r, g, b, 0); if (M[1] === 'one') { if (!v.still) { const w = v.col2; B[v.two ? 'two' : 'one'].add(v.x, v.y, v.z, sc, q, vx, 0, vz, v.seed, w[0], w[1], w[2], 0); } } else if (M[1] && d < 160) B[M[1]].add(v.x, v.y, v.z, sc, q, vx, 0, vz, v.seed, 1, 1, 1, 0);
+      const M = MODEL[v.kind], own = v === inn && v === this.wheel.car, In = own && M[0] === 'auto' ? B.autoE : v === inn && (B[M[0] + 'In'] && !v.K.big ? B[M[0] + 'In'] : B[M[0] + 'X']); (In || B[M[0]]).add(v.x, v.y, v.z, sc, q, vx, 0, vz, v.seed, r, g, b, 0); if (M[1] === 'one') { if (!v.still && !own) { const w = v.col2; B[v.two ? 'two' : 'one'].add(v.x, v.y, v.z, sc, q, vx, 0, vz, v.seed, w[0], w[1], w[2], 0); } } else if (M[1] && d < 160) B[M[1]].add(v.x, v.y, v.z, sc, q, vx, 0, vz, v.seed, 1, 1, 1, 0);
       if (v.still || d > 130 || !v.K.snd) return; const S = Math.sin(v.yaw), K = Math.cos(v.yaw), hw = v.wid / 2, lens = (x, y, z, w, hh, c2) => B.lens.add(v.x + x * K + z * S, v.y + y, v.z - x * S + z * K, w, q, vx, 0, vz, 0, c2[0], c2[1], c2[2], 0), big = v.K.big, y = big ? 1.02 : v.kind === 'auto' ? 0.62 : 0.76, zr = -v.len / 2 - 0.03;
       if (v.brake) for (const e of v.wid < 1 ? [0] : [-1, 1]) lens(e * hw * 0.72, y, zr, big ? 0.17 : 0.12, 0, RED); if (v.ind && blink && v.wid > 1) { const e = v.ind < 0 ? 1 : -1; lens(e * hw * 0.93, y - 0.02, zr, 0.11, 0, AMBER); lens(e * hw * 0.88, y - 0.06, v.len / 2 + (big ? 0.02 : -0.06), 0.11, 0, AMBER); }
     };
-    for (const v of D.list) { put(v); if (v.K.big && v.kind !== 'lorry') this.board(v); } for (const v of D.parked) put(v); if (this.wheel.car) put(this.wheel.car); this.inside(B); for (const s of this.signL) { if (Math.hypot(s.x - cx, s.z - cz) > 190) continue; q[0] = q[2] = 0; q[1] = Math.sin(s.yaw / 2); q[3] = Math.cos(s.yaw / 2); B.stand.add(s.x, s.y, s.z, 1, q, 0, 0, 0, 0, 1, 1, 1, 0); }
+    for (const v of D.list) { put(v); if (v.K.big && v.kind !== 'lorry') this.board(v); } for (const v of D.parked) put(v); if (this.wheel.car) { put(this.wheel.car); if (this.wheel.K.big) this.board(this.wheel.car); } this.inside(B); for (const s of this.signL) { if (Math.hypot(s.x - cx, s.z - cz) > 190) continue; q[0] = q[2] = 0; q[1] = Math.sin(s.yaw / 2); q[3] = Math.cos(s.yaw / 2); B.stand.add(s.x, s.y, s.z, 1, q, 0, 0, 0, 0, 1, 1, 1, 0); }
     const R = this.g.roads; for (const p of D.posts) { const d = Math.hypot(p.x - cx, p.z - cz); p.d = d; if (d > 200) continue; const h = p.yaw / 2; q[0] = q[2] = 0; q[1] = Math.sin(h); q[3] = Math.cos(h); B.post.add(p.x, p.y, p.z, 1, q, 0, 0, 0, 0, 1, 1, 1, 0); const c = (p.c = R.light(p.sig, p.g, t)), S = Math.sin(p.yaw), K = Math.cos(p.yaw); for (let k = 0; k < 3; k++) { const on = k === (c === 'g' ? 0 : c === 'a' ? 1 : 2), w = on ? (k === 0 ? GREEN : k === 1 ? AMBER : RED) : OFF; B.lens.add(p.x - S * 0.14, p.y + 2.72 + k * 0.3, p.z - K * 0.14, 0.2, q, 0, 0, 0, 0, w[0], w[1], w[2], 0); } }
   }
   // the interior of the vehicle he sits in, only when he looks out of it
   within() { const g = this.g, C = g.cam, R = this.ride, W = this.wheel; if (C.free || C.sc) return null; return R.v && g.player.frame === R.f && C.rideFirst && !C.outside ? R.v : W.on && C.first ? W.car : null; }
   inside(B) {
     const g = this.g, C = g.cam, R = this.ride, W = this.wheel; if (C.free || C.sc) return; const K = [0.62, 0.5, 0.3];
-    if (R.v && g.player.frame === R.f && C.rideFirst && !C.outside) { const v = R.v, f = R.f, b = { amb: 'cabR', ntaxi: 'cabR', btaxi: 'cabR', bus: 'busIn', state: 'stateIn', mini: 'miniIn' }[v.kind]; if (b) B[b].add(f.p[0], f.p[1], f.p[2], 1, f.q, v.vx, 0, v.vz, 0.5, K[0], K[1], K[2], 0); }
-    if (W.on && W.K.closed && C.first && W.q) { const c = W.car, h = qRot(W.q, [-0.36, 0.95, 0.3]); B.cabD.add(c.x, c.y, c.z, 1, W.q, c.vx, 0, c.vz, 0.5, K[0], K[1], K[2], 0); B.helm.add(c.x + h[0], c.y + h[1], c.z + h[2], 1, qMul(qMul(W.q, qAxis([1, 0, 0], -1.0)), qAxis([0, 1, 0], W.st * 3.4)), c.vx, 0, c.vz, 0.5, c.col2[0], c.col2[1], c.col2[2], 0); }
+    if (R.v && g.player.frame === R.f && C.rideFirst && !C.outside) { const v = R.v, f = R.f, b = { car: 'carR', suv: 'suvR', amb: 'cabR', ntaxi: 'cabR', btaxi: 'cabR', bus: 'busIn', state: 'stateIn', mini: 'miniIn' }[v.kind]; if (b) B[b].add(f.p[0], f.p[1], f.p[2], 1, f.q, v.vx, 0, v.vz, 0.5, K[0], K[1], K[2], 0); }
+    if (W.on && W.K.bar && C.first && W.q) { const c = W.car, H = W.K.bar, D = W.K.dial, h = qRot(W.q, H), u = qRot(W.q, D); B[W.K.two ? 'barM' : 'barA'].add(c.x + h[0], c.y + h[1], c.z + h[2], 1, qMul(W.q, qAxis([0, 1, 0], W.st * (W.K.two ? 0.8 : 0.9))), c.vx, 0, c.vz, 0.5, c.col2[0], c.col2[1], c.col2[2], 0); B.needle.add(c.x + u[0], c.y + u[1], c.z + u[2], D[4], qMul(qMul(W.q, qAxis([1, 0, 0], D[3])), qAxis([0, 1, 0], 2.2 - 4.4 * Math.min(1, Math.abs(W.v) / D[5]))), c.vx, 0, c.vz, 0.5, 1, 1, 1, 0); }
+    if (W.on && W.K.closed && C.first && W.q) { const c = W.car, H = W.K.hands || [-0.36, 0.95, 0.3, -1.0, 1], h = qRot(W.q, H), big = W.K.big; (B[W.kind + 'D'] || B.cabD).add(c.x, c.y, c.z, 1, W.q, c.vx, 0, c.vz, 0.5, K[0], K[1], K[2], 0); const D = W.K.dial; if (D) { const u = qRot(W.q, D); B.needle.add(c.x + u[0], c.y + u[1], c.z + u[2], D[4], qMul(qMul(W.q, qAxis([1, 0, 0], D[3])), qAxis([0, 1, 0], 2.2 - 4.4 * Math.min(1, Math.abs(W.v) / D[5]))), c.vx, 0, c.vz, 0.5, 1, 1, 1, 0); } B.helm.add(c.x + h[0], c.y + h[1], c.z + h[2], H[4], qMul(qMul(W.q, qAxis([1, 0, 0], H[3])), qAxis([0, 1, 0], W.st * (big ? 2.4 : 3.4))), c.vx, 0, c.vz, 0.5, c.col2[0], c.col2[1], c.col2[2], 0); }
   }
   // an enamel sign at every taxi and auto stand of the map, readable from both sides, and drivers who wait beside it
   signs() {
@@ -12097,7 +12381,7 @@ class Traffic {
       { key: key + 'b', bg: band, lines: [{ t: state ? no : 'হর্ন প্লিজ', s: 0.62, max: 0.62, c: ink, w: 800 }], draw: (x, W, H) => { if (!state) { flower(x, H * 0.5, H / 2, H * 0.2); flower(x, W - H * 0.5, H / 2, H * 0.2); } } }];
   }
   begin(cam) { if (this.ready) this.trams.begin(cam); }
-  draw(ctx) { if (!this.ready || this.g.under) return; this.g.bike.draw(ctx); if (this.g.ui && this.g.ui.trail) this.g.ui.trail.draw(ctx); for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
+  draw(ctx) { if (!this.ready || this.g.under) return; this.g.bike.draw(ctx); if (this.g.ui && this.g.ui.trail) this.g.ui.trail.draw(ctx); for (const k in this.b) this.b[k].draw(ctx); this.railings.draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
   // head lamps with a beam on the road for the nearest, a soft red behind, and the glow of the signals
   lamps(r) {
     if (!this.ready || this.g.under) return; const n = this.night; this.trams.lamps(r, n); if (n < 0.05) return; let heads = 0, tails = 0; const mine = this.wheel.on ? [this.wheel.car, ...this.drive.list] : this.drive.list; for (const v of mine) { if (!v.K.snd || !(v.dc < 80)) continue; const S = Math.sin(v.yaw), K = Math.cos(v.yaw), f = v.len / 2 + 0.25, big = v.K.big ? 1.4 : v.wid < 1 ? 0.6 : 1; if (heads < 22) { heads++; r.addLamp(v.x + S * f, v.y + 0.85, v.z + K * f, 19, 26 * n * big, 22 * n * big, 15 * n * big, S * 0.98, -0.2, K * 0.98, 0.8); } if (v.dc < 45 && tails < 14) { tails++; r.addLamp(v.x - S * (f + 0.15), v.y + 0.8, v.z - K * (f + 0.15), 4, (v.brake ? 3.4 : 1.2) * n, 0.12 * n, 0.06 * n); } }
@@ -12106,7 +12390,7 @@ class Traffic {
 }
 const __def = Traffic;
 
-$149 = { default: __def }; __reg["src/traffic/index.js"] = $149;
+$153 = { default: __def }; __reg["src/traffic/index.js"] = $153;
 }
 // ---- src/world/cells.js
 {
@@ -12189,7 +12473,7 @@ class CellSet {
   free() { for (const [id, v] of [...this.live]) this.close(id, v); }
 }
 
-$150 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $150;
+$154 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $154;
 }
 // ---- src/sim/timetable_math.js
 {
@@ -12242,11 +12526,11 @@ const MOVE = {
   metro: { a: 0.62, b: 0.62, door: 5 }, rail: { a: 0.38, b: 0.42, door: 0 }, tram: { a: 0.42, b: 0.6, door: 0, len: 17.6, cars: 2 }, bus: { a: 0.65, b: 0.8, door: 3, len: 10.4 }, auto: { a: 0.9, b: 1.1, door: 0, len: 2.8 }, ferry: { a: 0.09, b: 0.05, door: 0, len: 22 },
 };
 
-$151 = { Track: Track, ramp: ramp, runTime: runTime, runSpeed: runSpeed, runAt: runAt, runWhen: runWhen, rnd: rnd, seedOf: seedOf, smooth: smooth, sec: sec, slab: slab, lower: lower, HOLD: HOLD, LIGHT: LIGHT, YARD: YARD, MOVE: MOVE }; __reg["src/sim/timetable_math.js"] = $151;
+$155 = { Track: Track, ramp: ramp, runTime: runTime, runSpeed: runSpeed, runAt: runAt, runWhen: runWhen, rnd: rnd, seedOf: seedOf, smooth: smooth, sec: sec, slab: slab, lower: lower, HOLD: HOLD, LIGHT: LIGHT, YARD: YARD, MOVE: MOVE }; __reg["src/sim/timetable_math.js"] = $155;
 }
 // ---- src/sim/timetable_metro.js
 {
-const ramp = $151.ramp; const runTime = $151.runTime; const MOVE = $151.MOVE; const YARD = $151.YARD; const sec = $151.sec; const rnd = $151.rnd;
+const ramp = $155.ramp; const runTime = $155.runTime; const MOVE = $155.MOVE; const YARD = $155.YARD; const sec = $155.sec; const rnd = $155.rnd;
 // One service day of a metro line: when trains leave both ends, which platform each uses there, which arriving train becomes which departing train,
 // and where trains go that are not needed. Times are seconds from midnight of the service day (26:30 is half past two the next morning). Owner: routes.
 //
@@ -12330,11 +12614,11 @@ function sheet(L, q, P) {
   q.S = Float64Array.from(S); q.A = Float64Array.from(A); q.D = Float64Array.from(D); q.I = Int16Array.from(I); q.segs = segs; q.t0 = A[0]; q.t1 = D[D.length - 1]; q.p0 = q.start ? q.start.p : -1; q.p1 = q.end ? q.end.p : -1; q.rake = 0; void rnd;
 }
 
-$152 = { spread: spread, profile: profile, metroDay: metroDay }; __reg["src/sim/timetable_metro.js"] = $152;
+$156 = { spread: spread, profile: profile, metroDay: metroDay }; __reg["src/sim/timetable_metro.js"] = $156;
 }
 // ---- src/sim/timetable_rail.js
 {
-const ramp = $151.ramp; const runTime = $151.runTime; const runWhen = $151.runWhen; const MOVE = $151.MOVE; const HOLD = $151.HOLD; const YARD = $151.YARD; const sec = $151.sec; const rnd = $151.rnd; const seedOf = $151.seedOf;
+const ramp = $155.ramp; const runTime = $155.runTime; const runWhen = $155.runWhen; const MOVE = $155.MOVE; const HOLD = $155.HOLD; const YARD = $155.YARD; const sec = $155.sec; const rnd = $155.rnd; const seedOf = $155.seedOf;
 // One service day of the local trains: when they leave and reach Sealdah and Howrah, at which platform each one stands, which arriving train
 // goes out again as which, and which ones run empty to or from the car shed. Trains per hour, first and last trains and the exact times of the
 // thin lines are the real ones (research/rail.json); the minutes inside an hour are ours. Times are seconds from midnight of the service day
@@ -12480,11 +12764,11 @@ function loose(L, out, type) {
   for (const q of all) { const p = P[q.d], w = build(L, q.d); for (let j = q.from; j <= q.end; j++) w.halt(p.s[j], q.A[j], q.D[j], p.order[j]); out[q.d].push(close(w, { dep: q.D[q.from], arr: q.A[q.end], no: q.no, to: q.to, rake: 900000 + out[0].length + out[1].length })); }
 }
 
-$153 = { railProfile: railProfile, railDay: railDay }; __reg["src/sim/timetable_rail.js"] = $153;
+$157 = { railProfile: railProfile, railDay: railDay }; __reg["src/sim/timetable_rail.js"] = $157;
 }
 // ---- src/sim/timetable.js
 {
-const calDay = $51.calDay; const Track = $151.Track; const runAt = $151.runAt; const lower = $151.lower; const slab = $151.slab; const smooth = $151.smooth; const HOLD = $151.HOLD; const YARD = $151.YARD; const MOVE = $151.MOVE; const metroDay = $152.metroDay; const railDay = $153.railDay;
+const calDay = $51.calDay; const Track = $155.Track; const runAt = $155.runAt; const lower = $155.lower; const slab = $155.slab; const smooth = $155.smooth; const HOLD = $155.HOLD; const YARD = $155.YARD; const MOVE = $155.MOVE; const metroDay = $156.metroDay; const railDay = $157.railDay;
 // The timetable of metro and local trains: which train is where at any second of any day. Pure functions; call init(transit.json) once. Owner: routes.
 //   lines() -> [{ id, kind, n, bn, col, cars, carL, len, st }]        line(id)
 //   trips(id, t0, t1) -> [trip] on the way between two moments (t: seconds since 00:00 of day 0). trip = { id, line, dir, no, dest: { n, bn, hi }, from, empty, rake, t0, t1 }
@@ -12569,7 +12853,7 @@ function crowd(id, dir, t) { const l = L.get(id), k = kindOf(Math.floor(t / DAY)
 // trains with any part within r metres of a place now
 const N = {}; function active(t, p, r = 1500, kind) { const o = []; for (const l of L.values()) if (!kind || l.kind === kind) for (const w of trips(l.id, t)) if (pos(w, t, N) && Math.hypot(N.x - p[0], N.z - p[1]) < r + l.len / 2) o.push(w); return o; }
 
-$154 = { init: init, ready: ready, lines: lines, line: line, kindOf: kindOf, trips: trips, spot: spot, pos: pos, platform: platform, next: next, fare: fare, crowd: crowd, active: active }; __reg["src/sim/timetable.js"] = $154;
+$158 = { init: init, ready: ready, lines: lines, line: line, kindOf: kindOf, trips: trips, spot: spot, pos: pos, platform: platform, next: next, fare: fare, crowd: crowd, active: active }; __reg["src/sim/timetable.js"] = $158;
 }
 // ---- src/world/bvh.js
 {
@@ -12598,11 +12882,11 @@ function sphereBVH(B, p, r, out) {
 const cp = [0, 0, 0];
 function closest(T, v, p) { const ax = T[v], ay = T[v + 1], az = T[v + 2], abx = T[v + 3] - ax, aby = T[v + 4] - ay, abz = T[v + 5] - az, acx = T[v + 6] - ax, acy = T[v + 7] - ay, acz = T[v + 8] - az, apx = p[0] - ax, apy = p[1] - ay, apz = p[2] - az; const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz; const S = (x, y, z) => { cp[0] = x; cp[1] = y; cp[2] = z; }; if (d1 <= 0 && d2 <= 0) return S(ax, ay, az); const bpx = apx - abx, bpy = apy - aby, bpz = apz - abz, d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz; if (d3 >= 0 && d4 <= d3) return S(ax + abx, ay + aby, az + abz); const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) { const t = d1 / (d1 - d3); return S(ax + abx * t, ay + aby * t, az + abz * t); } const cx = apx - acx, cy = apy - acy, cz = apz - acz, d5 = abx * cx + aby * cy + abz * cz, d6 = acx * cx + acy * cy + acz * cz; if (d6 >= 0 && d5 <= d6) return S(ax + acx, ay + acy, az + acz); const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) { const t = d2 / (d2 - d6); return S(ax + acx * t, ay + acy * t, az + acz * t); } const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const t = (d4 - d3) / (d4 - d3 + (d5 - d6)); return S(ax + abx + (acx - abx) * t, ay + aby + (acy - aby) * t, az + abz + (acz - abz) * t); } const k = 1 / (va + vb + vc), u = vb * k, w = vc * k; S(ax + abx * u + acx * w, ay + aby * u + acy * w, az + abz * u + acz * w); }
 
-$155 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $155;
+$159 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $159;
 }
 // ---- src/world/cell.js
 {
-const Mesh = $28.Mesh; const buildBVH = $155.buildBVH; const M = $30.MAT_IDS;
+const Mesh = $28.Mesh; const buildBVH = $159.buildBVH; const M = $30.MAT_IDS;
 // Kit for spaces people walk through: homes, shops, workplaces, stations, stairs, footbridges, pandals.
 //
 // A Cell is a Mesh (core/mesh.js: mat, box, cyl, lathe, beam, tube, push/move/rotY/pop ...) that also remembers what is
@@ -12778,11 +13062,11 @@ const DOORS = {
 // Rolling shop shutter, `up` 0 closed .. 1 rolled away
 function rollShutter(m, w, h, hex, up = 0) { m.mat(M.TIN, hex, { r: 0.9 }); const y0 = (h - 0.3) * up, n = Math.max(1, Math.round((h - 0.3 - y0) / 0.09)); for (let k = 0; k < n; k++) { const y = y0 + (k * (h - 0.3 - y0)) / n, d = (h - 0.3 - y0) / n; m.poly([[-w / 2, y, 0.012], [w / 2, y, 0.012], [w / 2, y + d * 0.55, 0.03], [-w / 2, y + d * 0.55, 0.03]]); m.poly([[-w / 2, y + d * 0.55, 0.03], [w / 2, y + d * 0.55, 0.03], [w / 2, y + d, 0.012], [-w / 2, y + d, 0.012]]); } m.mat(M.STEEL, 0x767b80); m.box(0, h - 0.3, 0.02, w + 0.1, 0.3, 0.3); if (y0 < h - 0.4) m.box(0, y0, 0.02, w, 0.05, 0.04); for (const s of [-1, 1]) m.box(s * (w / 2 + 0.03), 0, 0.02, 0.06, h - 0.3, 0.07); }
 
-$156 = { Mesh: $28.Mesh, M: $30.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $156;
+$160 = { Mesh: $28.Mesh, M: $30.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $160;
 }
 // ---- src/transit/kit.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS;
+const Cell = $160.Cell; const M = $30.MAT_IDS;
 // Shared pieces of all stations. Runs in the city worker. Station frame: x to the left of direction 0, z along it (data/stations.json).
 
 
@@ -12848,11 +13132,11 @@ function route(P, block, from, to, st = 0.6) {
   const o = [from]; let a = 0; while (a < W.length - 1) { let b = Math.min(W.length - 1, a + 160); while (b > a + 1 && !see(W[a], W[b])) b = b - a > 12 ? a + Math.floor((b - a) * 0.8) : b - 1; o.push(C(W[b])); a = b; } o.push(to); return o;
 }
 
-$157 = { Cell: $156.Cell, M: $30.MAT_IDS, hash: hash, TUBE: TUBE, TUBE_N: TUBE_N, STEEL: STEEL, DARK: DARK, YELLOW: YELLOW, CONC: CONC, WHITE: WHITE, GLASS: GLASS, face: face, up: up, down: down, level: level, Plan: Plan, flight: flight, stepsOf: stepsOf, nameArt: nameArt, wayArt: wayArt, LED: LED, bench: bench, bin: bin, tubes: tubes, clock: clock, holed: holed, route: route }; __reg["src/transit/kit.js"] = $157;
+$161 = { Cell: $160.Cell, M: $30.MAT_IDS, hash: hash, TUBE: TUBE, TUBE_N: TUBE_N, STEEL: STEEL, DARK: DARK, YELLOW: YELLOW, CONC: CONC, WHITE: WHITE, GLASS: GLASS, face: face, up: up, down: down, level: level, Plan: Plan, flight: flight, stepsOf: stepsOf, nameArt: nameArt, wayArt: wayArt, LED: LED, bench: bench, bin: bin, tubes: tubes, clock: clock, holed: holed, route: route }; __reg["src/transit/kit.js"] = $161;
 }
 // ---- src/transit/local.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const flight = $157.flight; const stepsOf = $157.stepsOf; const face = $157.face; const level = $157.level; const up = $157.up; const down = $157.down; const hash = $157.hash; const TUBE_N = $157.TUBE_N; const STEEL = $157.STEEL; const DARK = $157.DARK; const YELLOW = $157.YELLOW; const CONC = $157.CONC; const WHITE = $157.WHITE; const GLASS = $157.GLASS; const bench = $157.bench; const bin = $157.bin; const clock = $157.clock; const wayArt = $157.wayArt;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const flight = $161.flight; const stepsOf = $161.stepsOf; const face = $161.face; const level = $161.level; const up = $161.up; const down = $161.down; const hash = $161.hash; const TUBE_N = $161.TUBE_N; const STEEL = $161.STEEL; const DARK = $161.DARK; const YELLOW = $161.YELLOW; const CONC = $161.CONC; const WHITE = $161.WHITE; const GLASS = $161.GLASS; const bench = $161.bench; const bin = $161.bin; const clock = $161.clock; const wayArt = $161.wayArt;
 // Local stations: platforms that follow the track, sheds, yellow name boards in three scripts, a footbridge, steps where the railway runs on a bank,
 // a booking office. `st` is one entry of data/stations.json (rail). Local frame: x = v (left of the way out), z = u. Built in the city worker.
 
@@ -12949,11 +13233,11 @@ function hall(c, st, G, iron, roof) { // behind the buffers of a terminus: one f
 const zoneOf = (c, x0, z0, x1, z1, y0, y1) => c.zone({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, amb: [0.3, 0.29, 0.27], sky: 0.55 });
 void level;
 
-$158 = { EDGE: EDGE, RISE: RISE, BW: BW, NR: NR, NG: NG, at: at, strip: strip, span: span, layoutLocal: layoutLocal, waysLocal: waysLocal, stArt: stArt, buildLocal: buildLocal }; __reg["src/transit/local.js"] = $158;
+$162 = { EDGE: EDGE, RISE: RISE, BW: BW, NR: NR, NG: NG, at: at, strip: strip, span: span, layoutLocal: layoutLocal, waysLocal: waysLocal, stArt: stArt, buildLocal: buildLocal }; __reg["src/transit/local.js"] = $162;
 }
 // ---- src/transit/metro.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const Plan = $157.Plan; const holed = $157.holed; const route = $157.route; const flight = $157.flight; const stepsOf = $157.stepsOf; const face = $157.face; const level = $157.level; const up = $157.up; const down = $157.down; const hash = $157.hash; const TUBE = $157.TUBE; const TUBE_N = $157.TUBE_N; const STEEL = $157.STEEL; const DARK = $157.DARK; const YELLOW = $157.YELLOW; const CONC = $157.CONC; const WHITE = $157.WHITE; const GLASS = $157.GLASS; const nameArt = $157.nameArt; const wayArt = $157.wayArt; const bench = $157.bench; const bin = $157.bin; const tubes = $157.tubes; const clock = $157.clock;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const Plan = $161.Plan; const holed = $161.holed; const route = $161.route; const flight = $161.flight; const stepsOf = $161.stepsOf; const face = $161.face; const level = $161.level; const up = $161.up; const down = $161.down; const hash = $161.hash; const TUBE = $161.TUBE; const TUBE_N = $161.TUBE_N; const STEEL = $161.STEEL; const DARK = $161.DARK; const YELLOW = $161.YELLOW; const CONC = $161.CONC; const WHITE = $161.WHITE; const GLASS = $161.GLASS; const nameArt = $161.nameArt; const wayArt = $161.wayArt; const bench = $161.bench; const bin = $161.bin; const tubes = $161.tubes; const clock = $161.clock;
 // Metro stations: underground (hall five and a half metres down, platform as deep as the real one), raised (hall over the road, platforms above it) and on the ground.
 // `st` is one entry of data/stations.json; col is the colour of the line. Built in the city worker.
 
@@ -13037,7 +13321,7 @@ function deck(c, st, G, { W1, W2, FL, CEI, col, green }) {
   const vL = Math.max(...T[0].map((e) => e[1])), vR = Math.min(...T[1].map((e) => e[1])), xL = isl ? vL + 2.05 : st.Vh, xR = isl ? vR - 2.05 : -st.Vh; c.use(CEI); holed(c, xR, -half, xL, half, top, down, G.F.map((f) => [f.x - f.w / 2, Math.min(f.zh, f.zl), f.x + f.w / 2, Math.max(f.zh, f.zl)]));
   if (!isl) { c.use([M.CONCRETE, 0xa9a59c]); for (let z = -half + 4; z < half; z += 6) c.box((track(st, 0, z) + track(st, 1, z)) / 2, bed, z, 0.6, top - bed, 0.6, { skip: 'tb' }); }
   // end walls with the mouths of the tunnels
-  for (const e of [-1, 1]) { const z = e * half, a = track(st, 0, z), b = track(st, 1, z), n1 = [0, 0, -e], y = P + 3.3, Q = (x0, x1, y0, y1, m) => { if (x1 - x0 < 0.05) return; c.use(m); face(c, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], n1); }; Q(xR, xL, y, top, W1); Q(b + 2.05, a - 2.05, bed, y, W2); Q(a + 2.05, xL, bed, y, W1); Q(xR, b - 2.05, bed, y, W1); }
+  for (const e of [-1, 1]) { const z = e * half, a = track(st, 0, z), b = track(st, 1, z), n1 = [0, 0, -e], y = P + 3.3, Q = (x0, x1, y0, y1, m) => { if (x1 - x0 < 0.05) return; c.use(m); face(c, [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], n1); }; Q(xR, xL, y, top, W1); Q(b + 2.05, a - 2.05, bed, y, W2); Q(a + 2.05, xL, bed, y, W1); Q(xR, b - 2.05, bed, y, W1); c.use(W2); const r = bed + 0.36; for (const k of [a, b]) { for (const s of [-1, 1]) { face(c, [[k + s * 1.45, bed, z], [k + s * 2.06, bed, z], [k + s * 2.06, r + 0.42, z]], n1); face(c, [[k + s * 2.06, r + 3.3, z], [k + s * 2.06, y, z], [k + s * 1.2, y, z], [k + s * 1.2, r + 4.12, z]], n1); } face(c, [[k - 1.2, r + 4.12, z], [k + 1.2, r + 4.12, z], [k + 1.2, y, z], [k - 1.2, y, z]], n1); } } // round bores in square mouths: the corners are walled up
   for (const f of G.F) { const x0 = f.x - f.w / 2, x1 = f.x + f.w / 2, za = f.zh, zb = f.zh + 7.4 * f.e, zz = f.zl, Z0 = Math.min(za, zz), Z1 = Math.max(za, zz), esc = f.e < 0 || f.y1 - f.y0 > 9;
     // the shaft between hall and platform
     c.use(W1); for (const [x, nx] of [[x0, 1], [x1, -1]]) { face(c, [[x, top, Z0], [x, top, Z1], [x, H, Z1], [x, H, Z0]], [nx, 0, 0]); } face(c, [[x0, top, za], [x1, top, za], [x1, H, za], [x0, H, za]], [0, 0, f.e]); face(c, [[x0, top, zz], [x1, top, zz], [x1, H, zz], [x0, H, zz]], [0, 0, -f.e]); c.use(CEI); if (Math.abs(zz) > Math.abs(zb)) level(c, x0, zb, x1, zz, H - 0.02, down); c.use(CEI); 
@@ -13134,11 +13418,11 @@ function buildTop(st) {
     c.pop(); }); return c.data();
 }
 
-$159 = { CAR: CAR, BED: BED, LANES: LANES, LW: LW, layout: layout, blocks: blocks, mouth: mouth, ways: ways, trackX: trackX, furnish: furnish, buildLow: buildLow, buildHigh: buildHigh, PSD: PSD, buildTop: buildTop }; __reg["src/transit/metro.js"] = $159;
+$163 = { CAR: CAR, BED: BED, LANES: LANES, LW: LW, layout: layout, blocks: blocks, mouth: mouth, ways: ways, trackX: trackX, furnish: furnish, buildLow: buildLow, buildHigh: buildHigh, PSD: PSD, buildTop: buildTop }; __reg["src/transit/metro.js"] = $163;
 }
 // ---- src/transit/tickets.js
 {
-const LANES = $159.LANES; const LW = $159.LW; const METRO_CARD = $60.METRO_CARD; const PLATFORM_TICKET = $60.PLATFORM_TICKET; const seasonFare = $60.seasonFare; const fmt = $50.fmt; const DAY = $50.DAY;
+const LANES = $163.LANES; const LW = $163.LW; const METRO_CARD = $60.METRO_CARD; const PLATFORM_TICKET = $60.PLATFORM_TICKET; const seasonFare = $60.seasonFare; const fmt = $50.fmt; const DAY = $50.DAY;
 // Tickets: paper and smart card for the metro, card tickets and the month's season for the local trains, the gates and the inspector.
 // All of it lives in g.s.rail = { card: rupees|null, metro: ticket|null, inn: where he went in|null, local: ticket|null, season: {...}|null }.
 
@@ -13195,11 +13479,11 @@ class Tickets {
   describe() { const s = this.s, o = []; if (s.metro) o.push(`Metro to ${s.metro.n}`); if (s.local && s.local.until > this.g.clock.t) o.push(`Local: ${s.local.from} to ${s.local.to}${s.local.back ? ' and back' : ''}, until ${fmt(s.local.until)}`); if (s.season) o.push(`Season: ${s.season.from} and ${s.season.to}`); if (s.card !== null) o.push(`Metro card, ₹${Math.round(s.card)}`); return o; }
 }
 
-$160 = { Tickets: Tickets }; __reg["src/transit/tickets.js"] = $160;
+$164 = { Tickets: Tickets }; __reg["src/transit/tickets.js"] = $164;
 }
 // ---- src/transit/index.js
 {
-const CellSet = $150.CellSet; const TT = $154; const fmt = $50.fmt; const strip = $158.strip; const span = $158.span; const LANES = $159.LANES; const LW = $159.LW; const LED = $157.LED; const Tickets = $160.Tickets;
+const CellSet = $154.CellSet; const TT = $158; const fmt = $50.fmt; const strip = $162.strip; const span = $162.span; const LANES = $163.LANES; const LW = $163.LW; const LED = $161.LED; const Tickets = $164.Tickets;
 // Stations: loads the metro and local stations of data/stations.json around the player with the viaducts and tunnels between them, keeps their
 // clocks and boards on the timetable, opens ticket gates, and knows at every moment which platform he stands on.
 //   g.transit.here  -> { st, kind, v, l:[x,y,z], zone: 'street'|'hall'|'paid'|'platform', pf } or null        g.transit.nextAt(here, n) -> departures
@@ -13307,11 +13591,11 @@ class Transit {
 const __def = Transit;
 void LANES; void LW;
 
-$161 = { default: __def }; __reg["src/transit/index.js"] = $161;
+$165 = { default: __def }; __reg["src/transit/index.js"] = $165;
 }
 // ---- src/places/train.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS;
+const Cell = $160.Cell; const M = $30.MAT_IDS;
 // A standing Eastern Railway local (EMU): cream body, yellow-ochre front mask with a thin maroon edge. The cars near
 // the buffers can be walked through; the far ones are painted sides only.
 
@@ -13356,11 +13640,11 @@ function buildTrain(o) {
   return c;
 }
 
-$162 = { shell: shell, face: face, buildTrain: buildTrain }; __reg["src/places/train.js"] = $162;
+$166 = { shell: shell, face: face, buildTrain: buildTrain }; __reg["src/places/train.js"] = $166;
 }
 // ---- src/rail/models.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const shell = $162.shell; const face = $162.face;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const shell = $166.shell; const face = $166.face;
 // The trains: metro car (near with an inside, far painted), its door leaf and driver's end, the local train's cars, and simple people to fill them.
 // Everything stands with the middle of the car at 0, rail level at y = 0, front towards +z. Built once in the city worker by build().
 
@@ -13417,11 +13701,11 @@ function people(kind, lvl) { // lvl 0..3: a third of the seats, most seats, full
 }
 const build = () => ({ metro: { near: metroCar(true), far: metroCar(false), nose: metroNose(), leaf: leaf(), cab: metroCab(), pp: [0, 1, 2, 3].map((k) => people('metro', k)) }, rail: { near: localCar(true), far: localCar(false), nose: localNose(), pp: [0, 1, 2, 3].map((k) => people('rail', k)) } });
 
-$163 = { METRO: METRO, LOCAL: LOCAL, seatsOf: seatsOf, standsOf: standsOf, build: build }; __reg["src/rail/models.js"] = $163;
+$167 = { METRO: METRO, LOCAL: LOCAL, seatsOf: seatsOf, standsOf: standsOf, build: build }; __reg["src/rail/models.js"] = $167;
 }
 // ---- src/rail/riders.js
 {
-const qRot = $37.qRot; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const METRO = $163.METRO; const LOCAL = $163.LOCAL; const standsOf = $163.standsOf;
+const qRot = $37.qRot; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const METRO = $167.METRO; const LOCAL = $167.LOCAL; const standsOf = $167.standsOf;
 // Passengers: they wait along the platform, let people off, get in, look for a seat, hold on, and walk out through the gates.
 // They are people of the street crowd (people/crowd.js) with p.r set; here is what they do. The car the player rides in, or stands beside, is filled with them;
 // the cars further off have the simple figures of models.js.
@@ -13543,14 +13827,75 @@ class Riders {
 }
 const p0 = (r) => r.p;
 
-$164 = { Riders: Riders }; __reg["src/rail/riders.js"] = $164;
+$168 = { Riders: Riders }; __reg["src/rail/riders.js"] = $168;
+}
+// ---- src/rail/hand.js
+{
+const METRO = $167.METRO; const LOCAL = $167.LOCAL; const SEAT_AT = $146.SEAT_AT; const pos = $158.pos; const clamp = $37.clamp;
+// A metro or a local train in his hands: power, brake, doors, and the mark at the end of the platform. The rails do the steering, the train ahead and the end of the
+// line do the rest: it never comes closer than it should. While he drives, the train has its own place on the line and the trains behind it wait their turn; given
+// back, it goes on by the timetable from where it stands (q.shift), as the trams do.
+
+
+
+
+
+const DAY = 86400, RUN = { metro: { top: 22.2, up: 1.05, dn: 1.25, tol: 5, wage: 30 }, rail: { top: 26.4, up: 0.72, dn: 0.95, tol: 9, wage: 30 } }, REACH = 34, TMP = {};
+class Hand {
+  constructor(R) { this.R = R; this.g = R.g; this.q = null; this.s = 0; this.v = 0; this.a = 0; this.turn = 0; this.brk = 0; this.good = 0; }
+  spots() {
+    const S = this.g.spots, P = this.g.player; if (!S || this.sp) return; this.sp = 1; const sub = () => 'The driver would like his tea';
+    S.add({ id: 'rail_take', r: 2.6, prio: 1.2, p: () => { const e = this.at(); return e ? e.f.world([0, e.K.fl + 1, e.K.len / 2 - 0.5]) : null; }, label: 'Drive the train', bn: 'ট্রেন চালান', sub, when: () => !this.q && !!this.at() && !(this.g.story && this.g.story.run) && !!this.g.sim, fn: () => this.take(this.at()) });
+    S.add({ id: 'rail_give', r: 3, prio: 1.2, p: () => (this.q ? P.p : null), label: () => (this.done() ? 'End of the line' : 'Give it back'), bn: 'ফেরত দিন', sub: () => this.say(), when: () => !!this.q, fn: () => this.give() });
+  }
+  // the front of a train he is in, or that stands beside him at the platform: { q, f, K }
+  at() {
+    const P = this.g.player, F = P.frame; if (F) { if (!F.rail || F.car !== 0 || F.body.w.empty) return null; const K = F.body.w.kind === 'metro' ? METRO : LOCAL; return F.local(P.p)[2] > K.len / 2 - 3.2 ? { q: F.body, f: F, K } : null; } if (P.bike || P.seat) return null;
+    for (const q of this.R.live.values()) { if (q.w.empty || q.state !== 'dwell' || q.v > 0.05 || q.left < 3) continue; const e = q.cars[0], f = e.frame; if (!f) continue; const K = q.w.kind === 'metro' ? METRO : LOCAL, l = f.local(P.p); if (Math.abs(l[2] - K.len / 2 + 0.5) < 2.4 && Math.abs(l[0]) < K.hw + 2.6 && Math.abs(l[1] - K.fl) < 1.3) return { q, f, K }; } return null;
+  }
+  take(o) {
+    const g = this.g, P = g.player, q = o && o.q; if (!q || this.q) return; const w = q.w, K = o.K; this.q = q; q.hand = this; this.R2 = RUN[w.kind]; this.K = K; this.s = q.s; this.v = q.v || 0; this.a = 0; this.good = 0; this.H = []; for (let i = 0; i < w.q.A.length; i++) if (w.q.I[i] >= 0) this.H.push({ i, k: w.q.I[i], s: w.q.S[i], side: (pos(w, w.day * DAY + (w.q.A[i] + w.q.D[i]) / 2, TMP) || {}).side || 'L' });
+    this.here = this.H.find((h) => Math.abs(h.s - this.s) < REACH && this.v < 0.1) || null; this.door = this.here ? 1 : 0; this.td = this.here ? 9 : 0; this.shutting = 0; this.told = null; if (!P.frame) { if (P.seat) P.stand(); P.board(o.f, [SEAT_AT[0], K.fl, K.len / 2 - 0.6], 0); }
+    P.sit({ p: [SEAT_AT[0], K.fl, K.len / 2 + SEAT_AT[2]], yaw: 0, h: 0.46, kind: 'sit', fixed: true, taken: false }); g.cam.yaw = o.f.yaw; g.cam.pitch = -0.1; g.cam.rideFirst = true; g.cam.outside = false; g.emit('drive', { on: true, kind: w.kind });
+    const F = g.s.flags, n = F && F['drove_' + w.kind], T = g.ui && g.ui.touch && g.ui.touch.on; if (g.ui && g.ui.toast) g.ui.toast(n ? '“Mind the mark, not the clock.”' : T ? 'Stick up for power, down to brake. Stop at the mark; the doors see to themselves.' : 'W gives power, S brakes, C is the hard brake, Space the horn, V looks from outside. Stop at the mark; the doors see to themselves.', { sub: 'The distance to the mark is on the button below', ms: n ? 4000 : 12000, icon: w.kind === 'metro' ? 'metro' : 'rail' }); if (F) F['drove_' + w.kind] = 1;
+  }
+  last() { return this.H[this.H.length - 1]; }
+  done() { return !!this.q && this.here === this.last() && this.v < 0.05; }
+  next() { return this.H.find((h) => h !== this.here && h !== this.left && h.s > this.s - (this.v > 0.3 ? 4 : REACH) && (!this.here || h.i > this.here.i)) || this.last(); }
+  say() { if (!this.q) return ''; const st = this.q.l.st; if (this.here) return this.shutting ? 'Doors closing' : this.done() ? st[this.here.k].n : `${st[this.here.k].n}. Next: ${st[this.next().k].n}`; const h = this.next(), d = h.s - this.s; return d < -1 ? `${Math.round(-d)} m past the mark, hold S to creep back` : `${st[h.k].n}, ${d > 300 ? Math.round(d / 50) * 50 : d > 60 ? Math.round(d / 10) * 10 : Math.max(0, Math.round(d))} m`; }
+  give(quiet) {
+    const q = this.q, g = this.g; if (!q) return; const w = q.w, Q = w.q, n = Q.A.length - 1; let k = 0; while (k < n && Q.S[k + 1] <= this.s + REACH) k++; let u = this.here ? Q.A[this.here.i] + Math.min(6, (Q.D[this.here.i] - Q.A[this.here.i]) * 0.4) : Q.A[k] + 1; if (!this.here && k < n) { let a = Q.D[k], b = Q.A[k + 1]; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (pos(w, w.day * DAY + m, TMP).s < this.s) a = m; else b = m; } u = (a + b) / 2; } if (this.done()) u = Math.max(Q.A[n], Q.D[n] - 12);
+    q.hand = null; q.shift = u + w.day * DAY - g.clock.t; this.q = null; const P = g.player, f = P.frame; if (f && P.seat && P.seat.fixed) { P.seat = null; P.lp = [0, this.K.fl, this.K.len / 2 - 1.4]; P.lyaw = Math.PI; g.cam.yaw = f.yaw + Math.PI; } g.emit('drive', { on: false }); if (quiet) return;
+    const m = this.good * this.R2.wage; if (m && g.sim && g.sim.eco) g.sim.eco.earn(m, `Relief driver, ${this.good} station${this.good > 1 ? 's' : ''}`); if (g.ui && g.ui.toast) g.ui.toast(m ? `${this.good} station${this.good > 1 ? 's' : ''}, ₹${m} for the relief driver` : 'The driver folds his newspaper and takes his seat.', { icon: w.kind === 'metro' ? 'metro' : 'rail' });
+  }
+  // the tail of the train ahead on the same line
+  gap() { const w = this.q.w, L = this.q.l; let b = 1e9; for (const o of this.R.live.values()) if (o !== this.q && o.w.line === w.line && o.w.dir === w.dir && o.s > this.s + 5 && o.state !== 'yard') b = Math.min(b, o.s - this.s - L.len - 25); return b; }
+  // one frame at the controller; o is filled as the timetable would fill it
+  steer(o, dt) {
+    const g = this.g, q = this.q, I = g.input, P = g.player, R = this.R2, metro = q.w.kind === 'metro', can = P.free && (g.mode === 'ride' || g.mode === 'walk'), my = can ? I.move()[1] : 0, hard = can && I.down('stroll'); let v = this.v, a = 0; if (!P.frame || P.frame.body !== q) { this.give(true); return false; }
+    const h = this.here, end = this.last().s - this.s, D = metro ? 1.6 : 0.6; if (h) { // at a platform: the doors
+      this.td += dt; v = 0; if (this.shutting) { this.shutting += dt; this.door = clamp(1 - (this.shutting - (metro ? 1.0 : 0)) / D, 0, 1); if (this.door <= 0) { this.here = null; this.left = h; } } else { this.door = clamp(this.door + dt / D, 0, 1); if (my > 0.3 && h !== this.last()) { if (this.td > (metro ? 6 : 4)) { this.shutting = 0.001; if (metro && g.audio && g.audio.play) { const c = q.cars[0].p; g.audio.play('metro_chime', { p: [c[0], c[1] + 1.4, c[2]] }); } } else if (this.told !== h) { this.told = h; if (g.ui && g.ui.toast) g.ui.toast('“People are still getting in.”', { ms: 2200 }); } } }
+    } else {
+      this.door = 0; const nx = this.next(), d = nx.s - this.s; a = hard ? -1.5 * R.dn : my > 0.06 ? R.up * my * clamp((R.top - v) / 5, 0, 1) * clamp(1.15 - v / R.top / 1.6, 0.4, 1) : my < -0.06 ? R.dn * my : -0.03; if (!can) a = -0.9; const lim = Math.sqrt(2 * 0.85 * Math.max(0, Math.min(end + 0.2, this.gap()))); v += a * dt; if (v > lim) v = Math.max(lim, this.v - 1.8 * dt); if (my < -0.06 && this.v <= 0.02 && d < -0.5 && d > -REACH) v = Math.max(-1.4, this.v - 0.5 * dt); /* a little too far: creep back */ else if (this.v < 0) v = Math.min(0, this.v + 1.5 * dt); else v = Math.max(0, v); if (Math.abs(v) < 0.04 && my < 0.06 && my > -0.06) v = 0;
+      if (Math.abs(v) < 0.03 && my <= 0.06 && nx !== this.left && Math.abs(d) <= R.tol) { v = 0; this.here = nx; this.td = 0; this.shutting = 0; this.door = 0; this.good++; const c = Math.abs(d); if (g.ui && g.ui.toast) g.ui.toast(c < 0.8 ? 'On the mark' : `${c.toFixed(1)} m ${d > 0 ? 'short of' : 'past'} the mark`, { sub: c < 0.8 ? 'The guard shows a thumb out of the last window' : 'Good enough, the doors open', icon: metro ? 'metro' : 'rail' }); if (g.sim && g.sim.skills && g.sim.skills.gain) g.sim.skills.gain('roads', 1); }
+    }
+    this.a = (v - this.v) / Math.max(dt, 1e-3); this.v = v; this.s += v * dt; if (this.left && Math.abs(this.left.s - this.s) > REACH) this.left = null; const k = Math.min(1, dt * 7); this.turn += ((h ? 0 : my > 0.06 ? 0.35 + 0.9 * my : 0) - this.turn) * k; this.brk += ((h || hard ? 1.3 : my < -0.06 ? 0.25 + 0.75 * -my : 0) - this.brk) * k;
+    if (can && I.pressed('hop') && !(this.th > g.env.time)) { this.th = g.env.time + 1.2; const c = q.cars[0].p, A = g.audio; if (A && A.play) A.play('train_horn', { p: [c[0], c[1] + 1.6, c[2]], gain: metro ? 0.6 : 1 }); }
+    const H = this.here, n = this.next(); o.s = this.s; o.v = Math.abs(v); o.a = this.a; o.state = H ? 'dwell' : 'run'; o.stop = H ? H.k : -1; o.next = H === this.last() ? -1 : n.k; o.side = H ? H.side : ''; o.door = H ? (metro ? this.door : 1) : 0; o.left = H ? (this.shutting ? Math.max(0.2, 2.6 - this.shutting) : 60) : n.s - this.s < 120 && my < 0 ? 6 : 99; return true;
+  }
+}
+
+$169 = { Hand: Hand }; __reg["src/rail/hand.js"] = $169;
 }
 // ---- src/rail/index.js
 {
-const Batch = $36.Batch; const RideFrame = $142.RideFrame; const qRot = $37.qRot; const qMul = $37.qMul; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const fmt = $50.fmt; const METRO = $163.METRO; const LOCAL = $163.LOCAL; const seatsOf = $163.seatsOf; const Riders = $164.Riders; const LED = $157.LED;
+const Batch = $36.Batch; const RideFrame = $142.RideFrame; const qRot = $37.qRot; const qMul = $37.qMul; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const fmt = $50.fmt; const METRO = $167.METRO; const LOCAL = $167.LOCAL; const seatsOf = $167.seatsOf; const Riders = $168.Riders; const Hand = $169.Hand; const cab = $146.cab; const lever = $146.lever; const needle = $146.needle; const DIAL = $146.DIAL; const NOTCH = $146.NOTCH; const VALVE = $146.VALVE; const arm = $144.arm; const LED = $161.LED;
 // Every metro and local train of the city. Where a train is comes from the timetable and the clock alone, so any jump in time is harmless;
 // here it gets cars, doors, light, people and, close to the player, rooms he can step into.
 //   g.rail.now   trips drawn at the moment       g.rail.mine   the trip he sits in       g.rail.rideOn()   "Ride on to ..."       g.rail.till()   "Till the 09:14"
+
+
+
 
 
 
@@ -13564,11 +13909,11 @@ const qYaw = (a) => [0, Math.sin(a / 2), 0, Math.cos(a / 2)], FLIP = [0, 1, 0, 0
 const spec = (kind) => { const m = kind === 'metro', K = m ? METRO : LOCAL, h = K.len / 2, S = seatsOf(kind); return { kind: m ? 'metro' : 'train', len: K.len, wid: K.hw * 2, h: K.h, y: K.fl, drop: 0.9, rooms: [{ x0: -K.hw + 0.12, x1: K.hw - 0.12, z0: -h + 0.15, z1: h - 0.15 }], solids: m ? [-1, 1].flatMap((s) => K.bench.map(([a, b]) => ({ x0: s > 0 ? 1.0 : -1.4, x1: s > 0 ? 1.4 : -1.0, z0: a, z1: b }))) : [-1, 1].flatMap((s) => K.mid.flatMap((z) => [-1, 1].map((e) => ({ x0: s > 0 ? 0.6 : -1.5, x1: s > 0 ? 1.5 : -0.6, z0: z + e * 0.72 - 0.17, z1: z + e * 0.72 + 0.17 })))), doors: [-1, 1].flatMap((s) => K.doors.map((z) => ({ x: s * (K.hw - 0.02), z, w: K.dw, side: s, open: m ? 0 : 1 }))), seats: S.map((q) => ({ x: q.x, y: 0.45, z: q.z, yaw: q.yaw, out: [m ? Math.sign(q.x) * 0.62 : Math.sign(q.x) * 0.36, K.fl, m ? q.z : q.z + (q.yaw ? -0.36 : 0.36)] })) }; };
 
 class Rail {
-  constructor(g) { this.g = g; this.now = []; this.live = new Map(); this.frames = new Map(); this.t = 0; this.tick = 0; this.mine = null; this.o = {}; this.a = {}; this.c = {}; this.riders = new Riders(this); this.hold = true; this.lamp = []; this.near = []; }
+  constructor(g) { this.g = g; this.now = []; this.live = new Map(); this.frames = new Map(); this.t = 0; this.tick = 0; this.mine = null; this.o = {}; this.a = {}; this.c = {}; this.riders = new Riders(this); this.driver = new Hand(this); this.hold = true; this.lamp = []; this.near = []; }
   get TT() { return this.g.transit && this.g.transit.TT; }
   async load(on) {
     const g = this.g; if (!this.TT) return; const M = await g.city.job('../rail/jobs.js', 'models', {}); on && on(0.8); const B = (v, n, o) => new Batch(v, n, { move: 1, ...o });
-    this.b = {}; for (const k of ['metro', 'rail']) this.b[k] = { near: B(M[k].near, 14), far: B(M[k].far, 220), nose: B(M[k].nose, 48), pp: M[k].pp.map((v) => B(v, 40, { noShadow: 1 })) }; this.b.leaf = B(M.metro.leaf, 200); this.b.cab = B(M.metro.cab, 12); this.ok = true; this.g.transit.trains = false; if (g.on) { g.on('load', () => { this.back = g.s.onTrain || null; this.hold = false; }); g.on('newgame', () => { this.hold = true; g.s.onTrain = null; }); }
+    this.b = {}; for (const k of ['metro', 'rail']) this.b[k] = { near: B(M[k].near, 14), far: B(M[k].far, 220), nose: B(M[k].nose, 48), pp: M[k].pp.map((v) => B(v, 40, { noShadow: 1 })) }; this.b.leaf = B(M.metro.leaf, 200); this.b.cab = B(M.metro.cab, 12); const C = (m) => B(m.build(), 2, { noShadow: 1 }); this.b.inM = C(cab('metro')); this.b.inL = C(cab('rail')); this.b.lever = C(lever()); this.b.arm = C(arm()); this.b.needle = C(needle()); this.driver.spots(); this.ok = true; this.g.transit.trains = false; if (g.on) { g.on('load', () => { this.back = g.s.onTrain || null; this.hold = false; }); g.on('newgame', () => { this.hold = true; g.s.onTrain = null; }); }
   }
   // while the story's own train stands at platform 4, no other comes in there
   free() { this.hold = false; }
@@ -13581,28 +13926,40 @@ class Rail {
   update(dt, g) {
     if (!this.ok || !g.transit.TT) return; const TT = this.TT, t = g.clock.t, P = g.player.p, C = g.cam.p, under = P[1] < -2.4 || C[1] < -3; this.tick++;
     if (this.hold && (g.clock.day > 0 || g.clock.h > 7.1) && Math.hypot(P[0] - 740, P[2] + 594) > 220) this.hold = false; g.transit.trains = !this.hold;
-    if ((this.t -= dt) < 0 || Math.abs(t - (this.tl || 0)) > 40 || !this.now) { this.t = 0.3; this.now = TT.active(t, [C[0], C[2]], under ? 700 : FAR); if (this.mine && !this.now.includes(this.mine)) { const m = TT.trips(this.mine.line, t).find((w) => w.id === this.mine.id); if (m) this.now.push(m); } } this.tl = t;
-    for (const k of ['metro', 'rail']) { const b = this.b[k]; b.near.clear(); b.far.clear(); b.nose.clear(); b.pp.forEach((q) => q.clear()); } this.b.leaf.clear(); this.b.cab.clear(); this.near.length = 0; const F = g.player.frame; this.mine = F && F.trip && F.rail ? F.trip : null; const o = this.o;
+    if ((this.t -= dt) < 0 || Math.abs(t - (this.tl || 0)) > 40 || !this.now) { this.t = 0.3; this.now = TT.active(t, [C[0], C[2]], under ? 700 : FAR); if (this.mine && !this.now.includes(this.mine)) { const m = TT.trips(this.mine.line, t).find((w) => w.id === this.mine.id); if (m) this.now.push(m); } } this.tl = t; for (const q of this.live.values()) if ((q.hand || (q.shift && t + q.shift < q.w.t1 && (q.d < 1200 || this.mine === q.w))) && !this.now.some((w) => w.id === q.w.id)) this.now.push(q.w); // the one he drives, or has driven, keeps its own time
+   
+    for (const k of ['metro', 'rail']) { const b = this.b[k]; b.near.clear(); b.far.clear(); b.nose.clear(); b.pp.forEach((q) => q.clear()); } for (const k of ['leaf', 'cab', 'inM', 'inL', 'lever', 'arm', 'needle']) this.b[k].clear(); this.near.length = 0; const F = g.player.frame; this.mine = F && F.trip && F.rail ? F.trip : null; const o = this.o;
     for (const w of this.now) {
-      if (this.held(w) || !TT.pos(w, t, o) || o.state === 'yard') continue; let q = this.live.get(w.id); if (!q) this.live.set(w.id, (q = this.body(w))); q.seen = this.tick; q.was = q.state; q.state = o.state; q.v = o.v; q.a = o.a; q.stop = o.stop; q.next = o.next; q.side = o.side; q.door = w.kind === 'metro' && !w.empty ? o.door : 0; q.left = o.left; q.s = o.s; this.place(q, dt, under); if (q.d < 420) this.sounds(q, P);
+      let q = this.live.get(w.id); if (q && q.hand) { if (!q.hand.steer(o, dt)) continue; } else if (this.held(w) || !TT.pos(w, t + ((q && q.shift) || 0), o) || o.state === 'yard') continue; const L = this.driver.q || this.behind; if (L && L !== q && L.w.line === w.line && L.w.dir === w.dir && w.t0 > L.w.t0) { const m = L.s - L.l.len - 90; if (o.s > m) { o.s = m; o.v = 0; if (o.state === 'dwell') { o.state = 'hold'; o.stop = -1; o.door = 0; } } } // whoever follows waits behind him
+      if (!q) this.live.set(w.id, (q = this.body(w))); q.seen = this.tick; q.was = q.state; q.state = o.state; q.v = o.v; q.a = o.a; q.stop = o.stop; q.next = o.next; q.side = o.side; q.door = w.kind === 'metro' && !w.empty ? o.door : 0; q.left = o.left; q.s = o.s; this.place(q, dt, under); if (q.d < 420) this.sounds(q, P);
     }
     for (const [k, q] of this.live) if (q.seen !== this.tick) { this.shut(q); this.live.delete(k); }
-    this.riders.update(dt); this.rules(dt, g, F); this.signs(dt);
+    if (this.driver.q) { this.behind = this.driver.q; this.clear(dt); } else if (this.behind && (!this.live.has(this.behind.w.id) || !this.behind.shift)) this.behind = null; this.riders.update(dt); this.rules(dt, g, F); this.signs(dt);
   }
   // cars along the rails: each stands on its two bogies
   place(q, dt, under) {
-    const g = this.g, TT = this.TT, w = q.w, l = q.l, m = w.kind === 'metro', P = g.player.p, C = g.cam.p, a = this.a, c = this.c, B = this.b[m ? 'metro' : 'rail'], n = l.cars, ik = 1 / Math.max(dt, 1e-3), full = this.crowdOf(w) * (q.state === 'dwell' && w.dir === 0 && q.left > 120 && q.stop === w.q.I[0] ? clamp(1 - q.left / 900, 0.25, 1) : 1); q.full = full; q.d = 1e9;
+    const g = this.g, TT = this.TT, w = q.w, l = q.l, m = w.kind === 'metro', P = g.player.p, C = g.cam.p, inn = (q.inn2 = !!(q.hand && g.cam.rideFirst && !g.cam.outside && !g.cam.free && !g.cam.sc)), a = this.a, c = this.c, B = this.b[m ? 'metro' : 'rail'], n = l.cars, ik = 1 / Math.max(dt, 1e-3), full = this.crowdOf(w) * (q.state === 'dwell' && w.dir === 0 && q.left > 120 && q.stop === w.q.I[0] ? clamp(1 - q.left / 900, 0.25, 1) : 1); q.full = full; q.d = 1e9;
     for (const e of q.cars) {
       const s = q.s + l.len / 2 - l.carL * (e.k + 0.5); TT.spot(w, s + BOG, a); TT.spot(w, s - BOG, c); if (m) { a.y = g.transit.level(w.line, a.x, a.y, a.z); c.y = g.transit.level(w.line, c.x, c.y, c.z); }
       const x = (a.x + c.x) / 2, y = (a.y + c.y) / 2, z = (a.z + c.z) / 2, dx = a.x - c.x, dz = a.z - c.z, h = Math.hypot(dx, dz) || 1, vx = (x - e.p[0]) * ik, vy = (y - e.p[1]) * ik, vz = (z - e.p[2]) * ik; if (e.fresh || Math.abs(vx) + Math.abs(vz) > 200) { e.v[0] = e.v[1] = e.v[2] = 0; e.fresh = false; } else { e.v[0] = vx; e.v[1] = vy; e.v[2] = vz; }
       e.p[0] = x; e.p[1] = y; e.p[2] = z; e.yaw = Math.atan2(dx, dz); const pt = -Math.atan2(a.y - c.y, h), roll = m ? 0 : (Math.sin(s * 0.31) * 0.0035 + Math.sin(s * 0.73) * 0.002) * Math.min(1, q.v / 8); e.q = qMul(qYaw(e.yaw), [Math.sin(pt / 2), 0, Math.sin(roll / 2), Math.cos(pt / 2)]);
       const d = (e.d = Math.hypot(x - C[0], y - C[1], z - C[2])), dp = Math.hypot(x - P[0], z - P[2]); if (d < q.d) q.d = d; const ride = dp < 46 && Math.abs(y - P[1]) < 5; if (ride && !e.frame) this.open(q, e); else if (e.frame && !ride && g.player.frame !== e.frame) this.shutCar(e);
       if (e.frame) { const f = e.frame; f.set(e.p, e.q, e.v, [Math.sin(e.yaw) * q.a, 0, Math.cos(e.yaw) * q.a]); f.speed = q.v; f.stop = q.stop; f.next = q.next; f.at = q.stop >= 0 ? l.st[q.stop].n : null; f.side = q.side; if (m) for (const D of f.doors) D.open = (q.side === 'L' ? D.side > 0 : q.side === 'R' ? D.side < 0 : false) ? q.door : 0; if (g.player.frame !== f && dp < 30) { const M = e.mover; M.x = x; M.z = z; M.yaw = e.yaw; M.y0 = y; M.y1 = y + 3.8; M.hx = f.wid / 2; g.world.movers.push(M); } }
-      if (d > FAR || (d > 60 && y > -1 && !e.frame && g.city.hidden.hid(e, C, x - 10.5, y - 0.6, z - 10.5, x + 10.5, y + 4.6, z + 10.5)) || (under ? y > -1.5 && d > 60 : y < -7.5 && d > 40)) continue; const nr = d < NEAR && B.near.count < 13; (nr ? B.near : B.far).add(x, y, z, 1, e.q, e.v[0], e.v[1], e.v[2], 0, ...q.tint, 0); if (nr) this.near.push([d, e, q]); if (nr && m && (e.k === 0 || e.k === n - 1)) { const f = e.k === 0 ? 1 : -1, r = qRot(e.q, [0, 0, f * (METRO.len / 2 - 0.34)]); this.b.cab.add(x + r[0], y + r[1], z + r[2], 1, f > 0 ? e.q : qMul(e.q, FLIP), e.v[0], e.v[1], e.v[2], 0, ...W1, 0); }
+      if (d > FAR || (d > 60 && y > -1 && !e.frame && g.city.hidden.hid(e, C, x - 10.5, y - 0.6, z - 10.5, x + 10.5, y + 4.6, z + 10.5)) || (under ? y > -1.5 && d > 60 : y < -7.5 && d > 40)) continue; const nr = d < NEAR && B.near.count < 13; (nr ? B.near : B.far).add(x, y, z, 1, e.q, e.v[0], e.v[1], e.v[2], 0, ...q.tint, 0); if (nr) this.near.push([d, e, q]); if (inn && e.k === 0) this.within(q, e, m); if (nr && m && ((e.k === 0 && !q.hand) || e.k === n - 1)) { const f = e.k === 0 ? 1 : -1, r = qRot(e.q, [0, 0, f * (METRO.len / 2 - 0.34)]); this.b.cab.add(x + r[0], y + r[1], z + r[2], 1, f > 0 ? e.q : qMul(e.q, FLIP), e.v[0], e.v[1], e.v[2], 0, ...W1, 0); }
       if (nr && m) for (const sd of [-1, 1]) { const op = (q.side === 'L' ? sd > 0 : q.side === 'R' ? sd < 0 : false) ? q.door : 0; for (const dz0 of METRO.doors) for (const k of [-1, 1]) { const r = qRot(e.q, [sd * (METRO.hw - (op ? 0.05 : 0.0)), METRO.fl, dz0 + k * (METRO.dw / 4 + op * 0.62)]); this.b.leaf.add(x + r[0], y + r[1], z + r[2], 1, e.q, e.v[0], e.v[1], e.v[2], 0, ...q.tint, 0); } }
       const lv = clamp(Math.floor((full * (0.72 + 0.5 * hash(e.k, q.seed * 1e4 | 0))) / 0.27), -1, 3), own = this.riders.has(e); if (!w.empty && !own && d < 420 && full > 0.03) B.pp[clamp(lv, 0, 3)].add(x, y, z, 1, e.k % 2 ? qMul(e.q, FLIP) : e.q, e.v[0], e.v[1], e.v[2], 0, ...W1, 0);
-      const H = m ? METRO.len / 2 : LOCAL.len / 2 + 0.02; if (e.k === 0 || e.k === n - 1) { const f = e.k === 0 ? 1 : -1, r = qRot(e.q, [0, 0, f * H]); B.nose.add(x + r[0], y + r[1], z + r[2], 1, f > 0 ? e.q : qMul(e.q, FLIP), e.v[0], e.v[1], e.v[2], 0, ...q.tint, 0); }
+      const H = m ? METRO.len / 2 : LOCAL.len / 2 + 0.02; if ((e.k === 0 && !inn) || e.k === n - 1) { const f = e.k === 0 ? 1 : -1, r = qRot(e.q, [0, 0, f * H]); B.nose.add(x + r[0], y + r[1], z + r[2], 1, f > 0 ? e.q : qMul(e.q, FLIP), e.v[0], e.v[1], e.v[2], 0, ...q.tint, 0); }
     }
+  }
+  // what he sees from the driving seat: the cab, two handles with his hands on them, the needle
+  within(q, e, m) {
+    const K = m ? METRO : LOCAL, H = this.driver, b = this.b, v = e.v, put = (B, l, r, s = 1) => { const w = qRot(e.q, [l[0], K.fl + l[1], K.len / 2 + l[2]]); B.add(e.p[0] + w[0], e.p[1] + w[1], e.p[2] + w[2], s, r ? qMul(e.q, r) : e.q, v[0], v[1], v[2], 0, 0.82, 0.8, 0.74, 0); }, rx = (a) => [Math.sin(a / 2), 0, 0, Math.cos(a / 2)];
+    put(m ? b.inM : b.inL, [0, 0, 0]); for (const [p, a, el] of [[NOTCH, -0.5 + H.turn, [-0.06, 0.7, 0.34]], [VALVE, 0.5 - H.brk, [0.92, 0.7, 0.34]]]) { put(b.lever, p, qYaw(a)); const k = [p[0] + Math.sin(a) * 0.14, p[1] + 0.135, p[2] + Math.cos(a) * 0.14], x = el[0] - k[0], y = el[1] - k[1], z = el[2] - k[2]; put(b.arm, k, qMul(qYaw(Math.atan2(x, z)), rx(-Math.atan2(y, Math.hypot(x, z))))); }
+    const d = DIAL[m ? 'metro' : 'rail']; put(b.needle, d, qMul(rx(d[3]), qYaw(2.2 - 4.4 * clamp(q.v / 27.8, 0, 1))), d[4]);
+  }
+  // people who cross the line get off it in good time
+  clear(dt) {
+    const H = this.driver, q = H.q, C = this.riders.C; if (!C || q.cars[0].p[1] < -1.5) return; const o = this.co = this.co || {}, f = q.l.len / 2, L = 26 + H.v * 5; for (let u = f - 4; u < f + L; u += 3) { this.TT.spot(q.w, H.s + u, o); const s = Math.sin(o.yaw), k = Math.cos(o.yaw); for (const p of C.live) { if (p.r || Math.abs(p.y - o.y) > 1.6) continue; const dx = p.x - o.x, dz = p.z - o.z, al = dx * s + dz * k; if (al < -1.6 || al > 1.6) continue; const la = dx * k - dz * s; if (Math.abs(la) > 2.3) continue; const e = (la >= 0 ? 1 : -1) * Math.min(2.6 * dt, 2.32 - Math.abs(la)); p.x += k * e; p.z -= s * e; } }
   }
   open(q, e) { const f = (e.frame = new RideFrame({ ...spec(q.w.kind), id: q.w.id + '/' + e.k, line: q.w.line })); f.trip = q.w; f.rail = true; f.car = e.k; f.body = q; f.cell = e; this.g.rides.add(f); const n = q.full; f.seats.forEach((s, i) => (s.taken = hash(i * 7 + e.k, (q.seed * 1e6) | 0) < n * 2.6)); this.frames.set(f.id, f); }
   shutCar(e) { if (!e.frame) return; this.riders.lose(e); this.g.rides.drop(e.frame); this.frames.delete(e.frame.id); e.frame = null; }
@@ -13612,7 +13969,7 @@ class Rail {
   signs(dt) {
     this.ts = (this.ts || 0) - dt; const g = this.g, now = this.ts < 0; if (now) this.ts = 0.4; const mine = g.player.frame && g.player.frame.rail ? g.player.frame : null;
     for (const q of this.live.values()) { const want = q.d < 130 || (mine && mine.body === q); if (want && !q.boards) this.paint(q); else if (!want && q.boards && q.d > 170) { q.boards.forEach((b) => g.boards.drop(b.h)); q.boards = null; } if (!q.boards) continue; if (now && q.inn !== q.stop * 100 + q.next) { q.inn = q.stop * 100 + q.next; const s = q.l.st[q.stop >= 0 ? q.stop : q.next]; if (s) for (const b of q.boards) if (b.inside) g.boards.set(b.h, { art: LED([{ t: q.stop >= 0 ? s.bn : 'পরের স্টেশন ' + s.bn, s: 0.44, y: 0.3, c: '#ffb02e', max: 0.95 }, { t: q.stop >= 0 ? s.n : 'Next: ' + s.n, s: 0.36, y: 0.76, c: '#ffe08a', max: 0.95 }], 'in' + s.n + (q.stop >= 0)) }); }
-      const car = mine && mine.body === q ? mine.car : 0; for (const b of q.boards) { const e = q.cars[b.inside ? car : b.k], r = qRot(e.q, b.p); if (b.inside && !(mine && mine.body === q)) { g.boards.move(b.h, [0, -80, 0], 0); continue; } g.boards.move(b.h, [e.p[0] + r[0], e.p[1] + r[1], e.p[2] + r[2]], e.yaw + b.yaw); } }
+      const car = mine && mine.body === q ? mine.car : 0; for (const b of q.boards) { const e = q.cars[b.inside ? car : b.k], r = qRot(e.q, b.p); if ((b.inside && !(mine && mine.body === q)) || (q.inn2 && b.k === 0)) { g.boards.move(b.h, [0, -80, 0], 0); continue; } g.boards.move(b.h, [e.p[0] + r[0], e.p[1] + r[1], e.p[2] + r[2]], e.yaw + b.yaw); } }
   }
   paint(q) { const g = this.g, m = q.w.kind === 'metro', n = q.cars.length - 1, K = m ? METRO : LOCAL, D = q.w.dest, led = LED([{ t: D.bn, s: 0.82, y: 0.53, c: '#ffae2b', max: 0.94 }], 'tr' + D.n), L = []; const add = (k, p, yaw, w, h, art, o = {}) => L.push({ k, p, yaw, inside: o.inside, h: g.boards.add({ p: [0, -80, 0], yaw: 0, w, h, glow: o.glow ?? 1, range: o.range || 110, art }) }); if (m) { add(0, [0, 3.3, K.len / 2 + 0.55], 0, 1.5, 0.24, led); add(n, [0, 3.3, -K.len / 2 - 0.55], Math.PI, 1.5, 0.24, led); } else { add(0, [0, 3.13, K.len / 2 + 0.24], 0, 1.5, 0.26, led); const no = { bg: '#1c1c20', fg: '#fff', style: 'paint', key: 'no' + q.w.no, lines: [{ t: q.w.no || '', s: 0.8, y: 0.52 }] }; add(0, [0, 1.45, K.len / 2 + 0.25], 0, 0.84, 0.2, no, { glow: 0.2 }); add(n, [0, 3.13, -K.len / 2 - 0.24], Math.PI, 1.5, 0.26, led); }
     const blank = LED([{ t: D.bn, s: 0.5, y: 0.5, c: '#ffb02e' }], 'in0' + D.n); for (const s of [-1, 1]) add(0, [0, K.fl + (m ? 2.03 : 2.16), s * (K.len / 2 - (m ? 0.42 : 0.1))], s > 0 ? Math.PI : 0, m ? 1.15 : 1.3, m ? 0.23 : 0.28, blank, { inside: true, range: 30 }); q.boards = L; q.inn = null; }
@@ -13626,17 +13983,17 @@ class Rail {
   rules(dt, g, F) {
     this.tr = (this.tr || 0) - dt; const H = g.transit.here, P = g.player, C = g.clock, U = g.ui; if (this.back && g.mode !== 'title' && !P.frame) this.reboard(dt);
     if (this.tr < 0) { this.tr = 0.25; let slow = !!this.mine, wait = null; if (!slow && H && H.zone === 'platform') { const n = g.transit.nextAt(H, 4, C.t - 20); wait = n; if (n.length && n[0].arr - C.t < 60) slow = true; } if (!slow && P.p[1] > -1) for (const q of this.live.values()) if (q.v > 1 && q.cars.some((e) => Math.hypot(e.p[0] - P.p[0], e.p[2] - P.p[2]) < 130)) { slow = true; break; } if (C.slow) C.slow('rail', slow && !C.lapse); this.wait = wait; g.noLapse = !!(this.mine || (wait && wait.length)); if (g.s) g.s.onTrain = this.mine && F ? { id: this.mine.id, line: this.mine.line, car: F.car, lp: P.lp.slice(), yaw: P.lyaw, stop: F.stop >= 0 ? F.stop : F.next } : this.back; }
-    if (!this.spot && g.spots) { this.spot = 1; const at = () => [P.p[0] + Math.sin(P.yaw) * 0.6, P.p[1] + 1, P.p[2] + Math.cos(P.yaw) * 0.6]; g.spots.add({ id: 'rail_wait', key: 'T', p: at, r: 3, prio: -0.6, label: () => { const q = this.first(); return q ? `Till the ${fmt(q.dep)} to ${q.dest.n}` : 'Wait'; }, bn: () => { const q = this.first(); return q ? q.dest.bn : ''; }, when: () => !P.frame && this.wait && this.first() && P.speed < 0.3, fn: () => this.till() }); g.spots.add({ id: 'rail_on', key: 'T', p: at, r: 3, prio: -0.6, label: 'Ride on to …', bn: 'চলুন', sub: () => { const f = P.frame; return f && f.next >= 0 ? 'Next: ' + f.body.l.st[f.next].n : ''; }, when: () => !!(this.mine && P.frame) && P.speed < 0.3 && this.ahead().length > 0, fn: () => this.rideOn() }); g.spots.add({ id: 'rail_sit', p: at, r: 3, prio: -0.3, label: 'Sit down', bn: 'বসুন', when: () => !!(P.frame && P.frame.rail) && !P.seat && !!P.frame.freeSeat(P.lp, 1.1), fn: () => { const s = P.frame && P.frame.freeSeat(P.lp, 1.1); if (s) P.sit(s); } }); g.spots.add({ id: 'rail_climb', p: at, r: 3, prio: 0.8, label: 'Climb back up', bn: 'উঠে আসুন', when: () => this.low(), fn: () => this.climb() }); }
+    if (!this.spot && g.spots) { this.spot = 1; const at = () => [P.p[0] + Math.sin(P.yaw) * 0.6, P.p[1] + 1, P.p[2] + Math.cos(P.yaw) * 0.6]; g.spots.add({ id: 'rail_wait', key: 'T', p: at, r: 3, prio: -0.6, label: () => { const q = this.first(); return q ? `Till the ${fmt(q.dep)} to ${q.dest.n}` : 'Wait'; }, bn: () => { const q = this.first(); return q ? q.dest.bn : ''; }, when: () => !P.frame && this.wait && this.first() && P.speed < 0.3, fn: () => this.till() }); g.spots.add({ id: 'rail_on', key: 'T', p: at, r: 3, prio: -0.6, label: 'Ride on to …', bn: 'চলুন', sub: () => { const f = P.frame; return f && f.next >= 0 ? 'Next: ' + f.body.l.st[f.next].n : ''; }, when: () => !!(this.mine && P.frame) && !this.driver.q && P.speed < 0.3 && this.ahead().length > 0, fn: () => this.rideOn() }); g.spots.add({ id: 'rail_sit', p: at, r: 3, prio: -0.3, label: 'Sit down', bn: 'বসুন', when: () => !!(P.frame && P.frame.rail) && !P.seat && !!P.frame.freeSeat(P.lp, 1.1), fn: () => { const s = P.frame && P.frame.freeSeat(P.lp, 1.1); if (s) P.sit(s); } }); g.spots.add({ id: 'rail_climb', p: at, r: 3, prio: 0.8, label: 'Climb back up', bn: 'উঠে আসুন', when: () => this.low(), fn: () => this.climb() }); }
     if (g.input.pressed('lapse') && !g.spots.busy && (g.mode === 'walk' || g.mode === 'ride')) { const s = g.spots.all.get(this.mine ? 'rail_on' : 'rail_wait'); if (s && s.when()) g.spots.run(s); }
     if (this.mine && F) { const q = F.body, w = q.w; if (q.was === 'run' && q.state === 'dwell' && U) { const s = q.l.st[q.stop]; U.toast(s.n, { bn: s.bn, sub: w.kind === 'metro' ? `Doors open on the ${this.hand(q, P)}` : `Platform on the ${this.hand(q, P)}`, icon: w.kind === 'metro' ? 'metro' : 'rail' }); } if (q.was === 'dwell' && q.state === 'run' && q.next >= 0 && U) { const s = q.l.st[q.next]; U.toast('Next: ' + s.n, { bn: s.bn, icon: w.kind === 'metro' ? 'metro' : 'rail', ms: 3600 }); if (g.audio && g.audio.play && w.kind === 'metro') g.audio.play('station_chime', { gain: 0.4 }); }
-      const last = q.state === 'dwell' && q.stop === this.end(w); if (last && q.left < 5 && q.left > 0 && this.told !== w.id) { this.told = w.id; this.evict(q, 'Last stop. Everybody out.'); } }
+      const last = q.state === 'dwell' && q.stop === this.end(w); if (last && !q.hand && q.left < 5 && q.left > 0 && this.told !== w.id) { this.told = w.id; this.evict(q, 'Last stop. Everybody out.'); } }
     // a train and a man on the same rails
     if (!P.frame && !P.bike && !this.saved) for (const [, e, q] of this.near) { if (q.v < 2.2) continue; const dx = P.p[0] - e.p[0], dz = P.p[2] - e.p[2], s = Math.sin(e.yaw), c = Math.cos(e.yaw), x = dx * c - dz * s, z = dx * s + dz * c; if (Math.abs(z) < 12.5 && Math.abs(x) < 1.62 && P.p[1] - e.p[1] < 0.75 && P.p[1] - e.p[1] > -1.2) { this.saved = 1; this.pull(e, x); break; } }
   }
   end(w) { const I = w.q.I; for (let k = I.length - 1; k >= 0; k--) if (I[k] >= 0) return I[k]; return -1; }
   hand(q, P) { const r = wrapPi(P.yaw - q.cars[0].yaw), left = q.side === 'L'; return Math.abs(r) < Math.PI / 2 === left ? 'left' : 'right'; } // as he stands
   first() { const t = this.g.clock.t, L = this.wait || []; return L.find((q) => q.arr - t > 45) || null; }
-  ahead() { const w = this.mine, t = this.g.clock.t, o = []; if (!w) return o; const q = w.q, u = t - w.day * 86400; for (let k = 0; k < q.A.length; k++) if (q.I[k] >= 0 && q.A[k] > u + 20) o.push({ i: q.I[k], arr: q.A[k] + w.day * 86400 }); return o; }
+  ahead() { const w = this.mine, t = this.g.clock.t, o = []; if (!w) return o; const q = w.q, L = this.live.get(w.id), sh = (L && L.shift) || 0, u = t + sh - w.day * 86400; for (let k = 0; k < q.A.length; k++) if (q.I[k] >= 0 && q.A[k] > u + 20) o.push({ i: q.I[k], arr: q.A[k] + w.day * 86400 - sh }); return o; }
   async till() { const g = this.g, L = (this.wait || []).filter((q) => q.arr - g.clock.t > 45).slice(0, 4); if (!L.length) return; let q = L[0]; if (L.length > 1) { const w = await g.ui.menu({ title: 'Wait for', bn: 'অপেক্ষা', items: L.map((o, k) => ({ id: k + 1, t: `${fmt(o.dep)} to ${o.dest.n}`, bn: o.dest.bn, sub: o.no ? `No. ${o.no}${o.pf ? ', platform ' + o.pf : ''}` : '' })), no: 'Not now' }); if (!w) return; q = L[w - 1]; } await this.pass(q.arr - 14, 'wait'); }
   async rideOn() { const g = this.g, L = this.ahead(), l = this.TT.line(this.mine.line); if (!L.length) return; const w = await g.ui.menu({ title: 'Ride on to', bn: 'চলুন', items: L.map((q, k) => ({ id: k + 1, t: l.st[q.i].n, bn: l.st[q.i].bn, sub: fmt(q.arr) })), no: 'Look out of the window' }); if (!w || !this.mine) return; await this.pass(L[w - 1].arr + 1.5, 'ride'); }
   async pass(to, why) { const g = this.g, U = g.ui, sec = to - g.clock.t; if (sec < 5) return; const f = g.player.free; g.player.free = false; try { await U.fade(1, 0.6); await g.clock.skip(sec, { why, real: 1.1 }); const p = g.player.p; for (let k = 0; k < 90; k++) { const S = g.transit.set, busy = [...S.defs.values()].some((d) => d.k !== 'top' && Math.hypot(d.x - p[0], d.z - p[2]) < 200 && d.state < 2) || (!g.under && !g.city.readyAround(p, 160)); if (!busy && k > 5) break; await g.wait(0.04); } } finally { g.player.free = f; } await U.fade(0, 0.6); }
@@ -13656,9 +14013,9 @@ class Rail {
 
   begin(cam) {
     if (!this.ok) return; const g = this.g, R = g.R, day = clamp(1 - (g.env.lamps ?? 0), 0, 1); this.lamp.length = 0; for (const [, e] of this.near) e.room = 0; this.near.sort((a, b) => a[0] - b[0]); let n = 0;
-    for (const [d, e, q] of this.near) { if (d > 60 || n >= 4) break; n++; const m = q.w.kind === 'metro', K = m ? METRO : LOCAL, k = m ? 1 : day, r = (e.r = e.r || { x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0, yaw: 0, amb: [0, 0, 0], sky: 0 }); r.x = e.p[0]; r.y = e.p[1] + K.fl + 1.12; r.z = e.p[2]; r.hx = K.hw - 0.02; r.hy = 1.18; r.hz = K.len / 2 - 0.04; r.yaw = e.yaw; if (m) { r.amb[0] = 0.4; r.amb[1] = 0.42; r.amb[2] = 0.42; r.sky = g.under ? 0 : 0.3 * day; } else { r.amb[0] = 0.08 + 0.42 * k; r.amb[1] = 0.075 + 0.43 * k; r.amb[2] = 0.08 + 0.4 * k; r.sky = 0.4; } e.room = R.addRoom(r); this.lamp.push(e, q); }
+    for (const [d, e, q] of this.near) { if (d > 60 || n >= 4) break; n++; const m = q.w.kind === 'metro', K = m ? METRO : LOCAL, k = m ? 1 : day; if (q.inn2 && e.k === 0) { const c = qRot(e.q, [0, K.fl + 1.1, K.len / 2 + 0.6]), o = (this.cr = this.cr || { x: 0, y: 0, z: 0, hx: 1.45, hy: 1.16, hz: 0.64, yaw: 0, amb: [0, 0, 0], sky: 0 }); o.x = e.p[0] + c[0]; o.y = e.p[1] + c[1]; o.z = e.p[2] + c[2]; o.yaw = e.yaw; const u = g.under ? 0.19 : 0.12 + 0.36 * day; o.amb[0] = u; o.amb[1] = u * 1.02; o.amb[2] = u * 1.05; o.sky = g.under ? 0 : 0.5; R.addRoom(o); } const r = (e.r = e.r || { x: 0, y: 0, z: 0, hx: 0, hy: 0, hz: 0, yaw: 0, amb: [0, 0, 0], sky: 0 }); r.x = e.p[0]; r.y = e.p[1] + K.fl + 1.12; r.z = e.p[2]; r.hx = K.hw - 0.02; r.hy = 1.18; r.hz = K.len / 2 - 0.04; r.yaw = e.yaw; if (m) { r.amb[0] = 0.4; r.amb[1] = 0.42; r.amb[2] = 0.42; r.sky = g.under ? 0 : 0.3 * day; } else { r.amb[0] = 0.08 + 0.42 * k; r.amb[1] = 0.075 + 0.43 * k; r.amb[2] = 0.08 + 0.4 * k; r.sky = 0.4; } e.room = R.addRoom(r); this.lamp.push(e, q); }
   }
-  draw(ctx) { if (!this.ok || ctx.pass === 'height') return; for (const k of ['metro', 'rail']) { const b = this.b[k]; b.near.draw(ctx); b.far.draw(ctx); b.nose.draw(ctx); if (ctx.pass !== 'shadow') b.pp.forEach((q) => q.draw(ctx)); } if (ctx.pass !== 'shadow') { this.b.leaf.draw(ctx); this.b.cab.draw(ctx); } }
+  draw(ctx) { if (!this.ok || ctx.pass === 'height') return; for (const k of ['metro', 'rail']) { const b = this.b[k]; b.near.draw(ctx); b.far.draw(ctx); b.nose.draw(ctx); if (ctx.pass !== 'shadow') b.pp.forEach((q) => q.draw(ctx)); } if (ctx.pass !== 'shadow') for (const k of ['leaf', 'cab', 'inM', 'inL', 'lever', 'arm', 'needle']) this.b[k].draw(ctx); }
   lamps(r) {
     if (!this.ok) return; const g = this.g, night = g.env.lamps ?? 0, under = g.under; for (let i = 0; i < this.lamp.length; i += 2) { const e = this.lamp[i], q = this.lamp[i + 1], m = q.w.kind === 'metro', K = m ? METRO : LOCAL, k = m ? 1 : night; if (k < 0.05 || !e.room) continue; for (const z of [-6, 0, 6]) { const p = qRot(e.q, [0, K.fl + 2.0, z]); r.addLamp(e.p[0] + p[0], e.p[1] + p[1], e.p[2] + p[2], 5.4, 1.7 * k, 1.8 * k, 1.85 * k, 0, 0, 0, 0, e.room); } }
     for (const q of this.live.values()) { const e = q.cars[0]; if (e.d > 330 || (!under && night < 0.05) || (under && e.p[1] > -2)) continue; const p = qRot(e.q, [0, 1.6, (q.w.kind === 'metro' ? METRO.len : LOCAL.len) / 2 + 0.9]), f = qRot(e.q, [0, -0.1, 1]); r.addLamp(e.p[0] + p[0], e.p[1] + p[1], e.p[2] + p[2], 42, 60, 54, 40, f[0], f[1], f[2], 0.86); }
@@ -13667,7 +14024,7 @@ class Rail {
 const __def = Rail;
 void wrapPi;
 
-$165 = { default: __def }; __reg["src/rail/index.js"] = $165;
+$170 = { default: __def }; __reg["src/rail/index.js"] = $170;
 }
 // ---- src/places/props.js
 {
@@ -13736,11 +14093,11 @@ function lampPost(m, h = 7) { m.mat(M.PAINT, 0x4f6f7a, { r: 0.8, metal: 0.3 }); 
 function waterTank(m, hex = 0x23262b) { m.mat(M.BRICK, 0xffffff); m.box(0, 0, 0, 1.5, 0.5, 1.5); m.mat(M.PAINT, hex, { r: 0.8 }); const p = [[0, 0.5], [0.62, 0.5]]; for (let k = 0; k < 4; k++) p.push([0.65, 0.56 + k * 0.24], [0.65, 0.7 + k * 0.24], [0.62, 0.74 + k * 0.24]); p.push([0.5, 1.62], [0.22, 1.76], [0.22, 1.84], [0, 1.84]); m.lathe(p, { seg: 20, crease: 40 }); }
 function newspaper(m) { m.mat(M.PAINT, 0xe9e3d2, { r: 1.5 }); m.box(0, 0, 0, 0.36, 0.012, 0.27); m.mat(M.PAINT, 0x8a8a88, { r: 1.5 }); m.box(-0.05, 0.012, -0.07, 0.2, 0.001, 0.05); m.box(0.08, 0.012, 0.05, 0.15, 0.001, 0.1); }
 
-$166 = { M: $30.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $166;
+$171 = { M: $30.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $171;
 }
 // ---- src/places/sealdah.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const P = $166;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const P = $171;
 // Sealdah station: forecourt, front, entrance hall, green-roofed concourse (one cell) and the platforms (another).
 // Both cells share one frame that lies along the real platforms: +z runs from the buffers out to the forecourt,
 // +x is south, 0 is the middle of platform 4/5. Platform and track places come from data/transit.json.
@@ -13921,11 +14278,11 @@ function buildPlatforms() {
   footbridge(c); c.anchor('spawn', 2.0, PH, -94, 0); c.anchor('platform4', -1.6, PH, -70, 0); return c.data();
 }
 
-$167 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $167;
+$172 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $172;
 }
 // ---- src/places/mess.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const frame = $156.frame; const louvre = $156.louvre; const P = $166;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const frame = $160.frame; const louvre = $160.louvre; const P = $171;
 // Dutta Mess, Sitaram Ghosh Street: a rose-and-green three-storey house of about 1935. Local frame: +z is the street (north),
 // +x is west, 0 the street door. Ground: passage with Mashima's stool, stairs, washing place. First floor: Arko's room
 // at the sunny east end, where a later partition cuts the window in two. Top: the roof.
@@ -14021,11 +14378,11 @@ function top(c) { // roof: head room over the stairs with an open doorway on the
   c.anchor('roof', 4.2, y, -1.0, 0); c.anchor('roof_bench', 5.6, y, -3.0, 0); c.anchor('roof_edge', -5.6, y, -0.5, 0);
 }
 
-$168 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $168;
+$173 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $173;
 }
 // ---- src/places/stalls.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const P = $166;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const P = $171;
 // The two stalls of the first days: Bablu's tea by Mahakaran and Farhad-chacha's second-hand books on College Street.
 // Local frame: +z looks at the road, 0 is where the seller stands or sits.
 
@@ -14074,11 +14431,11 @@ function buildFarhad() {
   c.push().move(-0.62, G, 0.0); P.stool(c, 0.42, 0x5e3a22); c.soft(() => c.at(0, 0.42, 0, () => { c.mat(M.FABRIC, 0x8a5aa0); c.bbox(0, 0, 0, 0.36, 0.04, 0.26, 0.015); })); c.pop(); c.anchor('stool', -0.62, G, 0, 0); return c.data();
 }
 
-$169 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $169;
+$174 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $174;
 }
 // ---- src/places/hostel.js
 {
-const Cell = $156.Cell; const M = $30.MAT_IDS; const P = $166;
+const Cell = $160.Cell; const M = $30.MAT_IDS; const P = $171;
 // The front of the youth hostel at Moulali: porch, sign, the counter and the man who fills in the form. The rooms upstairs are
 // not built yet; the map's own house stands behind. Local frame: +z looks at the lane, z = 0 is the house wall.
 
@@ -14122,7 +14479,7 @@ function buildHostel() {
   return c.data();
 }
 
-$170 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $170;
+$175 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $175;
 }
 // ---- src/places/doors.js
 {
@@ -14158,11 +14515,11 @@ class HomeDoors {
   }
 }
 
-$171 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $171;
+$176 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $176;
 }
 // ---- src/places/index.js
 {
-const CellSet = $150.CellSet; const SEAL = $167.SEAL; const CABS = $167.CABS; const WAYS = $167.WAYS; const MESS = $168.MESS; const BABLU = $169.BABLU; const FARHAD = $169.FARHAD; const HOSTEL = $170.HOSTEL; const HomeDoors = $171.HomeDoors; const clockArt = $167.clockArt; const departures = $167.departures;
+const CellSet = $154.CellSet; const SEAL = $172.SEAL; const CABS = $172.CABS; const WAYS = $172.WAYS; const MESS = $173.MESS; const BABLU = $174.BABLU; const FARHAD = $174.FARHAD; const HOSTEL = $175.HOSTEL; const HomeDoors = $176.HomeDoors; const clockArt = $172.clockArt; const departures = $172.departures;
 // Places you can walk into. See notes/places.md. Cells come from jobs.js through the city worker; this file decides when,
 // hangs the interactables on them and keeps g.s.in (the place the player is inside) up to date.
 
@@ -14235,11 +14592,11 @@ class Places {
 }
 const __def = Places;
 
-$172 = { default: __def }; __reg["src/places/index.js"] = $172;
+$177 = { default: __def }; __reg["src/places/index.js"] = $177;
 }
 // ---- src/jobs/index.js
 {
-const JOBS = $70.JOBS; const hourAt = $50.hourAt; const sayHour = $59.sayHour; const frontDoor = $171.frontDoor;
+const JOBS = $70.JOBS; const hourAt = $50.hourAt; const sayHour = $59.sayHour; const frontDoor = $176.frontDoor;
 // The doors of work. In front of every workplace there is a place to stand: ask for work there, and later begin your shift.
 // The talk with the employer and all rules are g.sim's (meetBoss, work.now, work.jump). A shift passes as a time-lapse until
 // that job has its own playable shift; a module that brings one registers it: g.jobs.play.set(id, async (job, part) => result).
@@ -14281,7 +14638,7 @@ class Jobs {
 }
 const __def = Jobs;
 
-$173 = { default: __def }; __reg["src/jobs/index.js"] = $173;
+$178 = { default: __def }; __reg["src/jobs/index.js"] = $178;
 }
 // ---- src/story/values.js
 {
@@ -14335,7 +14692,7 @@ const TEXT = {
   greet: (c) => { const h = c.g.clock.h; return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; },
 };
 
-$174 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $174;
+$179 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $179;
 }
 // ---- src/story/run.js
 {
@@ -14440,7 +14797,7 @@ class Run {
 }
 const speaker = (id) => (CAST[id] ? CAST[id].name : id);
 
-$175 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $175;
+$180 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $180;
 }
 // ---- src/story/stage.js
 {
@@ -14518,7 +14875,7 @@ class Stage {
   clear() { const cam = this.g.cam; if (this.g.player && this.g.player.faceTo) this.g.player.faceTo(null); if (this.shotOn && cam) { if (cam.talk) cam.talk(null); if (cam.release) cam.release(1.1); } this.shotOn = false; for (const [k, e] of [...this.A]) if (e.scene) this.leave(k); }
 }
 
-$176 = { Stage: Stage }; __reg["src/story/stage.js"] = $176;
+$181 = { Stage: Stage }; __reg["src/story/stage.js"] = $181;
 }
 // ---- src/story/phone.js
 {
@@ -14569,7 +14926,7 @@ class Phone {
   }
 }
 
-$177 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $177;
+$182 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $182;
 }
 // ---- src/story/book.js
 {
@@ -14650,7 +15007,7 @@ class Book {
   get left() { return 10000 - 108 - 1; }
 }
 
-$178 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $178;
+$183 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $183;
 }
 // ---- src/story/ch1.js
 {
@@ -14973,7 +15330,7 @@ hostel: Dormitory. Two hundred and thirty-six, photo identity, out by ten. The f
 > Everybody on the ferry stood facing the front, not talking, like people about to be photographed.
 `;
 
-$179 = { default: __def }; __reg["src/story/ch1.js"] = $179;
+$184 = { default: __def }; __reg["src/story/ch1.js"] = $184;
 }
 // ---- src/story/ch2.js
 {
@@ -15340,7 +15697,7 @@ farhad: There is something in the boiler inspection for you. It is wet. I have p
 @need mood +8
 `;
 
-$180 = { default: __def }; __reg["src/story/ch2.js"] = $180;
+$185 = { default: __def }; __reg["src/story/ch2.js"] = $185;
 }
 // ---- src/story/ch3.js
 {
@@ -15720,7 +16077,7 @@ raja: What? No. Must be the lizard. He gets a bonus this month.
 @off raja
 `;
 
-$181 = { default: __def }; __reg["src/story/ch3.js"] = $181;
+$186 = { default: __def }; __reg["src/story/ch3.js"] = $186;
 }
 // ---- src/story/ch4.js
 {
@@ -16063,7 +16420,7 @@ raja: How do I say it? “Baba, I bring people their dinner”? He’ll say, for
 @need mood +3
 `;
 
-$182 = { default: __def }; __reg["src/story/ch4.js"] = $182;
+$187 = { default: __def }; __reg["src/story/ch4.js"] = $187;
 }
 // ---- src/story/ch5.js
 {
@@ -16405,7 +16762,7 @@ arko: I’m sorry. The road …
   @need energy -3
 `;
 
-$183 = { default: __def }; __reg["src/story/ch5.js"] = $183;
+$188 = { default: __def }; __reg["src/story/ch5.js"] = $188;
 }
 // ---- src/story/ch6.js
 {
@@ -16784,7 +17141,7 @@ mashima: Four o’clock. Whoever is late will hear it from the third stair.
 @off all
 `;
 
-$184 = { default: __def }; __reg["src/story/ch6.js"] = $184;
+$189 = { default: __def }; __reg["src/story/ch6.js"] = $189;
 }
 // ---- src/story/ch7.js
 {
@@ -17123,7 +17480,7 @@ if cup
 @goal Meet Ma at Sealdah | Friday the sixteenth, 5:50 in the evening | sealdah
 `;
 
-$185 = { default: __def }; __reg["src/story/ch7.js"] = $185;
+$190 = { default: __def }; __reg["src/story/ch7.js"] = $190;
 }
 // ---- src/story/ch8.js
 {
@@ -17550,7 +17907,7 @@ else
 @shot free 1.6
 `;
 
-$186 = { default: __def }; __reg["src/story/ch8.js"] = $186;
+$191 = { default: __def }; __reg["src/story/ch8.js"] = $191;
 }
 // ---- src/story/ch9.js
 {
@@ -18217,7 +18574,7 @@ titir: Have you eaten?
 @shot free
 `;
 
-$187 = { default: __def }; __reg["src/story/ch9.js"] = $187;
+$192 = { default: __def }; __reg["src/story/ch9.js"] = $192;
 }
 // ---- src/story/ch10.js
 {
@@ -18776,7 +19133,7 @@ ma: And what did you see today?
 @shot free
 `;
 
-$188 = { default: __def }; __reg["src/story/ch10.js"] = $188;
+$193 = { default: __def }; __reg["src/story/ch10.js"] = $193;
 }
 // ---- src/story/extra.js
 {
@@ -19102,7 +19459,7 @@ raja.sad: I have not had anybody’s mother’s pickle since Id. That is not a r
 > Marigolds by the arm’s length. A man was asleep on a heap of roses, with his mouth open. He looked as if he would have preferred a mattress.
 `;
 
-$189 = { default: __def }; __reg["src/story/extra.js"] = $189;
+$194 = { default: __def }; __reg["src/story/extra.js"] = $194;
 }
 // ---- src/story/calls.js
 {
@@ -19942,7 +20299,7 @@ arko: Next to it.
 @rel ma +1
 `;
 
-$190 = { default: __def }; __reg["src/story/calls.js"] = $190;
+$195 = { default: __def }; __reg["src/story/calls.js"] = $195;
 }
 // ---- src/story/chat_a.js
 {
@@ -20229,7 +20586,7 @@ On Dashami we stop in the afternoon. The goddess has right of way. She’s the o
 You wrote something on that ticket, once. I saw you. I didn’t punch it.
 `;
 
-$191 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $191;
+$196 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $196;
 }
 // ---- src/story/chat_b.js
 {
@@ -20545,7 +20902,7 @@ You may hold the small brush. I haven’t said that you may use it.
 She has put herself on the signboard. In the same size as me! … I measured.
 `;
 
-$192 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $192;
+$197 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $197;
 }
 // ---- src/story/chat_c.js
 {
@@ -20794,7 +21151,7 @@ I’ve written the hour. You write what it was. I want to see if we were in the 
 Yes, all right. I looked for you too. On the Navami. I looked at everybody’s sleeves.
 `;
 
-$193 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $193;
+$198 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $198;
 }
 // ---- src/story/messages.js
 {
@@ -21119,7 +21476,7 @@ Dear Arko, Shubho Bijoya. Please accept my blessings in place of a visit; I am o
 Shubho Bijoya. Did it fit? A sari always fits. I only like to ask
 `;
 
-$194 = { default: __def }; __reg["src/story/messages.js"] = $194;
+$199 = { default: __def }; __reg["src/story/messages.js"] = $199;
 }
 // ---- src/story/things_1.js
 {
@@ -21532,7 +21889,7 @@ t There was a man with a mattress on his head. He couldn’t look up. His son wa
 + A: I was exactly like that.
 `;
 
-$195 = { default: __def }; __reg["src/story/things_1.js"] = $195;
+$200 = { default: __def }; __reg["src/story/things_1.js"] = $200;
 }
 // ---- src/story/things_2.js
 {
@@ -21957,7 +22314,7 @@ A Before the conch.
 N A man at the station who said he was somebody’s cousin. He wasn’t. 06:38.
 `;
 
-$196 = { default: __def }; __reg["src/story/things_2.js"] = $196;
+$201 = { default: __def }; __reg["src/story/things_2.js"] = $201;
 }
 // ---- src/story/papers.js
 {
@@ -22067,11 +22424,11 @@ const ADVERTS = [
   { id: 'rm_test', kind: 'room', days: [5, 60], title: 'Room for good boy near Park Street, ₹3,000 all inclusive', body: 'I am in the forces, I will not come personally. For my accounts please first send ₹1 and then ₹3,000 for gate pass, it will be refunded in the same second by system. I am sending photo of my identity card.', pay: '₹3,000', phone: 'Messages only', scam: true, tell: 'It is a very good photograph of somebody’s identity card.' },
 ];
 
-$197 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $197;
+$202 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $202;
 }
 // ---- src/story/script.js
 {
-const ch1 = $179.default; const ch2 = $180.default; const ch3 = $181.default; const ch4 = $182.default; const ch5 = $183.default; const ch6 = $184.default; const ch7 = $185.default; const ch8 = $186.default; const ch9 = $187.default; const ch10 = $188.default; const extra = $189.default; const calls = $190.default; const SCENES_A = $191.SCENES_A; const LINES_A = $191.LINES_A; const SCENES_B = $192.SCENES_B; const LINES_B = $192.LINES_B; const SCENES_C = $193.SCENES_C; const LINES_C = $193.LINES_C; const messages = $194.default; const things1 = $195.default; const things2 = $196.default; const PAPERS = $197.PAPERS; const ADVERTS = $197.ADVERTS;
+const ch1 = $184.default; const ch2 = $185.default; const ch3 = $186.default; const ch4 = $187.default; const ch5 = $188.default; const ch6 = $189.default; const ch7 = $190.default; const ch8 = $191.default; const ch9 = $192.default; const ch10 = $193.default; const extra = $194.default; const calls = $195.default; const SCENES_A = $196.SCENES_A; const LINES_A = $196.LINES_A; const SCENES_B = $197.SCENES_B; const LINES_B = $197.LINES_B; const SCENES_C = $198.SCENES_C; const LINES_C = $198.LINES_C; const messages = $199.default; const things1 = $200.default; const things2 = $201.default; const PAPERS = $202.PAPERS; const ADVERTS = $202.ADVERTS;
 // The index of everything that is written. Each file holds one long string in the script format (see parse.js).
 //   SCENES    [file, text]   chapters, calls, small talk, work: all `== scene` files. Order does not matter; `prio` does.
 //   MESSAGES  the telephone     THINGS  the notebook     AMBIENT  overheard lines     QUIPS  lines in the middle of a shift
@@ -22114,11 +22471,11 @@ const AMBIENT = [['chat_a', LINES_A], ['chat_b', LINES_B], ['chat_c', LINES_C]];
 const QUIPS = [];
 
 
-$198 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $197.PAPERS, ADVERTS: $197.ADVERTS }; __reg["src/story/script.js"] = $198;
+$203 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $202.PAPERS, ADVERTS: $202.ADVERTS }; __reg["src/story/script.js"] = $203;
 }
 // ---- src/story/engine.js
 {
-const WHERE = $133.WHERE; const CAST = $132.CAST; const RESIDENTS = $132.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $174.VARS; const SPACES = $174.SPACES; const TEXT = $174.TEXT; const jobKey = $174.jobKey; const Run = $175.Run; const ORDERS = $175.ORDERS; const Stage = $176.Stage; const Phone = $177.Phone; const parseMessages = $177.parseMessages; const Book = $178.Book; const parseBook = $178.parseBook; const SCENES = $198.SCENES; const MESSAGES = $198.MESSAGES; const THINGS = $198.THINGS; const AMBIENT = $198.AMBIENT; const QUIPS = $198.QUIPS; const PAPERS = $197.PAPERS; const ADVERTS = $197.ADVERTS; const CHAPTERS = $198.CHAPTERS;
+const WHERE = $133.WHERE; const CAST = $132.CAST; const RESIDENTS = $132.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $179.VARS; const SPACES = $179.SPACES; const TEXT = $179.TEXT; const jobKey = $179.jobKey; const Run = $180.Run; const ORDERS = $180.ORDERS; const Stage = $181.Stage; const Phone = $182.Phone; const parseMessages = $182.parseMessages; const Book = $183.Book; const parseBook = $183.parseBook; const SCENES = $203.SCENES; const MESSAGES = $203.MESSAGES; const THINGS = $203.THINGS; const AMBIENT = $203.AMBIENT; const QUIPS = $203.QUIPS; const PAPERS = $202.PAPERS; const ADVERTS = $202.ADVERTS; const CHAPTERS = $203.CHAPTERS;
 // The story engine: decides which scene is ready, plays it through the hub's own interfaces, and remembers what has been said.
 // It touches nothing but g (clock, s, ui, sim, people, places, spots, cam, audio), and every one of those may be missing, so the
 // same code lives the 45 days in Node (lab/story/test.mjs).
@@ -22431,7 +22788,7 @@ function softUi(st) {
   };
 }
 
-$199 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $199;
+$204 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $204;
 }
 // ---- src/story/index.js
 {
@@ -22439,7 +22796,7 @@ $199 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $199;
 // The hub imports this file.
 
 
-$200 = { default: $199.default }; __reg["src/story/index.js"] = $200;
+$205 = { default: $204.default }; __reg["src/story/index.js"] = $205;
 }
 // ---- src/audio/names.js
 {
@@ -22814,7 +23171,7 @@ function resolve(name) {
   memo.set(name, r); return r;
 }
 
-$201 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $201;
+$206 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $206;
 }
 // ---- src/audio/bank.js
 {
@@ -22854,11 +23211,11 @@ class Bank {
 }
 const __def = Bank;
 
-$202 = { default: __def }; __reg["src/audio/bank.js"] = $202;
+$207 = { default: __def }; __reg["src/audio/bank.js"] = $207;
 }
 // ---- src/audio/music.js
 {
-const CUES = $201.CUES;
+const CUES = $206.CUES;
 // Plays the scores: struck notes one by one from small buffers, held voices as whole phrases, all through one hall.
 // Deck = one performance of one cue. Music = decks that hand over to each other, and the director who picks when nobody else does.
 
@@ -22938,7 +23295,7 @@ class Music {
 }
 const __def = Music;
 
-$203 = { default: __def }; __reg["src/audio/music.js"] = $203;
+$208 = { default: __def }; __reg["src/audio/music.js"] = $208;
 }
 // ---- src/audio/scene.js
 {
@@ -22999,7 +23356,7 @@ const EVENTS = [
   ['gust', 20, (S) => ramp(0.5, 1, S.wind), 5, 15, 3], ['thunder_far', 26, (S) => ramp(0.5, 0.9, S.rain), 60, 150, 60], ['ferry_horn', 90, (S) => S.river * span(S.hour, 6, 7, 20, 21), 80, 180, 3], ['oar', 12, (S) => (S.river > 0.8 ? 0.7 : 0) * span(S.hour, 5.5, 6.5, 18, 19), 12, 35, 0], ['announce', 55, (S) => (S.place === 'station' ? 1 : 0), 20, 60, 6], ['train_horn', 70, (S) => (S.place === 'station' ? 1 : 0.06), 80, 170, 3], ['firework_far', 12, (S) => (S.festival > 0.2 ? S.festival : 0) * span(S.hour, 18.5, 19.5, 24, 25.5), 120, 158, 60],
 ];
 
-$204 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $204;
+$209 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $209;
 }
 // ---- src/audio/dsp/core.js
 {
@@ -23131,11 +23488,11 @@ function loudness(chans, sr) {
   return { M, I, peak: pk };
 }
 
-$205 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $205;
+$210 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $210;
 }
 // ---- src/audio/dsp/speech.js
 {
-const TAU = $205.TAU; const add = $205.add; const buf = $205.buf; const clamp = $205.clamp; const fades = $205.fades; const lerp = $205.lerp; const rng = $205.rng;
+const TAU = $210.TAU; const add = $210.add; const buf = $210.buf; const clamp = $210.clamp; const fades = $210.fades; const lerp = $210.lerp; const rng = $210.rng;
 // A small vocal tract. Glottal pulses and breath run through five moving resonances; consonants are closures, bursts, hiss and nasal hum.
 // It murmurs: Bengali rhythm, vowels and pitch, never words. People in dialogue, crowds, hawkers, children and loudspeakers all use it.
 
@@ -23210,11 +23567,11 @@ function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); le
 // Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
 function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { heard = true; if (quiet) return new Float32Array(Math.round(sec * sr)); const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
 
-$206 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $206;
+$211 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $211;
 }
 // ---- src/audio/voices.js
 {
-const hash = $205.hash; const rng = $205.rng; const person = $206.person; const phrase = $206.phrase; const words = $206.words;
+const hash = $210.hash; const rng = $210.rng; const person = $211.person; const phrase = $211.phrase; const words = $211.words;
 // Who sounds how, and how a written line becomes a murmur of the same length and shape.
 
 
@@ -23253,11 +23610,11 @@ function line(id, text, mood) {
   const z = parts[parts.length - 1]; return { q, parts, len: z ? z.at + z.dur + 0.05 : 0 };
 }
 
-$207 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $207;
+$212 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $212;
 }
 // ---- src/audio/index.js
 {
-const SOUNDS = $201.SOUNDS; const SETS = $201.SETS; const resolve = $201.resolve; const Bank = $202.default; const Music = $203.default; const Scene = $204.Scene; const ECHO = $204.ECHO; const EVENTS = $204.EVENTS; const line = $207.line;
+const SOUNDS = $206.SOUNDS; const SETS = $206.SETS; const resolve = $206.resolve; const Bank = $207.default; const Music = $208.default; const Scene = $209.Scene; const ECHO = $209.ECHO; const EVENTS = $209.EVENTS; const line = $212.line;
 // g.audio: everything that is heard. Names and use: notes/audio.md. Nothing here may throw or hold up a frame:
 // buffers are made in workers (bank.js), a 45 ms timer does the scheduling, update() only counts footsteps.
 
@@ -23415,7 +23772,7 @@ class Audio {
 }
 const __def = Audio;
 
-$208 = { default: __def }; __reg["src/audio/index.js"] = $208;
+$213 = { default: __def }; __reg["src/audio/index.js"] = $213;
 }
 // ---- src/game/pace.js
 {
@@ -23452,7 +23809,7 @@ class Pace {
   half(on, wait) { if (on === !!this.slow) return; this.slow = on; this.every = on ? this.every * 2 : Math.max(1, this.every >> 1); this.back = 0; this.s.noUp = this.t + wait; this.s.good = 0; }
 }
 
-$209 = { Pace: Pace }; __reg["src/game/pace.js"] = $209;
+$214 = { Pace: Pace }; __reg["src/game/pace.js"] = $214;
 }
 // ---- src/world/meadow.js
 {
@@ -23531,7 +23888,7 @@ class Meadow {
   draw(ctx, me) { if (ctx.cam.p[1] > 45) return 0; if (this.todo) return 0; this.prog.use({ tG: this.tG.t }); this.prog.set({ uR: this.R, uMe: me }); const c = ctx.cam.p; let tri = 0; for (const K of this.kinds) { if (!K.n) continue; $31.gl.bindVertexArray(K.va); $31.gl.bindBuffer($31.gl.ARRAY_BUFFER, K.b); for (const [at, n, x, z, r] of K.sec) { if (!ctx.sphere(x - c[0], -c[1], z - c[2], r)) continue; $31.gl.vertexAttribPointer(2, 4, $31.gl.FLOAT, false, 20, at * 20); $31.gl.vertexAttribPointer(3, 1, $31.gl.FLOAT, false, 20, at * 20 + 16); this.prog.set({ uBase: K.base + at }); $31.gl.drawElementsInstanced($31.gl.TRIANGLES, K.ni, $31.gl.UNSIGNED_SHORT, 0, n); tri += (n * K.ni) / 3; } } return tri; }
 }
 
-$210 = { Meadow: Meadow }; __reg["src/world/meadow.js"] = $210;
+$215 = { Meadow: Meadow }; __reg["src/world/meadow.js"] = $215;
 }
 // ---- src/render/clouds.js
 {
@@ -23736,11 +24093,11 @@ class Clouds {
 }
 const T0 = (o) => o.time || 0;
 
-$211 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $211;
+$216 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $216;
 }
 // ---- src/render/sky.js
 {
-const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const SKYLOOK = $29.SKYLOOK; const SHLOOK = $29.SHLOOK; const Clouds = $211.Clouds;
+const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const SKYLOOK = $29.SKYLOOK; const SHLOOK = $29.SHLOOK; const Clouds = $216.Clouds;
 // The painted sky: colour-script gradient, glow, twilight arch, high cloud, closed cloud, sun, moon, stars, and the
 // reflection cube made from all of it. Cumulus clouds live in clouds.js and are drawn on top of this.
 
@@ -23870,11 +24227,11 @@ class Sky {
   }
 }
 
-$212 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $212;
+$217 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $217;
 }
 // ---- src/glsl/passes.js
 {
-const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const SKYLOOK = $29.SKYLOOK; const SHADOW = $29.SHADOW; const BRDF = $29.BRDF; const CLOUDSHADOW = $29.CLOUDSHADOW; const SHLOOK = $29.SHLOOK; const ROOMS = $29.ROOMS; const SKYPAINT = $212.SKYPAINT;
+const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const SKYLOOK = $29.SKYLOOK; const SHADOW = $29.SHADOW; const BRDF = $29.BRDF; const CLOUDSHADOW = $29.CLOUDSHADOW; const SHLOOK = $29.SHLOOK; const ROOMS = $29.ROOMS; const SKYPAINT = $217.SKYPAINT;
 // Full-screen passes: ambient occlusion, reflections, lighting, temporal AA, bloom, grading.
 
 
@@ -24051,7 +24408,7 @@ void main(){float ex=texelFetch(tExpo,ivec2(0),0).r;vec2 rr=uRes.xy;vec2 p=vUv*r
 
 const COPY_FS = `in vec2 vUv;out vec4 o;uniform sampler2D tA;void main(){o=texture(tA,vUv);}`;
 
-$213 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $213;
+$218 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $218;
 }
 // ---- src/render/palette.js
 {
@@ -24235,11 +24592,11 @@ class Palette {
 }
 
 
-$214 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $214;
+$219 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $219;
 }
 // ---- src/render/post.js
 {
-const Program = $31.Program; const target = $31.target; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const REPROJ = $213.REPROJ; const COPY_FS = $213.COPY_FS; const smooth = $37.smooth;
+const Program = $31.Program; const target = $31.target; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const REPROJ = $218.REPROJ; const COPY_FS = $218.COPY_FS; const smooth = $37.smooth;
 // The finish: painterly grouping, eye adaptation, motion blur, glow, sun rays, lens flare, film grade.
 
 
@@ -24333,7 +24690,7 @@ class Post {
   }
 }
 
-$215 = { Post: Post }; __reg["src/render/post.js"] = $215;
+$220 = { Post: Post }; __reg["src/render/post.js"] = $220;
 }
 // ---- src/render/fx.js
 {
@@ -24582,11 +24939,11 @@ class FX {
 const o0 = (p) => Math.min(p[1], 0) + 0.015; // petals come to rest on the street
 
 
-$216 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $216;
+$221 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $221;
 }
 // ---- src/render/renderer.js
 {
-const caps = $31.caps; const initGL = $31.initGL; const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const UBO = $31.UBO; const bindBlocks = $31.bindBlocks; const buffer = $31.buffer; const vao = $31.vao; const rawDepth = $31.rawDepth; const FRAME_FIELDS = $29.FRAME_FIELDS; const P = $213; const Sky = $212.Sky; const Palette = $214.Palette; const Post = $215.Post; const FX = $216.FX; const m4Mul = $37.m4Mul; const m4Invert = $37.m4Invert; const viewFromBasis = $37.viewFromBasis; const cross = $37.cross; const norm = $37.norm; const dot = $37.dot; const clamp = $37.clamp; const DEG = $37.DEG; const sat = $37.sat; const smooth = $37.smooth;
+const caps = $31.caps; const initGL = $31.initGL; const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const UBO = $31.UBO; const bindBlocks = $31.bindBlocks; const buffer = $31.buffer; const vao = $31.vao; const rawDepth = $31.rawDepth; const FRAME_FIELDS = $29.FRAME_FIELDS; const P = $218; const Sky = $217.Sky; const Palette = $219.Palette; const Post = $220.Post; const FX = $221.FX; const m4Mul = $37.m4Mul; const m4Invert = $37.m4Invert; const viewFromBasis = $37.viewFromBasis; const cross = $37.cross; const norm = $37.norm; const dot = $37.dot; const clamp = $37.clamp; const DEG = $37.DEG; const sat = $37.sat; const smooth = $37.smooth;
 // Frame pipeline: shadows -> G-buffer -> AO -> reflections -> clouds -> lighting -> lamps -> effects -> TAA -> post.
 
 
@@ -24744,7 +25101,7 @@ class Renderer {
   }
 }
 
-$217 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $217;
+$222 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $222;
 }
 // ---- src/render/materials.js
 {
@@ -24766,7 +25123,7 @@ class Materials {
   }
 }
 
-$218 = { Materials: Materials }; __reg["src/render/materials.js"] = $218;
+$223 = { Materials: Materials }; __reg["src/render/materials.js"] = $223;
 }
 // ---- src/render/signs.js
 {
@@ -24785,7 +25142,7 @@ function signTexture() {
   return texture({ w: 2048, h: 1024, fmt: 'srgb8', data: c, mips: true, aniso: 8 });
 }
 
-$219 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $219;
+$224 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $224;
 }
 // ---- src/render/boards.js
 {
@@ -24844,11 +25201,11 @@ class Boards {
   }
 }
 
-$220 = { Boards: Boards }; __reg["src/render/boards.js"] = $220;
+$225 = { Boards: Boards }; __reg["src/render/boards.js"] = $225;
 }
 // ---- src/game/environment.js
 {
-const sunTransmittance = $217.sunTransmittance; const DEG = $37.DEG; const damp = $37.damp; const norm = $37.norm; const smooth = $37.smooth; const sat = $37.sat;
+const sunTransmittance = $222.sunTransmittance; const DEG = $37.DEG; const damp = $37.damp; const norm = $37.norm; const smooth = $37.smooth; const sat = $37.sat;
 // Sun, moon, weather and light levels for the renderer. Real sky positions for Kolkata on the game's date.
 
 
@@ -24898,7 +25255,7 @@ class Environment {
   }
 }
 
-$221 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $221;
+$226 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $226;
 }
 // ---- src/world/hidden.js
 {
@@ -24937,11 +25294,11 @@ class Hidden {
   }
 }
 
-$222 = { Hidden: Hidden }; __reg["src/world/hidden.js"] = $222;
+$227 = { Hidden: Hidden }; __reg["src/world/hidden.js"] = $227;
 }
 // ---- src/world/city.js
 {
-const Program = $31.Program; const buffer = $31.buffer; const freeBuffer = $31.freeBuffer; const vao = $31.vao; const texture = $31.texture; const state = $31.state; const roomBuffer = $31.roomBuffer; const fillBuffer = $31.fillBuffer; const BLD_VS = $33.BLD_VS; const BLD_FS = $33.BLD_FS; const GND_VS = $34.GND_VS; const GND_FS = $34.GND_FS; const RIV_VS = $34.RIV_VS; const RIV_FS = $34.RIV_FS; const DEPTH_HEAD = $33.DEPTH_HEAD; const DEPTH_FS = $33.DEPTH_FS; const StaticMesh = $36.StaticMesh; const matTextures = $36.matTextures; const smooth = $37.smooth; const Hidden = $222.Hidden; const caps = $31.caps; const FRAME = $29.FRAME;
+const Program = $31.Program; const buffer = $31.buffer; const freeBuffer = $31.freeBuffer; const vao = $31.vao; const texture = $31.texture; const state = $31.state; const roomBuffer = $31.roomBuffer; const fillBuffer = $31.fillBuffer; const BLD_VS = $33.BLD_VS; const BLD_FS = $33.BLD_FS; const GND_VS = $34.GND_VS; const GND_FS = $34.GND_FS; const RIV_VS = $34.RIV_VS; const RIV_FS = $34.RIV_FS; const DEPTH_HEAD = $33.DEPTH_HEAD; const DEPTH_FS = $33.DEPTH_FS; const StaticMesh = $36.StaticMesh; const matTextures = $36.matTextures; const smooth = $37.smooth; const Hidden = $227.Hidden; const caps = $31.caps; const FRAME = $29.FRAME;
 // Streams the city around the camera and draws it.
 
 
@@ -25035,7 +25392,7 @@ class City {
   }
 }
 
-$223 = { City: City }; __reg["src/world/city.js"] = $223;
+$228 = { City: City }; __reg["src/world/city.js"] = $228;
 }
 // ---- src/world/trees.js
 {
@@ -25152,7 +25509,7 @@ class Trees {
   drawTile(t, frac = 1) { if (!t.n) return; $31.gl.bindVertexArray(t.va); $31.gl.drawArraysInstanced($31.gl.TRIANGLE_STRIP, 0, 4, Math.ceil(t.n * frac)); }
 }
 
-$224 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $224;
+$229 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $229;
 }
 // ---- src/world/landmarks/kit.js
 {
@@ -25179,11 +25536,11 @@ const steps = (m, w, n, rise, run, z) => { for (let i = 0; i < n; i++) m.box(0, 
 function arcBlock(m, w, d, y0, y1, o) { const back = o.back || [M.GLASS, 0x30383c, { r: 1 }]; sides(m, w, d, (L, i) => { if (o.only && !o.only.includes(i)) { m.poly([[-L / 2, y0, 0], [L / 2, y0, 0], [L / 2, y1, 0], [-L / 2, y1, 0]]); return; } const n = Math.max(1, Math.round(L / o.bay)); m.arcade(-L / 2, L / 2, y0, y1, { n, w: o.w, h: o.h, sill: o.sill || 0, arch: o.arch !== false, depth: o.depth || 0.5, back, seg: o.seg || 7 }); }); if (o.top !== false) m.box(0, y1 - 0.02, 0, w, 0.02, d, { skip: 'bnsew' }); }
 const figure = (m, x, y, z, s) => { m.lathe([[0.34 * s, 0], [0.30 * s, 0.35 * s], [0.20 * s, 0.85 * s], [0.24 * s, 1.15 * s], [0.20 * s, 1.35 * s], [0.07 * s, 1.45 * s]], { x, y, z, seg: 8, crease: 80 }); m.sphere(x, y + 1.60 * s, z, 0.13 * s, 8, 6); m.beam([x - 0.2 * s, y + 1.3 * s, z], [x - 0.42 * s, y + 0.85 * s, z + 0.1 * s], 0.1 * s); m.beam([x + 0.2 * s, y + 1.3 * s, z], [x + 0.45 * s, y + 1.62 * s, z + 0.1 * s], 0.1 * s); };
 
-$225 = { Mesh: $28.Mesh, M: $30.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $225;
+$230 = { Mesh: $28.Mesh, M: $30.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $230;
 }
 // ---- src/world/landmarks/monuments.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $225.TAU; const D2R = $225.D2R; const sides = $225.sides; const cornice = $225.cornice; const column = $225.column; const balustrade = $225.balustrade; const balRect = $225.balRect; const finial = $225.finial; const onion = $225.onion; const dome = $225.dome; const chhatri = $225.chhatri; const pediment = $225.pediment; const steps = $225.steps; const arcBlock = $225.arcBlock; const figure = $225.figure;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $230.TAU; const D2R = $230.D2R; const sides = $230.sides; const cornice = $230.cornice; const column = $230.column; const balustrade = $230.balustrade; const balRect = $230.balRect; const finial = $230.finial; const onion = $230.onion; const dome = $230.dome; const chhatri = $230.chhatri; const pediment = $230.pediment; const steps = $230.steps; const arcBlock = $230.arcBlock; const figure = $230.figure;
 // Monuments and public buildings, modelled from their real plans and proportions.
 
 const GL = [M.GLASS, 0x3a4348, { r: 1 }], DARK = [M.PAINT, 0x1c1a18, { r: 1.8 }];
@@ -25250,11 +25607,11 @@ function scienceDome() { const m = new Mesh(); m.mat(M.CONCRETE, 0xd8d4c8); m.cy
 function talaTank() { const m = new Mesh(); m.mat(M.STEEL, 0x7d8f86, { r: 1.2 }); m.box(0, 28, 0, 97, 5.5, 97); m.mat(M.STEEL, 0x6d7f76); for (let i = 0; i < 24; i++) for (const s of [-1, 1]) { m.box(-47 + i * 4.1, 28, s * 48.7, 0.25, 5.5, 0.35); m.box(s * 48.7, 28, -47 + i * 4.1, 0.35, 5.5, 0.25); } for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) { const x = -46 + i * 7.67, z = -46 + j * 7.67; m.cyl(x, 0, z, 0.32, 0.32, 28, 6, { open: true }); if (i < 12 && (j === 0 || j === 12)) { m.beam([x, 1, z], [x + 7.67, 27, z], 0.16); m.beam([x + 7.67, 1, z], [x, 27, z], 0.16); } if (j < 12 && (i === 0 || i === 12)) { m.beam([x, 1, z], [x, 27, z + 7.67], 0.16); m.beam([x, 1, z + 7.67], [x, 27, z], 0.16); } } return m; }
 function rajBhavanDome() { const m = new Mesh(); m.mat(M.PLASTER, 0xf4efe2); m.lathe([[9, 0], [9, 5], [9.8, 5.4], [9.8, 6.2], [8.6, 6.4]], { seg: 32, crease: 25 }); for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; column(m, Math.cos(a) * 9.3, 0, -Math.sin(a) * 9.3, 0.38, 5.2, 8, 1); } m.mat(M.STEEL, 0x9aa49c, { r: 0.8 }); m.dome(0, 6.4, 0, 8.7, 6.2, 36, 10, { crease: 80 }); figure(m, 0, 12.5, 0, 1.6); return m; }
 
-$226 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, chala: chala, ratna: ratna, dakshineswar: dakshineswar, belurMath: belurMath, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $226;
+$231 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, chala: chala, ratna: ratna, dakshineswar: dakshineswar, belurMath: belurMath, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $231;
 }
 // ---- src/world/landmarks/bridges.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $225.TAU;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $230.TAU;
 // The four great river crossings, modelled along their surveyed axes.
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -25312,11 +25669,11 @@ function niveditaSetu() {
   m.mat(M.PAINT, 0xe8e6dc); m.box(0, H, 0, L * 2, 0.7, 1.4); for (let k = 0; k <= n; k++) { const x = -L + k * sp; m.mat(M.CONCRETE, 0xc4c0b5); for (const z of [-4.2, 4.2]) m.bbox(x, -9, z, 4.4, H + 5.8, 3.4, 0.5); m.box(x, -9, 0, 9, 7.4, 18); if (k && k < n) { m.mat(M.CONCRETE, 0xe6e2d6); m.bbox(x, H, 0, 3.0, 14.5, 1.3, 0.3); m.mat(M.PAINT, 0xf0ede0, { r: 0.7 }); for (const d of [-1, 1]) for (let c = 1; c <= 8; c++) m.tube([[x + d * 0.8, H + 6.0 + c * 1.0, 0], [x + d * (12 + c * 5), H + 0.7, 0]], 0.12, 6); m.mat(M.PAINT, 0xffd28a, { e: 0.4, night: 1 }); m.box(x, H + 14.5, 0, 0.5, 0.4, 0.5); } } return m;
 }
 
-$227 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $227;
+$232 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $232;
 }
 // ---- src/world/landmarks/civic.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $225.TAU; const balustrade = $225.balustrade; const column = $225.column; const finial = $225.finial; const onion = $225.onion; const dome = $225.dome; const chhatri = $225.chhatri; const pediment = $225.pediment; const figure = $225.figure; const PLANS = $124.PLANS;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $230.TAU; const balustrade = $230.balustrade; const column = $230.column; const finial = $230.finial; const onion = $230.onion; const dome = $230.dome; const chhatri = $230.chhatri; const pediment = $230.pediment; const figure = $230.figure; const PLANS = $124.PLANS;
 // Public buildings raised on their true ground plans: every wall stands where the real one stands, in the storeys, orders and colours the real ones have.
 
 
@@ -25422,11 +25779,11 @@ function nationalLibrary() {
 }
 // The temple of Lakshmi and Narayan at Ballygunge: three carved towers of cream stone and marble
 
-$228 = { indianMuseum: indianMuseum, grandHotel: grandHotel, METRO: METRO, metropolitan: metropolitan, tipuMosque: tipuMosque, medicalCollege: medicalCollege, presidency: presidency, sanskritCollege: sanskritCollege, marblePalace: marblePalace, jorasanko: jorasanko, stAndrews: stAndrews, stJohns: stJohns, townHall: townHall, nationalLibrary: nationalLibrary }; __reg["src/world/landmarks/civic.js"] = $228;
+$233 = { indianMuseum: indianMuseum, grandHotel: grandHotel, METRO: METRO, metropolitan: metropolitan, tipuMosque: tipuMosque, medicalCollege: medicalCollege, presidency: presidency, sanskritCollege: sanskritCollege, marblePalace: marblePalace, jorasanko: jorasanko, stAndrews: stAndrews, stJohns: stJohns, townHall: townHall, nationalLibrary: nationalLibrary }; __reg["src/world/landmarks/civic.js"] = $233;
 }
 // ---- src/world/landmarks/sacred.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $225.TAU; const sides = $225.sides; const cornice = $225.cornice; const column = $225.column; const balRect = $225.balRect; const balustrade = $225.balustrade; const finial = $225.finial; const onion = $225.onion; const dome = $225.dome; const chhatri = $225.chhatri; const steps = $225.steps; const arcBlock = $225.arcBlock; const figure = $225.figure; const chala = $226.chala; const ratna = $226.ratna;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $230.TAU; const sides = $230.sides; const cornice = $230.cornice; const column = $230.column; const balRect = $230.balRect; const balustrade = $230.balustrade; const finial = $230.finial; const onion = $230.onion; const dome = $230.dome; const chhatri = $230.chhatri; const steps = $230.steps; const arcBlock = $230.arcBlock; const figure = $230.figure; const chala = $231.chala; const ratna = $231.ratna;
 // Places of worship set out from their plans as seen from above: which side the hall, the court, the gate and the garden are on. Local +x = east, +z = the front.
 
 
@@ -25492,11 +25849,11 @@ function parasnath() {
   m.push().move(4, 0, -27); m.mat(M.PLASTER, 0xf4e9cf); for (let k = 0; k < 2; k++) arcBlock(m, 25, 10, k * 4.4, k * 4.4 + 4.4, { bay: 3.6, w: 1.7, h: 2.9, sill: 0.3, depth: 0.6, back: DARK }); cornice(m, 25, 10, 8.8, 0.8, 0.6); balRect(m, 25, 10, 9.6, 0.9); m.pop(); m.push().move(9, 0, 20); Mb(); m.box(0, 0, 0, 20, 0.7, 6.4); for (let i = 0; i < 7; i++) for (const z of [-2.8, 2.8]) column(m, -9 + i * 3, 0.7, z, 0.24, 3.4, 10); m.box(0, 4.1, 0, 20, 0.4, 6.8); cornice(m, 19.6, 6.4, 4.5, 0.6, 0.5); for (const x of [-7, 0, 7]) dome(m, x, 5.1, 0, 1.7, 1.3, 16, 1); m.pop(); return m;
 }
 
-$229 = { nakhoda: nakhoda, birlaMandir: birlaMandir, kalighat: kalighat, skywalk: skywalk, parasnath: parasnath }; __reg["src/world/landmarks/sacred.js"] = $229;
+$234 = { nakhoda: nakhoda, birlaMandir: birlaMandir, kalighat: kalighat, skywalk: skywalk, parasnath: parasnath }; __reg["src/world/landmarks/sacred.js"] = $234;
 }
 // ---- src/world/landmarks/index.js
 {
-const A = $226; const B = $227; const C = $228; const D = $229; const PLANS = $124.PLANS;
+const A = $231; const B = $232; const C = $233; const D = $234; const PLANS = $124.PLANS;
 // Where each landmark stands (metres from the origin, degrees clockwise from east) and what the suit's scanner says.
 
 
@@ -25550,11 +25907,11 @@ const PLACES = [
 function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f] || C[p.f] || D[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
 const placeRot = (p) => { const a = (-p.a * Math.PI) / 180; return [0, Math.sin(a / 2), 0, Math.cos(a / 2)]; };
 
-$230 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $230;
+$235 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $235;
 }
 // ---- src/world/landmarks/manager.js
 {
-const StaticMesh = $36.StaticMesh; const PLACES = $230.PLACES; const placeRot = $230.placeRot;
+const StaticMesh = $36.StaticMesh; const PLACES = $235.PLACES; const placeRot = $235.placeRot;
 // Loads landmark models from the workers and draws those worth drawing.
 
 
@@ -25565,11 +25922,11 @@ class Landmarks {
   draw(ctx) { const c = ctx.cam.p; for (const s of this.items) { const d = Math.hypot(s.pos[0] - c[0], s.pos[2] - c[2]) - s.r; if (d > (s.place.big ? 15000 : 5200)) continue; if (ctx.pass === 'shadow' && d > ctx.R * 2.2) continue; if (!s.visible(ctx)) continue; if (ctx.pass === 'g' && c[1] < 80 && this.city.hidden.hid(s, c, s.pos[0] - s.r, s.pos[1] + s.y0 - 0.5, s.pos[2] - s.r, s.pos[0] + s.r, s.pos[1] + s.y1, s.pos[2] + s.r)) continue; s.draw(ctx); } }
 }
 
-$231 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $231;
+$236 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $236;
 }
 // ---- src/world/collide.js
 {
-const rayBVH = $155.rayBVH; const sphereBVH = $155.sphereBVH; const qRot = $37.qRot; const qConj = $37.qConj;
+const rayBVH = $159.rayBVH; const sphereBVH = $159.sphereBVH; const qRot = $37.qRot; const qConj = $37.qConj;
 // Collision world: loaded buildings, registered solid meshes ("marks"), decks (flyovers, raised railway, viaducts),
 // street level with its kerbs, holes in the street (stairs down), and the river.
 //
@@ -25592,7 +25949,7 @@ const pull = (map, k, v) => { const g = map.get(k); if (!g) return; const i = g.
 const EMPTY = [];
 
 class CollisionWorld {
-  constructor(city) { this.city = city; this.marks = new Set(); this.big = []; this.mg = new Map(); this.areas = new Map(); this.deck = new Map(); this.near = new Map(); this.movers = []; this.stamp = 0; this.edge = true; }
+  constructor(city) { this.city = city; this.marks = new Set(); this.big = []; this.mg = new Map(); this.areas = new Map(); this.deck = new Map(); this.near = new Map(); this.movers = []; this.stamp = 0; this.edge = true; this.fences = new Map(); this.fenced = new Map(); }
 
   // ---- lines from the city data: bridges and raised railway become decks, streets are indexed for names
   setLines(L) {
@@ -25620,6 +25977,8 @@ class CollisionWorld {
     return b;
   }
 
+  // ---- railings: thin boxes {x,z,hx,hz,yaw,y0,y1} that stand still, one list for a tile; null takes them away
+  fence(id, L) { const at = (m, f) => { for (let a = cell(m.x - 2); a <= cell(m.x + 2); a++) for (let b = cell(m.z - 2); b <= cell(m.z + 2); b++) f(this.fences, key(a, b), m); }; const old = this.fenced.get(id); if (old) { for (const m of old) at(m, pull); this.fenced.delete(id); } if (L) { for (const m of L) at(m, put); this.fenced.set(id, L); } }
   // ---- registered solids and areas
   addMark(p, m, q = [0, 0, 0, 1]) {
     const r = Math.hypot(Math.max(-m.min[0], m.max[0]), Math.max(-m.min[2], m.max[2])) + 0.5, y = p.y || 0;
@@ -25664,7 +26023,7 @@ class CollisionWorld {
   // nearest dry spot to a point in the water, or null when it is dry already
   shore(x, z) { if (this.groundY(x, z) > -2) return null; for (let r = 0.5; r < 160; r += 0.5) for (let k = 0, m = Math.max(8, Math.round(r * 5)); k < m; k++) { const a = (k / m) * Math.PI * 2, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; if (this.groundY(X, Z) > -2 && this.groundY(X + Math.cos(a) * 0.5, Z + Math.sin(a) * 0.5) > -2) return [X + Math.cos(a) * 0.4, Z + Math.sin(a) * 0.4]; } return null; }
   // street or pavement level (kerbs from the tile's height grid), river -3, NaN in a hole
-  groundY(x, z) { if (this.inArea(x, z, 'hole')) return NaN; if (this.city.sdf(x, z) > 0) return -3; const t = this.tileAt(x, z), g = t && t.gh; if (!g) return 0; if (g.w && this.wetAt(t, g, x, z) > 128) return -3; if (!g.d) return 0; const s = (g.n - 1) / TS, i = Math.round((x - t.x + TS / 2) * s), j = Math.round((z - t.z + TS / 2) * s); return g.d[j * g.n + i] / 100; }
+  groundY(x, z) { if (this.inArea(x, z, 'hole')) return NaN; if (this.city.sdf(x, z) > 0) return -3; const t = this.tileAt(x, z), g = t && t.gh; if (!g) return 0; if (g.w && this.wetAt(t, g, x, z) > 128) return -3; if (!g.d) return 0; if (g.e) { const n = TS * 4, a = Math.floor((x - t.x + TS / 2) * 4), b = Math.floor((z - t.z + TS / 2) * 4); if (a >= 0 && b >= 0 && a < n && b < n && (g.e[(b * n + a) >> 3] >> ((b * n + a) & 7)) & 1) return 0.1; } const s = (g.n - 1) / TS, i = Math.round((x - t.x + TS / 2) * s), j = Math.round((z - t.z + TS / 2) * s); return g.d[j * g.n + i] / 100; }
   // highest surface at or below y. Sets this.on = 'ground'|'water'|'roof'|'deck'|'mark'|'none'
   floor(x, z, y = 1e9) {
     let h = -1e3; this.on = 'none'; const G = this.groundY(x, z); if (G <= y + 0.01) { h = G; this.on = G < -2.9 ? 'water' : 'ground'; }
@@ -25705,7 +26064,8 @@ class CollisionWorld {
       if (!inVoid) this.each(x - r, z - r, x + r, z + r, (t, i) => { const c = t.coll; if (c.h[i] < y || y < -0.4) return; const inn = CollisionWorld.inside(c, i, P[0], P[2]), d = CollisionWorld.outline(c, i, P[0], P[2]); if (!inn && d >= r) return; const k = d || 1, m = inn ? -(d + r) : r - d; P[0] += (E[1] / k) * m; P[2] += (E[2] / k) * m; moved = true; });
       const S = (m) => { if (y > m.y1 || P[1] + (b.h || 1.7) < m.y0 || Math.hypot(P[0] - m.p[0], P[2] - m.p[2]) > m.r + r) return; for (const h of [step + r, 1.05, (b.h || 1.7) - r]) { const l = qRot(m.iq, [P[0] - m.p[0], P[1] + h - m.p[1], P[2] - m.p[2]]), s = sphereBVH(m.B, l, r); if (!s) continue; const w = qRot(m.q, s), hl = Math.hypot(w[0], w[2]); if (hl < 1e-5 || Math.abs(w[1]) > hl * 2.2) continue; const k = Math.min(1.6, Math.hypot(w[0], w[1], w[2]) / hl); P[0] += w[0] * k; P[2] += w[2] * k; moved = true; } };
       for (const m of this.big) S(m); for (const m of this.marksAt(P[0], P[2])) S(m);
-      for (const m of this.movers) { if (Math.abs(m.x - P[0]) > 12 || Math.abs(m.z - P[2]) > 12 || y > m.y1 || P[1] + 1.6 < m.y0) continue; const s = Math.sin(m.yaw), c = Math.cos(m.yaw), ex = P[0] - m.x, ez = P[2] - m.z, lx = ex * c - ez * s, lz = ex * s + ez * c, qx = Math.max(-m.hx, Math.min(m.hx, lx)), qz = Math.max(-m.hz, Math.min(m.hz, lz)); let ux = lx - qx, uz = lz - qz, d = Math.hypot(ux, uz); if (d >= r) continue; if (d < 1e-4) { const a = m.hx - Math.abs(lx), g = m.hz - Math.abs(lz); if (a < g) { ux = Math.sign(lx) || 1; uz = 0; d = -a; } else { ux = 0; uz = Math.sign(lz) || 1; d = -g; } } else { ux /= d; uz /= d; } const k = r - d; P[0] += (ux * c + uz * s) * k; P[2] += (-ux * s + uz * c) * k; moved = true; b.hit = m; }
+      const X = (m) => { if (Math.abs(m.x - P[0]) > 12 || Math.abs(m.z - P[2]) > 12 || y > m.y1 || P[1] + 1.6 < m.y0) return; const s = Math.sin(m.yaw), c = Math.cos(m.yaw), ex = P[0] - m.x, ez = P[2] - m.z, lx = ex * c - ez * s, lz = ex * s + ez * c, qx = Math.max(-m.hx, Math.min(m.hx, lx)), qz = Math.max(-m.hz, Math.min(m.hz, lz)); let ux = lx - qx, uz = lz - qz, d = Math.hypot(ux, uz); if (d >= r) return; if (d < 1e-4) { const a = m.hx - Math.abs(lx), g = m.hz - Math.abs(lz); if (a < g) { ux = Math.sign(lx) || 1; uz = 0; d = -a; } else { ux = 0; uz = Math.sign(lz) || 1; d = -g; } } else { ux /= d; uz /= d; } const k = r - d; P[0] += (ux * c + uz * s) * k; P[2] += (-ux * s + uz * c) * k; moved = true; b.hit = m; };
+      for (const m of this.movers) X(m); if (this.fenced.size) for (const m of this.fences.get(key(cell(P[0]), cell(P[2]))) || EMPTY) X(m);
       if (!moved) break;
     }
   }
@@ -25753,7 +26113,7 @@ class CollisionWorld {
 }
 const E = [0, 0, 0], UP = [0, 1, 0], DOWN = [0, -1, 0], SEEN = new Set(), FIVE = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
-$232 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $232;
+$237 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $237;
 }
 // ---- src/game/input.js
 {
@@ -25799,7 +26159,7 @@ class Input {
   end() { this.hit.clear(); this.rel.clear(); this.touchHit.clear(); this.btnHit = [0, 0, 0]; this.wheel = 0; if (this.pad) this.padPrev = this.pad.buttons.map((b) => b.pressed); }
 }
 
-$233 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $233;
+$238 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $238;
 }
 // ---- src/game/player.js
 {
@@ -25876,7 +26236,7 @@ class Player {
   async perform(name, sec = 1.6, o = {}) { const h = this.g.people && this.g.people.hero, f = this.free; this.free = false; this.act = name; if (h && h.play) h.play(name, { loop: false, ...o }); await this.g.wait(sec); this.act = null; this.free = f; }
 }
 
-$234 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $234;
+$239 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $239;
 }
 // ---- src/game/camera.js
 {
@@ -25901,13 +26261,13 @@ class Camera {
   update(dt) {
     const g = this.g, P = g.player; this.time = (this.time || 0) + dt; this.look(dt); this.shake = Math.max(0, this.shake - dt * 1.6);
     if (this.free) return this.fly(dt); if (this.sc) return this.play(dt); if (g.mode === 'title' && !this.titleOff) return;
-    const inp = g.input, riding = !!P.frame; if (g.mode === 'walk' || g.mode === 'ride') { if (inp.pressed('view')) { if (riding) { if (this.outside) { this.outside = false; this.rideFirst = true; } else if (this.rideFirst) this.rideFirst = false; else this.outside = true; if (P.frame.small && !this.rideFirst && !this.outside) this.outside = true; } else this.first = !this.first; this.piv = null; } if (inp.pressed('recentre')) this.yaw = P.yaw; }
+    const inp = g.input, riding = !!P.frame, deep = riding && P.frame.p[1] < -1.6; if (g.mode === 'walk' || g.mode === 'ride') { if (inp.pressed('view')) { if (riding) { if (this.outside) { this.outside = false; this.rideFirst = true; } else if (this.rideFirst) this.rideFirst = false; else this.outside = true; if (P.frame.small && !this.rideFirst && !this.outside) this.outside = true; } else this.first = !this.first; this.piv = null; } if (inp.pressed('recentre')) this.yaw = P.yaw; } if (deep && this.outside) { this.outside = false; this.rideFirst = true; this.piv = null; } // a tunnel has no room beside the train
     const first = riding ? this.rideFirst && !this.outside : this.first; if (this.two) return this.talking(dt); if (first) return this.eyes(dt, P); if (riding && this.outside) return this.chase(dt, P.frame);
     // how open is it here? closer and lower indoors, wider under the sky
     this.tOver -= dt; if (this.tOver < 0) { this.tOver = 0.25; const y = g.world.over(P.p[0], P.p[1] + 1.2, P.p[2], 30); this.over = y - P.p[1]; } const indoor = riding ? 1 : 1 - smooth(3.2, 9, Math.min(12, this.over)); this.indoor = damp(this.indoor ?? indoor, indoor, 3, dt);
     const car = P.bike && P.bike.K ? P.bike : null, bv = P.bike ? P.bike.v : 0; if (P.bike && this.still > 0.55 && (bv > 0.7 || (car && bv < -0.7))) { const k = 1 - Math.exp(-Math.min(car ? 3.4 : 3, 0.5 + Math.abs(bv) * 0.5) * dt), w = clamp((P.bike.w || 0) * (car ? 0.22 : 0.26), -0.3, 0.3); this.yaw = wrapPi(this.yaw + wrapPi(P.yaw + w - this.yaw) * k); this.pitch += ((car ? (car.K.two ? -0.13 : -0.17) : -0.1) - this.pitch) * k * 0.6; } // behind the bicycle, unless he looks about
-    const run = sat((P.speed - 3) / 3), D = lerp(3.9, 2.25, this.indoor) * this.zoom * (1 + 0.12 * run) * (riding ? 0.7 : P.bike ? 1.12 : 1) * (car ? (car.K.two ? 1.05 : 1.55) : 1) + (car ? sat(Math.abs(bv) / 20) * 1.5 : 0); this.dist = damp(this.dist, D, 3, dt);
-    const crouch = P.seat ? -0.42 : car && !car.K.two ? 0.12 : 0, head = [P.vis[0], P.vis[1] + 1.46 + crouch, P.vis[2]]; this.piv = this.piv && !this.jump ? damp3(this.piv, head, riding ? 60 : 13, dt) : head; this.jump = false;
+    const run = sat((P.speed - 3) / 3), D = lerp(3.9, 2.25, this.indoor) * this.zoom * (1 + 0.12 * run) * (riding ? 0.7 : P.bike ? 1.12 : 1) * (car ? (car.K.two ? 1.05 : car.K.far || 1.55) : 1) + (car ? sat(Math.abs(bv) / 20) * 1.5 : 0); this.dist = damp(this.dist, D, 3, dt);
+    const crouch = P.seat ? -0.42 : car && !car.K.two ? 0.12 + (car.K.up || 0) : 0, head = [P.vis[0], P.vis[1] + 1.46 + crouch, P.vis[2]]; this.piv = this.piv && !this.jump ? damp3(this.piv, head, riding ? 60 : 13, dt) : head; this.jump = false;
     const cp = Math.cos(this.pitch), n = this.hand(0.0035 + 0.004 * run); const f = [Math.sin(this.yaw + n[0]) * cp, Math.sin(this.pitch + n[1]), Math.cos(this.yaw + n[0]) * cp]; this.basis(norm(f), n[2] + (P.bike && !car ? P.bike.lean * 0.34 : 0));
     const sd = (car ? 0 : this.side) * Math.min(1, this.dist / 2.4) * lerp(1, 0.75, this.indoor), T = mad(this.piv, this.r, 0.0001); let s = sd; if (!riding) { const h = g.world.ray(T, this.r, sd + 0.3); if (h) s = Math.max(0, h.t - 0.3); if (this.tuck > 0) { this.tuck -= dt; s = 0; } } if (this.sq === undefined || Math.abs(this.sq[0] - this.sd) > 0.01) this.sq = [this.sd ?? s, 0]; this.sd = spring(this.sq, s, s < this.sq[0] ? 0.12 : 0.3, dt); const base = mad(this.piv, this.r, this.sd); base[1] += 0.10;
     const back = mul(this.f, -1); let d = riding ? (P.frame.clear ? P.frame.clear(base, back, this.dist) : Math.min(this.dist, 1.5)) : this.room(base, back); if (!riding && d < 1.1 && this.dist > 1.6) { const e = this.room(this.piv, back); if (e > d + 0.5) { this.tuck = 0.7; d = e; } } /* no room over the shoulder, but behind his head there is */ this.pull(d, base, back, riding, dt); this.p = mad(base, back, this.cd);
@@ -25954,7 +26314,7 @@ class Camera {
   fly(dt) { const F = this.free, inp = this.g.input; if (!F.fixed) { const c = Math.cos(this.pitch), f = [Math.sin(this.yaw) * c, Math.sin(this.pitch), Math.cos(this.yaw) * c]; this.basis(norm(f), F.roll || 0); const [mx, my] = inp.move(), s = (inp.down('run') ? 14 : 3) * dt; F.p = add(F.p, add(mul(this.f, my * s), mul(this.r, mx * s))); F.p[1] += ((inp.down('hop') ? 1 : 0) - (inp.down('up') ? 1 : 0)) * s; if (F.reach) { const o = this.g.player.p, d = sub(F.p, o), L = len(d); if (L > F.reach) F.p = mad(o, d, F.reach / L); } if (inp.wheel) F.fov = clamp((F.fov || 50) + inp.wheel * 2.5, 12, 100); } this.p = F.p.slice(); this.fov = F.fov || 50; this.focus = F.focus || (this.g.player ? this.g.player.vis.slice() : this.p); this.near = 0.08; this.hero(true); }
 }
 
-$235 = { Camera: Camera }; __reg["src/game/camera.js"] = $235;
+$240 = { Camera: Camera }; __reg["src/game/camera.js"] = $240;
 }
 // ---- src/game/spots.js
 {
@@ -25976,7 +26336,7 @@ class Spots {
   async run(s) { if (this.busy) return; this.busy = true; this.show(null); this.g.audio && this.g.audio.play && this.g.audio.play('ui_ok', { gain: 0.5 }); try { await s.fn(this.g, s); } catch (e) { console.error('spot', s.id, e); } this.busy = false; this.t = 0.15; }
 }
 
-$236 = { Spots: Spots }; __reg["src/game/spots.js"] = $236;
+$241 = { Spots: Spots }; __reg["src/game/spots.js"] = $241;
 }
 // ---- src/core/packed.js
 {
@@ -25989,11 +26349,11 @@ async function loadPacked(name, parts, on) {
   const lane = async () => { while (next < parts) { const i = next++; out[i] = await get(i); done++; on && on(done / parts); } }; await Promise.all(Array.from({ length: Math.min(parts, 32) }, lane)); let n = 0; for (const p of out) n += p.length; const all = new Uint8Array(n); let k = 0; for (const p of out) { all.set(p, k); k += p.length; } return all.buffer;
 }
 
-$237 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $237;
+$242 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $242;
 }
 // ---- src/game/hub.js
 {
-const Pace = $209.Pace; const Meadow = $210.Meadow; const Renderer = $217.Renderer; const Materials = $218.Materials; const signTexture = $219.signTexture; const Boards = $220.Boards; const Environment = $221.Environment; const City = $223.City; const Trees = $224.Trees; const Landmarks = $231.Landmarks; const PLACES = $230.PLACES; const placeRot = $230.placeRot; const CollisionWorld = $232.CollisionWorld; const matTextures = $36.matTextures; const meshPrograms = $36.meshPrograms; const Batch = $36.Batch; const Input = $233.Input; const Player = $234.Player; const Camera = $235.Camera; const Spots = $236.Spots; const Rides = $142.Rides; const loadPacked = $237.loadPacked; const bring = $237.bring; const pendingPrograms = $31.pendingPrograms; const caps = $31.caps; const mem = $31.mem; const rng = $37.rng; const clamp = $37.clamp; const smooth = $37.smooth; const damp = $37.damp;
+const Pace = $214.Pace; const Meadow = $215.Meadow; const Renderer = $222.Renderer; const Materials = $223.Materials; const signTexture = $224.signTexture; const Boards = $225.Boards; const Environment = $226.Environment; const City = $228.City; const Trees = $229.Trees; const Landmarks = $236.Landmarks; const PLACES = $235.PLACES; const placeRot = $235.placeRot; const CollisionWorld = $237.CollisionWorld; const matTextures = $36.matTextures; const meshPrograms = $36.meshPrograms; const Batch = $36.Batch; const Input = $238.Input; const Player = $239.Player; const Camera = $240.Camera; const Spots = $241.Spots; const Rides = $142.Rides; const loadPacked = $242.loadPacked; const bring = $242.bring; const pendingPrograms = $31.pendingPrograms; const caps = $31.caps; const mem = $31.mem; const rng = $37.rng; const clamp = $37.clamp; const smooth = $37.smooth; const damp = $37.damp;
 // The hub: owns the world, loads every module, runs the frame, and is the one object ("g") all parts share.
 
 
@@ -26042,7 +26402,7 @@ class Hub {
     const S = this.settings, last = S.auto && !this.o.test && this.pic(), R = (this.R = new Renderer(this.view, last ? last[0] : S.quality)); if (last) R.setScale(last[1] * R.top); this.env = new Environment(); this.trees = new Trees(); this.city = new City(this.trees); this.world = new CollisionWorld(this.city); meshPrograms(); this.boards = new Boards(); this.lm = new Landmarks(this.city); const mats = (this.mats = new Materials(512, R.q.detail >= 1 ? 256 : 192)); this.cam = new Camera(this); this.player = new Player(this);
     let got = 0; const map = loadPacked('city', 32, (f) => { got = f; P(0.02 + 0.2 * f, 'Unfolding the map'); }), json = Promise.all(['transit', 'streets', 'plots', 'stations', 'infill', 'shrines'].map((n) => bring('data/' + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null))); const names = Object.keys(MODS).filter((n) => n !== 'ui'); const modP = Promise.all(names.map((n) => __imp(MODS[n], "src/game/hub.js").catch(() => null)));
     R.sky.bake && R.sky.bake(); for (const f of mats.bake()) { P(0.1 + 0.18 * f, 'Mixing the paints'); await yieldFrame(); } matTextures.m0 = mats.m0; matTextures.m1 = mats.m1; this.city.mats = mats; await Promise.race([document.fonts ? document.fonts.load('800 60px "Baloo Da 2"', 'চা Tea') : 0, new Promise((r) => setTimeout(r, 1800))]).catch(() => {});
-    this.city.signs = signTexture(); this.city.fine = R.q.detail >= 0.8; this.trees.bake(mats.m0);
+    this.city.signs = signTexture(); this.city.fine = true; this.trees.bake(mats.m0);
     this.city.onLandmark = (m) => { this.lm.got(m); const p = PLACES[m.k]; if (m.bvh) this.world.addMark(p, m, placeRot(p)); R.hgt.stale = true; }; this.city.meadow = new Meadow(); this.city.onTile = (t) => { if (t.turf) this.city.meadow.forget(t.x, t.z); this.emit('tile', t); }; this.city.onDrop = (t) => this.emit('tiledrop', t);
     const buf = await map; [this.data.transit, this.data.streets, this.data.plots, this.data.stations, this.infill, this.data.shrines] = await json; P(0.3, 'Laying out the streets'); await new Promise((r) => this.city.start(buf, r, this.infill, this.data.shrines)); this.infill = null; this.world.setLines(this.city.info.lines);
     try { const { Roads } = await __imp('../world/roads.js', "src/game/hub.js"); this.roads = new Roads(this.city.info, this.data); } catch (e) { console.info('roads', String(e).slice(0, 200)); }
@@ -26090,7 +26450,7 @@ const TITLE = { p: [-1396, 24, -2226], yaw: Math.PI + 0.93, pitch: 0.06 };
 function stubClock(g) { const c = { stub: true, t: g.s.t, rate: 3, lapse: false, get day() { return Math.floor(c.t / 86400); }, get h() { return (c.t % 86400) / 3600; }, get dow() { return (1 + c.day) % 7; }, get str() { const m = Math.floor((c.t % 86400) / 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, set(d, h) { c.t = d * 86400 + h * 3600; }, update(dt) { c.t += dt * c.rate; }, skip(s) { c.t += s; return Promise.resolve(); } }; return c; }
 void damp;
 
-$238 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $238;
+$243 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $243;
 }
 // ---- src/game/debug.js
 {
@@ -26114,11 +26474,11 @@ function debugApi(g) {
   return A;
 }
 
-$239 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $239;
+$244 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $244;
 }
 // ---- src/game/main.js
 {
-const Hub = $238.Hub; const debugApi = $239.debugApi;
+const Hub = $243.Hub; const debugApi = $244.debugApi;
 // Entry point. URL options are listed in DESIGN.md section 11.
 
 
@@ -26133,5 +26493,5 @@ g.boot().then(async () => {
   if (skip) await window.dh.tp(num('x', -1120), num('z', -260), num('yaw', Math.PI), Q.has('y') ? num('y', 0) : undefined); else if (g.ui && g.ui.title) g.ui.title(); else g.setMode('title'); window.dhReady = true;
 }).catch((e) => { console.error(e); const m = /WebGL|graphics|float/i.test(e.message) ? e.message : 'Something went wrong while loading: ' + e.message; if (g.ui && g.ui.error) g.ui.error(m); else root.textContent = m; window.dhError = String(e.stack || e); });
 
-$240 = {  }; __reg["src/game/main.js"] = $240;
+$245 = {  }; __reg["src/game/main.js"] = $245;
 }
