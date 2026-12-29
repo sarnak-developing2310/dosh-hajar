@@ -4,7 +4,7 @@
 //   p.control(false)       cut scenes and menus: he stands still but keeps breathing
 //   p.teleport([x,y,z]|[x,z], yaw)      p.goTo([x,y,z], { yaw, speed }) -> Promise   walks there by himself
 //   p.board(frame, lp, lyaw)  p.alight([x,y,z], yaw)      p.sit({ p, yaw, h, kind }) (world, or local when riding)   p.stand()
-import { damp, wrapPi, clamp, qRot, qConj, qMul } from '../core/math.js';
+import { damp, wrapPi, clamp, qRot, qConj, qMul, spring } from '../core/math.js';
 
 export const SPEED = { stroll: 1.5, walk: 3.4, run: 5.6 };
 const qYaw = (a) => [0, Math.sin(a / 2), 0, Math.cos(a / 2)];
@@ -13,6 +13,8 @@ export class Player {
   constructor(g) { this.g = g; this.p = [0, 0, 0]; this.vel = [0, 0, 0]; this.yaw = Math.PI; this.speed = 0; this.vis = [0, 0, 0]; this.body = { p: this.p, r: 0.27, h: 1.7, step: 0.42, vy: 0, on: true }; this.frame = null; this.lp = [0, 0, 0]; this.lyaw = 0; this.seat = null; this.free = true; this.auto = null; this.idle = 0; this.dist = 0; this.wade = 0; this.tired = 0; this.sup = 0; this.surface = 'street'; }
   get flat() { return [Math.sin(this.yaw), 0, Math.cos(this.yaw)]; }
   control(v) { this.free = v; }
+  // how high he is shown: a kerb or a stair is taken with a soft rise, not a jerk
+  lift(on, dt) { const S = this.vy1 || (this.vy1 = [0, 0]); if (!on) { S[1] = this.body.vy; return (S[0] = damp(this.vis[1], this.p[1], 70, dt)); } if (Math.abs(S[0] - this.vis[1]) > 1e-3) { S[0] = this.vis[1]; S[1] = 0; } return spring(S, this.p[1], 0.11, dt); }
   teleport(p, yaw) { if (this.bike) this.bike.off(true); const w = this.g.world, q = p.length === 2 ? [p[0], 0, p[1]] : p; this.seat = null; this.frame = null; this.auto = null; this.p[0] = q[0]; this.p[2] = q[2]; this.p[1] = q[1]; let f = w.floor(q[0], q[2], q[1] + 0.8); if (f < -2 && q[1] > -1 && q[1] < 2.5 && w.shore) { const d = w.shore(q[0], q[2]); if (d) { this.p[0] = d[0]; this.p[2] = d[1]; f = w.floor(d[0], d[1], q[1] + 0.8); } } if (f > q[1] - 3) this.p[1] = f; this.vel.fill(0); this.body.vy = 0; this.body.on = true; this.body.floor = undefined; this.body.drop = 0.6; this.dip = 0; if (yaw !== undefined) this.yaw = yaw; this.vis = this.p.slice(); this.g.cam && this.g.cam.snap(yaw); this.g.emit('teleport', { p: this.p }); }
   goTo(p, o = {}) { if (this.bike) this.bike.off(true); return new Promise((ok) => { this.auto = { p, o, ok, t: 0, stuck: 0 }; }); }
   // turn towards a point or a person: faceTo(actor) until faceTo(null), or faceTo([x,y,z], 0.8) for that many seconds
@@ -43,7 +45,7 @@ export class Player {
     if (v > 0.5 && m < v * dt * 0.3) { this.vel[0] *= 0.6; this.vel[2] *= 0.6; }
     if (flew && b.on) { const hit = clamp((b.land || 0) / 6, 0, 1); this.dip = Math.max(this.dip || 0, 0.35 + 0.65 * hit); if (b.land > 6) { this.vel[0] *= 0.4; this.vel[2] *= 0.4; } b.drop = this.p[1] > (b.y0 ?? this.p[1]) + 0.3 ? 1.6 : 0.6; b.up = this.p[1]; } else if (b.on && b.drop > 0.6 && this.p[1] < b.up - 0.3) b.drop = 0.6; // what he jumped onto he can also step off
     this.dip = Math.max(0, (this.dip || 0) - dt * 3.4); const still = b.on && !flew; this.climb = damp(this.climb || 0, still && dt > 0 ? (this.p[1] - y0) / dt : 0, 8, dt); // for the stair animation
-    for (let i = 0; i < 3; i++) this.vis[i] = i === 1 && Math.abs(this.p[1] - this.vis[1]) < 1.2 ? damp(this.vis[1], this.p[1], b.on && !(this.dip > 0) ? 16 : 70, dt) : this.p[i]; this.pose(dt);
+    for (let i = 0; i < 3; i++) this.vis[i] = i === 1 && Math.abs(this.p[1] - this.vis[1]) < 1.2 ? this.lift(b.on && !(this.dip > 0), dt) : this.p[i]; this.pose(dt);
   }
   turn(want, k) { this.yaw = wrapPi(this.yaw + wrapPi(want - this.yaw) * (1 - Math.exp(-k))); }
   // walking by himself: returns a world-space direction

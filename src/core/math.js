@@ -6,6 +6,8 @@ export const sat = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = (a, b, x) => { const t = sat((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 // Frame-rate independent smoothing: moves a toward b with the given rate (1/s).
+// a spring that arrives without swinging over: s = [value, speed] moves to b in about `sec` seconds, with no jolt at either end
+export const spring = (s, b, sec, dt) => { const w = 2 / sec, x = w * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x), c = s[0] - b, t = (s[1] + w * c) * dt; s[1] = (s[1] - w * t) * e; const o = b + (c + t) * e; if (c < 0 === o > b) { s[1] = 0; s[0] = b; } else s[0] = o; return s[0]; };
 export const damp = (a, b, rate, dt) => b + (a - b) * Math.exp(-rate * dt);
 export const wrapPi = (a) => { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; };
 

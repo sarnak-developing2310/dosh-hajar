@@ -67,7 +67,7 @@ export function parse(src, file = '') {
         else if (key === 'on') S.on.push(...v.split(/\s+/));
         else if (key === 'goal') { const [a, b, w] = splitBar(v); S.goal = { text: a, sub: b || '', where: w || '' }; }
         else if (key === 'prio' || key === 'ch' || key === 'again') S[key] = +v;
-        else if (['main', 'cut', 'ride', 'quiet'].includes(key)) S[key] = true;
+        else if (['main', 'cut', 'film', 'ride', 'quiet'].includes(key)) S[key] = true;
         else S[key] = v;
       } catch (e) { fail(n, e.message); } return;
     }

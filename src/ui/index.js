@@ -29,7 +29,7 @@ const SFX = { tick: 'ui_move', tap: 'ui_tap', ok: 'ui_ok', back: 'ui_back', open
 export default class UI {
   constructor(g) {
     this.g = g; g.ui = g.ui || this; this.root = document.getElementById('ui') || document.body.appendChild(h('div#ui')); this.at = {}; this.holds = [];
-    for (const k of ['marks', 'hud', 'work', 'bars', 'cards', 'talk', 'touch', 'stage', 'toasts', 'title', 'fade']) this.root.append((this.at[k] = h('div.u.u-' + k)));
+    for (const k of ['marks', 'hud', 'work', 'bars', 'fade', 'cards', 'talk', 'touch', 'stage', 'toasts', 'title']) this.root.append((this.at[k] = h('div.u.u-' + k)));
     this.rem = 16; this.settings = new Settings(this); this.layers = new Layers(this); this.saves = new Saves(this); this.hud = new Hud(this); this.talk = new Talk(this); this.phone = new Phone(this); this.cam = new Photo(this); this.guide = new Guide(this); this.mini = new MiniMap(this); this.trail = new Trail(this); this.meters = new Meters(this); this.touch = new Touch(this); this.parts = [this.hud, this.talk, this.phone, this.cam, this.guide, this.mini, this.touch];
     for (const a of [map, messages, calls, work, rooms, wallet, weather, calendar, camera, music, settingsApp]) this.phone.app(a);
     addEventListener('resize', () => this.resize()); this.resize(); this.wire(); this.settings.on(() => this.tune()); this.tune();
@@ -70,7 +70,11 @@ export default class UI {
   loading(p, label) { boot.progress(p, label); } progress(p, label) { boot.progress(p, label); } ready() { return boot.done(); } fail(kind, detail) { boot.fail(kind, detail); }
   lost() { boot.fail('lost'); } error(m) { boot.fail(/WebGL|graphics|float/i.test(m) ? 'webgl' : /memory|allocation/i.test(m) ? 'memory' : 'load', m); }
   // The title screen. Resolves with { action:'new'|'continue', slot } after the game has been asked to begin.
-  async title(o = {}) { if (this.g.setMode && this.g.mode !== 'title') this.g.setMode('title'); await boot.done(); const r = await titleScreen(this, { saves: o.saves !== undefined ? o.saves : await this.saves.list() }); if (o.only) return r; await this.launch(r); return r; }
+  async title(o = {}) {
+    const g = this.g; if (g.setMode && g.mode !== 'title') g.setMode('title'); const saves = o.saves !== undefined ? o.saves : await this.saves.list();
+    // somebody who has never been here gets no menu: the story begins as soon as the city is there, and the loading picture opens on to it
+    if (!o.only && !o.menu && !saves.length && boot.el) { const r = { action: 'new', slot: 0 }; await this.launch(r); for (let k = 0; k < 60 && g.mode !== 'cut'; k++) await sleep(50); await sleep(350); await boot.done(); return r; }
+    await boot.done(); const r = await titleScreen(this, { saves }); if (o.only) return r; await this.launch(r); return r; }
   // Whoever owns the beginning can take it: g.start(pick), or an event listener for 'begin'. Otherwise the player simply stands in the city.
   async launch(r) { const g = this.g; try { this.sfx('start'); if (r.action === 'continue' && !g.start) await this.saves.load(r.slot); if (g.start) await g.start(r); else { g.emit('begin', r); await sleep(60); if (g.mode === 'title') { const s = g.s || {}; if (g.jump && s.p && (s.p[0] || s.p[2])) await g.jump(s.p, s.yaw || 0); g.setMode('walk'); } } } catch (e) { console.error('begin', e); if (g.mode === 'title') g.setMode('walk'); } }
   pause() { if (this.layers.modal) return; return pauseScreen(this); }

@@ -1,5 +1,5 @@
 // GPU side of people: part meshes, and the data textures every shader reads (poses, state, looks, faces).
-import { gl, buffer, freeBuffer, vao, texture, bindTex } from '../core/gl.js';
+import { gl, buffer, freeBuffer, vao, texture, bindTex, resetTexCache } from '../core/gl.js';
 import { STRIDE } from './geo/kit.js';
 import { NB } from './rig.js';
 import { STATE_N, LOOK_N } from './shade.js';
@@ -22,7 +22,10 @@ export class Bank {
     this.setHairShade([]); const arr = (n, d, data) => texture({ kind: 'array', w: n, h: n, d, data, mips: true, aniso: 4, wrap: 'repeat' }); this.tFold = arr(FOLD_PX, FOLD_N, o.folds || foldPixels()); this.tPat = arr(PRINT_PX, PRINT_N, o.prints || printPixels());
   }
   // shadow pictures of every hair style, one layer each
-  setHairShade(list) { if (this.tHairSh) gl.deleteTexture(this.tHairSh.tex); this.tHairSh = texture({ kind: 'array', w: HS.w, h: HS.h, d: Math.max(1, list.length), fmt: 'r8', data: (() => { const a = new Uint8Array(HS.w * HS.h * Math.max(1, list.length)); list.forEach((q, i) => a.set(q, i * HS.w * HS.h)); return a; })() }); }
+  setHairShade(list) {
+    const S = HS.w * HS.h; if (!this.tHairSh || list.length > this.hairCap) { if (this.tHairSh) gl.deleteTexture(this.tHairSh.tex); this.hairCap = Math.max(24, list.length + 24); this.hairN = list.length; const a = new Uint8Array(S * this.hairCap); list.forEach((q, i) => a.set(q, i * S)); this.tHairSh = texture({ kind: 'array', w: HS.w, h: HS.h, d: this.hairCap, fmt: 'r8', data: a }); return; }
+    gl.activeTexture(gl.TEXTURE0 + 15); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tHairSh.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); for (; this.hairN < list.length; this.hairN++) gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, this.hairN, HS.w, HS.h, 1, gl.RED, gl.UNSIGNED_BYTE, list[this.hairN]); resetTexCache();
+  }
   textures() { return { tHairSh: this.tHairSh, tPose: this.tPose, tState: this.tState, tLook: this.tLook, tFace: this.tFace, tFold: this.tFold, tPat: this.tPat }; }
   // d: packed Surf. Two vertex arrays: `va` for one person (attribute 7 constant), `vi` for many
   mesh(name, d, o = {}) {

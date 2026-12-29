@@ -29,7 +29,7 @@ layout(std140) uniform Frame{
   vec4 uMisc;      // exposure, lightning flash, hour, lamps on 0..1
   vec4 uHero;      // hero position relative to camera, radius
   vec4 uSH[9];     // light in the shade from six sides (+x -x +y -y +z -z), read it with shIrr()
-  vec4 uMisc2;     // rooms in use, ground holes in use, camera is underground 0..1, spare
+  vec4 uMisc2;     // rooms in use, ground holes in use, camera is underground 0..1, layer of the outermost shadow map
   vec4 uCut[24];   // ground holes: centre xz (camera-relative), half sizes | cos, sin of yaw, spare
   vec4 uRoom[72];  // rooms: centre (camera-relative), cos yaw | half sizes, sin yaw | ambient colour, share of real sky
   vec4 uPal[36];   // the colour script for this moment, see the names below (render/palette.js writes it)
@@ -174,7 +174,7 @@ float sunSoft(vec3 P,vec3 N,float nz,float pen){
     vec3 s=(uShadowMat[i]*vec4(q,1.)).xyz;vec2 e=abs(s.xy-.5);
     if(max(e.x,e.y)<.488&&s.z<1.&&s.z>0.){
       float a=nz*6.2831853,c=cos(a),n=sin(a);mat2 R=mat2(c,n,-n,c);float r=clamp(pen*.5/uCascade[i],(i==0?3.2:i==1?2.4:1.7)/2048.,(i==0?26.:i==1?8.:2.6)/2048.),v=0.,bz=(i<2?.00005:.00012)*(1.+r*2048.*.22);
-      for(int k=0;k<SHTAPS;k++)v+=texture(tShadow,vec4(s.xy+R*VOG[k]*r,float(i),s.z-bz));
+      for(int k=0;k<SHTAPS;k++)v+=texture(tShadow,vec4(s.xy+R*VOG[k]*r,i==3?uMisc2.w:float(i),s.z-bz));
       v/=float(SHTAPS);
       if(i==3){float f=smoothstep(.40,.488,max(e.x,e.y));v=mix(v,1.,f);}
       return v;}
@@ -184,7 +184,7 @@ float sunShadow(vec3 P,vec3 N,float nz){return sunSoft(P,N,nz,.08);}
 // x: light with a clean edge, y: how close the point is to that edge (1 on it), for the glowing border
 vec2 sunEdge(vec3 P,vec3 N,float nz,float pen){float v=sunSoft(P,N,nz,pen),s=smoothstep(.05,.42,pen);return vec2(smoothstep(mix(.22,.05,s),mix(.72,.95,s),v),4.*v*(1.-v)*smoothstep(.30,.70,v)*mix(1.5,.7,s));}
 // one tap anywhere in the air: 1 in the sun
-float sunTap(vec3 P){for(int i=0;i<4;i++){vec3 s=(uShadowMat[i]*vec4(P,1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)<.49&&s.z<1.&&s.z>0.)return texture(tShadow,vec4(s.xy,float(i),s.z-.0004));}return 1.;}
+float sunTap(vec3 P){for(int i=0;i<4;i++){vec3 s=(uShadowMat[i]*vec4(P,1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)<.49&&s.z<1.&&s.z>0.)return texture(tShadow,vec4(s.xy,i==3?uMisc2.w:float(i),s.z-.0004));}return 1.;}
 `;
 
 export const BRDF = `

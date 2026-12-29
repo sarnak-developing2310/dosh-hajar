@@ -20,8 +20,13 @@ export class SMesh extends Mesh {
   pack() { // 32-byte vertices
     const d = this.build(), n = d.verts, src = new Uint32Array(d.vb), out = new Uint32Array(n * 8), ex = new Uint32Array(new Uint8Array(this.x).buffer);
     for (let k = 0; k < n; k++) { for (let j = 0; j < 6; j++) out[k * 8 + j] = src[k * 6 + j]; out[k * 8 + 6] = ex[k * 2]; out[k * 8 + 7] = ex[k * 2 + 1]; }
-    return { vb: out.buffer, ib: d.ib, n: d.n, verts: n, min: d.min, max: d.max };
+    return { vb: out.buffer, ib: d.ib, n: d.n, verts: n, min: d.min, max: d.max, cells: cells(new Float32Array(out.buffer), 8, d.ib, 12) };
   }
+}
+// puts the triangles in order of the squares of `s` metres they lie in; list of [first, count, box] for drawing only the squares in view
+export function cells(P, st, ib, s) {
+  const M = new Map(), nt = ib.length / 3, at = new Int32Array(nt); for (let t = 0; t < nt; t++) { const a = ib[t * 3] * st, b = ib[t * 3 + 1] * st, c = ib[t * 3 + 2] * st, k = (Math.floor((P[a] + P[b] + P[c]) / 3 / s) + 64) * 256 + Math.floor((P[a + 2] + P[b + 2] + P[c + 2]) / 3 / s) + 64; let m = M.get(k); if (!m) M.set(k, (m = { k, n: 0, o: 0, b: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9] })); m.n++; at[t] = k; for (const v of [a, b, c]) for (let q = 0; q < 3; q++) { const w = P[v + q]; if (w < m.b[q]) m.b[q] = w; if (w > m.b[q + 3]) m.b[q + 3] = w; } }
+  const L = [...M.values()].sort((a, b) => a.k - b.k), src = ib.slice(), out = new Float32Array(L.length * 8); let o = 0; L.forEach((m, i) => { m.o = o; out[i * 8] = o * 3; out[i * 8 + 1] = m.n * 3; out.set(m.b, i * 8 + 2); o += m.n; }); for (let t = 0; t < nt; t++) { const m = M.get(at[t]), q = m.o++ * 3; ib[q] = src[t * 3]; ib[q + 1] = src[t * 3 + 1]; ib[q + 2] = src[t * 3 + 2]; } return out;
 }
 export const pick = (a, r) => a[Math.min(a.length - 1, Math.floor(r * a.length))];
 export const CLOTH = [0xD8432F, 0xF2B233, 0x2F6FB5, 0xF6EFE0, 0x3E9B6B, 0xE58AA0, 0x7A3F8C, 0xF08A3C, 0x9CC9DD, 0xC22F55];

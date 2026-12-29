@@ -5,7 +5,7 @@
 //   await cam.shot({ from:[x,y,z], to:[x,y,z], look:[x,y,z]|{from,to}|actor, fov:[a,b]|n, sec, ease:'io'|'in'|'out'|'lin', roll })
 //   await cam.path([{ p, look, fov, t }...])   smooth curve through points      cam.release(sec)   back to the player
 //   cam.talk(a, b)                       over-the-shoulder framing between two people; cam.talk(null) ends it
-import { add, sub, mul, mad, cross, norm, dot, len, damp, damp3, clamp, lerp, sat, wrapPi, mix3, qRot, smooth } from '../core/math.js';
+import { add, sub, mul, mad, cross, norm, dot, len, damp, damp3, clamp, lerp, sat, wrapPi, mix3, qRot, smooth, spring } from '../core/math.js';
 
 const EASE = { io: (t) => t * t * (3 - 2 * t), in: (t) => t * t, out: (t) => 1 - (1 - t) * (1 - t), lin: (t) => t };
 export class Camera {
@@ -26,10 +26,20 @@ export class Camera {
     const run = sat((P.speed - 3) / 3), D = lerp(3.9, 2.25, this.indoor) * this.zoom * (1 + 0.12 * run) * (riding ? 0.7 : P.bike ? 1.12 : 1) * (car ? (car.K.two ? 1.05 : 1.55) : 1) + (car ? sat(Math.abs(bv) / 20) * 1.5 : 0); this.dist = damp(this.dist, D, 3, dt);
     const crouch = P.seat ? -0.42 : car && !car.K.two ? 0.12 : 0, head = [P.vis[0], P.vis[1] + 1.46 + crouch, P.vis[2]]; this.piv = this.piv && !this.jump ? damp3(this.piv, head, riding ? 60 : 13, dt) : head; this.jump = false;
     const cp = Math.cos(this.pitch), n = this.hand(0.0035 + 0.004 * run); const f = [Math.sin(this.yaw + n[0]) * cp, Math.sin(this.pitch + n[1]), Math.cos(this.yaw + n[0]) * cp]; this.basis(norm(f), n[2] + (P.bike && !car ? P.bike.lean * 0.34 : 0));
-    const sd = (car ? 0 : this.side) * Math.min(1, this.dist / 2.4) * lerp(1, 0.75, this.indoor), T = mad(this.piv, this.r, 0.0001); let s = sd; if (!riding) { const h = g.world.ray(T, this.r, sd + 0.3); if (h) s = Math.max(0, h.t - 0.3); } this.sd = damp(this.sd ?? s, s, 8, dt); const base = mad(this.piv, this.r, this.sd); base[1] += 0.10;
-    const back = mul(this.f, -1); let d = riding ? (P.frame.clear ? P.frame.clear(base, back, this.dist) : Math.min(this.dist, 1.5)) : g.world.clear(base, back, this.dist, 0.2); this.cd = d < this.cd ? damp(this.cd, d, 22, dt) : damp(this.cd, d, 3.2, dt); if (this.cd > d + 0.25) this.cd = d; this.p = mad(base, back, this.cd);
+    const sd = (car ? 0 : this.side) * Math.min(1, this.dist / 2.4) * lerp(1, 0.75, this.indoor), T = mad(this.piv, this.r, 0.0001); let s = sd; if (!riding) { const h = g.world.ray(T, this.r, sd + 0.3); if (h) s = Math.max(0, h.t - 0.3); if (this.tuck > 0) { this.tuck -= dt; s = 0; } } if (this.sq === undefined || Math.abs(this.sq[0] - this.sd) > 0.01) this.sq = [this.sd ?? s, 0]; this.sd = spring(this.sq, s, s < this.sq[0] ? 0.12 : 0.3, dt); const base = mad(this.piv, this.r, this.sd); base[1] += 0.10;
+    const back = mul(this.f, -1); let d = riding ? (P.frame.clear ? P.frame.clear(base, back, this.dist) : Math.min(this.dist, 1.5)) : this.room(base, back); if (!riding && d < 1.1 && this.dist > 1.6) { const e = this.room(this.piv, back); if (e > d + 0.5) { this.tuck = 0.7; d = e; } } /* no room over the shoulder, but behind his head there is */ this.pull(d, base, back, riding, dt); this.p = mad(base, back, this.cd);
     if (!riding && P.p[1] > -1.5) { const gy = g.world.groundY(this.p[0], this.p[2]); if (gy > -2 && this.p[1] < gy + 0.18 && this.p[1] > gy - 1.2) this.p[1] = gy + 0.18; else if (gy <= -2 && this.p[1] < -2.6) this.p[1] = -2.6; }
     this.fov = damp(this.fov, lerp(56, 60, this.indoor) + (car ? 11 * sat((Math.abs(bv) - 3) / 16) : P.bike ? 9 * sat((Math.abs(bv) - 2.5) / 7) : 5 * run) + this.punch, 4, dt); this.punch = damp(this.punch, 0, 3, dt); this.near = 0.08; this.near3 = 7; this.focus = P.vis.slice(); this.hero(this.cd > 0.75); this.settle(dt);
+  }
+  // how far back the camera can stand. A pole, a wire or a hanging bag between it and him is let through: only what is wider than 90 cm counts
+  room(o, d) {
+    const W = this.g.world, D = this.dist, q = W.clear(o, d, D, 0.2); if (q > D - 0.05) return q; const r = this.r, a = W.ray([o[0] + r[0] * 0.45, o[1] + 0.05, o[2] + r[2] * 0.45], d, D), b = W.ray([o[0] - r[0] * 0.45, o[1] + 0.05, o[2] - r[2] * 0.45], d, D);
+    if ((a && a.t < q + 0.9) || (b && b.t < q + 0.9)) return q; const w = W.ray(o, d, D, { noMarks: true }), e = Math.min(D, a ? a.t - 0.2 : D, b ? b.t - 0.2 : D, w ? w.t - 0.2 : D); return e > q ? Math.max(q, W.clearMovers(o, d, e, 0.1)) : q; // never through a house wall
+  }
+  // comes in and goes out softly. It looks a fifth of a second ahead, so that it is already on its way when a corner gets between, and it waits a moment before it goes out again
+  pull(d, o, back, riding, dt) {
+    const S = this.cq && Math.abs(this.cq[0] - this.cd) < 0.01 ? this.cq : (this.cq = [this.cd, 0]), P = this.g.player; let to = d; if (!riding && dt > 0) { const w = clamp(wrapPi(this.yaw - (this.yawWas ?? this.yaw)) / dt, -4, 4) * 0.2, c = Math.cos(w), s = Math.sin(w), q = this.room([o[0] + P.vel[0] * 0.2, o[1], o[2] + P.vel[2] * 0.2], [back[0] * c + back[2] * s, back[1], back[2] * c - back[0] * s]); if (q < to && (q > 1.1 || !(this.tuck > 0))) to = q; } this.yawWas = this.yaw;
+    this.dNow = d; this.dNext = to; if (to < S[0] - 0.02) this.wait = 0.4; else if ((this.wait = (this.wait || 0) - dt) > 0 && to > S[0]) to = S[0]; this.cd = spring(S, to, to < S[0] ? (S[0] > d + 0.1 ? 0.07 : 0.16) : 0.7, dt);
   }
   hero(v) { const h = this.g.people && this.g.people.hero, P = this.g.player; if (h) h.visible = v && !(P && ((P.bike && P.bike.K) || (P.frame && P.frame.closed))); } // behind painted glass, or drawn as the driver
   // slow handheld breathing; never enough to notice, only enough to feel alive

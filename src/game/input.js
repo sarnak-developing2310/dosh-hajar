@@ -22,7 +22,7 @@ export class Input {
     document.addEventListener('pointerlockchange', () => { const was = this.locked; this.locked = document.pointerLockElement === el; if (was && !this.locked && this.enabled && !this.letGo && this.onUnlock) this.onUnlock(); this.letGo = false; });
   }
   // pointer lock may be refused inside a frame; dragging to look around works then
-  lock() { if (this.noLock) return; try { const p = this.el.requestPointerLock && this.el.requestPointerLock(); if (p && p.catch) p.catch(() => { this.noLock = true; }); } catch { this.noLock = true; } }
+  lock() { const ua = navigator.userActivation; if (this.noLock || (ua && !ua.isActive)) return; /* only a click or a key may ask for the mouse; the next click will */ try { const p = this.el.requestPointerLock && this.el.requestPointerLock(); if (p && p.catch) p.catch((e) => { if (!e || e.name !== 'NotAllowedError') this.noLock = true; }); } catch { this.noLock = true; } }
   unlock() { this.letGo = true; try { document.exitPointerLock && document.exitPointerLock(); } catch { /* not locked */ } }
   on(v) { this.enabled = v; if (!v) { this.k.clear(); this.btn = [0, 0, 0]; this.drag = false; this.mx = this.my = 0; } }
   padOn(a) { return !!(this.pad && PAD[a] !== undefined && this.pad.buttons[PAD[a]]?.pressed); }

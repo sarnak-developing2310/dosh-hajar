@@ -9,10 +9,10 @@ import { FX } from './fx.js';
 import { m4Mul, m4Invert, viewFromBasis, cross, norm, dot, clamp, DEG, sat, smooth } from '../core/math.js';
 
 export const QUALITY = {
-  low: { scale: 0.56, dpr: 1.0, sh: 1024, taps: 6, ssr: 14, paint: 0, far: 0.6, detail: 0.55, trees: 0.5, traffic: 0.5, sl: 1, st: 3, sn: 8, gi: 0 },
-  medium: { scale: 0.66, dpr: 1.25, sh: 2048, taps: 8, ssr: 20, paint: 2.6, far: 0.85, detail: 0.8, trees: 0.8, traffic: 0.8, sl: 2, st: 3, sn: 14, gi: 1 },
-  high: { scale: 0.82, dpr: 1.5, sh: 2048, taps: 10, ssr: 28, paint: 3, far: 1, detail: 1.0, trees: 1.0, traffic: 1.0, sl: 2, st: 4, sn: 18, gi: 1 },
-  ultra: { scale: 1.0, dpr: 2.0, sh: 2048, taps: 12, ssr: 44, paint: 3.4, far: 1, detail: 1.25, trees: 1.2, traffic: 1.2, sl: 3, st: 5, sn: 26, gi: 1 },
+  low: { scale: 0.62, px: 0.48, out: 1.1, dpr: 1.0, sh: 1024, taps: 6, ssr: 14, paint: 0, far: 0.6, detail: 0.55, trees: 0.5, traffic: 0.5, sl: 1, st: 3, sn: 8, gi: 0 },
+  medium: { scale: 0.72, px: 0.85, out: 1.7, dpr: 1.25, sh: 2048, taps: 8, ssr: 20, paint: 2.6, far: 0.85, detail: 0.8, trees: 0.8, traffic: 0.8, sl: 2, st: 3, sn: 14, gi: 1 },
+  high: { scale: 0.82, px: 1.25, out: 2.3, dpr: 1.5, sh: 2048, taps: 10, ssr: 28, paint: 3, far: 1, detail: 1.0, trees: 1.0, traffic: 1.0, sl: 2, st: 4, sn: 18, gi: 1 },
+  ultra: { scale: 1.0, px: 2.6, out: 5, dpr: 2.0, sh: 2048, taps: 12, ssr: 44, paint: 3.4, far: 1, detail: 1.25, trees: 1.2, traffic: 1.2, sl: 3, st: 5, sn: 26, gi: 1 },
 };
 const P_deck = (w) => w.deck < 0.8; // under a closed sky there is no sun to throw cloud shadows
 const HALTON = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
@@ -25,6 +25,7 @@ export function sunTransmittance(sinEl, haze, alt = 0) {
   return od.map((q) => Math.exp(-q));
 }
 
+const SLICES = 16; // parts of the outermost shadow map
 export class Renderer {
   constructor(canvas, quality = 'high') {
     this.canvas = canvas; initGL(canvas); bindBlocks({ Frame: 0 }); this.ubo = new UBO(0, FRAME_FIELDS); this.q = { ...QUALITY[quality] }; this.qName = quality; this.scale = this.q.scale;
@@ -40,12 +41,12 @@ export class Renderer {
     this.fx = { vignette: 0.16, aberr: 0.003, sharpen: 1.1, damage: 0, boost: 0, grain: 1, fade: 0, mblur: 0.4, bias: 1, paint: 1 }; this.resize();
   }
   makeAir() { const q = this.q; this.pAO = new Program('ao', FS_VS, P.AO_FS, { SL: q.sl, ST: q.st }); this.pShaft = new Program('shaft', FS_VS, P.SHAFT_FS, { SN: q.sn }); }
-  makeShadows() { const s = this.q.sh; this.shadow = texture({ kind: 'array', w: s, h: s, d: 4, fmt: 'd16', compare: true }); this.shadowZ = rawDepth(this.shadow); this.shFB = [0, 1, 2, 3].map((l) => framebuffer([], { t: this.shadow, layer: l })); }
-  setQuality(name) { if (name === this.qName) return; const o = this.q; this.q = { ...QUALITY[name] }; this.qName = name; this.scale = this.q.scale; if (o.sh !== this.q.sh) { gl.deleteTexture(this.shadow.tex); this.makeShadows(); this.casc = [null, null, null, null]; } if (o.sl !== this.q.sl || o.st !== this.q.st || o.sn !== this.q.sn) this.makeAir(); if (o.taps !== this.q.taps) this.pLight = new Program('light', FS_VS, P.LIGHT_FS, { SHTAPS: this.q.taps }); this.w = 0; this.resize(); }
-  setScale(s) { s = clamp(s, 0.45, 1); if (Math.abs(s - this.scale) < 0.02) return; this.scale = s; this.allocRender(); }
+  makeShadows() { const s = this.q.sh; this.shadow = texture({ kind: 'array', w: s, h: s, d: 5, fmt: 'd16', compare: true }); this.shadowZ = rawDepth(this.shadow); this.far = null; this.farL = 3; this.shFB = [0, 1, 2, 3, 4].map((l) => framebuffer([], { t: this.shadow, layer: l })); }
+  setQuality(name) { if (name === this.qName) return; const o = this.q; this.q = { ...QUALITY[name] }; this.qName = name; this.top = 0; if (o.sh !== this.q.sh) { gl.deleteTexture(this.shadow.tex); this.makeShadows(); this.casc = [null, null, null, null]; } if (o.sl !== this.q.sl || o.st !== this.q.st || o.sn !== this.q.sn) this.makeAir(); if (o.taps !== this.q.taps) this.pLight = new Program('light', FS_VS, P.LIGHT_FS, { SHTAPS: this.q.taps }); this.w = 0; this.resize(); }
+  setScale(s) { s = clamp(s, 0.38, 1); if (Math.abs(s - this.scale) < 0.02) return; this.scale = s; this.allocRender(); }
   resize() {
-    const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.q.dpr), w = Math.max(320, Math.round(c.clientWidth * dpr)), h = Math.max(200, Math.round(c.clientHeight * dpr)); if (w === this.w && h === this.h) return false;
-    this.w = c.width = w; this.h = c.height = h; [this.hist0, this.hist1].forEach((t) => t && t.free()); this.hist0 = target(w, h, ['rgba16f']); this.hist1 = target(w, h, ['rgba16f']); this.hi = 0; this.post.resize(w, h);
+    const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.q.dpr, Math.sqrt((this.q.out * 1e6) / Math.max(1, c.clientWidth * c.clientHeight))), w = Math.max(320, Math.round(c.clientWidth * dpr)), h = Math.max(200, Math.round(c.clientHeight * dpr)); if (w === this.w && h === this.h) return false;
+    this.w = c.width = w; this.h = c.height = h; const was = this.top; this.top = Math.min(this.q.scale, Math.sqrt((this.q.px * 1e6) / (w * h))); /* q.out and q.px: millions of dots on the screen and in the picture behind it, whatever the size of the window */ this.scale = was && this.scale < was - 0.01 ? Math.max(0.4, (this.scale / was) * this.top) : this.top; [this.hist0, this.hist1].forEach((t) => t && t.free()); this.hist0 = target(w, h, ['rgba16f']); this.hist1 = target(w, h, ['rgba16f']); this.hi = 0; this.post.resize(w, h);
     this.allocRender(); return true;
   }
   allocRender() {
@@ -62,7 +63,7 @@ export class Renderer {
   // Hole in the street mesh for this frame (stairs down); call from begin().
   addCut(o) { if (this.cuts.length < 12) this.cuts.push(o); }
   setBoxes(cam) {
-    const U = this.ubo, p = cam.p; U.set('uMisc2', [this.rooms.length, this.cuts.length, this.under, 0]);
+    const U = this.ubo, p = cam.p; U.set('uMisc2', [this.rooms.length, this.cuts.length, this.under, this.farL]);
     this.rooms.forEach((o, i) => { const a = o.amb || [0.3, 0.26, 0.22], y = o.yaw || 0; U.set('uRoom', [o.x - p[0], o.y - p[1], o.z - p[2], Math.cos(y), o.hx, o.hy, o.hz, Math.sin(y), a[0], a[1], a[2], o.sky || 0], i * 12); });
     this.cuts.forEach((o, i) => { const y = o.yaw || 0; U.set('uCut', [o.x - p[0], o.z - p[2], o.hx, o.hz, Math.cos(y), Math.sin(y), 0, 0], i * 8); });
   }
@@ -87,20 +88,29 @@ export class Renderer {
     const L = sun, up = Math.abs(L[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0]; const r = norm(cross(up, L)), u = cross(L, r); const radii = this.radii = [cam.near3 || 9, clamp(alt * 0.5, 60, 260), clamp(alt * 2.2, 380, 1500), clamp(alt * 7, 2600, 7000)];
     const fl = Math.hypot(cam.f[0], cam.f[2]) || 1; const n = this.frameNo;
     for (let i = 0; i < 4; i++) {
-      const c = this.casc[i]; const due = !c || i === 0 || (i === 1 ? n % 2 === 1 : i === 2 ? n % 2 === 0 : n % 6 === 3) || Math.abs(dot(c.L, L) - 1) > 2e-6 * (i + 1) || Math.abs(c.R - radii[i]) > radii[i] * 0.06;
+      const c = this.casc[i]; if (i === 3 && this.farther(cam, L, r, u, radii[3], fl)) continue;
+      const due = !c || i === 0 || i === 3 || (i === 1 ? n % 2 === 1 : n % 4 === 0) || Math.abs(dot(c.L, L) - 1) > 2e-6 * (i + 1) || Math.abs(c.R - radii[i]) > radii[i] * 0.06;
       if (c && i > 0 && !due) { c.dirty = false; continue; }
       const R = c && Math.abs(c.R - radii[i]) < radii[i] * 0.06 ? c.R : radii[i]; let C;
       if (i === 0) C = cam.focus || cam.p; else { const k = R * 0.72; C = [cam.p[0] + (cam.f[0] / fl) * k * Math.min(1, fl * 1.4), i === 1 ? cam.p[1] + cam.f[1] * k * 0.9 : Math.min(cam.p[1], 60), cam.p[2] + (cam.f[2] / fl) * k * Math.min(1, fl * 1.4)]; if (i === 1 && cam.p[1] > R * 1.6) { const t = cam.f[1] < -0.12 ? Math.min((cam.p[1] - 8) / -cam.f[1], R * 7) : R; C = [cam.p[0] + cam.f[0] * t, cam.p[1] + cam.f[1] * t, cam.p[2] + cam.f[2] * t]; } }
       const tx = (2 * R) / this.q.sh; const cx = Math.floor(dot(C, r) / tx) * tx, cy = Math.floor(dot(C, u) / tx) * tx, D = Math.max(R * 2.2, i === 0 ? 420 : 1300), cz = Math.floor(dot(C, L) / 8) * 8;
       this.casc[i] = { r, u, L, R, D, cx, cy, cz, dirty: true };
     }
-    for (let i = 0; i < 4; i++) {
-      const c = this.casc[i], p = cam.p, s = 0.5 / c.R, q = -0.5 / c.D; const m = new Float32Array(16);
+    for (let i = 0; i < 5; i++) {
+      const c = i < 4 ? this.casc[i] : this.far, p = cam.p; if (!c) continue; const s = 0.5 / c.R, q = -0.5 / c.D; const m = new Float32Array(16);
       m[0] = c.r[0] * s; m[4] = c.r[1] * s; m[8] = c.r[2] * s; m[12] = (dot(p, c.r) - c.cx) * s + 0.5; m[1] = c.u[0] * s; m[5] = c.u[1] * s; m[9] = c.u[2] * s; m[13] = (dot(p, c.u) - c.cy) * s + 0.5; m[2] = c.L[0] * q; m[6] = c.L[1] * q; m[10] = c.L[2] * q; m[14] = (dot(p, c.L) - c.cz) * q + 0.5; m[15] = 1; c.uv = m;
-      const v = new Float32Array(m); for (let k = 0; k < 4; k++) { v[k * 4] = m[k * 4] * 2; v[k * 4 + 1] = m[k * 4 + 1] * 2; if (!caps.clip) v[k * 4 + 2] = m[k * 4 + 2] * 2; } v[12] -= 1; v[13] -= 1; if (!caps.clip) v[14] -= 1; c.vp = v; this.ubo.set('uShadowMat', m, i * 16);
+      const v = new Float32Array(m); for (let k = 0; k < 4; k++) { v[k * 4] = m[k * 4] * 2; v[k * 4 + 1] = m[k * 4 + 1] * 2; if (!caps.clip) v[k * 4 + 2] = m[k * 4 + 2] * 2; } v[12] -= 1; v[13] -= 1; if (!caps.clip) v[14] -= 1; c.vp = v; if (i < 4) this.ubo.set('uShadowMat', m, i * 16);
     }
     this.ubo.set('uCascade', this.casc.map((c) => c.R));
   }
+  // The outermost shadow map holds the whole city as far as the eye reaches. Drawn in one go it cost as much as the rest of the frame, so it is drawn in SLICES
+  // parts, one a frame, into a spare layer, and only when the camera, the sun or the clock have moved on; then the two layers change places.
+  farther(cam, L, r, u, R, fl) {
+    const c = this.casc[3], k = R * 0.72, C = [cam.p[0] + (cam.f[0] / fl) * k * Math.min(1, fl * 1.4), Math.min(cam.p[1], 60), cam.p[2] + (cam.f[2] / fl) * k * Math.min(1, fl * 1.4)], a = dot(C, r), b = dot(C, u);
+    const off = (q) => Math.max(Math.abs(a - q.cx), Math.abs(b - q.cy)) / R, bad = (q) => Math.abs(dot(q.L, L) - 1) > 4e-4 || Math.abs(q.R - R) > R * 0.3 || off(q) > 0.9; if (!c || bad(c)) { this.far = null; return false; } c.dirty = false; if (this.far && bad(this.far)) this.far = null;
+    if (!this.far && (off(c) > 0.05 || Math.abs(dot(c.L, L) - 1) > 8e-6 || Math.abs(c.R - R) > R * 0.06 || this.frameNo - (c.at || 0) > 420)) { const tx = (2 * R) / this.q.sh; this.far = { r, u, L, R, D: Math.max(R * 2.2, 1300), cx: Math.floor(a / tx) * tx, cy: Math.floor(b / tx) * tx, cz: Math.floor(dot(C, L) / 8) * 8, dirty: false, k: 0 }; } return true;
+  }
+  swapFar() { const f = this.far; if (!f || f.k < SLICES) return; f.at = this.frameNo; this.casc[3] = f; this.farL = 7 - this.farL; this.far = null; }
   frustum(m) { const row = (i) => [m[i], m[4 + i], m[8 + i], m[12 + i]]; const w = row(3), pl = []; for (const i of [0, 1]) { const r = row(i); pl.push([w[0] + r[0], w[1] + r[1], w[2] + r[2], w[3] + r[3]], [w[0] - r[0], w[1] - r[1], w[2] - r[2], w[3] - r[3]]); } return pl.map((p) => { const l = Math.hypot(p[0], p[1], p[2]); return p.map((q) => q / l); }); }
 
   // cam: {p, r, u, f, fov (deg), near, focus}; env: see game/environment.js; scene: {draw(ctx), forward(ctx), lamps(r)}
@@ -110,7 +120,7 @@ export class Renderer {
     const vp = m4Mul(proj(J[0], J[1]), view), vpn = m4Mul(proj(0, 0), view); const pv = this.prev || { vpn, p: cam.p }; const del = [cam.p[0] - pv.p[0], cam.p[1] - pv.p[1], cam.p[2] - pv.p[2]]; const T = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...del, 1]); const cut = Math.hypot(...del) > 400 || this.first; const prevVP = cut ? vpn : m4Mul(pv.vpn, T);
     U.set('uViewProj', vp).set('uInvViewProj', m4Invert(vp)).set('uViewProjNJ', vpn).set('uPrevViewProj', prevVP).set('uView', view); const Lk = this.setLight(env, dt); U.set('uCam', [...cam.p, env.time]).set('uCamDelta', [...del, Math.max(dt, 1e-4)]).set('uSun', [...this.keyDir, this.isSun ? 1 : 0]).set('uSunCol', [...this.keyCol, env.night]).set('uMoon', [...(env.moonTrue || env.moon), smooth(3, -9, Lk.el) * (1 - Lk.w.deck * 0.95) * (0.25 + 0.75 * (env.moonLit ?? 0.8))]);
     U.set('uRes', [this.rw, this.rh, 1 / this.rw, 1 / this.rh]).set('uProjInfo', [near, tx, ty, n % 64]).set('uJitter', [J[0], J[1], ...(this.pj || J)]).set('uWeather', [env.wet, env.cloud, this.haze, env.rain]).set('uWind', [this.cloudOff[0], this.cloudOff[1], env.wind, env.storm]).set('uMisc', [env.exposure || 1, env.flash, env.hour, env.lamps]); const hp = cam.focus || cam.p; U.set('uHero', [hp[0] - cam.p[0], hp[1] - cam.p[1], hp[2] - cam.p[2], 1.4]);
-    this.setBoxes(cam); this.shadowMats(cam, env.key, Math.max(4, cam.p[1])); U.upload(); this.pj = J; const planes = this.frustum(vpn); this.planes = planes;
+    this.swapFar(); this.setBoxes(cam); this.shadowMats(cam, env.key, Math.max(4, cam.p[1])); U.upload(); this.pj = J; const planes = this.frustum(vpn); this.planes = planes;
     const ctx = { r: this, cam, env, dt, frame: n, time: env.time, planes, q: this.q };
     // sky first so everything can read it
     this.mark('sky'); const K = this.sky.clouds, w = Lk.w, lut = this.sky.lut.tex[0]; K.place(cam, this.cloudT, this.cloudOff, w, { far: this.q.far, anvil: w.storm, flick: env.clouds && env.clouds.ltg !== undefined ? env.clouds.ltg : w.storm * 0.8, time: env.time }); const boil = this.boil = [this.cloudT / 95, 0.85 + 0.5 * smooth(20, 90, this.lapse), 0, 0];
@@ -119,11 +129,11 @@ export class Renderer {
     const H = this.hgt; if (H.stale || Math.abs(cam.p[0] - H.x) > 160 || Math.abs(cam.p[2] - H.z) > 160) { H.x = Math.round(cam.p[0] / 64) * 64; H.z = Math.round(cam.p[2] / 64) * 64; this.mark('height'); this.renderHeight(cam, scene, ctx); H.stale = false; H.on = 1; }
     // shadow cascades
     this.mark('shadow'); state.blend(null); state.depth(true, true, gl.LEQUAL); state.cull(null); gl.enable(gl.POLYGON_OFFSET_FILL); gl.clearDepth(1);
-    if (env.key[1] > -0.02) for (let i = 0; i < 4; i++) { const c = this.casc[i]; if (!c.dirty) continue; bindTarget(this.shFB[i]); gl.polygonOffset(i < 2 ? 1.1 : 1.6, i < 2 ? 1 : 2); gl.clear(gl.DEPTH_BUFFER_BIT); const vis = (x, y, z, rad) => { const a = x * c.r[0] + y * c.r[1] + z * c.r[2] + dot(cam.p, c.r) - c.cx, b = x * c.u[0] + y * c.u[1] + z * c.u[2] + dot(cam.p, c.u) - c.cy; const w = x * c.L[0] + y * c.L[1] + z * c.L[2] + dot(cam.p, c.L) - c.cz; return Math.abs(a) < c.R + rad && Math.abs(b) < c.R + rad && w > -c.D - rad; }; scene.draw({ ...ctx, pass: 'shadow', cascade: i, vp: c.vp, R: c.R, sphere: vis, box: (x0, y0, z0, x1, y1, z1) => vis((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2) }); }
+    if (env.key[1] > -0.02) for (let q = 0; q < 5; q++) { const c = q < 4 ? this.casc[q] : this.far, i = Math.min(q, 3); if (!c || (q < 4 ? !c.dirty : c.k && n % 4 !== 2)) continue; this.mark('shadow' + q); bindTarget(this.shFB[q < 3 ? q : q === 3 ? this.farL : 7 - this.farL]); gl.polygonOffset(i < 2 ? 1.1 : 1.6, i < 2 ? 1 : 2); if (q < 4 || !c.k) gl.clear(gl.DEPTH_BUFFER_BIT); const part = q === 4 ? c.k++ : -1, X0 = cam.p[0], Z0 = cam.p[2], mine = (x, z) => part < 0 || ((Math.imul(Math.round((x + X0) / 16 + 0.31), 73856093) ^ Math.imul(Math.round((z + Z0) / 16 + 0.31), 19349663)) >>> 4) % SLICES === part; const vis = (x, y, z, rad) => { const a = x * c.r[0] + y * c.r[1] + z * c.r[2] + dot(cam.p, c.r) - c.cx, b = x * c.u[0] + y * c.u[1] + z * c.u[2] + dot(cam.p, c.u) - c.cy; const w = x * c.L[0] + y * c.L[1] + z * c.L[2] + dot(cam.p, c.L) - c.cz; return Math.abs(a) < c.R + rad && Math.abs(b) < c.R + rad && w > -c.D - rad; }; scene.draw({ ...ctx, pass: 'shadow', cascade: i, vp: c.vp, R: c.R, slope: Math.max(0.02, c.L[1]) / Math.max(0.05, Math.hypot(c.L[0], c.L[2])), sphere: part < 0 ? vis : (x, y, z, rad) => mine(x, z) && vis(x, y, z, rad), box: (x0, y0, z0, x1, y1, z1) => { const x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = (z0 + z1) / 2, hx = (x1 - x0) / 2, hy = (y1 - y0) / 2, hz = (z1 - z0) / 2; if (!mine(x, z)) return false; const a = x * c.r[0] + y * c.r[1] + z * c.r[2] + dot(cam.p, c.r) - c.cx, b = x * c.u[0] + y * c.u[1] + z * c.u[2] + dot(cam.p, c.u) - c.cy; return Math.abs(a) < c.R + hx * Math.abs(c.r[0]) + hy * Math.abs(c.r[1]) + hz * Math.abs(c.r[2]) && Math.abs(b) < c.R + hx * Math.abs(c.u[0]) + hy * Math.abs(c.u[1]) + hz * Math.abs(c.u[2]) && vis(x, y, z, Math.hypot(hx, hy, hz)); } }); }
     gl.disable(gl.POLYGON_OFFSET_FILL);
     // G-buffer
     this.mark('gbuffer'); bindTarget(this.g); state.depth(true, true, gl.GREATER); state.cull('back'); gl.clearDepth(0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const sph = (x, y, z, rad) => { for (const p of planes) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -rad) return false; return true; }; const box = (x0, y0, z0, x1, y1, z1) => { for (const p of planes) if (p[0] * (p[0] > 0 ? x1 : x0) + p[1] * (p[1] > 0 ? y1 : y0) + p[2] * (p[2] > 0 ? z1 : z0) + p[3] < 0) return false; return true; };
-    scene.draw({ ...ctx, pass: 'g', vp, sphere: sph, box }); state.depth(false, false); state.cull(null); state.blend(null);
+    scene.draw({ ...ctx, pass: 'g', vp, sphere: sph, box, planes }); state.depth(false, false); state.cull(null); state.blend(null);
     const [g0, g1, g2, gv] = this.g.tex, dp = this.g.depth; const hist = this.hi ? this.hist1 : this.hist0, out = this.hi ? this.hist0 : this.hist1;
     this.mark('ao'); bindTarget(this.ao0); this.pAO.use({ tDepth: dp, tG1: g1, tHist: hist.t, tShadow: this.shadow, tShadowZ: this.shadowZ, uGi: this.q.gi && !this.first && !cut ? 1 : 0 }); fullscreen(); bindTarget(this.ao1); this.pAOB.use({ tA: this.ao0.tex[0], tB: this.ao0.tex[1], uDir: [1 / this.ao0.w, 0] }); fullscreen(); bindTarget(this.ao0); this.pAOB.use({ tA: this.ao1.tex[0], tB: this.ao1.tex[1], uDir: [0, 1 / this.ao0.h] }); fullscreen();
     this.mark('ssr'); bindTarget(this.ssr); if (this.first) { gl.clear(gl.COLOR_BUFFER_BIT); } else { this.pSSR.use({ tDepth: dp, tG1: g1, tHist: hist.t, uSteps: this.q.ssr }); fullscreen(); bindTarget(this.ssr1); this.pRB.use({ tA: this.ssr.t, tDepth: dp, tG1: g1 }); fullscreen(); }

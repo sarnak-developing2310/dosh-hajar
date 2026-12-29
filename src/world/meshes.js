@@ -61,17 +61,21 @@ const constInst = (x, y, z, s = 1, q = [0, 0, 0, 1], c = [1, 1, 1, 0]) => { gl.v
 
 // A single placed mesh (landmark, tile flyover)
 export class StaticMesh {
-  constructor(d, pos = [0, 0, 0], quat = [0, 0, 0, 1]) { this.vb = buffer(new Uint8Array(d.vb)); this.ib = buffer(d.ib, gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT; this.va = vao(ATTR(this.vb), this.ib); this.pos = pos; this.q = quat; if (d.min) { this.r = Math.hypot(Math.max(-d.min[0], d.max[0]), Math.max(-d.min[2], d.max[2])); this.y0 = d.min[1]; this.y1 = d.max[1]; } }
+  constructor(d, pos = [0, 0, 0], quat = [0, 0, 0, 1]) { this.vb = d.VB || buffer(new Uint8Array(d.vb)); this.ib = d.IB || buffer(d.ib, gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT; this.va = vao(ATTR(this.vb), this.ib); this.pos = pos; this.q = quat; if (d.min) { this.r = Math.hypot(Math.max(-d.min[0], d.max[0]), Math.max(-d.min[2], d.max[2])); this.y0 = d.min[1]; this.y1 = d.max[1]; } }
   draw(ctx, fade = 1) { const P = meshPrograms(), sh = ctx.pass === 'shadow', ht = ctx.pass === 'height'; const p = sh ? P.s : ht ? P.h : fade < 1 ? P.gf : P.g; p.use(sh || ht ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: fade }); gl.bindVertexArray(this.va); constInst(...this.pos, 1, this.q); gl.drawElements(gl.TRIANGLES, this.n, this.it, 0); }
   visible(ctx) { const c = ctx.cam.p; return ctx.sphere(this.pos[0] - c[0], this.pos[1] + (this.y0 + this.y1) / 2 - c[1], this.pos[2] - c[2], Math.hypot(this.r, (this.y1 - this.y0) / 2)); }
   free() { gl.deleteVertexArray(this.va); freeBuffer(this.vb); freeBuffer(this.ib); }
 }
 
 // Many copies of one mesh with position, rotation, velocity and colour
+const SHY = 46;
 export class Batch {
   constructor(d, max, o = {}) { this.max = max; this.vb = buffer(new Uint8Array(d.vb)); this.ib = buffer(d.ib, gl.ELEMENT_ARRAY_BUFFER); this.n = d.n; this.it = d.ib.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT; this.data = new Float32Array(max * 16); this.inst = buffer(this.data, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW); this.va = vao([...ATTR(this.vb), ...[4, 5, 6, 7].map((l, i) => ({ b: this.inst, loc: l, n: 4, stride: 64, off: i * 16, div: 1 }))], this.ib); this.count = 0; this.move = o.move; this.walk = o.walk; this.noShadow = o.noShadow; this.dirty = false; }
   clear() { this.count = 0; this.dirty = true; }
   add(x, y, z, s, q, vx, vy, vz, seed, r, g, b, w) { if (this.count >= this.max) return; const o = this.count++ * 16, d = this.data; d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = s; d[o + 4] = q[0]; d[o + 5] = q[1]; d[o + 6] = q[2]; d[o + 7] = q[3]; d[o + 8] = vx; d[o + 9] = vy; d[o + 10] = vz; d[o + 11] = seed; d[o + 12] = r; d[o + 13] = g; d[o + 14] = b; d[o + 15] = w; this.dirty = true; }
-  upload() { if (!this.dirty) return; gl.bindBuffer(gl.ARRAY_BUFFER, this.inst); if (this.count) gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data.subarray(0, this.count * 16)); this.dirty = false; }
-  draw(ctx) { if (!this.count) return; this.upload(); const P = meshPrograms(), sh = ctx.pass === 'shadow'; if (ctx.pass === 'height' || (sh && (this.noShadow || ctx.cascade === 3))) return; const p = sh ? (this.walk ? P.sw : P.s) : this.walk ? P.gw : this.move ? P.gm : P.g; p.use(sh ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: 1 }); gl.bindVertexArray(this.va); gl.drawElementsInstanced(gl.TRIANGLES, this.n, this.it, 0, this.count); }
+  // the copies within SHY metres of the eye go first: only they can throw a shadow into the sharpest shadow map
+  sort() { const d = this.data, e = Batch.eye, T = Batch.tmp; let n = 0; for (let i = 0; i < this.count; i++) { const o = i * 16, x = d[o] - e[0], z = d[o + 2] - e[1]; if (x * x + z * z > SHY * SHY) continue; if (n !== i) { const q = n * 16; T.set(d.subarray(o, o + 16)); d.copyWithin(o, q, q + 16); d.set(T, q); } n++; } this.nearN = n; this.ex = e[0]; this.ez = e[1]; }
+  upload() { if (!this.dirty) return; this.sort(); gl.bindBuffer(gl.ARRAY_BUFFER, this.inst); if (this.count) gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data.subarray(0, this.count * 16)); this.dirty = false; }
+  draw(ctx) { if (!this.count) return; this.upload(); const P = meshPrograms(), sh = ctx.pass === 'shadow'; if (ctx.pass === 'height' || (sh && (this.noShadow || ctx.cascade === 3))) return; const p = sh ? (this.walk ? P.sw : P.s) : this.walk ? P.gw : this.move ? P.gm : P.g; p.use(sh ? { uLVP: ctx.vp } : { tM0: matTextures.m0, tM1: matTextures.m1, uFade: 1 }); const k = sh && ctx.cascade === 0 && Math.abs(this.ex - Batch.eye[0]) + Math.abs(this.ez - Batch.eye[1]) < 2 ? this.nearN : this.count; if (!k) return; gl.bindVertexArray(this.va); gl.drawElementsInstanced(gl.TRIANGLES, this.n, this.it, 0, k); }
 }
+Batch.eye = [0, 0]; Batch.tmp = new Float32Array(16);

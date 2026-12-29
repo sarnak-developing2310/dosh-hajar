@@ -25,8 +25,8 @@ export default class Street {
     if ((this.hours -= dt) < 0) { this.hours = 0.7; this.setHours(false); }
     const rate = dt * (g.clock && g.clock.lapse ? 3 : 0.45); for (let i = 0; i < 64; i++) { const d = this.want[i] - this.open[i]; if (d) { const a = this.open[i]; this.open[i] = Math.abs(d) <= rate ? this.want[i] : a + Math.sign(d) * rate; if (a > 0.5 !== this.open[i] > 0.5) this.stale = true; } }
     if ((this.tick -= dt) < 0) { this.tick = 0.2; this.choose(p); this.pickLamps(p); if (this.stale) this.relist(); }
-    // at most one upload a frame, then a few boards a frame: neither may cause a hitch
-    if (this.ready.length) this.put(this.ready.shift()); else for (let n = 0; n < 2 && this.paint.length; n++) { const [b, d] = this.paint.shift(); if (!b.dead) b.boards.push(g.boards.add(d)); }
+    // at most one upload a frame, then one board a frame: neither may cause a hitch
+    if (this.ready.length) this.put(this.ready.shift()); else while (this.paint.length) { const [b, d] = this.paint.shift(); if (b.dead) continue; b.boards.push(g.boards.add(d)); break; }
   }
   choose(p) { // which blocks to ask for and which to let go; nearest first, two jobs at a time
     const i0 = Math.floor((p[0] + HALF) / 64), j0 = Math.floor((p[2] + HALF) / 64); let best = null, bd = this.stats.tris > 265000 ? 44 : NEAR; /* in the densest quarters the outer ring stays painted */ const gap = (i, j) => { const x = (i + 0.5) * 64 - HALF, z = (j + 0.5) * 64 - HALF; return Math.hypot(Math.max(0, Math.abs(p[0] - x) - 32), Math.max(0, Math.abs(p[2] - z) - 32)); };
@@ -37,7 +37,7 @@ export default class Street {
   }
   put([k, r]) {
     const g = this.g; if (this.blocks.has(k.key) || !g.city.tiles.get(k.tile)) return; const b = { ...k, x: r.x, z: r.z, lamps: r.lamps, posts: r.posts, steam: r.steam.map((s) => ({ ...s, h: null })), boards: [], mark: null, n: 0, y1: 0 };
-    if (r.vis) { const v = r.vis; b.vb = buffer(new Uint8Array(v.vb)); b.ib = buffer(v.ib, gl.ELEMENT_ARRAY_BUFFER); b.va = vao(ATTR(b.vb), b.ib); b.n = v.n; b.it = v.ib.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT; b.min = v.min; b.max = v.max; b.y1 = v.max[1]; }
+    if (r.vis) { const v = r.vis; b.vb = buffer(new Uint8Array(v.vb)); b.ib = buffer(v.ib, gl.ELEMENT_ARRAY_BUFFER); b.va = vao(ATTR(b.vb), b.ib); b.n = v.n; b.it = v.ib.BYTES_PER_ELEMENT === 2 ? gl.UNSIGNED_SHORT : gl.UNSIGNED_INT; b.cells = v.cells; b.min = v.min; b.max = v.max; b.y1 = v.max[1]; }
     if (r.col) b.mark = g.world.addMark({ x: r.x, y: 0, z: r.z }, r.col); g.city.setNear(k.tile, k.block, true); this.blocks.set(k.key, b);
     for (const s of r.boards) { const [t, i] = s.key.split('|'); this.paint.push([b, { p: s.p, yaw: s.yaw, w: s.w, h: s.h, range: s.r || 85, glow: s.n || 0, night: true, back: false, art: t === 'poster' ? posterArt(+i) : boardArt(s.key) }]); }
     this.stats.blocks = this.blocks.size; this.stats.ms = r.ms; this.stats.tris = 0; for (const q of this.blocks.values()) this.stats.tris += q.n / 3; this.stale = true;
@@ -49,9 +49,10 @@ export default class Street {
   pickLamps(p) { const E = this.g.env, L = this.lit; L.length = 0; if (!E || !(E.lamps > 0.02)) return; for (const b of this.blocks.values()) for (const l of b.lamps) { l.d = Math.hypot(l.p[0] - p[0], l.p[2] - p[2]); if (l.d < 62 && this.isUp(l.g)) L.push(l); } L.sort((a, b) => a.d - b.d); if (L.length > 64) L.length = 64; }
   begin() { if (this.g.R.under > 0.5) this.vis.length = 0; }
   draw(ctx) {
-    if (ctx.pass === 'height' || this.g.R.under > 0.5 || !this.blocks.size) return; const sh = ctx.pass === 'shadow'; if (sh && ctx.cascade === 3) return; const P = programs(), p = sh ? P.s : P.g, c = ctx.cam.p; let on = false;
+    if (ctx.pass === 'height' || this.g.R.under > 0.5 || !this.blocks.size) return; const sh = ctx.pass === 'shadow'; if (sh && ctx.cascade > 1) return; /* the wide shadow maps take the plain walls */ const P = programs(), p = sh ? P.s : P.g, c = ctx.cam.p; let on = false;
     for (const b of this.blocks.values()) { if (!b.n) continue; const y = (b.y1 / 2) - c[1], hx = (b.max[0] - b.min[0]) / 2, hz = (b.max[2] - b.min[2]) / 2; if (!ctx.sphere(b.x + (b.max[0] + b.min[0]) / 2 - c[0], y, b.z + (b.max[2] + b.min[2]) / 2 - c[2], Math.hypot(hx, hz, b.y1 / 2))) continue;
-      if (!on) { on = true; p.use(sh ? { uLVP: ctx.vp, uOpen: this.open } : { tM0: matTextures.m0, tM1: matTextures.m1, uOpen: this.open }); state.cull(null); gl.disable(gl.CULL_FACE); if (sh) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2.5, 4); } } const o = this.off; o[0] = b.x - c[0]; o[1] = -c[1]; o[2] = b.z - c[2]; p.set({ uOff: o }); gl.bindVertexArray(b.va); gl.drawElements(gl.TRIANGLES, b.n, b.it, 0); }
+      if (!on) { on = true; p.use(sh ? { uLVP: ctx.vp, uOpen: this.open } : { tM0: matTextures.m0, tM1: matTextures.m1, uOpen: this.open }); state.cull(null); gl.disable(gl.CULL_FACE); if (sh) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2.5, 4); } } const o = this.off; o[0] = b.x - c[0]; o[1] = -c[1]; o[2] = b.z - c[2]; p.set({ uOff: o }); gl.bindVertexArray(b.va); const K = b.cells, sz = b.it === gl.UNSIGNED_SHORT ? 2 : 4; let a = 0, n = 0;
+      for (let k = 0; k <= K.length; k += 8) { if (k < K.length && ctx.box(o[0] + K[k + 2], o[1] + K[k + 3], o[2] + K[k + 4], o[0] + K[k + 5], o[1] + K[k + 6], o[2] + K[k + 7])) { if (!n) a = K[k]; n = K[k] + K[k + 1] - a; } else if (n) { gl.drawElements(gl.TRIANGLES, n, b.it, a * sz); n = 0; } } }
     if (on) { if (sh) { gl.polygonOffset(0, 0); gl.disable(gl.POLYGON_OFFSET_FILL); } state.cull(gl.BACK); gl.enable(gl.CULL_FACE); }
   }
   lamps(r) { const E = this.g.env.lamps; if (!(E > 0.02)) return; for (const l of this.lit) { const k = 5.5 * E * Math.min(1, (62 - l.d) / 12); r.addLamp(l.p[0], l.p[1], l.p[2], l.r, l.c[0] * k, l.c[1] * k, l.c[2] * k); } }

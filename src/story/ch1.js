@@ -6,17 +6,17 @@ export default `
 : if !begun
 : main
 : cut
+: film
 : ch 1
 : prio 100
 @flag begun
 @give umbrella
 @bars
-@fade 1 0
 @music morning 3
 @loop station_hall 0.45
-> Nothing much. A train came in early.
-@fade 0 2.2
 @shot from sealdah -6.4 4.2 15.6 to sealdah -4.8 1.9 8.1 look sealdah 36.6 8.2 -42.2 sec 12 fov 42 go
+@wait 1.6
+> Nothing much. A train came in early.
 > The 4:20 from Krishnanagar is booked into Sealdah at 6:46. That Monday it came in at 6:38.
 > It had been early once in my whole life, and it chose the day nobody was waiting for me.
 @card 06:38 | ছ’টা আটত্রিশ | Monday, 14 September 2026. Sealdah

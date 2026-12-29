@@ -91,7 +91,7 @@ export class Run {
   after(c) { return Math.max(...c.O.map((o) => { const j = this.sc.code[this.sc.code.findIndex((x, i) => i >= o.to && x.k === 'jmp' && x.to > i)]; return j ? j.to : this.pc + 1; })); }
   async say(c) {
     const st = this.st, t = st.fill(c.t), who = c.who; this.lines++; st.stage.speak(who, c.face, c.anim); st.trace && st.trace('say', who, t, c);
-    const o = { bn: c.bn || undefined, face: c.face || undefined }; if (this.sc.quiet) { o.auto = readSecs(t); o.quiet = true; } if (this.sc.on.some((x) => x.startsWith('call'))) o.phone = true;
+    const o = { bn: c.bn || undefined, face: c.face || undefined }; if (this.sc.film) o.auto = 1.2 + t.length * 0.022; /* goes on by itself */ if (this.sc.quiet) { o.auto = readSecs(t); o.quiet = true; } if (this.sc.on.some((x) => x.startsWith('call'))) o.phone = true;
     await this.race(st.ui.say(who, t, o)); st.stage.quiet(who);
   }
   done() { for (const l of this.loops) try { l.stop(1.5); } catch { /* gone */ } this.loops = []; if (this.barred) this.st.ui.bars(false); const au = this.st.g.audio; if (this.music && au && au.music) au.music('auto', { fade: 4 }); }

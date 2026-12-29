@@ -114,13 +114,15 @@ export function genMips(t) { gl.activeTexture(gl.TEXTURE0 + 15); gl.bindTexture(
 export const freeTex = (t) => { if (t) { for (let i = 0; i < bound.length; i++) if (bound[i] === t.tex) bound[i] = null; mem.tex -= t.bytes || 0; gl.deleteTexture(t.tex); } };
 
 // ---------------------------------------------------------------- framebuffers
+const fine = new Set();
 // colors: list of {t, layer, level, face}; depth: same form or null
 export function framebuffer(colors, depth) {
   const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
   const at = (point, a) => { const t = a.t; if (t.kind === 'array' || t.kind === '3d') gl.framebufferTextureLayer(gl.FRAMEBUFFER, point, t.tex, a.level || 0, a.layer || 0); else gl.framebufferTexture2D(gl.FRAMEBUFFER, point, t.kind === 'cube' ? gl.TEXTURE_CUBE_MAP_POSITIVE_X + (a.face || 0) : gl.TEXTURE_2D, t.tex, a.level || 0); };
   colors.forEach((c, i) => at(gl.COLOR_ATTACHMENT0 + i, c)); if (depth) at(gl.DEPTH_ATTACHMENT, depth);
   if (colors.length) gl.drawBuffers(colors.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); else { gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); }
-  const s = gl.checkFramebufferStatus(gl.FRAMEBUFFER); if (s !== gl.FRAMEBUFFER_COMPLETE) throw new Error('Framebuffer incomplete 0x' + s.toString(16) + ' ' + colors.map((c) => c.t.fmt).join());
+  // asked once for each combination of formats: the question makes the browser wait for the graphics card
+  const kind = colors.map((c) => c.t.fmt).join() + (depth ? '|' + depth.t.fmt : ''); if (!fine.has(kind)) { fine.add(kind); const s = gl.checkFramebufferStatus(gl.FRAMEBUFFER); if (s !== gl.FRAMEBUFFER_COMPLETE) throw new Error('Framebuffer incomplete 0x' + s.toString(16) + ' ' + kind); }
   const r = colors[0] || depth; const lv = r.level || 0; return { fb: f, w: Math.max(1, r.t.w >> lv), h: Math.max(1, r.t.h >> lv) };
 }
 export function target(w, h, fmts, o = {}) {
@@ -136,6 +138,9 @@ export function bindTarget(t, x = 0, y = 0, w, h) {
 // ---------------------------------------------------------------- buffers and vertex arrays
 export const mem = { buf: 0, tex: 0 }; const sizes = new WeakMap(); // bytes held on the graphics chip
 export function buffer(data, tgt = gl.ARRAY_BUFFER, usage = gl.STATIC_DRAW) { const b = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(tgt, b); gl.bufferData(tgt, data, usage); sizes.set(b, data.byteLength); mem.buf += data.byteLength; return b; }
+// an empty buffer of the right size, filled piece by piece with fillBuffer: a big mesh handed over in one go stops the picture
+export function roomBuffer(size, tgt = gl.ARRAY_BUFFER) { const b = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(tgt, b); gl.bufferData(tgt, size, gl.STATIC_DRAW); sizes.set(b, size); mem.buf += size; return b; }
+export function fillBuffer(b, tgt, at, bytes) { gl.bindVertexArray(null); gl.bindBuffer(tgt, b); gl.bufferSubData(tgt, at, bytes); }
 export function freeBuffer(b) { if (!b) return; mem.buf -= sizes.get(b) || 0; sizes.delete(b); gl.deleteBuffer(b); }
 // attrs: [{b, loc, n, type, norm, int, stride, off, div}]
 export function vao(attrs, index) {
