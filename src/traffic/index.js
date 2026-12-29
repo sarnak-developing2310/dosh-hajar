@@ -75,7 +75,7 @@ export default class Traffic {
       { key: key + 'b', bg: band, lines: [{ t: state ? no : 'হর্ন প্লিজ', s: 0.62, max: 0.62, c: ink, w: 800 }], draw: (x, W, H) => { if (!state) { flower(x, H * 0.5, H / 2, H * 0.2); flower(x, W - H * 0.5, H / 2, H * 0.2); } } }];
   }
   begin(cam) { if (this.ready) this.trams.begin(cam); }
-  draw(ctx) { if (!this.ready || this.g.under) return; this.g.bike.draw(ctx); for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
+  draw(ctx) { if (!this.ready || this.g.under) return; this.g.bike.draw(ctx); if (this.g.ui && this.g.ui.trail) this.g.ui.trail.draw(ctx); for (const k in this.b) this.b[k].draw(ctx); const T = this.trams.b; for (const k in T) T[k].draw(ctx); }
   // head lamps with a beam on the road for the nearest, a soft red behind, and the glow of the signals
   lamps(r) {
     if (!this.ready || this.g.under) return; const n = this.night; this.trams.lamps(r, n); if (n < 0.05) return; let heads = 0, tails = 0; const mine = this.wheel.on ? [this.wheel.car, ...this.drive.list] : this.drive.list; for (const v of mine) { if (!v.K.snd || !(v.dc < 80)) continue; const S = Math.sin(v.yaw), K = Math.cos(v.yaw), f = v.len / 2 + 0.25, big = v.K.big ? 1.4 : v.wid < 1 ? 0.6 : 1; if (heads < 22) { heads++; r.addLamp(v.x + S * f, v.y + 0.85, v.z + K * f, 19, 26 * n * big, 22 * n * big, 15 * n * big, S * 0.98, -0.2, K * 0.98, 0.8); } if (v.dc < 45 && tails < 14) { tails++; r.addLamp(v.x - S * (f + 0.15), v.y + 0.8, v.z - K * (f + 0.15), 4, (v.brake ? 3.4 : 1.2) * n, 0.12 * n, 0.06 * n); } }

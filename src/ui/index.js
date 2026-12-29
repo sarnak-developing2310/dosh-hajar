@@ -15,6 +15,8 @@ import { work, rooms } from './apps/town.js';
 import { camera, Photo } from './apps/camera.js';
 import { map, mapKit } from './apps/map.js';
 import { Guide } from './guide.js';
+import { MiniMap } from './minimap.js';
+import { Trail } from './trail.js';
 import { openBook } from './book.js';
 import { sheet } from './sheets.js';
 import { menu } from './menus.js';
@@ -28,7 +30,7 @@ export default class UI {
   constructor(g) {
     this.g = g; g.ui = g.ui || this; this.root = document.getElementById('ui') || document.body.appendChild(h('div#ui')); this.at = {}; this.holds = [];
     for (const k of ['marks', 'hud', 'work', 'bars', 'cards', 'talk', 'touch', 'stage', 'toasts', 'title', 'fade']) this.root.append((this.at[k] = h('div.u.u-' + k)));
-    this.rem = 16; this.settings = new Settings(this); this.layers = new Layers(this); this.saves = new Saves(this); this.hud = new Hud(this); this.talk = new Talk(this); this.phone = new Phone(this); this.cam = new Photo(this); this.guide = new Guide(this); this.meters = new Meters(this); this.touch = new Touch(this); this.parts = [this.hud, this.talk, this.phone, this.cam, this.guide, this.touch];
+    this.rem = 16; this.settings = new Settings(this); this.layers = new Layers(this); this.saves = new Saves(this); this.hud = new Hud(this); this.talk = new Talk(this); this.phone = new Phone(this); this.cam = new Photo(this); this.guide = new Guide(this); this.mini = new MiniMap(this); this.trail = new Trail(this); this.meters = new Meters(this); this.touch = new Touch(this); this.parts = [this.hud, this.talk, this.phone, this.cam, this.guide, this.mini, this.touch];
     for (const a of [map, messages, calls, work, rooms, wallet, weather, calendar, camera, music, settingsApp]) this.phone.app(a);
     addEventListener('resize', () => this.resize()); this.resize(); this.wire(); this.settings.on(() => this.tune()); this.tune();
   }
@@ -96,7 +98,9 @@ export default class UI {
 
   // ---------------------------------------------------------------- phone
   // draws a way into the picture: await ui.way([x, z], 'Coffee House') plans it from where he stands and shows the first turn; ui.way(null) stops
-  async way(p, name, o = {}) { if (!p) return this.guide.clear(); if (!this.mapKit) this.mapKit = await mapKit(this); const g = this.g, P = g.player.p, to = p.length > 2 ? [p[0], p[2]] : p, L = await this.mapKit.ways.plans([P[0], P[2]], to, g.clock.t, o); const w = o.walk ? L.find((q) => q.legs.every((l) => l.kind === 'walk')) || L[0] : L[0]; if (w) this.guide.set(w, { kind: 'goal', n: name || 'there', bn: '', x: to[0], z: to[1] }); return w || null; }
+  // the way along the streets by whatever he sits on now: on foot, by bicycle, at the wheel
+  async road(p, name, o = {}) { if (!this.mapKit || !this.mapKit.ways) await mapKit(this); else await mapKit(this); const g = this.g, P = g.player.p, to = p.length > 2 ? [p[0], p[2]] : p, L = this.mapKit.ways.roadLeg([P[0], P[2]], to, g.clock.t, this.guide.kind); if (!L) return null; const w = { legs: [{ from: '', to: name || '', ...L }], fare: 0, dep: L.dep, arr: L.arr, mins: Math.max(1, Math.round((L.arr - L.dep) / 60)), fareRun: !!o.fare }; this.guide.set(w, { kind: 'goal', n: name || 'there', bn: '', x: to[0], z: to[1] }); return w; }
+  async way(p, name, o = {}) { if (!p) return this.guide.clear(); if (this.g.player && this.g.player.bike) return this.road(p, name); if (!this.mapKit) this.mapKit = await mapKit(this); const g = this.g, P = g.player.p, to = p.length > 2 ? [p[0], p[2]] : p, L = await this.mapKit.ways.plans([P[0], P[2]], to, g.clock.t, o); const w = o.walk ? L.find((q) => q.legs.every((l) => l.kind === 'walk')) || L[0] : L[0]; if (w) this.guide.set(w, { kind: 'goal', n: name || 'there', bn: '', x: to[0], z: to[1] }); return w || null; }
   ring(id) { return ring(this, id); }          // -> 'answer' | 'later'
   photo() { this.cam.open(); }
   late() { this.cam.late(); }                  // right after the frame is drawn, while its pixels can still be read

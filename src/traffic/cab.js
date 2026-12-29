@@ -14,7 +14,8 @@ export class Cab {
   }
   places() {
     const g = this.g, p = g.player.p, L = [], s = g.s, add = (id, t, x, z, yaw) => { const km = (Math.hypot(x - p[0], z - p[2]) * 1.32) / 1000; if (km > 0.45) L.push({ id, t, x, z, yaw, km }); };
-    const H = s.home && g.places && g.places.doors ? g.places.doors.door(s.home.id) : null; if (H) add('home', 'Home', H[0], H[2]); for (const k of TO) { const w = WHERE[k]; if (w) add(k, w.name, w.x, w.z, w.yaw); } return L.sort((a, b) => (a.id === 'home' ? -1 : b.id === 'home' ? 1 : a.km - b.km));
+    const U = g.ui, G = U && U.guide, M = (G && G.plan && G.to) || (U && U.hud && U.hud.goal && U.hud.goal.p && { n: 'Where I am expected', x: U.hud.goal.p[0], z: U.hud.goal.p[2] }) || null; if (M && M.x !== undefined) add('goal', M.n || 'The place on my map', M.x, M.z);
+    const H = s.home && g.places && g.places.doors ? g.places.doors.door(s.home.id) : null; if (H) add('home', 'Home', H[0], H[2]); for (const k of TO) { const w = WHERE[k]; if (w) add(k, w.name, w.x, w.z, w.yaw); } const rank = (q) => (q.id === 'goal' ? 0 : q.id === 'home' ? 1 : 2); return L.sort((a, b) => rank(a) - rank(b) || a.km - b.km);
   }
   // where he stops: at the kerb of the street the place is named after, if that is close; otherwise at the place itself
   stop(q) {
