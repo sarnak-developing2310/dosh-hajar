@@ -13,7 +13,7 @@ export class Bicycle {
     this.g = g; this.p = [0, 0, 0]; this.yaw = 0; this.v = 0; this.steer = 0; this.roll = 0; this.pitch = 0; this.phase = 0.2; this.spin = 0; this.up = 0; this.foot = 1; this.mt = 0; this.on = false; this.here = false; this.rec = null; this.t = 0; this.cool = 0; this.clk = 0; this.bars = { steer: 0, up: 0, foot: 1 }; this.b = null;
     const S = g.spots, P = () => g.player; if (!S) return;
     S.add({ id: 'bike_on', p: () => (this.here && !this.on ? this.p : null), r: 1.9, prio: 1, label: 'Your bicycle', bn: 'সাইকেল', sub: () => (this.own ? 'Get on' : 'Get on. Hired till midnight'), fn: () => this.get() });
-    S.add({ id: 'bike_off', bike: true, p: () => P().p, r: 3, label: 'Get off', bn: 'নামুন', when: () => Math.abs(this.v) < 1.6, fn: () => this.off() });
+    S.add({ id: 'bike_off', bike: true, p: () => P().p, r: 3, label: 'Get off', bn: 'নামুন', when: () => this.on && Math.abs(this.v) < 1.6, fn: () => this.off() });
     S.add({ id: 'cycle_shop', p: SHOP.p, r: 2.6, label: 'Netai’s cycle stall', bn: 'নিতাইয়ের সাইকেলের দোকান', sub: () => (this.own ? 'Everything still turning?' : 'From ₹50 a day'), fn: () => this.shop() });
   }
   load() {
