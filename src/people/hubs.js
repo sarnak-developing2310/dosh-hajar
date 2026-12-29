@@ -126,7 +126,7 @@ export class Hubs {
   }
   // ---- a bus or tram has stopped: some get in, some get out
   board() {
-    const C = this.C, G = this.g.traffic; if (!G || !G.drive) return; const V = this.halts || (this.halts = []); V.length = 0; for (const v of G.drive.list) if (v.K && v.K.big && v.kind !== 'lorry') { if (v.hold > 1.5) V.push(v); else if (!(v.hold > 0)) v.let = 0; }
+    const C = this.C, G = this.g.traffic; if (!G || !G.drive) return; const V = this.halts || (this.halts = []); V.length = 0; for (const v of G.drive.list) if (v.K && v.K.big && v.kind !== 'lorry') { if (v.hold > 1.5) V.push(v); else if (!(v.hold > 0)) v.let = 0; } const w = G.wheel; if (w && w.on && w.K.big) { if (w.car.hold > 1.5) V.push(w.car); else w.car.let = 0; } // the bus he drives himself
     if (G.trams && G.trams.live) for (const q of G.trams.live.values()) if (!q.hide && q.d < 90) for (const c of q.cars) { const v = c.stop || (c.stop = { tram: 1, x: 0, z: 0, yaw: 0, len: 12, wid: 2.1, hold: 0, v: 0, let: 0 }); v.x = c.p[0]; v.z = c.p[2]; v.yaw = c.yaw; v.v = q.spd; v.hold = q.state === 'dwell' ? 9 : 0; if (v.hold) V.push(v); else v.let = 0; }
     for (const v of V) {
       if (Math.hypot(v.x - C.cx, v.z - C.cz) > 72) continue; const h = this.near.find((q) => (v.tram ? q.k === 'tram' : q.k === 'bus') && q.l && Math.hypot(q.x - v.x, q.z - v.z) < 17); if (!h) continue; const D = [door(v, 0), door(v, 1)];
@@ -136,7 +136,7 @@ export class Hubs {
   }
   boarding(p, dt) {
     const C = this.C, v = p.bus, D = v && door(v, p.door), gone = !v || !(v.hold > 0) || v.v > 0.5 || (p.t -= dt) < 0; if (gone) { p.state = 'stand'; p.bus = null; p.t = 20 + C.rnd() * 60; if (p.sp) { p.tx = p.sp.x; p.tz = p.sp.z; p.yw = p.sp.yaw; } return; }
-    const dx = D[0] - p.x, dz = D[1] - p.z, d = Math.hypot(dx, dz); if (d < 0.42) { this.buses++; return C.remove(p); } const s = Math.min(d, 1.9 * dt); p.x += (dx / d) * s; p.z += (dz / d) * s; const y = this.g.world.groundY(p.x, p.z); if (y > -1) p.y += (y - p.y) * Math.min(1, 9 * dt); C.turn(p, Math.atan2(dx, dz), 8, dt); C.anim(p, 'brisk', p.arm);
+    const dx = D[0] - p.x, dz = D[1] - p.z, d = Math.hypot(dx, dz); if (d < 0.42) { this.buses++; if (v.own) this.g.traffic.wheel.ticket(); return C.remove(p); } const s = Math.min(d, 1.9 * dt); p.x += (dx / d) * s; p.z += (dz / d) * s; const y = this.g.world.groundY(p.x, p.z); if (y > -1) p.y += (y - p.y) * Math.min(1, 9 * dt); C.turn(p, Math.atan2(dx, dz), 8, dt); C.anim(p, 'brisk', p.arm);
   }
 }
 // the two doors are on the left side, where the pavement is

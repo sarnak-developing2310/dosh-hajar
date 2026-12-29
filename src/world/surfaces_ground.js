@@ -100,6 +100,7 @@ void main(){
   else if(c==14u){float d=max(vU.x,0.),b=vU.y,sd=float(vSd)/255.;float ca=cos(vAn),sa=sin(vAn);vec2 q=mat2(ca,-sa,sa,ca)*p;float n3=texture(tM0,vec3(p/8.7+.4,12.),TB).r;
     // four real pavement kinds by street: grey cement squares, cream and red blocks, large cement slabs, worn brick-red tiles
     if(sd<.42)m=mt(q,2.4,7.);else if(sd<.66){m=mt(q,2.4,7.);vec2 h=floor(q/1.2);m.a*=mod(h.x+h.y,2.)<.5?vec3(1.12,1.04,.90):vec3(1.02,.66,.54);}else if(sd<.88){m=tint(mt(q,5.,2.),vec3(.80,.76,.74));}else m=tint(mt(q,2.0,7.),vec3(1.06,.74,.62));
+    if(vC.y==6u)m=tint(mt(q,sd<.5?3.:2.2,sd<.72?2.:9.),sd<.3?vec3(.86,.83,.82):sd<.6?vec3(.74,.72,.73):sd<.72?vec3(.86,.62,.52):vec3(.92,.89,.86)); // the low edge of a lane: cement, stone, or red oxide
     m.a*=mix(vec3(.90,.88,.96),vec3(1.09,1.05,.99),pe(n3,.49));
     float br2=.6*nz2+.4*n3,bk=pe(br2,.60);Mt e=tint(mt(p,6.,9.),vec3(.92,.88,.88));m=mx(m,e,bk);m.a*=1.-.25*rim(br2,.60);
     // damp, dust and moss at the foot of the wall, kerb stone at the other edge

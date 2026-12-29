@@ -3,7 +3,10 @@ import { Batch } from '../world/meshes.js';
 import { RideFrame } from '../world/rides.js';
 import { Mesh } from '../core/mesh.js';
 import { TramTimes } from './tramline.js';
-import { tramCar, fanBlades, sitter, frameSpec, FANS, SEATS, POLE_TIP, FLOOR, HALF, CEIL, W } from './tram_model.js';
+import { Hand } from './hand.js';
+import { qEuler, qMul, qAxis } from '../core/math.js';
+import { needle } from '../rail/cab_model.js';
+import { tramCar, motorman, handle, arm, NOTCH, WHEEL, fanBlades, sitter, frameSpec, FANS, SEATS, POLE_TIP, FLOOR, HALF, CEIL, W } from './tram_model.js';
 import { person } from './models.js';
 import { lin } from './drive.js';
 
@@ -14,8 +17,8 @@ const rnd = (a, b) => { let h = Math.imul(a + 17, 0x9e3779b1) ^ Math.imul(b + 5,
 
 export class Trams {
   constructor(g) {
-    this.g = g; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }); this.b = { front: B(tramCar(1), 14), rear: B(tramCar(0), 14), fan: B(fanBlades(), 24, { noShadow: 1 }), sit: B(sitter(), 90), stand: B(conductor(), 12) };
-    this.T = new TramTimes(g.data.transit.tram, g.roads); this.now = []; this.live = new Map(); this.boxes = []; this.o = {}; this.a = [0, 0]; this.c = [0, 0]; this.ride = null; this.snd = [];
+    this.g = g; const B = (m, n, o) => new Batch(m.build(), n, { move: 1, ...o }); this.b = { front: B(tramCar(1), 14), rear: B(tramCar(0), 14), fan: B(fanBlades(), 24, { noShadow: 1 }), sit: B(sitter(), 90), stand: B(conductor(), 12), man: B(motorman(0), 14), idle: B(motorman(1), 2), notch: B(handle(), 14, { noShadow: 1 }), arm: B(arm(), 2, { noShadow: 1 }), needle: B(needle(), 14, { noShadow: 1 }) };
+    this.T = new TramTimes(g.data.transit.tram, g.roads); this.now = []; this.live = new Map(); this.boxes = []; this.o = {}; this.a = [0, 0]; this.c = [0, 0]; this.ride = null; this.snd = []; this.hand = new Hand(g, this);
   }
   paths() { return this.T.lines.flatMap((l) => l.path); }
   body(T) { // everything that belongs to one trip while it is on the road
@@ -30,11 +33,11 @@ export class Trams {
   sits(T, k, i) { return rnd(T.key * 2 + k, i) < 0.16 + 0.42 * (this.crowd ?? 0.5); }
 
   update(dt, t) {
-    const g = this.g, P = g.player ? g.player.p : g.cam.p, mine = g.player && g.player.frame, o = this.o; this.crowd = 0.5; if (g.sim && g.sim.traffic) { const v = g.sim.traffic(t); if (Number.isFinite(v)) this.crowd = Math.min(1, v); } this.T.active(t, this.now); this.boxes.length = 0; this.tick = (this.tick || 0) + 1; for (const k in this.b) this.b[k].clear();
+    const g = this.g, P = g.player ? g.player.p : g.cam.p, mine = g.player && g.player.frame, o = this.o; this.crowd = 0.5; if (g.sim && g.sim.traffic) { const v = g.sim.traffic(t); if (Number.isFinite(v)) this.crowd = Math.min(1, v); } this.T.active(t, this.now); for (const q of this.live.values()) if ((q.hand || (q.shift && t + q.shift < q.T.t1)) && !this.now.some((n) => n.key === q.T.key)) this.now.push(q.T); /* the one he drives, or has driven, keeps its own time */ this.boxes.length = 0; this.tick = (this.tick || 0) + 1; for (const k in this.b) this.b[k].clear();
     for (const T of this.now) {
-      let q = this.live.get(T.key); if (!q) this.live.set(T.key, (q = this.body(T))); q.seen = this.tick; this.T.pos(T, t, o); const path = T.line.path[T.d]; const was = q.state; q.state = o.state; q.spd = o.v * 3; q.stop = o.stop; q.next = o.next;
+      let q = this.live.get(T.key); if (!q) this.live.set(T.key, (q = this.body(T))); q.seen = this.tick; const path = T.line.path[T.d]; if (q.hand) q.hand.steer(q, path, o, dt); else this.T.pos(T, t + (q.shift || 0), o); const was = q.state; q.state = o.state; q.spd = o.v * 3; q.stop = o.stop; q.next = o.next;
       const d0 = this.place(q.cars[0], path, o.s - HALF, dt, q), d = Math.hypot(q.cars[0].p[0] - P[0], q.cars[0].p[2] - P[2]); this.place(q.cars[1], path, o.s - HALF - SPACING, dt, q); q.d = d; q.hide = false;
-      if (o.halt === 0 || o.halt === T.H.length - 1) for (const b of this.boxes) if (Math.hypot(b.x - q.cars[0].p[0], b.z - q.cars[0].p[2]) < 9 && !(q.near && (mine === q.cars[0].frame || mine === q.cars[1].frame))) q.hide = true; // two trams at one terminus: the later one waits in the depot
+      if (!q.hand && (o.halt === 0 || o.halt === T.H.length - 1)) for (const b of this.boxes) if (Math.hypot(b.x - q.cars[0].p[0], b.z - q.cars[0].p[2]) < 9 && !(q.near && (mine === q.cars[0].frame || mine === q.cars[1].frame))) q.hide = true; // two trams at one terminus: the later one waits in the depot
       if (d < NEAR && !q.near && !q.hide) this.open(q); else if (q.near && (d > NEAR + 40 || q.hide)) this.close(q); if (q.hide || d > 900) continue;
       const fast = Math.hypot(...q.cars[0].v) > 25, name = o.state === 'dwell' && o.stop >= 0 ? this.T.stopName(T, o.stop) : null;
       for (const c of q.cars) { const B = c.box; B.x = c.p[0]; B.z = c.p[2]; B.dx = Math.sin(c.yaw); B.dz = Math.cos(c.yaw); B.v = q.spd; if (!fast) this.boxes.push(B); if (c.frame) { c.frame.set(c.p, c.q, c.v); c.frame.at = name ? name.n : null; if (!fast && c.frame !== mine) { const M = c.mover; M.x = c.p[0]; M.z = c.p[2]; M.yaw = c.yaw; g.world.movers.push(M); } } this.draw(c, q, d, t); }
@@ -48,10 +51,12 @@ export class Trams {
     const a = path.at(s + BOGIE, this.a), b = path.at(s - BOGIE, this.c), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, k = 1 / Math.max(dt, 1e-3), vx = (x - c.p[0]) * k, vz = (z - c.p[2]) * k; if (c.fresh || Math.abs(vx) + Math.abs(vz) > 4000) { c.v[0] = c.v[2] = 0; c.fresh = false; } else { c.v[0] = vx; c.v[2] = vz; } c.p[0] = x; c.p[2] = z; c.yaw = Math.atan2(a[0] - b[0], a[1] - b[1]);
     const u = s * 0.55 + c.k * 2, m = Math.min(1, q.spd / 6), r = (Math.sin(u) * 0.006 + Math.sin(u * 2.3) * 0.003) * m, h = c.yaw / 2, sh = Math.sin(h), ch = Math.cos(h), sr = Math.sin(r), cr = Math.cos(r); c.p[1] = Math.abs(Math.sin(u * 3.1)) * 0.006 * m; c.q[0] = sh * sr * 1; c.q[1] = sh * cr; c.q[2] = ch * sr; c.q[3] = ch * cr; return 0; // the old cars roll a little on their springs
   }
+  arm(c, a, b) { const w = this.w, v = c.v; this.at(c, ...a, w); const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], q = qEuler(c.yaw + Math.atan2(x, z), -Math.atan2(y, Math.hypot(x, z)), 0); this.b.arm.add(w[0], w[1], w[2], 1, q, v[0], 0, v[2], 0, 0.82, 0.8, 0.74, 0); }
   at(c, x, y, z, out) { const s = Math.sin(c.yaw), k = Math.cos(c.yaw); out[0] = c.p[0] + x * k + z * s; out[1] = c.p[1] + y; out[2] = c.p[2] - x * s + z * k; return out; }
   draw(c, q, d, t) {
-    const B = this.b, v = c.v, p = c.p, T = q.T, w = (this.w = this.w || [0, 0, 0]); (c.k ? B.rear : B.front).add(p[0], p[1], p[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); if (d > 130) return;
-    for (let i = 0; i < SEATS.length; i++) if (this.sits(T, c.k, i)) { const [x, z] = SEATS[i]; this.at(c, x, FLOOR - 0.05, z, w); B.sit.add(w[0], w[1], w[2], 0.96 + rnd(i, T.key) * 0.07, c.q, v[0], 0, v[2], 0, ...CLOTH[(rnd(T.key + i * 3, c.k) * CLOTH.length) | 0], 0); }
+    const B = this.b, v = c.v, p = c.p, T = q.T, w = (this.w = this.w || [0, 0, 0]); (c.k ? B.rear : B.front).add(p[0], p[1], p[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); if (!c.k && d < 320) { if (q.hand) { this.at(c, 0.66, FLOOR, HALF - 1.45, w); B.idle.add(w[0], w[1], w[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); } else { this.at(c, -0.12, FLOOR, HALF - 0.85, w); B.man.add(w[0], w[1], w[2], 1, c.q, v[0], 0, v[2], 0, ...KHAKI, 0); } }
+    if (!c.k && d < 60) { this.at(c, ...NOTCH, w); const a = (c.yaw + (q.hand ? q.hand.turn : q.state === 'run' ? 1.5 : 2.6)) / 2; (this.nq = this.nq || [0, 0, 0, 1])[1] = Math.sin(a); this.nq[3] = Math.cos(a); B.notch.add(w[0], w[1], w[2], 1, this.nq, v[0], 0, v[2], 0, ...WHITE, 0); this.at(c, 0.12, FLOOR + 1.136, HALF - 0.175, w); B.needle.add(w[0], w[1], w[2], 0.08, qMul(qEuler(c.yaw, -1.1, 0), qAxis([0, 1, 0], 2.2 - 4.4 * Math.min(1, (q.spd || 0) / 12.5))), v[0], 0, v[2], 0, ...WHITE, 0); const C = this.g.cam; if (q.hand && C.rideFirst && !C.outside && !C.free && !C.sc) { const h = q.hand.turn; this.arm(c, [NOTCH[0] + Math.sin(h) * 0.18, NOTCH[1] + 0.15, NOTCH[2] + Math.cos(h) * 0.18], [-0.44, FLOOR + 1.0, HALF - 1.12]); const b = q.hand.wind; this.arm(c, [WHEEL[0] + Math.sin(b) * 0.17, WHEEL[1] + 0.025, WHEEL[2] - Math.cos(b) * 0.17], [0.3, FLOOR + 0.98, HALF - 1.12]); } } if (d > 130) return;
+    const real = this.g.traffic.aboard && this.g.traffic.aboard.has(c); if (!real) for (let i = 0; i < SEATS.length; i++) if (this.sits(T, c.k, i)) { const [x, z] = SEATS[i]; this.at(c, x, FLOOR - 0.05, z, w); B.sit.add(w[0], w[1], w[2], 0.96 + rnd(i, T.key) * 0.07, c.q, v[0], 0, v[2], 0, ...CLOTH[(rnd(T.key + i * 3, c.k) * CLOTH.length) | 0], 0); }
     this.at(c, -0.12, FLOOR, -3.2, w); B.stand.add(w[0], w[1], w[2], 1.0, c.q, v[0], 0, v[2], 0, ...KHAKI, 0);
     if (d < 45) for (const z of FANS) { this.at(c, -0.12, CEIL - 0.28, z, w); const a = (c.yaw + this.g.env.time * 21 + z) / 2; (this.fq = this.fq || [0, 0, 0, 1])[1] = Math.sin(a); this.fq[3] = Math.cos(a); B.fan.add(w[0], w[1], w[2], 1, this.fq, v[0], 0, v[2], 0, ...WHITE, 0); }
   }
@@ -64,7 +69,7 @@ export class Trams {
   // the conductor comes round after about twenty seconds. ₹6 up to four kilometres, ₹7 beyond (transit.json fares.tram)
   fare(dt, mine) {
     const R = this.ride; if (!mine || !mine.trip || mine.kind !== 'tram') { this.ride = null; return; } if (!R || R.id !== mine.trip.id) { this.ride = { id: mine.trip.id, t: 0, paid: false, stop: mine.at }; return; } if (R.paid) return; R.t += dt; if (R.t < 20 || this.g.mode === 'talk') return; R.paid = true;
-    const T = mine.trip, q = this.live.get(T.key), left = (T.H[T.H.length - 1].s - this.T.pos(T, this.g.clock.t, this.o).s) / 1000, tab = this.g.data.transit.fares.tram, rs = (tab.find(([km]) => left <= km) || tab[tab.length - 1])[1], g = this.g; if (g.audio && g.audio.play) g.audio.play('tram_cord'); const ok = g.sim && g.sim.pay ? g.sim.pay(rs, `Tram ${T.line.no} ticket`, { from: 'cash' }) : true; if (!ok && g.ui && g.ui.toast) g.ui.toast('“Next time,” says the conductor, and looks out of the window.', { icon: 'tram' }); if (q) q.fared = true;
+    const T = mine.trip, q = this.live.get(T.key), left = (T.H[T.H.length - 1].s - (q && q.hand ? q.hand.s : this.T.pos(T, this.g.clock.t + ((q && q.shift) || 0), this.o).s)) / 1000, tab = this.g.data.transit.fares.tram, rs = (tab.find(([km]) => left <= km) || tab[tab.length - 1])[1], g = this.g; if (g.audio && g.audio.play) g.audio.play('tram_cord'); const ok = g.sim && g.sim.pay ? g.sim.pay(rs, `Tram ${T.line.no} ticket`, { from: 'cash' }) : true; if (!ok && g.ui && g.ui.toast) g.ui.toast('“Next time,” says the conductor, and looks out of the window.', { icon: 'tram' }); if (q) q.fared = true;
   }
   begin(cam) { // the two nearest trams have rooms, so that inside is shaded and the lamps stay in
     const R = this.g.R, day = this.day ?? 1; for (const q of this.live.values()) { for (const c of q.cars) c.room = 0; if (!q.near || q.d > 45 || q.hide) continue; for (const c of q.cars) { this.ro = this.ro || []; c.r = c.r || { x: 0, y: 0, z: 0, hx: W - 0.03, hy: (CEIL - FLOOR) / 2 + 0.02, hz: HALF - 0.05, yaw: 0, amb: [0, 0, 0], sky: 0.62 }; const r = c.r; r.x = c.p[0]; r.y = c.p[1] + (CEIL + FLOOR) / 2; r.z = c.p[2]; r.yaw = c.yaw; r.amb[0] = 0.02 + 0.1 * day; r.amb[1] = 0.017 + 0.085 * day; r.amb[2] = 0.016 + 0.075 * day; c.room = R.addRoom(r); } }

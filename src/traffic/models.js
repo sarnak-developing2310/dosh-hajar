@@ -23,8 +23,8 @@ export function person(m, J, o = {}) {
     if (o.lungi) { m.mat(M.FABRIC, o.lungi); T([h, mid(h, k, [0, 0, 0]), k], [0.1, 0.105, 0.1]); flat(m, SKIN); T([k, f], [0.05, 0.035]); } else { m.mat(M.FABRIC, o.pant || 0x4a5468); T([h, k, f], [0.092, 0.07, 0.052]); }
     m.mat(M.RUBBER, 0x5a4334); m.box(f[0], f[1] - 0.06, f[2] + 0.05, 0.09, 0.07, 0.24); }
   const c = J.chest; m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); m.push(); T([[J.hip[0], J.hip[1] - 0.06, J.hip[2]], mid(J.hip, c, [0, 0, 0]), c, [c[0], c[1] + 0.12, c[2]], [c[0], c[1] + 0.17, c[2]]], [0.145, 0.15, 0.185, 0.13, 0.05], 9); m.pop();
-  for (const i of [0, 1]) { const s = i ? -1 : 1, sh = [c[0] + s * 0.18, c[1] + 0.07, c[2]], h = J.hands[i], e = J.elbows ? J.elbows[i] : mid(sh, h, [s * 0.07, -0.09, -0.02]); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); T([sh, mid(sh, e, [0, 0, 0]), e], [0.062, 0.056, 0.052]); flat(m, SKIN); T([e, h], [0.04, 0.034]); m.sphere(...h, 0.045, 6, 4); }
-  const d = J.head; flat(m, SKIN); T([[c[0], c[1] + 0.12, c[2]], [d[0], d[1] - 0.06, d[2]]], 0.05); m.push().move(...d); m.scale(0.88, 1.08, 0.98); m.sphere(0, 0, 0, 0.112, 12, 9);
+  for (const i of [0, 1]) { const s = i ? -1 : 1, sh = [c[0] + s * 0.18, c[1] + 0.07, c[2]], h = J.hands[i], e = J.elbows ? J.elbows[i] : mid(sh, h, [s * 0.07, -0.09, -0.02]); m.mat(M.FABRIC, 0xffffff, { tint: 'A' }); T([sh, mid(sh, e, [0, 0, 0]), e], [0.062, 0.056, 0.052]); m.sphere(...e, 0.053, 6, 4); flat(m, SKIN); T([e, h], [0.04, 0.034]); m.sphere(...h, 0.045, 6, 4); }
+  const d = J.head; flat(m, SKIN); T([[c[0], c[1] + 0.12, c[2]], [d[0], d[1] - 0.06, d[2]]], 0.05); m.push().move(...d); m.scale(0.88, 1.08, 0.98); m.sphere(0, 0, 0, 0.112, 12, 9); if (!o.blank) { m.sphere(0, -0.018, 0.112, 0.017, 6, 5); for (const s of [-1, 1]) m.sphere(s * 0.111, -0.005, -0.005, 0.02, 6, 4); flat(m, 0x2a1c18); for (const s of [-1, 1]) { m.sphere(s * 0.04, 0.012, 0.098, 0.0125, 6, 5); m.beam([s * 0.022, 0.041, 0.106], [s * 0.062, 0.044, 0.092], 0.009, 0.007); } if (o.must !== 0) m.beam([-0.03, -0.044, 0.103], [0.03, -0.044, 0.103], 0.013, 0.012); flat(m, 0x8a4038); m.beam([-0.024, -0.063, 0.096], [0.024, -0.063, 0.096], 0.008, 0.008); }
   if (o.helmet) { flat(m, o.helmet, { r: 0.5 }); m.sphere(0, 0.03, -0.012, 0.142, 12, 8); m.mat(M.PAINT, 0x23303e, { r: 0.3 }); m.box(0, 0.0, 0.128, 0.17, 0.09, 0.03, { c: true }); } else { flat(m, HAIR, { r: 1.9 }); m.push().move(0, 0.035, -0.022); m.sphere(0, 0, 0, 0.12, 10, 7); m.pop(); if (o.gamcha) { m.mat(M.FABRIC, 0xc8452f); m.torus(0, 0.05, 0, 0.115, 0.028, 10, 5); } }
   m.pop();
 }
@@ -58,9 +58,10 @@ export function taxiMarks() { // Ambassador: badge ring on the rear doors, roof 
   m.mat(M.FABRIC, 0xf59a1b); for (let k = 0; k < 9; k++) { const u = k / 8 * 2 - 1; m.sphere(u * 0.32, 0.6 + u * u * 0.24, 2.17, 0.036, 6, 4); } m.add(taxiSign()); return m;
 }
 // ---- auto-rickshaw: body from the old model, with a real driver, white side stripe and a fringe on the hood
-export function auto() {
+export function auto(empty) { // empty: without its driver, for the one who drives it himself
   const m = new Mesh(); m.add(autoBody()); flat(m, 0xf4f1e2); for (const s of [-1, 1]) m.box(s * 0.645, 0.62, -0.68, 0.012, 0.07, 0.86, { c: true });
   m.mat(M.FABRIC, 0x20232a); m.box(0, 1.60, -0.25, 1.33, 0.035, 1.75, { c: true });
+  if (empty) return m;
   person(m, { hip: [0, 0.78, 0.12], chest: [0, 1.12, 0.14], head: [0, 1.42, 0.2], hands: [[0.24, 0.98, 0.62], [-0.24, 0.98, 0.62]], knees: [[0.16, 0.74, 0.5], [-0.16, 0.74, 0.5]], feet: [[0.15, 0.42, 0.62], [-0.15, 0.42, 0.62]] }); m.mat(M.STEEL, 0x404048); m.beam([-0.28, 0.98, 0.64], [0.28, 0.98, 0.64], 0.035); return m;
 }
 // ---- buses. L length, one or two doors on the left, a broad band for the painted route names
@@ -73,7 +74,9 @@ function busShell(o) {
   for (const s of [-1, 1]) {
     m.mat(M.PAINT, band, { r: 0.8 }); m.box(s * (W + 0.004), (yb + yt) / 2, 0, 0.02, yt - yb, L - 0.16, { c: true }); flat(m, 0xb02c28); m.box(s * (W + 0.01), yb + 0.01, 0, 0.02, 0.03, L - 0.16, { c: true }); m.box(s * (W + 0.01), yt - 0.01, 0, 0.02, 0.03, L - 0.16, { c: true });
     const n = Math.round((L - 1.0) / 0.92), p = (L - 0.9) / n; for (let i = 0; i < n; i++) { const z0 = -h + 0.4 + i * p, zc = z0 + p / 2; if (s > 0 && doors.some((d) => Math.abs(d - zc) < p * 0.62)) continue; pane(m, s, s * (W - 0.02), yt + 0.05, yw - 0.06, z0 + 0.06, z0 + p - 0.06, 0.13);
-      if ((i * 7 + (s > 0 ? 3 : 1)) % 5 < 3) { flat(m, [0x4a2b22, 0x3a2620, 0x55352a][i % 3]); m.sphere(s * (W - 0.05), yt + 0.36, zc - 0.1, 0.12, 8, 6); m.mat(M.FABRIC, [0xb8423a, 0x3f7f8c, 0xd9a23c, 0x7a5a96, 0xe9e2d0][(i * 3 + (s > 0 ? 1 : 0)) % 5]); m.box(s * (W - 0.05), yt + 0.05, zc - 0.1, 0.09, 0.22, 0.38); }
+      if (!o.empty && (i * 7 + (s > 0 ? 3 : 1)) % 5 < 3) { // somebody at the window: neck, head, hair, shoulders
+        const k = i * 3 + (s > 0 ? 1 : 0), x = s * (W - 0.075), y = yt + 0.37 + (k % 3) * 0.015, zh = zc - 0.1; flat(m, [0x9a6242, 0x84502f, 0xb07a52][i % 3]); m.push().move(x, y, zh).scale(0.9, 1.12, 1); m.sphere(0, 0, 0, 0.098, 10, 8); m.sphere(0, -0.012, 0.098, 0.016, 5, 4); m.pop(); m.cyl(x, y - 0.18, zh, 0.045, 0.042, 0.1, 8); flat(m, k % 5 === 2 ? 0xa8a4a0 : HAIR, { r: 1.9 }); m.push().move(x, y + 0.034, zh - 0.022).scale(0.95, 1.06, 1); m.sphere(0, 0, 0, 0.104, 10, 7); m.pop(); if (k % 3 === 1) { m.sphere(x, y - 0.03, zh - 0.1, 0.055, 8, 6); }
+        m.mat(M.FABRIC, [0xb8423a, 0x3f7f8c, 0xd9a23c, 0x7a5a96, 0xe9e2d0][k % 5]); m.bbox(x, yt + 0.0, zh - 0.01, 0.13, 0.215, 0.36, 0.05); }
       m.mat(M.PAINT, up, { r: 0.8 }); m.box(s * (W - 0.004), yt, z0, 0.03, yw - yt, 0.1); m.mat(M.STEEL, 0xb7c0c4); for (const y of [0.2, 0.34]) m.box(s * (W + 0.012), yt + y, zc, 0.02, 0.018, p - 0.06, { c: true }); }
     m.mat(M.PAINT, low, { r: 0.7 }); for (let z = -h + 0.5; z < h - 0.3; z += 0.46) m.box(s * (W + 0.006), 0.78, z, 0.02, 0.34, 0.025, { c: true });
   }
@@ -88,9 +91,9 @@ function busShell(o) {
   for (const z of [h - 2.0, -h + 2.2]) for (const s of [-1, 1]) { m.mat(M.PAINT, 0x14171d, { r: 1.4 }); m.push().move(s * (W - 0.02), 0.5, z).scale(0.1, 1, 1); m.sphere(0, 0, 0, 0.56, 14, 8); m.pop(); wheel(m, s * (W - 0.1), z, 0.46, 0.28); }
   return m;
 }
-export const bus = () => busShell({ L: 9.8, W: 1.24, H: 3.06, low: 0x2a74a8, band: 0xf0ae45, up: 0x2f7cb0, roof: 0x7d9db4, grille: 0xf0ae45, doors: [3.55, -2.3] });
-export const mini = () => busShell({ L: 7.2, W: 1.12, H: 2.72, low: 0xa3161a, band: 0xf6bb03, up: 0xa81a1c, roof: 0xb9402f, grille: 0xf6bb03, doors: [2.2] });
-export const stateBus = () => busShell({ L: 10.6, W: 1.27, H: 3.12, low: 0x1e88c9, band: 0xf4f3ec, up: 0xf2f2ee, roof: 0xdfe5e6, grille: 0x1e88c9, doors: [3.9, -1.2] });
+export const bus = (empty) => busShell({ empty, L: 9.8, W: 1.24, H: 3.06, low: 0x2a74a8, band: 0xf0ae45, up: 0x2f7cb0, roof: 0x7d9db4, grille: 0xf0ae45, doors: [3.55, -2.3] });
+export const mini = (empty) => busShell({ empty, L: 7.2, W: 1.12, H: 2.72, low: 0xa3161a, band: 0xf6bb03, up: 0xa81a1c, roof: 0xb9402f, grille: 0xf6bb03, doors: [2.2] });
+export const stateBus = (empty) => busShell({ empty, L: 10.6, W: 1.27, H: 3.12, low: 0x1e88c9, band: 0xf4f3ec, up: 0xf2f2ee, roof: 0xdfe5e6, grille: 0x1e88c9, doors: [3.9, -1.2] });
 
 // ---- two wheels
 const seated = (o) => ({ hip: [0, o.h, o.z], chest: [0, o.h + 0.4, o.z + (o.lean ?? 0.1)], head: [0, o.h + 0.73, o.z + (o.lean ?? 0.1) + 0.07], hands: [[0.29, o.bar, o.bz], [-0.29, o.bar, o.bz]], knees: [[0.17, o.h - 0.06, o.z + 0.42], [-0.17, o.h - 0.06, o.z + 0.42]], feet: [[0.15, o.f, o.z + 0.3], [-0.15, o.f, o.z + 0.3]] });

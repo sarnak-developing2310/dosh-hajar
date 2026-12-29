@@ -89,7 +89,7 @@ export class Crowd {
     let L = this.g.street && this.g.street.posts; if (L && this.g.posts) L = L.concat(this.g.posts); if (!L) { for (const p of [...this.staff.values()]) this.remove(p); return; } this.pn = (this.pn || 0) + 1; let left = 3; const S = this.pn;
     for (const o of L) {
       if (!o || !o.p) continue; const d = Math.hypot(o.p[0] - this.cx, o.p[2] - this.cz), p = this.staff.get(o.id); if (p) { if (d < 66) p.seen = S; continue; } if ((this.deep && o.p[1] > -1) || d > 58 || (left <= 0 && !this.fresh) || this.staff.size > 52) continue; if (this.live.length >= CROWD_MAX - 2) { const w = this.live.find((q) => !q.post && !q.lead && !this.seen(q.x, q.z)); if (!w) continue; this.remove(w); }
-      const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const n = this.add(look, r, o.p[0], o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; n.role = o.role; n.trade = o.trade || o.look; n.an = [b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')]; this.anim(n, n.an[0], n.an[1]); this.staff.set(o.id, n);
+      const r = rng(hash(o.id)), A = ROLE[o.role] || ROLE.seller; let look = o.look && typeof o.look === 'object' ? o.look : o.look && known(o.look) ? o.look : o.look && KINDS(o.look, r); if (!look) look = A[Math.floor(r() * A.length)]; const gy = this.g.world.groundY(o.p[0], o.p[2]), n = this.add(look, r, o.p[0], gy > o.p[1] && gy - o.p[1] < 0.3 ? gy : o.p[1], o.p[2], o.yaw || 0); if (!n) continue; left--; n.post = o.id; n.seen = S; n.state = 'post'; n.lane = null; const an = cleanAnim(o.anim, /sit/.test(o.role)), [b, a] = an.split('+'); const h = o.hold ? propName(o.hold) : { eat: 'thali', read: 'newspaper', phone: 'phone', pour: 'kettle' }[a || b]; if (h && !/two/.test(PROPS[h].on) || h === 'newspaper') this.hold(n, h); n.base = ''; n.role = o.role; n.trade = o.trade || o.look; n.an = [b, a || (o.role === 'sitter' && r() < 0.3 ? 'talk1' : '')]; this.anim(n, n.an[0], n.an[1]); this.staff.set(o.id, n);
     }
     for (const [id, p] of this.staff) if (p.seen !== S) { this.remove(p); this.staff.delete(id); }
   }
@@ -101,7 +101,7 @@ export class Crowd {
   // under the ground there is no street: only who is in the station or the train
   below(dt) {
     this.wt = (this.wt || 0) + dt; if (this.wt > 2.5 && !this.wiped) { this.wiped = true; for (const p of this.live.slice()) if (p.on && !p.r && !p.post && !p.lead) this.remove(p); this.walkers = 0; } this.last[0] = this.cx; this.last[1] = this.cz; if ((this.tPlan -= dt) <= 0) { this.tPlan = 0.6; this.post(); }
-    const R = this.g.rail && this.g.rail.riders; for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; p.moved = 0; if (p.r && R) R.move(p, dt); } for (const p of this.live) this.pose(p, dt);
+    const R = this.g.rail && this.g.rail.riders; for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; p.moved = 0; if (p.r && p.r.own) p.r.move(p, dt); else if (p.r && R) R.move(p, dt); } for (const p of this.live) this.pose(p, dt);
   }
   // ---- each frame
   step(dt, cam) {
@@ -114,7 +114,7 @@ export class Crowd {
     let over = this.walkers - this.want - 10; for (let i = this.live.length - 1; i >= 0; i--) { const p = this.live[i]; if (!p || p.post || p.lead || p.r) continue; p.d = Math.hypot(p.x - this.cx, p.z - this.cz); if (p.d > RANGE + 9) this.remove(p); else if (over > 0 && !p.sp && p.d > NEAR && !this.seen(p.x, p.z)) { over -= 1 + p.members.length; this.walkers -= 1 + p.members.length; this.remove(p); } }
     // things to walk round: the player and everybody with a name
     this.near.length = 0; if (pl && !pl.frame) this.near.push(pl.p); for (const a of this.P.actors) if (a !== this.P.hero && a.visible && !a.frame) this.near.push(a.wp);
-    for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; if (p.state === 'post') { p.moved = 0; continue; } if (p.r) { p.moved = 0; if (G.rail) G.rail.riders.move(p, dt); continue; } if (p.state === 'stand') this.standing(p, dt); else if (p.state === 'board') this.hubs.boarding(p, dt); else this.walking(p, dt); p.moved = Math.hypot(p.x - p.px, p.z - p.pz); }
+    for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; if (p.state === 'post') { p.moved = 0; continue; } if (p.r) { p.moved = 0; if (p.r.own) p.r.move(p, dt); else if (G.rail) G.rail.riders.move(p, dt); continue; } if (p.state === 'stand') this.standing(p, dt); else if (p.state === 'board') this.hubs.boarding(p, dt); else this.walking(p, dt); p.moved = Math.hypot(p.x - p.px, p.z - p.pz); }
     for (const p of this.live) this.pose(p, dt);
   }
   turn(p, yaw, k, dt) { p.yaw = wrapPi(p.yaw + wrapPi(yaw - p.yaw) * (1 - Math.exp(-k * dt))); }
