@@ -14,13 +14,19 @@ A 3D life-sim set in Kolkata, autumn 2026, drawn to look like a hand-painted ani
 - Rent any of nine homes, from a hostel bed to a flat in Garia. The mess off Amherst Street and the youth hostel have rooms you can walk through.
 - Ask for work at twelve workplaces, have an interview, get a trial, earn wages.
 - Eat, drink and shop at the stalls and shops, at Kolkata prices and opening hours.
-- Ride the route 5 tram, or stop a yellow taxi and argue about the fare.
+- Ride the trams, buses, shared autos, the metro and the suburban trains, or stop a yellow taxi and argue about the fare.
+- Drive nearly all of it, from the driver's seat:
+  - a car, a big car, a yellow taxi, an auto, a scooter, a motorbike, a minibus or a bus from any taxi stand, or a car parked at the kerb: walk up and press E;
+  - a bus on its route: get on and ask the driver. The fares of the people you pick up at the stops are yours;
+  - a tram: go to the front of the first car and take the controller;
+  - a metro or suburban train: stand at the front of the train, inside or on the platform, and press E. Stop at the mark and the doors open.
+  - W is power, S brakes, A and D steer on the road, Space is the horn or gong, V changes the view.
 - Hire a bicycle for ₹50 a day, or buy an old one, at Netai's stall in Amherst Street, and ride it yourself: W pedals, S brakes, A and D steer, Shift stands up on the pedals, Space rings the bell, E gets on and off.
 - Use the phone: map, messages, calls, job adverts, rooms to let, wallet, weather, calendar, camera, music.
 
 ## Not built yet
 
-The metro and the suburban trains cannot be ridden, and buses and autos only drive past. Work shifts pass as a time-lapse. Durga Puja is still to come. Seven homes have a door and a bed but no rooms to walk through.
+The river ferries sail past but cannot be boarded. Work shifts pass as a time-lapse. Durga Puja is still to come. Seven homes have a door and a bed but no rooms to walk through.
 
 ## Keys
 
