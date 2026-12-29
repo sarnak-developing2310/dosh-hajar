@@ -1,6 +1,5 @@
 // The people in the street around the player: who they are, where they go, what they do. Poses are baked (clips.js), so one person costs a few numbers a frame.
 // Everybody lives in a numbered slot; slot + base is the row in the data textures. Staff of stalls (g.street.posts) use the same slots.
-import { PLACES } from '../sim/crowd_curves.js';
 import { TYPE } from '../sim/street_types.js';
 import { STATE_N } from './shade.js';
 import { FACE_N, faceRow } from './faces.js';
@@ -9,46 +8,49 @@ import { PROPS, propName } from './geo/props.js';
 import { dress, kindOf, known, CROWD } from './crowd_looks.js';
 import { cleanAnim } from './clips.js';
 import { Lanes } from './lanes.js';
+import { Hubs } from './hubs.js';
 import { wrapPi, clamp } from '../core/math.js';
 
-export const CROWD_MAX = 140; const RANGE = 70, WALKERS = 112, SKIP_BAG = /handbag|satchel/;
-const PACE_K = [0.55, 1, 1, 0.95, 0.5, 0.22, 0.2]; // how many people a metre of each road class gets
+export const CROWD_MAX = 270; const RANGE = 70, WALKERS = 150, STAND = 60, NEAR = 28; // walkers, people who wait or talk somewhere; the rest are the staff and customers of stalls
+// people on a metre of pavement: main road, lane, path, garden path. c is how full the place is now, 0..1
+const DENSE = (k, c, cl) => (k <= 3 ? 0.012 + 0.25 * Math.pow(c, 1.15) : k === 4 ? 0.005 + 0.09 * Math.pow(c, 1.4) + 0.05 * cl : k === 5 ? 0.004 + 0.12 * c : 0.008 + 0.55 * c);
 const ROLE = { seller: ['lungi1', 'office3', 'labour', 'house1', 'sari4', 'kurta1'], customer: ['office3', 'office1', 'lad2', 'lungi1', 'sari1', 'kurti1', 'old2'], sitter: ['old1', 'house1', 'old2', 'lungi1', 'lad3', 'kurta2'] };
-const nearPlace = (x, z) => { let b = null, bq = 1.7; for (const p of PLACES) { const q = Math.hypot(x - p.x, z - p.z) / p.r; if (q < bq) { bq = q; b = p.id; } } return b || 'street'; };
 const FO = { blink: 0, gx: 0, gy: 0, hair: 0, mouth: 0, skew: 0 }, OUT = { l: null, dir: 1, D: 0 }, hash = (s) => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 const rng = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 class Person { constructor(slot) { this.slot = slot; this.on = false; this.members = []; this.face = new Float32Array(FACE_N * 4); } }
 export class Crowd {
   constructor(P, base) {
-    this.P = P; this.g = P.g; this.base = base; this.lanes = new Lanes(P.g); this.all = Array.from({ length: CROWD_MAX }, (_, i) => new Person(i)); this.live = []; this.near = []; this.rnd = rng(20260914); this.t = 0; this.tick = 0; this.want = 0; this.place = 'street'; this.fresh = true; this.last = [1e9, 0]; this.tList = 0; this.tPlan = 0; this.types = []; this.umb = 0; this.rain = 0; this.rush = 1; this.staff = new Map(); this.enabled = true; this.force = null; this.stops = null; this.lookN = 0;
+    this.P = P; this.g = P.g; this.base = base; this.lanes = new Lanes(P.g); this.all = Array.from({ length: CROWD_MAX }, (_, i) => new Person(i)); this.live = []; this.near = []; this.rnd = rng(20260914); this.t = 0; this.tick = 0; this.want = 0; this.place = 'street'; this.fresh = true; this.last = [1e9, 0]; this.tList = 0; this.tPlan = 0; this.types = []; this.umb = 0; this.rain = 0; this.rush = 1; this.staff = new Map(); this.enabled = true; this.force = null; this.stops = null; this.lookN = 0; this.hubs = new Hubs(this); this.list = []; this.zw = [0, 0, 0]; this.zn = [0, 0, 0]; this.since = 0; this.q = 1;
   }
   get count() { return this.live.length; }
   // ---- making and removing people
   add(look, r, x, y, z, yaw) {
-    const p = this.all.find((q) => !q.on); if (!p) return null; const L = typeof look === 'string' ? dress(look, r) : look; if (!L) return null; p.on = true; p.uid = this.uid = (this.uid || 0) + 1; p.kind = ''; p.an = null; p.hush = 0; p.L = L; p.look = L.name; p.kit = this.P.kits.look(CROWD[L.name] ? 'c:' + L.name : L.name, L); p.body = L.body || 'man'; p.gait = L.gait || 'man'; p.scale = L.scale || 1; p.x = x; p.y = y; p.z = z; p.yaw = yaw; p.px = x; p.py = y; p.pz = z; p.age = 0; p.v = 0; p.v0 = 1.3; p.j = r() * 1.6 - 0.8; p.av = 0; p.ph = r(); p.base = 'idle'; p.arm = ''; p.clip = null; p.old = null; p.mix = 1; p.state = 'stand'; p.t = 5; p.lead = null; p.members.length = 0; p.prop = null; p.propName = ''; p.load = false; p.uR = r(); p.post = null; p.slow = 1; p.far = false; p.talk = false; p.blink = 1 + r() * 4; p.expr = r() < 0.25 ? 'smile' : r() < 0.12 ? 'tired' : 'calm'; p.shown = 0; p.wait = 0; p.tuck = false; p.lane = null; p.hair = -1;
+    const p = this.all.find((q) => !q.on); if (!p) return null; const L = typeof look === 'string' ? dress(look, r) : look; if (!L) return null; p.on = true; p.uid = this.uid = (this.uid || 0) + 1; p.kind = ''; p.an = null; p.hush = 0; p.L = L; p.look = L.name; p.kit = this.P.kits.look(CROWD[L.name] ? 'c:' + L.name : L.name, L); p.body = L.body || 'man'; p.gait = L.gait || 'man'; p.scale = L.scale || 1; p.x = x; p.y = y; p.z = z; p.yaw = yaw; p.px = x; p.py = y; p.pz = z; p.age = 0; p.v = 0; p.v0 = 1.3; p.j = r() * 1.6 - 0.8; p.av = 0; p.ph = r(); p.base = 'idle'; p.arm = ''; p.clip = null; p.old = null; p.mix = 1; p.state = 'stand'; p.t = 5; p.lead = null; p.members.length = 0; p.prop = null; p.propName = ''; p.load = false; p.uR = r(); p.post = null; p.slow = 1; p.far = false; p.talk = false; p.blink = 1 + r() * 4; p.expr = r() < 0.25 ? 'smile' : r() < 0.12 ? 'tired' : 'calm'; p.shown = 0; p.wait = 0; p.tuck = false; p.lane = null; p.sp = null; p.bus = null; p.cross = false; p.nowArm = ''; p.next = ''; p.tx = null; p.yw = null; p.umbOn = false; p.tmp = false; p.hair = -1;
     const k = this.base + p.slot, B = this.P.bank; lookRow(L, B.look, k, k); B.sendLook(k); this.setFace(p); this.live.push(p); return p;
   }
   setFace(p) { FO.hair = p.kit.sh.i; p.hair = FO.hair; faceRow(p.L.style || 'man', p.talk ? 'smile' : p.expr, FO, p.face, 0); this.P.bank.face.set(p.face, (this.base + p.slot) * FACE_N * 4); }
   remove(p) { if (!p.on) return; p.on = false; const i = this.live.indexOf(p); this.live[i] = this.live[this.live.length - 1]; this.live.pop(); if (p.post) this.staff.delete(p.post); if (p.lead) { const m = p.lead.members, k = m.indexOf(p); if (k >= 0) m.splice(k, 1); p.lead = null; } for (const m of p.members.slice()) this.remove(m); p.members.length = 0; const o = (this.base + p.slot) * STATE_N * 4; this.P.bank.state[o + 3] = 0; }
-  clear() { while (this.live.length) this.remove(this.live[0]); this.fresh = true; }
+  clear() { while (this.live.length) this.remove(this.live[0]); this.fresh = true; this.settled = false; this.walkers = 0; }
   hold(p, name) { p.propName = name; p.prop = name ? this.P.kits.prop(name, p.body) : null; p.load = !!name && PROPS[name].on === 'head'; p.arm = name && !p.load ? PROPS[name].arm || '' : ''; }
   anim(p, base, arm = p.arm) {
     if (p.load && base !== 'idle') base = 'load_walk'; else if (p.load) arm = 'load'; if (base === p.base && arm === p.nowArm && p.clip) return; p.base = base; p.nowArm = arm; p.next = arm ? base + '+' + arm : base;
   }
   // ---- a group of walkers (or people standing about) on a strip
-  group(l, i, fresh) {
-    const r = this.rnd, type = this.type(), K = kindOf(type.id), dir = r() < 0.5 ? 1 : -1, n = Math.min(4, type.group ? 1 + Math.floor(r() * type.group * (r() < 0.6 ? 1 : 0.4)) : r() < 0.10 ? 2 : 1), stand = type.job ? 0.04 : n > 1 ? 0.24 : 0.12, still = r() < stand; const w = l.w[i], j = r() * 1.7 - 0.85; let lead = null;
+  // o: type, n how many, at { x, y, z } instead of the strip, t how long they stay standing there
+  group(l, i, fresh, o = NOTHING) {
+    const r = this.rnd, type = o.type || this.type(l), K = kindOf(type.id), dir = r() < (l.bias ?? 0.5) ? 1 : -1, n = o.n || Math.min(4, type.group ? 1 + Math.floor(r() * type.group * (r() < 0.6 ? 1 : 0.4)) : r() < 0.10 ? 2 : 1), stand = type.job ? 0.03 : n > 1 ? 0.14 : 0.07, still = !!o.t || (!o.at && r() < stand); const w = l.w[i], j = r() * 1.7 - 0.85; let lead = null;
     for (let m = 0; m < n; m++) {
-      const look = K.looks[(m && type.id !== 'student' ? m : Math.floor(r() * K.looks.length)) % K.looks.length], x = l.x[i] + l.nx[i] * j * w, z = l.z[i] + l.nz[i] * j * w, i2 = clamp(i + dir, 0, l.n - 1), a = i2 === i ? i - dir : i, b = i2 === i ? i : i2, yaw = Math.atan2(l.x[b] - l.x[a], l.z[b] - l.z[a]); let L = dress(look, r); for (let k = 0; k < 3 && lead && L.a && lead.L.a && L.a[0] === lead.L.a[0] && !L.school; k++) L = dress(look, r); /* friends do not wear the same cloth */ const p = this.add(L, r, x, l.y[i], z, yaw); if (!p) return;
+      const look = K.looks[(m && type.id !== 'student' ? m : Math.floor(r() * K.looks.length)) % K.looks.length], x = o.at ? o.at.x : l.x[i] + l.nx[i] * j * w, z = o.at ? o.at.z : l.z[i] + l.nz[i] * j * w, i2 = clamp(i + dir, 0, l.n - 1), a = i2 === i ? i - dir : i, b = i2 === i ? i : i2, yaw = Math.atan2(l.x[b] - l.x[a], l.z[b] - l.z[a]); let L = dress(look, r); for (let k = 0; k < 3 && lead && L.a && lead.L.a && L.a[0] === lead.L.a[0] && !L.school; k++) L = dress(look, r); /* friends do not wear the same cloth */ const p = this.add(L, r, x, o.at ? o.at.y : l.y[i], z, yaw); if (!p) return lead;
       p.kind = type.id; p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); for (const [h, s] of K.hold) { if ((q -= s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
-      if (m) { p.lead = lead; lead.members.push(p); p.side = m === 1 ? 0.62 : m === 2 ? -0.62 : 0.1; p.back = m === 3 ? 0.85 : 0.1 + r() * 0.2; p.v0 = lead.v0; const o = this.slotOf(p); p.x = o[0]; p.z = o[2]; if (this.lanes.blocked(p.x, p.y, p.z, 0.3)) { p.x = lead.x - Math.sin(yaw) * 0.8; p.z = lead.z - Math.cos(yaw) * 0.8; } } else lead = p;
+      if (m) { p.lead = lead; lead.members.push(p); p.side = m === 1 ? 0.62 : m === 2 ? -0.62 : 0.1; p.back = m === 3 ? 0.85 : 0.1 + r() * 0.2; p.v0 = lead.v0; const q = this.slotOf(p); p.x = q[0]; p.z = q[2]; if (this.lanes.blocked(p.x, p.y, p.z, 0.3)) { p.x = lead.x - Math.sin(yaw) * 0.8; p.z = lead.z - Math.cos(yaw) * 0.8; } } else lead = p;
       p.state = 'walk'; p.d = 0; this.umbrella(p); this.anim(p, 'walk'); p.v = p.v0;
     }
-    if (still && lead) this.halt(lead, 20 + r() * 80, fresh);
+    if (still && lead) { this.halt(lead, o.t || 20 + r() * 80); if (o.at && n > 1) for (const q of [lead, ...lead.members]) if (q.tx != null) { q.x = q.tx; q.z = q.tz; q.tx = null; q.yaw = q.yw; } } return lead;
   }
   slotOf(p) { const L = p.lead, s = Math.sin(L.yaw), c = Math.cos(L.yaw); if (p.tuck) { const b = 0.75 + 0.55 * L.members.indexOf(p); SL[0] = L.x - s * b; SL[2] = L.z - c * b; } else { SL[0] = L.x + c * p.side - s * p.back; SL[2] = L.z - s * p.side - c * p.back; } SL[1] = L.y; return SL; }
-  type() { let r = this.rnd(); for (const q of this.types) if ((r -= q.w) <= 0) return TYPE.get(q.id) || TYPE.get('office_man'); return TYPE.get('office_man'); }
+  // side lanes keep their own people even beside a market
+  type(l) { const T = l && l.cls === 4 && this.small && this.rnd() < 0.6 ? this.small : this.types; let r = this.rnd(); for (const q of T) if ((r -= q.w) <= 0) return TYPE.get(q.id) || TYPE.get('office_man'); return TYPE.get('office_man'); }
   // stop: alone with the phone or looking about, in company talking
   halt(p, t) {
     const r = this.rnd, all = [p, ...p.members], n = all.length; p.state = 'stand'; p.t = t; const ln = p.lane, off = r() < 0.65 ? 1 : -1; p.tx = null;
@@ -56,18 +58,28 @@ export class Crowd {
     if (ln) { const i = p.i, x = ln.x[i] + ln.nx[i] * ln.w[i] * off, z = ln.z[i] + ln.nz[i] * ln.w[i] * off; if (Math.hypot(x - p.x, z - p.z) < 5) { p.tx = x; p.tz = z; } p.yw = Math.atan2(-ln.nx[i] * off, -ln.nz[i] * off) + (r() - 0.5) * 1.6; } else p.yw = p.yaw;
     if (!p.prop && !p.umbOn && r() < 0.6) { this.hold(p, 'phone'); p.tmp = true; } this.anim(p, 'idle');
   }
-  go(p) { for (const q of [p, ...p.members]) { q.state = 'walk'; q.tx = null; if (q.talk) { q.talk = false; this.setFace(q); } if (q.tmp && this.rnd() < 0.75) { this.hold(q, ''); q.tmp = false; this.umbrella(q); } this.anim(q, 'walk'); q.t = 25 + this.rnd() * 90; } }
+  go(p) { for (const q of [p, ...p.members]) { q.state = 'walk'; q.tx = null; q.sp = null; q.bus = null; if (q.talk) { q.talk = false; this.setFace(q); } if (q.tmp && this.rnd() < 0.75) { this.hold(q, ''); q.tmp = false; this.umbrella(q); } this.anim(q, 'walk'); q.t = 25 + this.rnd() * 90; } }
   umbrella(p) { const free = !p.load && !p.post && !(p.prop && !p.umbOn && /two/.test(PROPS[p.propName].on)) && p.body !== 'child', on = free && p.uR < this.umb && !/dhak|broom|balloons/.test(p.propName); if (on === !!p.umbOn) return; if (on) { p.was = p.propName; this.hold(p, 'umbrella'); } else this.hold(p, p.was || ''); p.umbOn = on; this.anim(p, p.state === 'stand' ? 'idle' : p.base === 'idle' ? 'walk' : p.base, p.arm); }
   // ---- once in a while: how many people, who, from where
   plan(cam) {
-    const g = this.g, S = g.sim, t = g.clock.t, x = this.cx, z = this.cz; this.place = nearPlace(x, z); let c = 0.6; try { c = S && S.crowd ? S.crowd([x, z], t) : 0.6; this.types = S && S.who ? S.who(this.place, t) : [{ id: 'office_man', w: 0.3 }, { id: 'housewife', w: 0.2 }, { id: 'student', w: 0.2 }, { id: 'student_f', w: 0.3 }]; this.umb = S && S.umbrellas ? S.umbrellas(t) : 0; } catch (e) { if (!this.warn) { this.warn = 1; console.warn('people: sim', e); } }
-    const R = g.env && g.env.rain; const W = S && S.weather ? S.weather(t) : null; this.rain = Math.max(typeof R === 'number' ? R : 0, (W && (W.rain0 ?? W.rain)) || 0); if (this.rain > 0.06) this.umb = Math.max(this.umb, 0.62); const h = g.clock.h; this.rush = (h > 8.4 && h < 10.6) || (h > 17 && h < 19.6) ? 1.12 : 1; if (this.rain > 0.1) this.rush *= 1.14;
-    let room = 0; this.wsum = 0; for (const l of this.list) { l.ww = l.len * PACE_K[l.cls] * (l.k || 1); room += l.ww; } this.wsum = room; const full = clamp(0.10 + 1.05 * Math.pow(c, 0.8), 0, 1.1); this.level = c; this.want = Math.round(this.force ?? Math.min(WALKERS, 105 * full, room * (0.02 + 0.22 * c)));
-    for (const p of this.live) if (!p.post) { this.umbrella(p); if (p.d < 45 && this.lanes.blocked(p.x, p.y, p.z, 0.24)) { const q = this.lanes.body.p; p.x = q[0]; p.z = q[2]; } } /* a stall may have been built round somebody */ this.post();
+    const g = this.g, S = g.sim, t = g.clock.t, x = this.cx, z = this.cz, H = this.hubs; const R = g.env && g.env.rain; const W = S && S.weather ? S.weather(t) : null; this.rain = Math.max(typeof R === 'number' ? R : 0, (W && (W.rain0 ?? W.rain)) || 0); H.look(x, z, t, this.rain, this.q); this.place = H.where(x, z, this.list); let c = 0.6;
+    try { c = S && S.crowd ? H.level(S, x, z, t) : 0.6; this.cl = S && S.crowd ? S.crowd('lane', t) : 0.2; this.types = S && S.who ? S.who(this.place, t) : [{ id: 'office_man', w: 0.3 }, { id: 'housewife', w: 0.2 }, { id: 'student', w: 0.2 }, { id: 'student_f', w: 0.3 }]; this.small = S && S.who ? S.who('lane', t) : null; this.umb = S && S.umbrellas ? S.umbrellas(t) : 0; } catch (e) { if (!this.warn) { this.warn = 1; console.warn('people: sim', e); } }
+    if (this.rain > 0.06) this.umb = Math.max(this.umb, 0.62); const h = g.clock.h; this.rush = (h > 8.4 && h < 10.6) || (h > 17 && h < 19.6) ? 1.12 : 1; if (this.rain > 0.1) this.rush *= 1.14; this.level = c;
+    // how many people belong here: near the player (0), in the picture (1), behind (2)
+    const Z = this.zz || (this.zz = [0, 0, 0]); Z[0] = Z[1] = Z[2] = 0; let sum = 0; for (const l of this.list) sum += this.weigh(l, c, Z); this.wsum = sum; const B = WALKERS * this.q, T = Z[0] + Z[1] + Z[2], w = this.zw; if (this.force != null) { const k = this.force / Math.max(1, T); for (let i = 0; i < 3; i++) w[i] = Z[i] * k; } else if (T <= B) { w[0] = Z[0]; w[1] = Z[1]; w[2] = Z[2]; } else { w[0] = Math.min(Z[0], B * 0.5); const L = B - w[0], k = Math.min(1, L / Math.max(1, Z[1] + 0.45 * Z[2])); w[1] = Z[1] * k; w[2] = Math.min(Z[2], 0.45 * Z[2] * k); } this.want = Math.round(w[0] + w[1] + w[2]);
+    for (const p of this.live) if (!p.post) { this.umbrella(p); if (p.d < 45 && p.state !== 'board' && this.lanes.blocked(p.x, p.y, p.z, 0.24)) { const q = this.lanes.body.p; p.x = q[0]; p.z = q[2]; } } /* a stall may have been built round somebody */ this.post(); H.update(t, this.fresh, STAND * this.q); this.zones();
   }
+  // people each point of a strip should have: by kind of road, how full the place is, and what is near. Few walk on the carriageway of a big road
+  weigh(l, c, Z) {
+    const H = this.hubs.near, k = l.cls, st = l.len / Math.max(1, l.n - 1), base = DENSE(k, c, this.cl || 0) * st * (l.k || 1) * (l.br && k <= 2 ? 2.6 : 1) /* a footbridge has one path for everybody */, W = l.pw || (l.pw = new Float32Array(l.n)); let s = 0, m = 0, q = 0;
+    for (let i = 0; i < l.n; i++) { const x = l.x[i], z = l.z[i], d = Math.hypot(x - this.cx, z - this.cz); if (d > RANGE) { W[i] = 0; continue; } let a = 1; for (const h of H) if (h.pull > 0.02) { const e = (x - h.x) ** 2 + (z - h.z) ** 2; if (e < 2600) a += h.pull * Math.exp(-e / 640); } let w = base * Math.min(3.6, a); if (l.o && l.o[i] < -0.3 && k <= 3 && !l.br) w *= k <= 1 ? 0.25 : 0.45; W[i] = w; s += w; m += w; q++; Z[d < NEAR ? 0 : this.seen(x, z, 0.1) ? 1 : 2] += w; }
+    l.m = q ? m / (q * st) : 0.05; l.ww = s; l.bias = this.hubs.bias(l); return s;
+  }
+  full() { return this.live.length >= CROWD_MAX - 8; }
+  zones() { const N = this.zn; N[0] = N[1] = N[2] = 0; this.walkers = 0; for (const p of this.live) { if (p.post || p.sp) continue; this.walkers++; N[Math.hypot(p.x - this.cx, p.z - this.cz) < NEAR ? 0 : this.seen(p.x, p.z, 0.1) ? 1 : 2]++; } }
   seen(x, z, m = 0) { const c = this.cam, dx = x - c.p[0], dz = z - c.p[2], d = Math.hypot(dx, dz); return dx * c.f[0] + dz * c.f[2] > d * (this.cosV - m) - 1; }
   spawn(fresh) {
-    const r = this.rnd; let q = r() * this.wsum, l = null; for (const k of this.list) if ((q -= k.ww) <= 0) { l = k; break; } if (!l) return; const i = Math.floor(r() * l.n), x = l.x[i], z = l.z[i], d = Math.hypot(x - this.cx, z - this.cz); if (d > RANGE || d < 1.8) return; if (!fresh && d < 58 && (this.seen(x, z, 0.12) || d < 14)) return; for (const p of this.live) if (Math.abs(p.x - x) < 0.8 && Math.abs(p.z - z) < 0.8) return; this.group(l, i, fresh);
+    const r = this.rnd; let q = r() * this.wsum, l = null; for (const k of this.list) if (k.pw && (q -= k.ww) <= 0) { l = k; break; } if (!l) return; let i = 0; q = r() * l.ww; for (; i < l.n - 1; i++) if ((q -= l.pw[i]) <= 0) break; const x = l.x[i], z = l.z[i], d = Math.hypot(x - this.cx, z - this.cz); if (d > RANGE || d < 1.8) return; const zn = d < NEAR ? 0 : this.seen(x, z, 0.1) ? 1 : 2; if (this.zn[zn] >= this.zw[zn] + 0.5) return; if (!fresh && d < 58 && (this.seen(x, z, 0.12) || d < 14)) return; for (const p of this.live) if (Math.abs(p.x - x) < 0.8 && Math.abs(p.z - z) < 0.8) return; const n = this.live.length; this.group(l, i, fresh); this.zn[zn] += this.live.length - n; this.walkers += this.live.length - n;
   }
   // people who work or sit at the places the street builder lists
   post() {
@@ -81,14 +93,15 @@ export class Crowd {
   // ---- each frame
   step(dt, cam) {
     this.cam = cam; const G = this.g, pl = G.player; this.cx = pl ? pl.p[0] : cam.p[0]; this.cz = pl ? pl.p[2] : cam.p[2]; if (G.mode === 'photo' || G.freeCam) { this.cx = cam.p[0]; this.cz = cam.p[2]; } this.cosV = Math.cos(Math.min(1.45, ((cam.fov || 50) * Math.PI) / 360 * 1.9 + 0.1)); this.t += dt; this.tick++; const far = Math.hypot(this.cx - this.last[0], this.cz - this.last[1]);
-    if (far > 45) { this.clear(); this.last[0] = this.cx; this.last[1] = this.cz; this.tList = 0; this.list = this.list || []; this.fill = 90; } if (!G.roads || !G.world) return;
-    if ((this.tList -= dt) <= 0 || far > 9) { this.last[0] = this.cx; this.last[1] = this.cz; this.lanes.refresh(); const all = this.lanes.around(this.cx, this.cz, RANGE, this.list, this.fresh ? 60 : 5); this.tList = all ? 1.2 : 0.05; if (this.fresh && !all && this.fill-- > 0) return; this.tPlan = 0; }
-    if ((this.tPlan -= dt) <= 0) { this.tPlan = 0.6; this.plan(cam); }
-    const walkers = this.live.length - this.staff.size; if (this.list.length && walkers < this.want) { for (let k = this.fresh ? 700 : 3; k > 0 && this.live.length - this.staff.size < this.want && this.live.length < CROWD_MAX - 6; k--) this.spawn(this.fresh); } if (this.list.length) this.fresh = false;
-    for (let i = this.live.length - 1; i >= 0; i--) { const p = this.live[i]; if (!p || p.post || p.lead) continue; p.d = Math.hypot(p.x - this.cx, p.z - this.cz); if (p.d > RANGE + 8 || (walkers > this.want + 6 && p.d > 25 && !this.seen(p.x, p.z))) this.remove(p); }
+    if (far > 45) { this.clear(); this.last[0] = this.cx; this.last[1] = this.cz; this.tList = 0; this.list.length = 0; this.since = 0; this.lanes.calm = 0; } if (!G.roads || !G.world) return; this.since += dt; this.lanes.calm += dt;
+    if ((this.tList -= dt) <= 0 || far > 9) { this.last[0] = this.cx; this.last[1] = this.cz; this.lanes.refresh(); const all = this.lanes.around(this.cx, this.cz, RANGE, this.list, this.fresh ? 60 : 8); this.tList = all ? (this.fresh ? 0.25 : 1.2) : 0.05; if (this.fresh && ((all && !this.lanes.miss && this.lanes.calm > 0.9 && this.since > 1.4) || this.since > 6)) this.settled = true; this.tPlan = Math.min(this.tPlan, this.fresh ? 0 : 0.2); }
+    if ((this.tPlan -= dt) <= 0) { this.tPlan = this.fresh ? 0.25 : 0.6; this.plan(cam); }
+    // just arrived: the street is filled at once and while its houses and stalls appear; afterwards people only come from where nobody looks
+    if (this.list.length && this.walkers < this.want) for (let k = this.fresh ? 500 : 8; k > 0 && this.walkers < this.want && !this.full(); k--) this.spawn(this.fresh); if (this.fresh && this.settled) { this.fresh = this.settled = false; }
+    let over = this.walkers - this.want - 10; for (let i = this.live.length - 1; i >= 0; i--) { const p = this.live[i]; if (!p || p.post || p.lead) continue; p.d = Math.hypot(p.x - this.cx, p.z - this.cz); if (p.d > RANGE + 9) this.remove(p); else if (over > 0 && !p.sp && p.d > NEAR && !this.seen(p.x, p.z)) { over -= 1 + p.members.length; this.walkers -= 1 + p.members.length; this.remove(p); } }
     // things to walk round: the player and everybody with a name
     this.near.length = 0; if (pl && !pl.frame) this.near.push(pl.p); for (const a of this.P.actors) if (a !== this.P.hero && a.visible && !a.frame) this.near.push(a.wp);
-    for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; if (p.state === 'post') { p.moved = 0; continue; } if (p.state === 'stand') this.standing(p, dt); else this.walking(p, dt); p.moved = Math.hypot(p.x - p.px, p.z - p.pz); }
+    for (const p of this.live) { p.px = p.x; p.py = p.y; p.pz = p.z; if (p.state === 'post') { p.moved = 0; continue; } if (p.state === 'stand') this.standing(p, dt); else if (p.state === 'board') this.hubs.boarding(p, dt); else this.walking(p, dt); p.moved = Math.hypot(p.x - p.px, p.z - p.pz); }
     for (const p of this.live) this.pose(p, dt);
   }
   turn(p, yaw, k, dt) { p.yaw = wrapPi(p.yaw + wrapPi(yaw - p.yaw) * (1 - Math.exp(-k * dt))); }
@@ -134,4 +147,4 @@ export class Crowd {
     return hi + 1;
   }
 }
-const SL = [0, 0, 0], KINDS = (id, r) => { const k = TYPE.get(id) ? kindOf(id).looks : null; return k && k[Math.floor(r() * k.length)]; }; void SKIP_BAG;
+const NOTHING = {}, SL = [0, 0, 0], KINDS = (id, r) => { const k = TYPE.get(id) ? kindOf(id).looks : null; return k && k[Math.floor(r() * k.length)]; };

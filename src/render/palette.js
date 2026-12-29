@@ -39,35 +39,35 @@ const KEYS = {
     ev: 0.55, stars: 0.0, lamp: 0.35, grade: { sat: 1.08, con: 1.06, lift: '#1b1c44', gain: '#fff3ea' }, haze: 1.15, bloom: 1.1, sunside: 3.0, mist: 0.72,
   },
   early: {
-    away: ['#cfd9ee', '#aed0f2', '#7cb6f0', '#4693e4', '#2e6ecc'], sun: ['#ffeaa8', '#ffe3bc', '#dfe0ec', '#86b8f0', '#3c7bd4'],
+    away: ['#dbe3f3', '#bddaf6', '#92c5f5', '#64a8ee', '#4a8add'], sun: ['#ffeaa8', '#ffe3bc', '#dfe0ec', '#9cc6f4', '#5a94e0'],
     key: ['#ffd090', 1.14], edge: ['#ff8c52', 0.5], amb: ['#96a2cd', '#cbb1b6', '#9094c0', '#bd9b7f'],
     cloud: ['#fff0d2', '#f9ddd0', '#b0aed9', '#9297cb', '#fff8e2'], high: ['#fff0dc', 0.9], deck: ['#e0d6cb', '#bcbecb', '#949fba'],
     fog: ['#a9b6e2', '#f0d9c2'], water: ['#5a86b4', '#9fbcd8'], glow: ['#fff0c4', '#ffcf90', '#ffd690', '#e0c0d0'], g: [1.0, 0.3, 0.2, 0.18],
     ev: 0.36, stars: 0, lamp: 0, grade: { sat: 1.07, con: 1.02, lift: '#1a2148', gain: '#fffaf0' }, haze: 1.3, bloom: 1.05, sunside: 2.6, mist: 0.45,
   },
   morning: {
-    away: ['#cfebf5', '#a2d8f5', '#59aced', '#2478d2', '#184fae'], sun: ['#f0f6f3', '#d2ebf5', '#8cc8f3', '#4391de', '#1e60be'],
-    key: ['#fff0cc', 1.26], edge: ['#ff9c5c', 0.40], amb: ['#8b9dc8', '#9ea8d0', '#7e8cba', '#bcab90'],
+    away: ['#dcf1f8', '#b6e2f9', '#7cc2f5', '#4a9ae6', '#3478cf'], sun: ['#f5f9f5', '#dff1f8', '#a6d6f7', '#66abea', '#3f84d8'],
+    key: ['#fff0cc', 1.26], edge: ['#ff9c5c', 0.40], amb: ['#98abd4', '#aab4da', '#8a99c6', '#c4b398'],
     cloud: ['#fffcf2', '#f1f2fa', '#aebce4', '#8fa0d6', '#ffffff'], high: ['#f7fbff', 0.8], deck: ['#dce4e8', '#bac7d2', '#98a8bc'],
     fog: ['#9dbbe8', '#d3e8f2'], water: ['#3f86a8', '#86c0d4'], glow: ['#fffbe6', '#fff0c8', '#ffffff', '#ffffff'], g: [0.9, 0.2, 0, 0],
     ev: 0.29, stars: 0, lamp: 0, grade: { sat: 1.07, con: 1.03, lift: '#18224a', gain: '#fffdf6' }, haze: 1.8, bloom: 1.0, sunside: 2.0,
   },
   noon: {
-    away: ['#c4ecf3', '#8ed9f1', '#3a9fe6', '#1562c4', '#0d459f'], sun: ['#e2f6f6', '#b6e6f4', '#5fb8ee', '#2479d4', '#114ea9'],
-    key: ['#fff4dc', 1.34], edge: ['#ffa566', 0.36], amb: ['#869ccb', '#969fce', '#7c8abd', '#c0b294'],
+    away: ['#d6f2f6', '#a8e2f6', '#66bbf1', '#378ce0', '#2a6fcb'], sun: ['#ecf9f8', '#c9eef8', '#84cbf4', '#4a9be6', '#317bd2'],
+    key: ['#fff4dc', 1.34], edge: ['#ffa566', 0.36], amb: ['#96add8', '#a4aeda', '#8b9acb', '#c9bb9e'],
     cloud: ['#ffffff', '#f2f5fc', '#a4b4e4', '#8495d2', '#ffffff'], high: ['#ffffff', 0.7], deck: ['#e0e7e9', '#bfcad3', '#9cabbd'],
     fog: ['#90b8ec', '#c8e8f2'], water: ['#2f7f98', '#74bccb'], glow: ['#fffdf0', '#f6fbf0', '#ffffff', '#ffffff'], g: [0.85, 0.16, 0, 0],
     ev: 0.27, stars: 0, lamp: 0, grade: { sat: 1.08, con: 1.04, lift: '#17234e', gain: '#fffefa' }, haze: 1.5, bloom: 0.95, sunside: 2.2,
   },
   afternoon: {
-    away: ['#cbe3ed', '#9bcdf0', '#4a94e0', '#2163c2', '#16489f'], sun: ['#fbefcb', '#eeeadb', '#a2caec', '#4688d8', '#2056b0'],
-    key: ['#ffe6b4', 1.32], edge: ['#ff9450', 0.42], amb: ['#8794bf', '#aaa5c6', '#7c85b3', '#c1a685'],
+    away: ['#d9eaf2', '#b2d9f5', '#72b0ec', '#4486da', '#346cc4'], sun: ['#fdf3d6', '#f4f0e2', '#b8d8f2', '#6aa4e6', '#4278cd'],
+    key: ['#ffe6b4', 1.32], edge: ['#ff9450', 0.42], amb: ['#96a4cd', '#b6b1d1', '#8a93c0', '#c9ae8e'],
     cloud: ['#fff8e6', '#f6ecea', '#abb2de', '#8a93cd', '#fffef4'], high: ['#fff8ea', 0.8], deck: ['#e0ddd4', '#bcc1cb', '#989fb6'],
     fog: ['#9db4e2', '#e2e2d8'], water: ['#3c7c9c', '#8abccb'], glow: ['#fff6d2', '#ffe6ae', '#ffffff', '#ffffff'], g: [0.95, 0.24, 0, 0],
     ev: 0.29, stars: 0, lamp: 0, grade: { sat: 1.07, con: 1.04, lift: '#1a224a', gain: '#fffbf2' }, haze: 1.7, bloom: 1.0, sunside: 1.9,
   },
   late: {
-    away: ['#c4cdea', '#a2bfec', '#6aa0e4', '#3c78d0', '#2656b0'], sun: ['#ffe07c', '#ffcf86', '#efc8c0', '#86a8e4', '#3a6cc2'],
+    away: ['#c4cdea', '#a2bfec', '#80b0ea', '#568edc', '#3f70c6'], sun: ['#ffe07c', '#ffcf86', '#efc8c0', '#86a8e4', '#3a6cc2'],
     key: ['#ffc46c', 1.26], edge: ['#ff7a3c', 0.46], amb: ['#9293b2', '#d3aa98', '#8885a5', '#c1956f'],
     cloud: ['#ffe9ba', '#fccfae', '#aaa0cd', '#868abf', '#fff6d0'], high: ['#ffe2b4', 0.95], deck: ['#e2cfb8', '#bab2bb', '#9095ae'],
     fog: ['#a8abd6', '#f8cf9e'], water: ['#5a7ba8', '#b4b0b8'], glow: ['#fff0b4', '#ffc070', '#ffcc78', '#d8b8d4'], g: [1.05, 0.38, 0.22, 0.25],
@@ -156,6 +156,8 @@ export class Palette {
     const c = this.c, d = w.deck, day = smooth(-6, 8, el); const mixc = (n, r, g, b, k) => { const i = IX[n]; c[i] += (r - c[i]) * k; c[i + 1] += (g - c[i + 1]) * k; c[i + 2] += (b - c[i + 2]) * k; }; const g3 = (n) => [c[IX[n]], c[IX[n] + 1], c[IX[n] + 2]]; const toward = (n, m, k) => { const q = g3(m); mixc(n, q[0], q[1], q[2], k); };
     // storm slate: darker, slightly green below and violet above
     if (w.cool > 0) { const k = w.cool; const st = w.storm; for (const [n, f] of [['dk0', [0.86 + 0.06 * st, 0.95, 0.94 - 0.10 * st]], ['dk1', [0.52 - 0.24 * st, 0.63 - 0.27 * st, 0.80 - 0.33 * st]], ['dk2', [0.40 - 0.24 * st, 0.50 - 0.29 * st, 0.70 - 0.36 * st]]]) { const i = IX[n]; for (let j = 0; j < 3; j++) c[i + j] *= 1 + (f[j] - 1) * k; } }
+    // a closed sky by day is pearl, not lead: bright near the horizon, soft blue overhead. Storms stay dark
+    const lite = d * smooth(3, 20, el) * (1 - 0.8 * w.storm) * (1 - 0.3 * w.rain); if (lite > 0) { mixc('dk0', 0.84, 0.88, 0.89, 0.8 * lite); mixc('dk1', 0.66, 0.75, 0.83, 0.8 * lite); mixc('dk2', 0.47, 0.60, 0.75, 0.8 * lite); }
     // dusty air: the sky pales from below, the sun turns softer
     if (w.dust > 0) { const k = w.dust * 0.55; for (let i = 1; i < 4; i++) { toward('a' + i, 'a' + (i - 1), k); toward('s' + i, 's' + (i - 1), k); } toward('a4', 'a3', k * 0.6); toward('s4', 's3', k * 0.6); }
     const f = smooth(0.1, 0.85, d);
@@ -163,7 +165,7 @@ export class Palette {
       const m = g3('dk1'), z = g3('dk2'), o = g3('dk0'); mixc('ambU', m[0] * 0.98, m[1] * 0.98, m[2] * 1.04, f * 0.86); mixc('ambS', m[0] * 0.66 + o[0] * 0.1, m[1] * 0.68 + o[1] * 0.1, m[2] * 0.8 + o[2] * 0.1, f * 0.88); mixc('ambA', m[0] * 0.58, m[1] * 0.62, m[2] * 0.78, f * 0.88); mixc('ambD', m[0] * 0.34, m[1] * 0.33, m[2] * 0.36, f * 0.8);
       toward('key', 'dk0', f * 0.8); toward('fogF', 'dk0', f * 0.94); mixc('fogN', m[0] * 0.8, m[1] * 0.86, m[2] * 0.98, f * 0.85); mixc('lit', o[0] * 1.02, o[1] * 1.02, o[2] * 1.02, f * 0.7); mixc('body', m[0], m[1], m[2], f * 0.7); mixc('shade', z[0], z[1], z[2], f * 0.7); mixc('base', z[0] * 0.8, z[1] * 0.82, z[2] * 0.9, f * 0.7); mixc('rim', o[0], o[1], o[2], f * 0.6); mixc('watS', o[0] * 0.8, o[1] * 0.85, o[2] * 0.88, f * 0.7); mixc('watD', z[0] * 0.55, z[1] * 0.64, z[2] * 0.66, f * 0.6); toward('edge', 'dk0', f * 0.6);
     }
-    const g = smooth(0.3, 0.95, d); this.keyS = this.n[NX.keyS] * (1 - g * (0.8 + 0.15 * w.cool)) * (1 - 0.14 * w.dust); this.ambK = 1 + 0.17 * g + 0.1 * w.dust - 0.36 * w.cool * g; this.hz = this.n[NX.hazeK]; this.sat = this.n[NX.gsat] * (1 - 0.07 * w.dust - 0.03 * g); this.con = this.n[NX.gcon] * (1 - 0.05 * w.dust + 0.05 * w.rain * g + 0.05 * w.storm); this.shaft = (0.75 + 0.6 * w.dust) * (1 - 0.8 * g) + 0.1; this.day = day;
+    const g = smooth(0.3, 0.95, d); this.keyS = this.n[NX.keyS] * (1 - g * (0.8 + 0.15 * w.cool)) * (1 - 0.14 * w.dust); this.ambK = 1 + (0.17 + 0.16 * smooth(3, 20, el)) * g + 0.1 * w.dust - (0.36 - 0.14 * smooth(3, 20, el)) * w.cool * g; this.hz = this.n[NX.hazeK]; this.sat = this.n[NX.gsat] * (1 - 0.07 * w.dust - 0.03 * g); this.con = this.n[NX.gcon] * (1 - 0.05 * w.dust + 0.05 * w.rain * g + 0.05 * w.storm); this.shaft = (0.75 + 0.6 * w.dust) * (1 - 0.8 * g) + 0.1; this.day = day;
   }
   col(n) { const i = IX[n]; return [this.c[i], this.c[i + 1], this.c[i + 2]]; }
   num(n) { return this.n[NX[n]]; }

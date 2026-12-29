@@ -103,7 +103,7 @@ export class CollisionWorld {
   // body: {p:[x,y,z] feet, r, h, step, vy, on}. Tries to move it by (dx,dz). Walls slide, steps up to body.step are climbed,
   // drops of more than body.drop (default 0.6 m) hold the person back, as a sensible person would. Returns metres really moved.
   walk(b, dx, dz, dt) {
-    const P = b.p, r = b.r || 0.28, step = b.step || 0.42, drop = b.drop ?? 0.6, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.14)), sx = P[0], sz = P[2]; const inVoid = !!this.inArea(P[0], P[2], 'void', 0.2);
+    const P = b.p, r = b.r || 0.28, air = b.on === false, step = air ? 0.16 : b.step || 0.42 /* in the air only what his feet really clear */, drop = b.drop ?? 0.6, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.14)), sx = P[0], sz = P[2]; const inVoid = !!this.inArea(P[0], P[2], 'void', 0.2);
     for (let i = 0; i < n; i++) {
       const ox = P[0], oz = P[2]; P[0] += dx / n; P[2] += dz / n; this.pushOut(b, r, step, inVoid);
       let f = this.floor(P[0], P[2], P[1] + step);
@@ -113,7 +113,11 @@ export class CollisionWorld {
       b.floor = f; if (b.on !== false && f >= P[1] - drop) { P[1] = f; b.vy = 0; b.on = true; }
     }
     if (b.floor === undefined) b.floor = this.floor(P[0], P[2], P[1] + step);
-    if (P[1] > b.floor + 0.02) { b.on = false; b.vy = Math.max(-30, (b.vy || 0) - 18 * dt); P[1] += b.vy * dt; if (P[1] <= b.floor) { P[1] = b.floor; b.land = -b.vy; b.vy = 0; b.on = true; } } else if (P[1] < b.floor && b.floor - P[1] <= step + 0.01) { P[1] = b.floor; b.vy = 0; b.on = true; }
+    // in the air until the feet touch: rising is slower than falling, and a landing always ends the jump
+    if (air || P[1] > b.floor + 0.02) {
+      if (!air) { b.on = false; b.vy = Math.min(0, b.vy || 0); } const v0 = b.vy || 0; b.vy = Math.max(-30, v0 - (v0 > 0 ? 12.5 : 15.5) * dt); P[1] += (v0 + b.vy) * 0.5 * dt;
+      if (P[1] <= b.floor && (b.vy <= 0 || b.floor - P[1] > 0.02)) { P[1] = b.floor; b.land = Math.max(0, -b.vy); b.vy = 0; b.on = true; }
+    } else if (P[1] < b.floor && b.floor - P[1] <= step + 0.01) { P[1] = b.floor; b.vy = 0; b.on = true; }
     return Math.hypot(P[0] - sx, P[2] - sz);
   }
   // pushes a standing person out of walls, solids and vehicles

@@ -2,14 +2,32 @@
 import { FRAME, UTIL, VIEW, SKYLOOK, SHADOW, BRDF, CLOUDSHADOW, SHLOOK, ROOMS } from './common.js';
 import { SKYPAINT } from '../render/sky.js';
 
-// Spiral-sampled ambient occlusion at two scales: contact (props, suit) and street canyon.
-export const AO_FS = FRAME + UTIL + VIEW + `in vec2 vUv;out vec4 o;uniform sampler2D tDepth,tG1;
-float occ(vec2 uv,vec3 P,vec3 N,float R,float px,int n,float nz){float s=0.;for(int i=0;i<n;i++){float a=(float(i)+nz)/float(n);float t=a*7.*6.28318+nz*6.28318*3.;float r=a*a*px;vec2 q=uv+vec2(cos(t),sin(t))*r*uRes.zw;if(any(lessThan(q,vec2(0)))||any(greaterThan(q,vec2(1))))continue;float d=textureLod(tDepth,q,0.).r;if(d<=0.)continue;vec3 v=posAt(q,d)-P;float l2=dot(v,v);float f=max(0.,1.-l2/(R*R));s+=f*f*max(0.,(dot(v,N)-.012*R*.25-length(P)*.0012)/sqrt(l2+1e-4));}return s/float(n);}
-void main(){float d=textureLod(tDepth,vUv,0.).r;if(d<=0.){o=vec4(1);return;}vec3 P=posAt(vUv,d);vec3 N=octDec(textureLod(tG1,vUv,0.).xy);float z=viewZ(d);float k=.5*uRes.y/(z*uProjInfo.z);float nz=noiseT(gl_FragCoord.xy);
-  float a=1.-1.9*occ(vUv,P,N,1.1,clamp(1.1*k,2.,150.),5,nz);float b=1.-2.5*occ(vUv,P,N,13.,clamp(13.*k,3.,190.),6,fract(nz+.37));a=mix(a,1.,smoothstep(60.,220.,z));o=vec4(sat(a)*sat(b),z>6e4?6e4:z,0,1);}`;
+// Occlusion from the true horizon round each point (contact and street canyon in one), the colour that nearby lit things
+// throw onto it (from the last picture), and how far away the thing is that shades it, which sets how soft that shadow is.
+export const AO_FS = FRAME + UTIL + VIEW + SHADOW + `in vec2 vUv;layout(location=0) out vec4 o;layout(location=1) out vec4 gi;uniform sampler2D tDepth,tG1,tHist;uniform highp sampler2DArray tShadowZ;uniform float uGi;
+#ifndef SL
+#define SL 2
+#define ST 4
+#endif
+float penumbra(vec3 P,vec3 N,float nz){if(uSunCol.w>.9||dot(N,uSun.xyz)<-.3)return .05;
+  for(int i=0;i<3;i++){vec3 s=(uShadowMat[i]*vec4(P+N*uCascade[i]*.0016,1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)>.48||s.z>=1.||s.z<=0.)continue;
+    float un=length(vec3(uShadowMat[i][0][2],uShadowMat[i][1][2],uShadowMat[i][2][2])),R=(i==0?.34:i==1?.9:5.)*.5/uCascade[i],b=0.,w=0.;float a=nz*6.2831853,c=cos(a),n=sin(a);mat2 M=mat2(c,n,-n,c);
+    for(int k=0;k<7;k++){float z=textureLod(tShadowZ,vec3(s.xy+M*VOG[k+k/2]*R,float(i)),0.).r;if(z<s.z-.05*un){b+=s.z-z;w+=1.;}}
+    return w<.5?.04:clamp(b/w/un*.021,.03,.75);}
+  return .3;}
+void main(){float d=textureLod(tDepth,vUv,0.).r;gi=vec4(0);if(d<=0.){o=vec4(1,6e4,0,1);return;}vec3 P=posAt(vUv,d);vec3 N=octDec(textureLod(tG1,vUv,0.).xy);float z=viewZ(d),nz=noiseT(gl_FragCoord.xy),nb=fract(nz*5.17+.31);float pen=penumbra(P,N,nz);
+  if(z>420.){o=vec4(1,min(z,6e4),pen,1);return;}
+  vec3 V=-normalize(P);P+=V*z*.0012;vec3 rx=vec3(uView[0][0],uView[1][0],uView[2][0]),uy=vec3(uView[0][1],uView[1][1],uView[2][1]);float R=min(7.+z*.05,16.),k=.5*uRes.y/(z*uProjInfo.z),px=clamp(R*k,5.,uRes.y*.26),vis=0.;vec3 G=vec3(0);
+  for(int s=0;s<SL;s++){float ph=(float(s)+nz)*PI/float(SL);vec2 om=vec2(cos(ph),sin(ph));vec3 D=rx*om.x+uy*om.y;vec3 oD=D-V*dot(D,V);vec3 ax=normalize(cross(D,V));vec3 pN=N-ax*dot(N,ax);float pl=max(length(pN),1e-4);float cn=clamp(dot(pN,V)/pl,-1.,1.);float n=(dot(oD,pN)<0.?-1.:1.)*acos(cn);float hz[2];
+    for(int q=0;q<2;q++){float sd=q==0?-1.:1.;float lo=cos(n+sd*PI*.5),h=lo;
+      for(int t=0;t<ST;t++){float f=(float(t)+nb)/float(ST);f=f*f*.985+.015;vec2 u=vUv+om*sd*f*px*uRes.zw;if(any(lessThan(u,vec2(0)))||any(greaterThan(u,vec2(1))))break;float dq=textureLod(tDepth,u,0.).r;if(dq<=0.)continue;vec3 Q=posAt(u,dq),v=Q-P;float l=length(v);if(l<1e-4)continue;v/=l;float w=sat(1.15-l/R);float hc=mix(lo,dot(v,V),w*w*(3.-2.*w));
+        if(hc>h){if(uGi>.5){float nl=dot(N,v);if(nl>.02){vec4 pq=uPrevViewProj*vec4(Q,1.);vec3 c=textureLod(tHist,pq.xy/pq.w*.5+.5,2.).rgb;c=min(c,vec3(2.6)/P_A.x);G+=c*(acos(clamp(h,-1.,1.))-acos(clamp(hc,-1.,1.)))*nl*step(0.,dot(octDec(textureLod(tG1,u,0.).xy),-v)+.15);}}h=hc;}}
+      hz[q]=acos(clamp(h,-1.,1.));}
+    float h0=n+max(-hz[0]-n,-PI*.5),h1=n+min(hz[1]-n,PI*.5);vis+=pl*.25*((cn+2.*h0*sin(n)-cos(2.*h0-n))+(cn+2.*h1*sin(n)-cos(2.*h1-n)));}
+  vis=sat(vis/float(SL));vis=mix(vis,1.,smoothstep(150.,400.,z));gi=vec4(G/float(SL),1.);if(any(isnan(gi))||any(isinf(gi)))gi=vec4(0);if(isnan(vis))vis=1.;o=vec4(pow(vis,1.25),min(z,6e4),pen,1);}`;
 
-export const AOBLUR_FS = FRAME + `in vec2 vUv;out vec4 o;uniform sampler2D tA;uniform vec2 uDir;
-void main(){vec2 c=texture(tA,vUv).rg;float s=c.r,w=1.;for(int i=1;i<=3;i++)for(int k=-1;k<2;k+=2){vec2 q=texture(tA,vUv+uDir*float(i*k)).rg;float g=exp(-abs(q.g-c.g)/(c.g*.02+.05))*(1.-float(i)*.22);s+=q.r*g;w+=g;}o=vec4(s/w,c.g,0,1);}`;
+export const AOBLUR_FS = FRAME + `in vec2 vUv;layout(location=0) out vec4 o;layout(location=1) out vec4 gi;uniform sampler2D tA,tB;uniform vec2 uDir;
+void main(){vec4 c=texture(tA,vUv);vec3 b=texture(tB,vUv).rgb;vec2 s=c.rb;float w=1.;for(int i=1;i<=4;i++)for(int k=-1;k<2;k+=2){vec2 u=vUv+uDir*float(i*k)*1.25;vec4 q=texture(tA,u);float g=exp(-abs(q.g-c.g)/(c.g*.02+.05))*(1.-float(i)*.17);s+=q.rb*g;b+=texture(tB,u).rgb*g;w+=g;}o=vec4(s.x/w,c.g,s.y/w,1);gi=vec4(b/w,1);}`;
 
 // Screen-space reflections at half size: depth is linear in screen space with this projection, so a straight walk is exact.
 // Mirror direction only; REFBLUR then draws the result out into vertical strokes where the ground is rough.
@@ -33,11 +51,16 @@ void main(){ivec2 ip=ivec2(vUv*uRes.xy);float d=texelFetch(tDepth,ip,0).r;o=vec4
   for(int i=-8;i<=8;i++){float t=(float(i)+nz)/8.;float f=sign(t)*t*t*R;float k=(abs(t)*2.*R/8.+.4)/(1.+f*f/(r0*r0));vec2 q=vUv+vec2(0.,f)*px;float wob=(vnoise(vec2(q.y*90.,vUv.x*14.))-.5)*g.z*5.*up;q.x+=wob*px.x;if(q.y<0.||q.y>1.)continue;float dq=textureLod(tDepth,q,0.).r;vec4 gq=textureLod(tG1,q,0.);if(dq<=0.||abs(gq.w-g.w)>.1||octDec(gq.xy).y<N.y-.3)continue;s+=texture(tA,q)*k;w+=k;}
   o=s/max(w,1e-3);}`;
 
-// Sunlit air at quarter size: how much of the line of sight stands in the sun
-export const SHAFT_FS = FRAME + UTIL + VIEW + SHADOW + CLOUDSHADOW + `in vec2 vUv;out vec4 o;uniform sampler2D tDepth;
-void main(){float d=textureLod(tDepth,vUv,0.).r;vec3 r=viewRay(vUv);float rl=length(r);float z=d>0.?viewZ(d):1e6;float L=min(z*rl,230.);vec3 dir=r/rl;float nz=noiseT(gl_FragCoord.xy);float s=0.,w=0.;
-  for(int i=0;i<16;i++){float f=(float(i)+nz)/16.;float t=L*f*f;float k=f*exp(-t*.006);s+=sunTap(dir*t)*k;w+=k;}
-  float cl=cloudShadow(dir*min(L,120.)+uCam.xyz);o=vec4(s/max(w,1e-3)*cl,min(z,6e4),L,1.);}`;
+// Lit air at quarter size (a): the sun marched through the shadow maps, thicker near the ground and in slow banks of dust.
+// rgb hands on the light thrown between surfaces, softened once more.
+export const SHAFT_FS = FRAME + UTIL + VIEW + SHADOW + CLOUDSHADOW + `in vec2 vUv;out vec4 o;uniform sampler2D tDepth,tGI;
+#ifndef SN
+#define SN 16
+#endif
+void main(){vec2 px=1.5/vec2(textureSize(tGI,0));vec3 g=(texture(tGI,vUv+px).rgb+texture(tGI,vUv-px).rgb+texture(tGI,vUv+vec2(px.x,-px.y)).rgb+texture(tGI,vUv+vec2(-px.x,px.y)).rgb)*.25;o=vec4(g,0.);if(uSunCol.w>.98||P_WATS.w<.01)return;
+  float d=textureLod(tDepth,vUv,0.).r;vec3 r=viewRay(vUv);float rl=length(r);float z=d>0.?viewZ(d):1e6;float L=min(z*rl,260.);vec3 dir=r/rl;float nz=noiseT(gl_FragCoord.xy);float s=0.,w=0.;
+  for(int i=0;i<SN;i++){float f=(float(i)+nz)/float(SN);float t=L*f*f;vec3 p=dir*t;float y=max(p.y+uCam.y,0.);float n=vnoise(vec2(dot(p.xz+uCam.xz,vec2(.7,.71)),dot(p.xz+uCam.xz,vec2(-.71,.7)))*.035+vec2(uCam.w*.02,y*.05));float k=f*exp(-t*.0055);w+=k;s+=sunTap(p)*k*(.45+.75*exp(-y/22.))*(.6+.8*n);}
+  o.a=s/max(w,1e-3)*cloudShadow(dir*min(L,120.)+uCam.xyz);}`;
 
 // The cel ramp for characters, the same rules as src/people/shade.js
 const CEL = `
@@ -46,7 +69,7 @@ vec3 celLight(vec3 alb,vec3 N,vec3 V,vec3 L,float sun,float shade,float aux,floa
   bool skin=aux>.27&&aux<.5,hair=aux>.5&&aux<.8,det=aux>.8;float nl=dot(N,L)+(shade-1.)*1.25;float e=skin?.055:.03;float k=smoothstep(-e,e,nl-(skin?.02:.06));if(det)k=smoothstep(-.35,.25,nl);k*=sun;
   vec3 lit=alb*key,dark=celTint(alb,aux)*amb*1.18;if(skin){float edge=k*(1.-smoothstep(0.,.16,nl-.02))*sun;lit=mix(lit,lit*vec3(1.06,.80,.70),edge*.55);}
   if(hair){lit+=mix(alb,vec3(.5),.22)*band*key*.8;dark+=alb*band*amb*.35;}
-  vec3 c=mix(dark,lit+dark*.35,k);float nv=sat(dot(N,V));float back=smoothstep(-.35,.75,dot(-V,L));float rim=smoothstep(.62,.80,1.-nv)*smoothstep(-.1,.45,dot(N,L)+back*.4)*(det?0.:1.);c+=mix(alb,vec3(1),.3)*key*rim*(.10+.75*back)*sun*rimK;return c;}
+  vec3 c=mix(dark,lit+dark*.35,k);float nv=sat(dot(N,V));float back=smoothstep(-.35,.75,dot(-V,L));float thru=smoothstep(.0,.9,dot(-V,L))*sun*(det?0.:1.);c+=thru*key*(skin?alb*vec3(1.15,.34,.18)*pow(1.-nv,1.6)*1.1:hair?alb*vec3(1.1,.7,.45)*pow(1.-nv,2.)*.9:pow(max(alb,0.),vec3(1.35))*pow(1.-nv,1.3)*.55);/* light that has passed through ears, fingers, hair ends and thin cotton */float rim=smoothstep(.62,.80,1.-nv)*smoothstep(-.1,.45,dot(N,L)+back*.4)*(det?0.:1.);c+=mix(alb,vec3(1),.3)*key*rim*(.10+.75*back)*sun*rimK;return c;}
 `;
 
 // The painter's light. Order: sky, sun with a glowing border, coloured shade, light thrown back by sunlit ground, drawn edges, reflections, air.
@@ -76,25 +99,25 @@ void main(){ivec2 ip=ivec2(gl_FragCoord.xy);float d=texelFetch(tDepth,ip,0).r;ve
   // large flat surfaces drift between a warm and a cool mix of the same colour, as if laid down with a broad brush; bright paving is held back
   if(kind==0&&!glass){vec3 w0=ray*viewZ(d)+uCam.xyz;vec2 q=abs(N.y)>.6?w0.xz:vec2(dot(w0.xz,normalize(vec2(-N.z,N.x)+1e-4)),w0.y*1.4);float g=vnoise(q*.13+3.)*.55+vnoise(q*.47+vec2(q.y*.2,0.))*.45;alb*=mix(vec3(.87,.91,1.),vec3(1.10,1.04,.95),smoothstep(.2,.8,g));if(N.y>.8){float l=lum(alb);alb*=1.-.42*smoothstep(.24,.75,l);}}
   if(kind==3){float l=lum(alb);alb=max(mix(vec3(l),alb,1.18),0.)*1.42;}
-  float z=viewZ(d);vec3 P=ray*z,V=-dir;vec3 wp=P+uCam.xyz;float nz=noiseT(gl_FragCoord.xy),nz2=fract(nz*7.31+.17+.618*uProjInfo.w);float ss=texture(tAO,vUv).r;float ao=person?mix(1.,ss,.45):a.a*(kind==3?mix(1.,ss,.35):ss);
+  float z=viewZ(d);vec3 P=ray*z,V=-dir;vec3 wp=P+uCam.xyz;float nz=noiseT(gl_FragCoord.xy),nz2=fract(nz*7.31+.17+.618*uProjInfo.w);vec4 aoT=texture(tAO,vUv);float ss=aoT.r,pen=aoT.b;/* lit air and thrown light come from a small picture: take only the parts at this distance */vec4 sf=vec4(0);{float w=1e-4;vec2 q=1./vec2(textureSize(tShaft,0));for(int k=0;k<4;k++){vec2 u=vUv+vec2(float(k&1)-.5,float(k>>1)-.5)*q*1.1;float g=1./(.03+abs(texture(tAO,u).g-z)/(z*.06+.1));sf+=texture(tShaft,u)*g;w+=g;}sf/=w;}float ao=person?mix(1.,ss,.45):a.a*(kind==3?mix(1.,ss,.35):ss);
   // broad sky visibility from the blurred city height map keeps narrow lanes shaded
   float sv=1.;if(uHgt.w>.5){vec2 hu=(wp.xz-uHgt.xy)/uHgt.z*.5+.5;if(all(greaterThan(hu,vec2(.01)))&&all(lessThan(hu,vec2(.99)))){float h1=textureLod(tHeight,hu,3.5).r,h2=textureLod(tHeight,hu,5.).r;float dh=max(0.,mix(h1,h2,.5)-wp.y);float e=smoothstep(.5,.42,max(abs(hu.x-.5),abs(hu.y-.5)));sv=mix(1.,1./(1.+dh*.055),e);}}
-  float ndl=dot(N,uSun.xyz);float cl=cloudShadow(wp);vec2 se=vec2(0);if(kind==3)se=vec2(sunShadow(P+uSun.xyz*(z>95.?4.2:1.5),uSun.xyz,nz),0.);else if(ndl>-.25){se=sunEdge(P,N,nz);if(se.x>0.&&uSun.y>0.)se.x*=contact(P,N,z,nz);}if(kind!=3&&!person){float gz=mix(smoothstep(.05,.20,ndl),1.,smoothstep(.5,.8,N.y));se*=gz;}/* walls that only graze the sun are thinner than a shadow texel: one clean tone */float sh=se.x*smoothstep(-.03,.03,uSun.y)*cl;
+  float ndl=dot(N,uSun.xyz);float cl=cloudShadow(wp);vec2 se=vec2(0);if(kind==3)se=vec2(sunShadow(P+uSun.xyz*(z>95.?4.2:1.5),uSun.xyz,nz),0.);else if(ndl>-.25){se=sunEdge(P,N,nz,pen);if(se.x>0.&&uSun.y>0.)se.x*=contact(P,N,z,nz);}if(kind!=3&&!person){float gz=mix(smoothstep(.05,.20,ndl),1.,smoothstep(.5,.8,N.y));se*=gz;}/* walls that only graze the sun are thinner than a shadow texel: one clean tone */float sh=se.x*smoothstep(-.03,.03,uSun.y)*cl;
   // rooms: real sky only as far as the room lets it in, the rest is the room's own soft light
   int ri=uMisc2.x>.5?roomAt(P+N*.03):-1;float out1=1.;vec3 rAmb=vec3(0);if(ri>=0){vec4 rm=uRoom[ri*3+2];out1=rm.w;rAmb=rm.rgb;sv=mix(1.,sv,rm.w);sh*=smoothstep(0.,.06,rm.w);se.y*=step(.06,rm.w);}
   vec3 f0=mix(vec3(.04),alb,metal);if(kind==2)f0=vec3(.02);vec3 dif=alb*(1.-metal)*(emis>.02?.35:1.);float nv=max(dot(N,V),1e-3);vec3 dN=kind==2?vec3(0,1,0):N;
   vec3 E=uSunCol.rgb,key=E/PI;vec3 col=vec3(0);
   // ---- shade: sky from six sides, deepened with colour instead of grey, plus light thrown back by sunlit ground and walls
-  float aoA=min(ao,mix(1.,sv,.70));vec3 aoC=pow(vec3(aoA),vec3(1.12,1.04,.80));aoC=mix(aoC,vec3(1),alb*(1.-aoA)*.55);vec3 irr=shIrr(dN);irr=mix(irr,vec3(lum(irr))*vec3(1.06,.98,1.04),(1.-uSunCol.w)*.28+.46*(1.-sv)*(1.-.6*uSunCol.w));irr=irr*out1+rAmb*(.82+.18*N.y)*PI;
+  float aoA=min(ao,mix(1.,sv,.70));vec3 aoC=pow(vec3(aoA),vec3(1.12,1.04,.80));aoC=mix(aoC,vec3(1),alb*(1.-aoA)*.55);/* the painted sky itself, with its clouds and its bright side, lights every surface by direction */vec3 irr=shIrr(dN);{vec3 en=textureLod(tEnv,normalize(dN+vec3(0,.12,0)),5.).rgb*PI;float a0=lum(irr),a1=max(lum(en),1e-4);en*=mix(1.,clamp(a0/a1,.5,1.6),.55);irr=mix(irr,en,.42*(1.-.5*uSunCol.w));}irr=mix(irr,vec3(lum(irr))*vec3(1.06,.98,1.04),(1.-uSunCol.w)*.28+.46*(1.-sv)*(1.-.6*uSunCol.w));irr=irr*out1+rAmb*(.82+.18*N.y)*PI;
   vec3 bnc=vec3(0);if(uSunCol.w<.9&&out1>.05&&z<900.){vec3 tg=normalize(vec3(-N.z,0.,N.x)+1e-4);vec3 side=normalize(vec3(N.x,0.,N.z)+1e-4);float lg=0.,la=0.;for(int k=0;k<4;k++){float a=(float(k)+nz)*.25,b=fract(a*2.618+nz2*.25);vec3 Q=P+side*(1.+8.*a)+tg*(b-.5)*9.;lg+=sunTap(vec3(Q.x,.35-uCam.y,Q.z));la+=sunTap(Q+vec3(0,.5+2.*b,0));}lg*=.25*exp(-max(wp.y-1.,0.)/11.);la*=.25;
     bnc=E*cl*(lg*max(uSun.y,.12)*vec3(.46,.37,.27)*(.52-.48*N.y)+la*vec3(.42,.33,.26)*.42*(1.-.5*abs(N.y)))*out1;}
   float nite=uSunCol.w*uMisc.w;vec3 glow=nite*P_LAMP.rgb*PI*(.52*exp(-max(wp.y,0.)/13.)+.16*exp(-max(wp.y,0.)/90.))*(.72-.28*N.y)*out1;
-  vec3 amb=irr*aoC+(bnc+glow)*mix(ao,1.,.25)+uMisc.y*vec3(.55,.68,1.)*2.0/P_A.x*(.6+.4*N.y)*ao*out1;
+  vec3 amb=irr*aoC+(bnc+glow)*mix(ao,1.,.25)+uMisc.y*vec3(.55,.68,1.)*2.0/P_A.x*(.6+.4*N.y)*ao*out1+sf.rgb*PI*(person?.7:1.15);
   // ---- sun
   float w=sat(ndl);float nl=mix(w,smoothstep(0.,.40,w),.50);
   if(person){float shp=sh;col=celLight(alb,N,V,uSun.xyz,shp,a.a,aux,aux>.5&&aux<.8?sat((1.-rough)/.9):0.,key,amb/PI,1.);}
   else{
-    if(kind==3){float wr=sat((ndl+.40)/1.40);wr=mix(wr*wr,smoothstep(.34,.66,wr),.68);float bk=pow(sat(dot(dir,uSun.xyz)*.5+.5),4.);float gl=pow(sat(dot(N,normalize(uSun.xyz-dir))),18.)*.5;vec3 lf=dif*key*(wr*vec3(1.16,1.12,.70)+.95*bk*aux*vec3(1.30,1.34,.36))*sh*mix(1.,ao,.45);col+=lf+key*gl*sh*vec3(.16,.17,.11)*wr;amb*=1.22*vec3(.74,1.06,.98);}
+    if(kind==3){float wr=sat((ndl+.40)/1.40);wr=mix(wr*wr,smoothstep(.34,.66,wr),.68);float bk=pow(sat(dot(dir,uSun.xyz)*.5+.5),4.);float gl=pow(sat(dot(N,normalize(uSun.xyz-dir))),18.)*.5;vec3 lf=dif*key*(wr*vec3(1.16,1.12,.70)+1.30*bk*aux*vec3(1.24,1.36,.34)+.16*aux*(1.-wr)*vec3(.9,1.25,.3))*sh*mix(1.,ao,.45);col+=lf+key*gl*sh*vec3(.16,.17,.11)*wr;amb*=1.22*vec3(.74,1.06,.98);}
     else{col+=dif*key*nl*sh;
       // the border between light and shade burns
       col+=dif*P_EDGE.rgb*P_EDGE.w*.62*se.y*se.y*smoothstep(.02,.22,w)*mix(.45,1.,smoothstep(.12,.55,w))*cl*(1.-smoothstep(60.,300.,z));}
@@ -113,7 +136,7 @@ void main(){ivec2 ip=ivec2(gl_FragCoord.xy);float d=texelFetch(tDepth,ip,0).r;ve
     if(lacq){float cr=.05+.12*aux;vec3 fc=vec3(.04);float fr=.05+.95*pow(1.-nv,4.5);col*=1.-fr*.7;col+=min(specD(N,V,uSun.xyz,max(cr,.06),fc)*E*sh,vec3(14.)/P_A.x);vec3 cs2=textureLod(tEnvS,R,cr*4.).rgb;col+=mix((roofs(R,cs2)*out1+rAmb*.8)*so,rf.rgb,rf.a)*fr;}}
   col+=alb*emis*mix(1.,pow(max(3.3/P_A.x,1.),.42),uMisc.w);
   // ---- air: aerial colour, then sunlit shafts
-  col=applyFog(col,P);vec4 sf=texture(tShaft,vUv);float ph=.10+.95*pow(sat(.5+.5*cs),9.);float lt=sf.r*(1.-exp(-min(z*length(ray),230.)*.0016*(.6+1.6*P_WATS.w)))*(1.-uSunCol.w)*out1;col+=(key*.42+P_FOGF.rgb*.20)*lt*ph*P_WATS.w;
+  col=applyFog(col,P);float ph=.11+.55*pow(sat(.5+.5*cs),5.)+.75*pow(sat(.5+.5*cs),22.);float lt=sf.a*(1.-exp(-min(z*length(ray),260.)*.0026*(.6+1.6*P_WATS.w)))*(1.-uSunCol.w)*out1;col+=(key*.50+P_FOGF.rgb*.20)*lt*ph*P_WATS.w;
   o=vec4(max(col,vec3(0)),1.);if(any(isnan(o)))o=vec4(0,0,0,1);}`;
 
 // Local lamps, headlights and shop light as additive volumes over the G-buffer, with the glow of the damp air round each lamp

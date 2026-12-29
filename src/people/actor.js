@@ -60,6 +60,7 @@ export class Actor {
     if (this.fade < 1) { this.fade = Math.min(1, this.fade + dt / this.fadeT); const w = this.fade * this.fade * (3 - 2 * this.fade); K.copy(this.snap); K.mix(P2, w); } else K.copy(P2);
     const k = K.k; // lean into turns and with the sway of a vehicle
     const yr = clamp(wrapPi(this.yaw - this.lastYaw) / Math.max(dt, 1e-3), -5, 5); this.lastYaw = this.yaw; this.turnV = damp(this.turnV, yr, 8, dt); const lean = clamp(-this.turnV * this.v * 0.016, -0.22, 0.22); k[5] += lean; k[8] -= lean * 0.4; k[7] += clamp(this.turnV * 0.05, -0.14, 0.14); k[16] += clamp(this.turnV * 0.07, -0.25, 0.25); if (this.sway) { k[3] += this.sway[1] * 0.8; k[5] += this.sway[0] * 0.8; k[6] -= this.sway[1] * 0.4; k[8] -= this.sway[0] * 0.4; }
+    if (this.dip) { const d = this.dip; k[1] -= 0.12 * d; k[3] += 0.16 * d; k[6] += 0.1 * d; k[12] -= 0.1 * d; } // knees take the landing
     this.gaze(dt, k); solve(K, this.rest, BODIES[this.body].h / 1.73, this.q, this.t, this.gl, this.gr); fk(this.rest, this.q, this.t, null, 0, this.M); this.spr.step(this.q, this.M, this.rot, this.wp, dt, wind);
   }
   // eyes first, then the head, then a little of the shoulders

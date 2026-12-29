@@ -1,5 +1,5 @@
 // Frame pipeline: shadows -> G-buffer -> AO -> reflections -> clouds -> lighting -> lamps -> effects -> TAA -> post.
-import { gl, caps, initGL, Program, texture, target, framebuffer, bindTarget, fullscreen, FS_VS, genMips, state, UBO, bindBlocks, buffer, vao } from '../core/gl.js';
+import { gl, caps, initGL, Program, texture, target, framebuffer, bindTarget, fullscreen, FS_VS, genMips, state, UBO, bindBlocks, buffer, vao, rawDepth } from '../core/gl.js';
 import { FRAME_FIELDS } from '../glsl/common.js';
 import * as P from '../glsl/passes.js';
 import { Sky } from './sky.js';
@@ -9,10 +9,10 @@ import { FX } from './fx.js';
 import { m4Mul, m4Invert, viewFromBasis, cross, norm, dot, clamp, DEG, sat, smooth } from '../core/math.js';
 
 export const QUALITY = {
-  low: { scale: 0.56, dpr: 1.0, sh: 1024, taps: 6, ssr: 14, paint: 0, far: 0.6, detail: 0.55, trees: 0.5, traffic: 0.5 },
-  medium: { scale: 0.66, dpr: 1.25, sh: 2048, taps: 8, ssr: 20, paint: 2.6, far: 0.85, detail: 0.8, trees: 0.8, traffic: 0.8 },
-  high: { scale: 0.82, dpr: 1.5, sh: 2048, taps: 10, ssr: 28, paint: 3, far: 1, detail: 1.0, trees: 1.0, traffic: 1.0 },
-  ultra: { scale: 1.0, dpr: 2.0, sh: 2048, taps: 12, ssr: 44, paint: 3.4, far: 1, detail: 1.25, trees: 1.2, traffic: 1.2 },
+  low: { scale: 0.56, dpr: 1.0, sh: 1024, taps: 6, ssr: 14, paint: 0, far: 0.6, detail: 0.55, trees: 0.5, traffic: 0.5, sl: 1, st: 3, sn: 8, gi: 0 },
+  medium: { scale: 0.66, dpr: 1.25, sh: 2048, taps: 8, ssr: 20, paint: 2.6, far: 0.85, detail: 0.8, trees: 0.8, traffic: 0.8, sl: 2, st: 3, sn: 14, gi: 1 },
+  high: { scale: 0.82, dpr: 1.5, sh: 2048, taps: 10, ssr: 28, paint: 3, far: 1, detail: 1.0, trees: 1.0, traffic: 1.0, sl: 2, st: 4, sn: 18, gi: 1 },
+  ultra: { scale: 1.0, dpr: 2.0, sh: 2048, taps: 12, ssr: 44, paint: 3.4, far: 1, detail: 1.25, trees: 1.2, traffic: 1.2, sl: 3, st: 5, sn: 26, gi: 1 },
 };
 const P_deck = (w) => w.deck < 0.8; // under a closed sky there is no sun to throw cloud shadows
 const HALTON = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
@@ -29,7 +29,7 @@ export class Renderer {
   constructor(canvas, quality = 'high') {
     this.canvas = canvas; initGL(canvas); bindBlocks({ Frame: 0 }); this.ubo = new UBO(0, FRAME_FIELDS); this.q = { ...QUALITY[quality] }; this.qName = quality; this.scale = this.q.scale;
     this.sky = new Sky(); this.palette = new Palette(); this.pal = new Float32Array(144); this.sh = new Float32Array(36); this.cloudOff = [0, 0]; this.cloudT = 0; const T = { SHTAPS: this.q.taps };
-    this.pAO = new Program('ao', FS_VS, P.AO_FS); this.pAOB = new Program('aoblur', FS_VS, P.AOBLUR_FS); this.pSSR = new Program('ssr', FS_VS, P.SSR_FS); this.pRB = new Program('refblur', FS_VS, P.REFBLUR_FS); this.pShaft = new Program('shaft', FS_VS, P.SHAFT_FS); this.pLight = new Program('light', FS_VS, P.LIGHT_FS, T);
+    this.makeAir(); this.pAOB = new Program('aoblur', FS_VS, P.AOBLUR_FS); this.pSSR = new Program('ssr', FS_VS, P.SSR_FS); this.pRB = new Program('refblur', FS_VS, P.REFBLUR_FS); this.pLight = new Program('light', FS_VS, P.LIGHT_FS, T);
     this.pLamp = new Program('lamp', P.LAMP_VS, P.LAMP_FS); this.pTAA = new Program('taa', FS_VS, P.TAA_FS); this.post = new Post(); this.air = new FX(); // rain, dust, steam, petals, kites: see fx.js
    
     this.black = texture({ w: 1, h: 1, data: new Uint8Array([0, 0, 0, 0]) }); this.white = texture({ w: 1, h: 1, data: new Uint8Array([255, 255, 255, 255]) });
@@ -39,8 +39,9 @@ export class Renderer {
     // picture settings others may change: fade 0..1 (to black), paint 0..1.5 (brush filter), grain, mblur, vignette, bias (exposure factor)
     this.fx = { vignette: 0.16, aberr: 0.003, sharpen: 1.1, damage: 0, boost: 0, grain: 1, fade: 0, mblur: 0.4, bias: 1, paint: 1 }; this.resize();
   }
-  makeShadows() { const s = this.q.sh; this.shadow = texture({ kind: 'array', w: s, h: s, d: 4, fmt: 'd16', compare: true }); this.shFB = [0, 1, 2, 3].map((l) => framebuffer([], { t: this.shadow, layer: l })); }
-  setQuality(name) { if (name === this.qName) return; const o = this.q; this.q = { ...QUALITY[name] }; this.qName = name; this.scale = this.q.scale; if (o.sh !== this.q.sh) { gl.deleteTexture(this.shadow.tex); this.makeShadows(); this.casc = [null, null, null, null]; } if (o.taps !== this.q.taps) this.pLight = new Program('light', FS_VS, P.LIGHT_FS, { SHTAPS: this.q.taps }); this.w = 0; this.resize(); }
+  makeAir() { const q = this.q; this.pAO = new Program('ao', FS_VS, P.AO_FS, { SL: q.sl, ST: q.st }); this.pShaft = new Program('shaft', FS_VS, P.SHAFT_FS, { SN: q.sn }); }
+  makeShadows() { const s = this.q.sh; this.shadow = texture({ kind: 'array', w: s, h: s, d: 4, fmt: 'd16', compare: true }); this.shadowZ = rawDepth(this.shadow); this.shFB = [0, 1, 2, 3].map((l) => framebuffer([], { t: this.shadow, layer: l })); }
+  setQuality(name) { if (name === this.qName) return; const o = this.q; this.q = { ...QUALITY[name] }; this.qName = name; this.scale = this.q.scale; if (o.sh !== this.q.sh) { gl.deleteTexture(this.shadow.tex); this.makeShadows(); this.casc = [null, null, null, null]; } if (o.sl !== this.q.sl || o.st !== this.q.st || o.sn !== this.q.sn) this.makeAir(); if (o.taps !== this.q.taps) this.pLight = new Program('light', FS_VS, P.LIGHT_FS, { SHTAPS: this.q.taps }); this.w = 0; this.resize(); }
   setScale(s) { s = clamp(s, 0.45, 1); if (Math.abs(s - this.scale) < 0.02) return; this.scale = s; this.allocRender(); }
   resize() {
     const c = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, this.q.dpr), w = Math.max(320, Math.round(c.clientWidth * dpr)), h = Math.max(200, Math.round(c.clientHeight * dpr)); if (w === this.w && h === this.h) return false;
@@ -49,7 +50,7 @@ export class Renderer {
   }
   allocRender() {
     const w = Math.max(160, Math.round(this.w * this.scale)), h = Math.max(100, Math.round(this.h * this.scale)); [this.g, this.hdr, this.ssr, this.ao0, this.ao1].forEach((t) => t && t.free());
-    this.g = target(w, h, ['rgba8', 'rgb10a2', 'rgba8', 'rg16f'], { depth: true, filter: 'nearest' }); this.hdr = target(w, h, ['rgba16f']); if (this.hdrZ) gl.deleteFramebuffer(this.hdrZ.fb); this.hdrZ = framebuffer([{ t: this.hdr.t }], { t: this.g.depth }); const aw = Math.ceil(w / 2), ah = Math.ceil(h / 2); this.ssr = target(aw, ah, ['rgba16f']); this.ssr1 && this.ssr1.free(); this.ssr1 = target(aw, ah, ['rgba16f']); this.shaft && this.shaft.free(); this.shaft = target(Math.ceil(w / 4), Math.ceil(h / 4), ['rgba16f']); this.ao0 = target(aw, ah, ['rg16f']); this.ao1 = target(aw, ah, ['rg16f']);
+    this.g = target(w, h, ['rgba8', 'rgb10a2', 'rgba8', 'rg16f'], { depth: true, filter: 'nearest' }); this.hdr = target(w, h, ['rgba16f']); if (this.hdrZ) gl.deleteFramebuffer(this.hdrZ.fb); this.hdrZ = framebuffer([{ t: this.hdr.t }], { t: this.g.depth }); const aw = Math.ceil(w / 2), ah = Math.ceil(h / 2); this.ssr = target(aw, ah, ['rgba16f']); this.ssr1 && this.ssr1.free(); this.ssr1 = target(aw, ah, ['rgba16f']); this.shaft && this.shaft.free(); this.shaft = target(Math.ceil(w / 4), Math.ceil(h / 4), ['rgba16f']); this.ao0 = target(aw, ah, ['rgba16f', 'r11g11b10']); this.ao1 = target(aw, ah, ['rgba16f', 'r11g11b10']);
     this.dist && this.dist.free(); this.dist = target(aw, ah, ['rg16f']); this.rw = w; this.rh = h; this.first = true;
   }
   warm(list) { list.forEach((p) => p.finish()); }
@@ -124,9 +125,9 @@ export class Renderer {
     this.mark('gbuffer'); bindTarget(this.g); state.depth(true, true, gl.GREATER); state.cull('back'); gl.clearDepth(0); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const sph = (x, y, z, rad) => { for (const p of planes) if (p[0] * x + p[1] * y + p[2] * z + p[3] < -rad) return false; return true; }; const box = (x0, y0, z0, x1, y1, z1) => { for (const p of planes) if (p[0] * (p[0] > 0 ? x1 : x0) + p[1] * (p[1] > 0 ? y1 : y0) + p[2] * (p[2] > 0 ? z1 : z0) + p[3] < 0) return false; return true; };
     scene.draw({ ...ctx, pass: 'g', vp, sphere: sph, box }); state.depth(false, false); state.cull(null); state.blend(null);
     const [g0, g1, g2, gv] = this.g.tex, dp = this.g.depth; const hist = this.hi ? this.hist1 : this.hist0, out = this.hi ? this.hist0 : this.hist1;
-    this.mark('ao'); bindTarget(this.ao0); this.pAO.use({ tDepth: dp, tG1: g1 }); fullscreen(); bindTarget(this.ao1); this.pAOB.use({ tA: this.ao0.t, uDir: [1 / this.ao0.w, 0] }); fullscreen(); bindTarget(this.ao0); this.pAOB.use({ tA: this.ao1.t, uDir: [0, 1 / this.ao0.h] }); fullscreen();
+    this.mark('ao'); bindTarget(this.ao0); this.pAO.use({ tDepth: dp, tG1: g1, tHist: hist.t, tShadow: this.shadow, tShadowZ: this.shadowZ, uGi: this.q.gi && !this.first && !cut ? 1 : 0 }); fullscreen(); bindTarget(this.ao1); this.pAOB.use({ tA: this.ao0.tex[0], tB: this.ao0.tex[1], uDir: [1 / this.ao0.w, 0] }); fullscreen(); bindTarget(this.ao0); this.pAOB.use({ tA: this.ao1.tex[0], tB: this.ao1.tex[1], uDir: [0, 1 / this.ao0.h] }); fullscreen();
     this.mark('ssr'); bindTarget(this.ssr); if (this.first) { gl.clear(gl.COLOR_BUFFER_BIT); } else { this.pSSR.use({ tDepth: dp, tG1: g1, tHist: hist.t, uSteps: this.q.ssr }); fullscreen(); bindTarget(this.ssr1); this.pRB.use({ tA: this.ssr.t, tDepth: dp, tG1: g1 }); fullscreen(); }
-    this.mark('shaft'); bindTarget(this.shaft); this.pShaft.use({ tDepth: dp, tShadow: this.shadow, tCloudMap: K.map.t }); fullscreen();
+    this.mark('shaft'); bindTarget(this.shaft); this.pShaft.use({ tDepth: dp, tGI: this.ao0.tex[1], tShadow: this.shadow, tCloudMap: K.map.t }); fullscreen();
     this.mark('light'); bindTarget(this.hdr); this.pLight.use({ tG0: g0, tG1: g1, tG2: g2, tDepth: dp, tAO: this.ao0.t, tSSR: this.first ? this.black : this.ssr1.t, tShaft: this.shaft.t, tEnv: this.sky.env, tEnvS: this.sky.envRaw, ...this.sky.tex, tCloudMap: this.sky.clouds.map.t, tShadow: this.shadow, tHeight: this.height.t, uHgt: [H.x, H.z, H.half, H.on] }); fullscreen();
     if (!this.under) { this.mark('clouds'); bindTarget(this.hdrZ); state.depth(true, false, gl.GEQUAL); K.draw(vp, lut, boil); state.depth(false, false); bindTarget(this.hdr); }
     this.mark('lamps'); this.lampN = 0; scene.lamps && scene.lamps(this, { ...ctx, pass: 'lamp', sphere: sph, box }); this.air.lamps(this); if (this.lampN) { gl.bindBuffer(gl.ARRAY_BUFFER, this.lampBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.lampData.subarray(0, this.lampN * 12)); state.blend('add'); this.pLamp.use({ tG0: g0, tG1: g1, tG2: g2, tDepth: dp }); gl.bindVertexArray(this.lampVAO); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.lampN); state.blend(null); }

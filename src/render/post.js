@@ -44,7 +44,7 @@ void main(){vec2 s=textureLod(tL,vec2(.5),20.).rg;float l=exp2(s.r/max(s.g,1e-3)
 const FINAL_FS = FRAME + UTIL + `in vec2 vUv;out vec4 o;uniform sampler2D tCol,tBloom,tWide,tExpo,tDist,tRay,tRay0;uniform vec2 uOut;uniform vec4 uFx; // vignette, aberration, sharpen, -
 uniform vec4 uFx2; // damage, boost, grain, fade
 uniform vec3 uSunS; // sun on the screen, and how far it is from the edge
-uniform vec4 uGrade;uniform vec3 uLift,uGain; // saturation, contrast, glow, flare
+uniform float uSplit;uniform vec4 uGrade;uniform vec3 uLift,uGain; // saturation, contrast, glow, flare
 // ghosts, a thin horizontal streak and a soft veil, all only as strong as the part of the sun that clouds and roofs leave free
 vec3 flare(vec2 uv){if(uSunS.z<.01)return vec3(0);vec2 s=uSunS.xy;float free=textureLod(tRay0,s,1.).r;if(free<.01)return vec3(0);float asp=uOut.x/uOut.y;vec2 ax=.5-s;vec3 r=vec3(0);
   for(int i=0;i<6;i++){float f=float(i);float t=.35+f*.38;vec2 c=s+ax*t*2.;float rd=.014+.045*hash11(f+2.);vec2 q=(uv-c)*vec2(asp,1.);float dd=length(q);float a=atan(q.y,q.x);dd*=1.+.035*cos(a*7.+.4);float ring=smoothstep(rd,rd*.90,dd)*(.30+.70*smoothstep(rd*.45,rd,dd));r+=ring*mix(vec3(1.,.62,.34),vec3(.38,.74,1.),hash11(f*3.1))*.030;}
@@ -59,7 +59,9 @@ void main(){vec2 uv=vUv;uv+=clamp(texture(tDist,uv).rg,vec2(-.12),vec2(.12));vec
   col*=1.-uFx.x*smoothstep(.10,.62,r2)*.85;col=filmCurve(col);
   // grade: the script's shade colour lifts the blacks, its light colour tints the whites
   float l0=lum(col);col*=mix(vec3(1),uGain,smoothstep(.15,.8,l0));col+=uLift*.60*pow(1.-sat(l0*2.4),2.);col=sat(col);col=mix(1.055*pow(max(col,1e-5),vec3(1./2.4))-.055,col*12.92,step(col,vec3(.0031308)));
-  float l=lum(col);col=mix(vec3(l),col,uGrade.x);col=mix(col,col*col*(3.-2.*col),(uGrade.y-1.)*2.);col=sat(col);
+  float l=lum(col);
+  // pale colours gain more than strong ones; shade leans to the script's shade colour, light to its warm side
+  {float mx=max(col.r,max(col.g,col.b)),mn=min(col.r,min(col.g,col.b));col=mix(vec3(l),col,uGrade.x*(1.+.20*(1.-smoothstep(.08,.55,mx-mn))));vec3 cs=mix(vec3(1),(uLift+.12)/max(lum(uLift+.12),1e-3),.16),cw=mix(vec3(1),vec3(1.045,1.005,.93),uSplit);float k=smoothstep(.12,.72,l);col*=mix(cs,cw,k);col*=l/max(lum(col),1e-3)*.6+.4;}col=mix(col,col*col*(3.-2.*col),(uGrade.y-1.)*2.);col=sat(col);
   // grain, stronger in the middle tones
   float g=hash12(gl_FragCoord.xy+fract(uCam.w)*917.)-.5;col+=g*(.016*uFx2.z*(.4+1.6*l*(1.-l))+.004);
   if(uFx2.x>0.)col=mix(col,vec3(.75,.05,.02)*(.4+l),uFx2.x*smoothstep(.08,.5,r2)*.75);col*=1.-uFx2.w;o=vec4(col,1.);}`;
@@ -85,6 +87,6 @@ export class Post {
     let s = src; this.bloom.forEach((b, i) => { bindTarget(b); this.pDown.use({ tA: s, uFirst: i ? 0 : R.ev * 0.10 }); fullscreen(); s = b.t; });
     for (let i = this.bloom.length - 2; i >= 0; i--) { bindTarget(this.up[i]); this.pUp.use({ tA: s, uR: 1.0 }); fullscreen(); state.blend('add'); gl.blendColor(0.55, 0.55, 0.55, 1); gl.blendFunc(gl.CONSTANT_COLOR, gl.ONE_MINUS_CONSTANT_COLOR); this.pUp.use({ tA: this.bloom[i].t, uR: 0 }); fullscreen(); state.blend(null); s = this.up[i].t; }
     const sun = o.sun, on = sun[2] > 0.01; if (on) { bindTarget(this.r0); this.pRay0.use({ tCol: this.bloom[0].t, tDepth: o.depth, uSunS: sun }); fullscreen(); genMips(this.r0.t); bindTarget(this.r1); this.pRay.use({ tA: this.r0.t, uSunS: sun, uLen: 0.62 }); fullscreen(); bindTarget(this.r2); this.pRay.use({ tA: this.r1.t, uSunS: sun, uLen: 0.075 }); fullscreen(); }
-    bindTarget(null); this.pFinal.use({ tDist: o.dist, tCol: src, tBloom: this.up[0].t, tWide: this.up[Math.min(3, this.up.length - 1)].t, tExpo: e1.t, tRay: on ? this.r2.t : R.black, tRay0: on ? this.r0.t : R.black, uOut: [this.w, this.h], uFx: [F.vignette, F.aberr, F.sharpen, 0], uFx2: [F.damage, F.boost, F.grain, F.fade], uSunS: on ? sun : [0, 0, 0], uGrade: [L.sat, L.con, L.num('bloom'), 0.55 + 0.6 * smooth(20, 4, L.el)], uLift: L.col('lift'), uGain: L.col('gain') }); fullscreen();
+    bindTarget(null); this.pFinal.use({ tDist: o.dist, tCol: src, tBloom: this.up[0].t, tWide: this.up[Math.min(3, this.up.length - 1)].t, tExpo: e1.t, tRay: on ? this.r2.t : R.black, tRay0: on ? this.r0.t : R.black, uOut: [this.w, this.h], uFx: [F.vignette, F.aberr, F.sharpen, 0], uFx2: [F.damage, F.boost, F.grain, F.fade], uSunS: on ? sun : [0, 0, 0], uSplit: (0.35 + 0.65 * smooth(26, 6, L.el) * smooth(-4, 2, L.el)) * (1 - 0.7 * smooth(0.3, 0.9, L.w.deck)), uGrade: [L.sat, L.con, L.num('bloom'), 0.55 + 0.6 * smooth(20, 4, L.el)], uLift: L.col('lift'), uGain: L.col('gain') }); fullscreen();
   }
 }

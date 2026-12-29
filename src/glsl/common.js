@@ -166,23 +166,23 @@ export const SHADOW = `
 #endif
 uniform sampler2DArrayShadow tShadow;
 const vec2 VOG[12]=vec2[12](vec2(.2041,0.),vec2(-.2607,.2388),vec2(.0399,-.4547),vec2(.3286,.4288),vec2(-.6035,-.1068),vec2(.5715,-.3636),vec2(-.1911,.7112),vec2(-.3587,-.7051),vec2(.7831,.2875),vec2(-.8181,.3525),vec2(.3843,-.8544),vec2(.3183,.9266));
-// share of the sun reaching a surface point, before the edge is drawn
-float sunSoft(vec3 P,vec3 N,float nz,float wide){
+// share of the sun reaching a surface point, before the edge is drawn. pen: how wide the half shadow is there, in metres
+float sunSoft(vec3 P,vec3 N,float nz,float pen){
   float ndl=sat(dot(N,uSun.xyz));
   for(int i=0;i<4;i++){
     float tx=uCascade[i]*2./2048.;vec3 q=P+N*tx*(1.2+2.2*(1.-ndl))+uSun.xyz*tx*.6;
     vec3 s=(uShadowMat[i]*vec4(q,1.)).xyz;vec2 e=abs(s.xy-.5);
     if(max(e.x,e.y)<.488&&s.z<1.&&s.z>0.){
-      float a=nz*6.2831853,c=cos(a),n=sin(a);mat2 R=mat2(c,n,-n,c);float r=(i==0?mix(2.6,7.5,wide):i==1?mix(2.1,3.4,wide):i==2?1.8:1.7)/2048.,v=0.;
-      for(int k=0;k<SHTAPS;k++)v+=texture(tShadow,vec4(s.xy+R*VOG[k]*r,float(i),s.z-(i<2?.00005:.00012)*(1.+wide*.8)));
+      float a=nz*6.2831853,c=cos(a),n=sin(a);mat2 R=mat2(c,n,-n,c);float r=clamp(pen*.5/uCascade[i],(i==0?3.2:i==1?2.4:1.7)/2048.,(i==0?26.:i==1?8.:2.6)/2048.),v=0.,bz=(i<2?.00005:.00012)*(1.+r*2048.*.22);
+      for(int k=0;k<SHTAPS;k++)v+=texture(tShadow,vec4(s.xy+R*VOG[k]*r,float(i),s.z-bz));
       v/=float(SHTAPS);
       if(i==3){float f=smoothstep(.40,.488,max(e.x,e.y));v=mix(v,1.,f);}
       return v;}
   }
   return 1.;}
-float sunShadow(vec3 P,vec3 N,float nz){return sunSoft(P,N,nz,0.);}
+float sunShadow(vec3 P,vec3 N,float nz){return sunSoft(P,N,nz,.08);}
 // x: light with a clean edge, y: how close the point is to that edge (1 on it), for the glowing border
-vec2 sunEdge(vec3 P,vec3 N,float nz){float v=sunSoft(P,N,nz,1.);return vec2(smoothstep(.22,.72,v),4.*v*(1.-v)*smoothstep(.30,.70,v)*1.5);}
+vec2 sunEdge(vec3 P,vec3 N,float nz,float pen){float v=sunSoft(P,N,nz,pen),s=smoothstep(.05,.42,pen);return vec2(smoothstep(mix(.22,.05,s),mix(.72,.95,s),v),4.*v*(1.-v)*smoothstep(.30,.70,v)*mix(1.5,.7,s));}
 // one tap anywhere in the air: 1 in the sun
 float sunTap(vec3 P){for(int i=0;i<4;i++){vec3 s=(uShadowMat[i]*vec4(P,1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)<.49&&s.z<1.&&s.z>0.)return texture(tShadow,vec4(s.xy,float(i),s.z-.0004));}return 1.;}
 `;

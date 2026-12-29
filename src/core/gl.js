@@ -77,9 +77,9 @@ const SAMPLERS = { 35678: 3553, 35679: 32879, 35680: 34067, 35682: 3553, 36289: 
 export const pendingPrograms = () => pending;
 
 // ---------------------------------------------------------------- textures
-const bound = [];
+const bound = [], samps = [];
 export function bindTex(unit, target, t) {
-  const h = t && t.tex ? t.tex : t; if (bound[unit] === h && h) return;
+  const h = t && t.tex ? t.tex : t, sm = (t && t.sampler) || null; if ((samps[unit] || null) !== sm) { gl.bindSampler(unit, sm); samps[unit] = sm; } if (bound[unit] === h && h) return;
   gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(target, h || null); bound[unit] = h;
 }
 export const resetTexCache = () => { bound.length = 0; };
@@ -108,6 +108,8 @@ export function texture(o) {
   const bpp = { rgba8: 4, srgb8: 4, r8: 1, rg8: 2, rgba16f: 8, rgba32f: 16, r16f: 2, rg16f: 4, r32f: 4, r11g11b10: 4, rgb10a2: 4, d32f: 4, d24: 4, d16: 2 }[o.fmt || 'rgba8'], bytes = o.w * o.h * (o.d || (kind === 'cube' ? 6 : 1)) * bpp * (levels > 1 ? 1.33 : 1); mem.tex += bytes;
   return { tex, target, w: o.w, h: o.h, d: o.d, levels, fmt: o.fmt || 'rgba8', kind, bytes };
 }
+// the same depth texture read as plain numbers instead of compared
+export function rawDepth(t) { const s = gl.createSampler(); for (const [k, v] of [['TEXTURE_MIN_FILTER', 'NEAREST'], ['TEXTURE_MAG_FILTER', 'NEAREST'], ['TEXTURE_WRAP_S', 'CLAMP_TO_EDGE'], ['TEXTURE_WRAP_T', 'CLAMP_TO_EDGE'], ['TEXTURE_COMPARE_MODE', 'NONE']]) gl.samplerParameteri(s, gl[k], gl[v]); return { ...t, sampler: s }; }
 export function genMips(t) { gl.activeTexture(gl.TEXTURE0 + 15); gl.bindTexture(t.target, t.tex); bound[15] = t.tex; gl.generateMipmap(t.target); }
 export const freeTex = (t) => { if (t) { for (let i = 0; i < bound.length; i++) if (bound[i] === t.tex) bound[i] = null; mem.tex -= t.bytes || 0; gl.deleteTexture(t.tex); } };
 
