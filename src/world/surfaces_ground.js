@@ -34,6 +34,26 @@ Mt tint(Mt m,vec3 c){m.a*=c;return m;}
 Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g)),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
   Mt e=tint(mt2(p,6.,9.,.35*k),vec3(.98,.95,.93)),g=mt2(p,6.,8.,.4*k),c=tint(mt(p,5.,2.),vec3(.80,.76,.74));float cg=pe(cs,.40);gr=pe(gs,.10);
   Mt m=mx(e,c,cg);m.a*=1.-.20*rim(cs,.40)*(1.-gr);m=mx(m,g,gr);m.a*=1.-.22*rim(gs,.085);m.a*=mix(vec3(.88,.86,.96),vec3(1.07,1.04,.98),smoothstep(.35,.6,n3));return m;}
+// distance between the two nearest cell borders: the net of cracks in tired asphalt
+float vor(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j),r=g+hash22(n+g)*.9-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}
+// what years do to a road: cable trenches filled in another colour, joints sealed with tar, crazed patches, holes, grit. soft = paint lost there
+void worn(inout Mt m,vec2 p,float u,float v,float hw,float sd,float jn,float dist,float wet,float nz2,float bad,bool stone,out float lost){
+  lost=0.;float nr=1.-smoothstep(28.,70.,dist);float f=fwidth(u)+.004,eg=hw-abs(u);
+  if(jn>.01&&!stone){float tq=v/61.+sd*7.,t0=floor(tq),tv=fract(tq),th=hash12(vec2(t0,sd*131.)),tu=(hash12(vec2(t0,sd*37.+3.))-.5)*hw*1.25;float e=abs(u-tu-.12*(nz2-.5))-(.30+.25*th);float on=step(.40,th)*step(.07,tv)*step(tv,.30+th*.62)*jn;float tr=on*smoothstep(f,-f,e);
+    m.a*=mix(vec3(1.),th>.74?vec3(1.36,1.30,1.22):vec3(.70,.70,.74),tr);float sl=on*(1.-smoothstep(.022,.022+f,abs(e)))*min(1.,.03/f);m.a*=1.-.52*sl;m.r=mix(m.r,.45,sl);lost=max(lost,tr*.85);
+    // joints across, every ten metres or so; some run open, some are black with fresh tar
+    float jv=v/10.7+sd*3.,j0=floor(jv+.5),h=hash12(vec2(j0,sd*71.));float jd=(jv-j0)*10.7+(texture(tM0,vec3(u/5.3+h,j0*.37,12.),TB).r-.5)*1.3;float fj=fwidth(jd)+.002,tar=step(.72,h),w=mix(.010,.045,tar);float jl=(1.-smoothstep(w,w+fj,abs(jd)))*min(1.,w*2./fj)*step(.30,h)*jn;m.a*=1.-mix(.45,.62,tar)*jl;m.r=mix(m.r,.38,jl*tar);
+    float jw=u-hw*.12*(h-.5)-(texture(tM0,vec3(v/9.+sd,sd,12.),TB).r-.5)*1.6;float kl=(1.-smoothstep(.009,.009+f,abs(jw)))*min(1.,.02/f)*step(.45,hash12(vec2(floor(v/37.),sd*19.)))*jn;m.a*=1.-.42*kl;}
+  if(nr>.0){float n9=texture(tM0,vec3(p/13.7+.37,12.),TB).r,am=smoothstep(.64-.05*bad,.75-.05*bad,n9*.8+.2*nz2)*nr;if(am>.01){float w=vor(p*2.7+(nz2-.5)*3.);float fw=fwidth(p.x)+fwidth(p.y);float k=1.-smoothstep(.025,.055+fw*1.6,w);m.a*=1.-.36*k*am*min(1.,.09/(fw+.02));m.a*=mix(1.,.93,am);lost=max(lost,am*.7);}
+    // holes with broken rims, stones at the bottom, water after rain
+    if(!stone||bad>.8){vec2 hq=p/6.7,hi=floor(hq);vec2 hh=hash22(hi+sd*0.);float pr=hash12(hi+41.);if(pr<.05+.10*bad&&eg>.5){vec2 hc=(hi+.22+.56*hh)*6.7,o=p-hc;float R=.17+.30*hash12(hi+9.),a=atan(o.y,o.x);float r=length(o)/(R*(1.+.20*sin(a*3.+pr*90.)+.13*sin(a*7.+pr*40.)));float fr2=fwidth(r)+.02,in1=1.-smoothstep(1.-fr2,1.+fr2,r);float rm=(1.-smoothstep(.0,.16+fr2,abs(r-1.04)));Mt g=mt(p*2.2,3.6,19.);m.a=mix(m.a,g.a*vec3(.80,.72,.66)*(.55+.45*smoothstep(.95,.35,r)),in1*nr);m.a*=1.-.30*rm*nr;m.n+=normalize(o+1e-4)*in1*smoothstep(.3,1.,r)*.75*nr;m.r=mix(m.r,mix(.95,.05,wet),in1*step(r,.88)*nr);m.a=mix(m.a,vec3(.12,.10,.085),in1*step(r,.88)*wet*.75);lost=max(lost,in1);}}
+    // grit you see when you stand on it
+    float gn=1.-smoothstep(5.,17.,dist);if(gn>.01&&!stone){vec2 gp=p*46.;float g1=hash12(floor(gp)),g2=hash12(floor(gp*.43)+7.);m.a*=1.+gn*((g1-.5)*.20+step(.93,g2)*.34-step(g2,.06)*.24);m.n+=(vec2(g1,hash12(floor(gp)+3.))-.5)*.30*gn;}
+    // oil under the middle of the lanes
+    float ol=smoothstep(.60,.72,texture(tM0,vec3(u/2.6+sd,v/19.,12.),TB).r)*exp(-pow((fract(abs(u)/3.2)*3.2-1.6)*2.1,2.))*jn*nr;m.a*=1.-.20*ol;m.r-=.12*ol;}
+}
+// leaves and petals along the kerb: small turned ovals
+void leaves(inout Mt m,vec2 p,float amt,float dist){if(amt<=.01||dist>32.)return;for(int k=0;k<2;k++){vec2 q=p*(k==0?1.9:2.7)+float(k)*17.,i=floor(q);float h=hash12(i+3.);if(h>amt*.55)continue;vec2 o=fract(q)-.25-.5*hash22(i+5.);float a=h*97.,ca=cos(a),sa=sin(a);o=vec2(ca*o.x-sa*o.y,sa*o.x+ca*o.y);float e=length(o*vec2(10.,21.));float f=fwidth(e);float l=1.-smoothstep(1.-f,1.+f,e);float t=fract(h*311.);vec3 cc=t<.45?vec3(.42,.27,.06):t<.75?vec3(.23,.12,.05):t<.92?vec3(.20,.26,.05):vec3(.55,.10,.13);m.a=mix(m.a,cc*(.8+.5*fract(h*77.)),l*(1.-smoothstep(18.,32.,dist)));m.a*=1.-.0*e;}}
 void main(){
 #ifdef CUT
   if(vP.y+uCam.y<1.&&inCut(vP.xz))discard;
@@ -52,6 +72,7 @@ void main(){
       // square repairs, a little darker and smoother than the road round them
       vec2 g=vec2(v/6.3,u/2.9+7.),gi=floor(g),gf=fract(g);float gh=hash12(gi+sd*57.);float rp=step(gh,.13)*step(.06,gf.x)*step(gf.x,.35+gh*4.)*step(.10,gf.y)*step(gf.y,.88)*jn;m.a*=1.-.24*rp;
       float x=fract(au/3.2)*3.2;float wt=exp(-pow((x-.85)*2.0,2.))+exp(-pow((x-2.40)*2.0,2.));m.a*=1.-.13*wt*step(au,hw-.4)*jn*step(2.6,hw);m.r-=.10*wt*jn;}
+    float lost=0.;worn(m,p,u,v,hw,sd,jn,dist,wet,nz2,c>=4u?1.:c==3u?.6:.15,ln5&&st,lost);
     // dust gathers along the edges; a cement channel or an open side drain runs at the wall
     float eg=hw-au;float du=smoothstep(1.7,.1,eg+(nz2-.5)*2.2)*(br?.30:.75)*jn;Mt d=mt(p,6.,9.);m=mx(m,tint(d,vec3(.80,.77,.80)),du*.62);
     if(!br&&c<=5u){float f=fwidth(u)+.004,nr=1.-smoothstep(60.,160.,dist);if(ln5){float dr=smoothstep(f,-f,abs(eg-.30)-.13)*jn;float lid=step(.16,fract(v/1.15))*step(hash12(vec2(floor(v/1.15),step(0.,u)+sd)),.62);m.a*=1.-.30*smoothstep(f+.02,-f,abs(eg-.30)-.19)*jn*nr;m.a=mix(m.a,mix(vec3(.030,.034,.040),vec3(.30,.285,.27)*(.8+.4*nz2),lid),dr*nr);m.r=mix(m.r,mix(.7,.2,wet),dr*(1.-lid)*nr);}
@@ -62,10 +83,13 @@ void main(){
       if(c<=1u)pt=max(pt,ln(eg-.62,.06)*jl);
       if(!one&&c<=3u){if(c<=1u)ye=max(ln(u-.16,.055),ln(u+.16,.055))*jl;else pt=max(pt,ln(u,.06)*step(fract(v/7.5),.45)*jl);}
       if(c<=2u){float nl=max(1.,floor((one?lw:hw)/3.2+.35));float w=(one?lw:hw)/nl;float x=one?u+hw:au;float e=abs(fract(x/w+.5)-.5)*w;float inn=step(w*.5,x)*step(x,(one?lw:hw)-w*.5);pt=max(pt,(1.-smoothstep(.055,.055+fwidth(x),e))*step(fract(v/9.),.36)*inn*jl);}
+      // worn arrows before the stop line, one to a lane, on the big streets
+      if(mj&&!br&&c<=2u&&vJ>9.&&vJ<14.5&&dist<150.){float dir=dFdx(vJ)*dFdx(v)+dFdy(vJ)*dFdy(v),side=one?1.:step(0.,u*dir);float nl=max(1.,floor((one?lw:hw)/3.2+.35)),w=(one?lw:hw)/nl,x=one?u+hw:au,lx=(fract(x/w)-.5)*w,a=vJ-9.6,f=fwidth(lx)+.006;float hd=smoothstep(f,-f,abs(lx)-.30*clamp(a/1.25,0.,1.))*step(0.,a)*step(a,1.25),sh=smoothstep(f,-f,abs(lx)-.075)*step(1.2,a)*step(a,4.);pt=max(pt,max(hd,sh)*side);}
       // zebra and stop line, only where main streets meet; the stop line lies on the left half, facing the junction
       if(mj&&!br){float aa=1.-smoothstep(120.,300.,dist);float z=step(1.6,vJ)*step(vJ,4.4);pt=max(pt,z*mix(.5,smoothstep(.0,.04,abs(fract(u/1.0)-.5)-.24),aa)*step(au,hw-.3));float dir=dFdx(vJ)*dFdx(v)+dFdy(vJ)*dFdy(v);float side=one?1.:step(0.,u*dir);pt=max(pt,step(5.1,vJ)*step(vJ,5.5)*side*step(.2,eg));}
-      pt*=wr*fr*.86;ye*=wr*fr*.88;m.a=mix(m.a,vec3(.62,.60,.56),pt);m.a=mix(m.a,vec3(.64,.40,.05),ye);m.r=mix(m.r,.62,max(pt,ye));}
+      pt*=wr*fr*.86*(1.-lost);ye*=wr*fr*.88*(1.-lost);if(mj&&!br){float bk2=exp(-max(0.,vJ-5.5)/9.)*step(5.5,vJ);float x3=fract(au/3.2)*3.2;m.a*=1.-.17*bk2*(exp(-pow((x3-.85)*2.6,2.))+exp(-pow((x3-2.40)*2.6,2.)));}m.a=mix(m.a,vec3(.62,.60,.56),pt);m.a=mix(m.a,vec3(.64,.40,.05),ye);m.r=mix(m.r,.62,max(pt,ye));}
     if(uMisc.w>.01&&c<=5u){float sp=c==0u?32.:c<=3u?30.:c==4u?34.:38.;float k0=floor(v/sp+.5);float dv=v-k0*sp;float sd2=c<=2u?1.:(mod(k0,2.)<.5?-1.:1.);float du2=c<=2u?min(abs(u-hw),abs(u+hw)):abs(u-sd2*hw);float h2=c<=3u?58.:32.;float d2=du2*du2+dv*dv+h2;float E=(c<=3u?46.:14.)*sqrt(h2)/(d2*sqrt(d2));em=E*uMisc.w*smoothstep(120.,210.,dist)*.32;}
+    leaves(m,p,smoothstep(1.5,.15,eg)*(.20+.8*smoothstep(.45,.62,nz)),dist);
     float pd=smoothstep(.46,.66,texture(tM0,vec3(p/23.+.21,12.),TB).r+.10*smoothstep(hw-2.2,hw,au))*wet;m.a*=mix(1.,.46,wet);m.r=mix(m.r,mix(.34,.035,pd),wet);m.n*=1.-pd*wet;}
   else if(c==7u||c==8u||c==9u){float u=vU.x,v=vU.y,au=abs(u);float fr=1.-smoothstep(60.,240.,dist);float g=c==8u?.7175:.838;
     if(c==8u){m=tint(mt(vec2(v,u),1.25,21.),vec3(.66,.66,.76));m.a*=mix(.85,1.12,pe(nz,.5));} // granite setts between the tram rails
@@ -81,6 +105,8 @@ void main(){
     // damp, dust and moss at the foot of the wall, kerb stone at the other edge
     float w1=smoothstep(.95,.10,b+(n3-.5)*1.1)*step(b,3.);m.a*=mix(vec3(1.),vec3(.66,.63,.70),w1);m.a=mix(m.a,vec3(.095,.135,.050),pe(.55*nz2+.45*n3-.25*smoothstep(.05,.45,b),.44)*w1*.75);
     float f=fwidth(d)+.004,kb=1.-smoothstep(.15-f,.15+f,d);m.a=mix(m.a,vec3(.44,.42,.41)*(.82+.36*n3),kb);m.a*=1.-.45*(1.-smoothstep(.012,.012+f,abs(d-.17)))*min(1.,.02/f);
+    // leaves by the kerb; the red stains of paan near the walls
+    leaves(m,p,.10+.35*smoothstep(1.2,.1,d)*smoothstep(.42,.6,nz),dist);if(dist<30.){vec2 q2=p/1.9,i2=floor(q2);float h2=hash12(i2+61.);if(h2<.13){vec2 o=(fract(q2)-.3-.4*hash22(i2+8.))*1.9;float a=atan(o.y,o.x),r=length(o)/(.07+.10*fract(h2*91.))*(1.+.35*sin(a*5.+h2*300.)*sin(a*3.));m.a=mix(m.a,vec3(.27,.045,.03),(1.-smoothstep(.75,1.1+fwidth(r),r))*.62*smoothstep(1.7,.2,b));}}
     float pd=pe(nz2*.6+.4*n3,.55)*wet;m.a*=mix(1.,.56,wet);m.r=mix(m.r,mix(.32,.05,pd),wet);m.n*=1.-pd;}
   else if(c==15u){float y=vU.x,v=vU.y;uint sch=vC.y;float w=fwidth(v)+.002,s=mix(step(.5,fract(v)),.5,smoothstep(.25,.6,w));m=tint(mt(vec2(v,y),5.,2.),vec3(.92,.88,.87));vec3 A=sch==1u?vec3(.040,.150,.430):sch==2u?vec3(.80,.43,.012):vec3(.76,.42,.012),W=sch==3u?vec3(.018,.018,.026):vec3(.66,.645,.62);
     float wear=texture(tM0,vec3(v/2.3,y*1.4+float(vSd)*.07,12.),TB).r*.6+.4*nz2;float on=(1.-pe(wear+.10*smoothstep(.10,.155,y),sch==1u?.66:.72));if(sch!=0u)m.a=mix(m.a,mix(A,W,s)*(.82+.35*nz2),on);
