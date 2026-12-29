@@ -1,6 +1,9 @@
 // Where each landmark stands (metres from the origin, degrees clockwise from east) and what the suit's scanner says.
 import * as A from './monuments.js';
 import * as B from './bridges.js';
+import * as C from './civic.js';
+import { PLANS } from './plans.js';
+const on = (k, f, n, h, t) => ({ f, x: PLANS[k].x, z: PLANS[k].z, a: 0, n, h, t, plan: k });
 export const PLACES = [
   { f: 'howrahBridge', x: -1758, z: -2490.5, a: 14.75, n: 'Howrah Bridge', h: 95, big: 1, t: 'Rabindra Setu, opened 1943. A cantilever truss with no nuts or bolts in the main span, only rivets.' },
   { f: 'vidyasagarSetu', x: -3732.5, z: 584, a: 40.42, n: 'Vidyasagar Setu', h: 130, big: 1, t: 'Opened 1992. India\'s longest cable-stayed bridge when built, 457 metres between pylons.' },
@@ -27,6 +30,20 @@ export const PLACES = [
   { f: 'belurMath', x: -769, z: -7728, a: -17, s: 0.86, n: 'Belur Math', h: 44, t: 'Headquarters of the Ramakrishna Mission. Its temple of 1938 blends several faiths\' forms.' },
   { f: 'ballyBridge', x: -1030, z: -10007, a: -5.33, n: 'Vivekananda Setu', h: 34, big: 1, t: 'Road and rail bridge at Bally, opened 1931.' },
   { f: 'niveditaSetu', x: -1002, z: -9960, a: -5.26, n: 'Nivedita Setu', h: 36, big: 1, t: 'Opened 2007 beside its older neighbour.' },
+  on('museum', 'indianMuseum', 'Indian Museum', 24, 'Built round a great court in 1875. The oldest museum in the country.'),
+  on('grand', 'grandHotel', 'The Grand', 26, 'The white hotel of Chowringhee, with an arcade over the pavement.'),
+  { f: 'metropolitan', x: -1287, z: -46, a: 0, n: 'Metropolitan Building', h: 42, t: 'Once the grandest department store east of Suez, 1905.' },
+  on('tipu', 'tipuMosque', 'Tipu Sultan Mosque', 24, 'Built in 1842 by the youngest son of Tipu Sultan.'),
+  on('medical', 'medicalCollege', 'Medical College', 25, 'The hospital of 1852 behind its giant columns.'),
+  on('presidency', 'presidency', 'Presidency', 30, 'The main building opened in 1874.'),
+  on('sanskrit', 'sanskritCollege', 'Sanskrit College', 18, 'Founded in 1824, looking over College Square.'),
+  on('marble', 'marblePalace', 'Marble Palace', 22, 'A private palace of 1835, named after its many marbles.'),
+  on('jorasanko', 'jorasanko', 'Jorasanko Thakurbari', 17, 'The house of the Tagores.'),
+  on('andrew', 'stAndrews', 'St Andrew\'s Church', 52, 'The Scottish kirk of 1818.'),
+  on('john', 'stJohns', 'St John\'s Church', 54, 'The city\'s first cathedral, 1787.'),
+  on('townhall', 'townHall', 'Town Hall', 25, 'Roman Doric, 1813.'),
+  on('library', 'nationalLibrary', 'National Library', 20, 'Belvedere House, home of the largest library in the country.'),
+  { f: 'birlaMandir', x: 108, z: 3556, a: -75, n: 'Birla Mandir', h: 50, t: 'Temple of Lakshmi and Narayan at Ballygunge.' },
 ];
-export function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
+export function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f] || C[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
 export const placeRot = (p) => { const a = (-p.a * Math.PI) / 180; return [0, Math.sin(a / 2), 0, Math.cos(a / 2)]; };

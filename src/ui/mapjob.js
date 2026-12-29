@@ -1,4 +1,5 @@
 // Jobs for the city worker (city.job('../ui/mapjob.js', name, args)): what the paper map needs, as plain number lists.
+import { PLANS } from '../world/landmarks/plans.js';
 const HALF = 16384;
 
 // The water's edge as closed rings, by marching squares over the river distance field. -> { p: Float32Array [x, z, ...], n: Uint32Array points per ring }
@@ -23,5 +24,8 @@ export function river(C) {
 export function lands(C) { const t = [], r = [], n = [], p = []; for (const q of C.P) { t.push(q.type); r.push(q.rs.length); for (const g of q.rs) { n.push(g.length); for (const [x, z] of g) p.push(x, z); } } return { t: new Uint8Array(t), r: new Uint16Array(r), n: new Uint32Array(n), p: new Float32Array(p) }; }
 // Houses of one 512 m tile: how tall, how many corners, the corners in metres of the map.
 export function houses(C, { ti }) {
-  const a = C.bStart[ti], b = C.bStart[ti + 1], X0 = (ti % 64) * 512 - HALF, Z0 = Math.floor(ti / 64) * 512 - HALF, n = new Uint8Array(b - a), hq = new Uint8Array(b - a), p = new Float32Array((C.vs[b] - C.vs[a]) * 2); let o = 0; for (let i = a; i < b; i++) { n[i - a] = C.nv[i]; hq[i - a] = C.hq[i]; for (let k = C.vs[i]; k < C.vs[i + 1]; k++) { p[o++] = C.vx[k] + X0; p[o++] = C.vz[k] + Z0; } } return { n, hq, p };
+  const a = C.bStart[ti], b = C.bStart[ti + 1], X0 = (ti % 64) * 512 - HALF, Z0 = Math.floor(ti / 64) * 512 - HALF, n = new Uint8Array(b - a), hq = new Uint8Array(b - a), p = new Float32Array((C.vs[b] - C.vs[a]) * 2); let o = 0; for (let i = a; i < b; i++) { n[i - a] = C.nv[i]; hq[i - a] = C.hq[i]; for (let k = C.vs[i]; k < C.vs[i + 1]; k++) { p[o++] = C.vx[k] + X0; p[o++] = C.vz[k] + Z0; } } 
+  for (const k in PLANS) PLANS[k].b.forEach((b0, j) => { if (b0 < a || b0 >= b) return; const L = PLANS[k], s = C.vs[b0] - C.vs[a]; L.p[j].forEach((q, i) => { p[(s + i) * 2] = q[0] + L.x; p[(s + i) * 2 + 1] = q[1] + L.z; }); }); // the landmarks that stand on these plans
+  
+  return { n, hq, p };
 }

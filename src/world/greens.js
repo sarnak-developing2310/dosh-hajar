@@ -1,4 +1,5 @@
 // Where trees stand: road verges, parks, gaps between houses.
+import { PLANS } from './landmarks/plans.js';
 import { C, HALF, ihash, sdfAt, heightOf, lineGeo, TS, NT } from './citydata.js';
 import { MAT_IDS as M } from '../glsl/bake.js';
 
@@ -58,6 +59,7 @@ export function trees(ti, lod, coll) {
   for (const pi of C.polyT[ti]) { const p = C.P[pi]; const w = { 0: 1, 4: 2, 5: 3, 7: 1, 1: 9, 2: 9, 3: 4, 6: 9, 8: 9, 9: 5, 10: 9, 11: 9 }[p.type] || 0; fillPoly(p.rs[0], (k) => { if (zone[k] !== 9 || w === 9) zone[k] = w; }); }
   for (let bi = C.bStart[ti]; bi < C.bStart[ti + 1]; bi++) { const s = C.vs[bi], n = C.nv[bi], r = []; for (let k = 0; k < n; k++) { r.push([C.vx[s + k] + x0, C.vz[s + k] + z0]); const q = (k + 1) % n, L = Math.hypot(C.vx[s + q] - C.vx[s + k], C.vz[s + q] - C.vz[s + k]); for (let t = 0; t < L; t += 2) mark(C.vx[s + k] + x0 + ((C.vx[s + q] - C.vx[s + k]) * t) / L, C.vz[s + k] + z0 + ((C.vz[s + q] - C.vz[s + k]) * t) / L, 1); } fillPoly(r, (k) => { occ[k] |= 1; }); }
   for (const [cx, cz, cr] of C.clear) if (Math.abs(cx - x0 - 256) < 256 + cr && Math.abs(cz - z0 - 256) < 256 + cr) for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) if (Math.hypot(x0 + (a + 0.5) * cs - cx, z0 + (b + 0.5) * cs - cz) < cr) { occ[b * N + a] |= 1; zone[b * N + a] = 9; }
+  for (const k in PLANS) { const A = PLANS[k]; if (Math.abs(A.x - x0 - 256) > 370 || Math.abs(A.z - z0 - 256) > 370) continue; for (const p of A.p) { const r = p.map((q) => [q[0] + A.x, q[1] + A.z]); r.forEach((a, q) => { const b = r[(q + 1) % r.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let t = 0; t < L; t += 2) mark(a[0] + ((b[0] - a[0]) * t) / L, a[1] + ((b[1] - a[1]) * t) / L, 1); }); fillPoly(r, (q) => { occ[q] |= 1; }); } }
   for (const d of [0, -1, 1, -NT, NT]) { const sg = C.segs[ti + d]; if (!sg) continue; for (let q = 0; q < sg.length; q += 3) { const l = C.L[sg[q]]; if (l.c === 6) continue; for (let k = sg[q + 1]; k < sg[q + 2]; k++) { const a = l.s + k; const L = Math.hypot(C.PX[a + 1] - C.PX[a], C.PZ[a + 1] - C.PZ[a]) || 1, ux = (C.PX[a + 1] - C.PX[a]) / L, uz = (C.PZ[a + 1] - C.PZ[a]) / L; for (let t = 0; t <= L; t += 3) for (let u = -l.w / 2 - 0.4; u <= l.w / 2 + 0.41; u += 2.5) mark(C.PX[a] + ux * t - uz * u, C.PZ[a] + uz * t + ux * u, 2); } } }
   const out = []; const free = (x, z, r) => { const a0 = Math.floor((x - r - x0) / cs), a1 = Math.floor((x + r - x0) / cs), b0 = Math.floor((z - r - z0) / cs), b1 = Math.floor((z + r - z0) / cs); for (let b = Math.max(0, b0); b <= Math.min(N - 1, b1); b++) for (let a = Math.max(0, a0); a <= Math.min(N - 1, a1); a++) if (occ[b * N + a]) return false; return true; };
   const lat = 22.5626 - (z0 + 256) / 110744; const add = (x, z, t, s) => out.push(x, z, t, s); const taken = new Set();

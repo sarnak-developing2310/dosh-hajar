@@ -63,7 +63,7 @@ export default class UI {
     const g = this.g, m = g.mode; if (/^(cut|title|sleep|boot)$/.test(m) || m === mode || !g.setMode) return () => {}; const H = { mode, was: m }; this.holds.push(H); g.setMode(mode); let on = true;
     return () => { if (!on) return; on = false; const i = this.holds.indexOf(H), up = this.holds[i + 1]; this.holds.splice(i, 1); if (up) up.was = H.was; else if (g.mode === mode) g.setMode(H.was); };
   }
-  update(dt) { for (const p of this.parts) p.update && p.update(dt); this.layers.pad(this.g.input, dt); if (this.free && !this.layers.modal) this.shortcuts(); }
+  update(dt) { for (const p of this.parts) if (p.update && !(p.bad > 60)) try { p.update(dt); } catch (e) { p.bad = (p.bad || 0) + 1; if (p.bad < 4) console.error('ui ' + p.constructor.name, e); } this.layers.pad(this.g.input, dt); if (this.free && !this.layers.modal) this.shortcuts(); }
   shortcuts() { const I = this.g.input; if (!I || !I.pressed) return; if (I.pressed('phone')) this.phone.open(); else if (I.pressed('map')) this.phone.open('map', { wide: true }); else if (I.pressed('book')) this.book(); else if (I.pressed('camera')) this.photo(); else if (I.pressed('help')) this.help(); else if (I.pressed('pause')) this.pause(); }
 
   // ---------------------------------------------------------------- film
