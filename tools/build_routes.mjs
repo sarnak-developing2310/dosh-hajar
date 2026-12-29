@@ -17,7 +17,7 @@ const info = loadCity(), inside = await loadBuildings(); step('city decoded');
 // ---- 1. roads: missing underpasses, streets where buses run both ways, traffic signals
 let R = new Roads(info, { links: I.links, signals: [] }); const both = [];
 for (const rel of I.bus) for (const t of [9 * 3600, 16 * 3600]) for (const a of relationArcs(R, rel, t).contra) { const e = a >> 1, k = (R.e0[e] + R.e1[e]) >> 1, n = Math.min(k + 1, R.e1[e]), q = [r1((R.X[k] + R.X[n]) / 2), r1((R.Z[k] + R.Z[n]) / 2)]; if (!both.some((b) => b[0] === q[0] && b[1] === q[1])) both.push(q); }
-R = new Roads(info, { links: I.links, both, signals: [] }); const signals = buildSignals(R, I.stops); R = new Roads(info, { links: I.links, both, signals }); step(`roads: ${signals.length} signals, ${both.length} two-way repairs`);
+R = new Roads(info, { links: I.links, both, signals: [] }); const signals = buildSignals(R, I.stops); R = new Roads(info, { links: I.links, both, signals }); R.signals.forEach((s, i) => { signals[i][3] = s.cycle = Math.min(s.cycle, s.groups > 2 ? 114 : 138); }); /* nobody waits longer than half a minute */ step(`roads: ${signals.length} signals, ${both.length} two-way repairs`);
 
 // ---- 2. lines
 const metro = buildMetro(raw, metroR, null, log).map((l) => { const s = METRO[l.id], n = metroNames(l.id); return { ...l, bn: n.bn, hi: n.hi, min: s.min, svc: s.svc }; });
