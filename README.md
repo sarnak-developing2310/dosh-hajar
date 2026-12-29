@@ -39,7 +39,7 @@ There are controls for gamepads and touch screens too, but they have been tested
 
 ## What is measured and what is made up
 
-Streets, building outlines, parks, water, tram tracks, railway and metro lines, stations and their gates come from OpenStreetMap. Building heights come from satellite measurements. Fares, opening hours and timetables follow published ones where they could be found.
+Streets, building outlines, parks, water, tram tracks, railway and metro lines, stations and their gates come from OpenStreetMap. Building heights, and houses the map leaves out, come from satellite measurements. Neighbourhood temples, mosques and churches stand at their mapped places; their exact look is an estimate. Fares, opening hours and timetables follow published ones where they could be found.
 
 House fronts, shops, stalls and the people in the street are generated in the manner of Kolkata; they are not copies of real ones. Every character, private shop, employer and landlord is invented.
 
@@ -57,7 +57,7 @@ Then open http://localhost:8000. `node --expose-internals tools/pack.mjs` makes 
 
 ## Credits and licences
 
-- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License (ODbL) 1.0. The files `data/city-*.json`, `data/plots.json`, `data/streets.json`, `data/transit.json` and `data/raw_transit.json` are derived from it and are available under the same licence.
-- Building heights: Google Research, Open Buildings 2.5D Temporal Dataset, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), Open Database License (ODbL) 1.0. The files `data/city-*.json`, `data/plots.json`, `data/streets.json`, `data/transit.json`, `data/raw_transit.json` and `data/shrines.json` are derived from it and are available under the same licence.
+- Building heights, and the positions and sizes of the houses that are missing on the map (`data/infill.json`): Google Research, Open Buildings 2.5D Temporal Dataset, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Type: Tiro Bangla by Tiro Typeworks, Anek Bangla by Ek Type, Alkatra by Suman Bhandary, served by Google Fonts.
 - No licence has been chosen yet for the code, story, drawings and music. Please ask before reusing them.

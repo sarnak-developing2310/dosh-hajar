@@ -2,6 +2,7 @@
 import * as A from './monuments.js';
 import * as B from './bridges.js';
 import * as C from './civic.js';
+import * as D from './sacred.js';
 import { PLANS } from './plans.js';
 const on = (k, f, n, h, t) => ({ f, x: PLANS[k].x, z: PLANS[k].z, a: 0, n, h, t, plan: k });
 export const PLACES = [
@@ -27,7 +28,7 @@ export const PLACES = [
   { f: 'biswaBanglaGate', x: 11093, z: -1776, a: 27, n: 'Biswa Bangla Gate', h: 62, big: 1, t: 'A ring gallery hung from two crossing arches at the entrance to New Town.' },
   { f: 'talaTank', x: 1529, z: -5248, a: 14, n: 'Tala Tank', h: 40, t: 'Riveted steel, 1911. One of the largest overhead water tanks in the world.' },
   { f: 'dakshineswar', x: -648, z: -10217, a: -6, n: 'Dakshineswar', h: 42, big: 1, t: 'Nine-spired temple founded by Rani Rashmoni in 1855, with twelve Shiva shrines on the river.' },
-  { f: 'belurMath', x: -769, z: -7728, a: -17, s: 0.86, n: 'Belur Math', h: 44, t: 'Headquarters of the Ramakrishna Mission. Its temple of 1938 blends several faiths\' forms.' },
+  { f: 'belurMath', x: -769, z: -7728, a: -17, n: 'Belur Math', h: 44, t: 'Headquarters of the Ramakrishna Mission. Its temple of 1938 blends several faiths\' forms.' },
   { f: 'ballyBridge', x: -1030, z: -10007, a: -5.33, n: 'Vivekananda Setu', h: 34, big: 1, t: 'Road and rail bridge at Bally, opened 1931.' },
   { f: 'niveditaSetu', x: -1002, z: -9960, a: -5.26, n: 'Nivedita Setu', h: 36, big: 1, t: 'Opened 2007 beside its older neighbour.' },
   on('museum', 'indianMuseum', 'Indian Museum', 24, 'Built round a great court in 1875. The oldest museum in the country.'),
@@ -43,7 +44,9 @@ export const PLACES = [
   on('john', 'stJohns', 'St John\'s Church', 54, 'The city\'s first cathedral, 1787.'),
   on('townhall', 'townHall', 'Town Hall', 25, 'Roman Doric, 1813.'),
   on('library', 'nationalLibrary', 'National Library', 20, 'Belvedere House, home of the largest library in the country.'),
-  { f: 'birlaMandir', x: 108, z: 3556, a: -75, n: 'Birla Mandir', h: 50, t: 'Temple of Lakshmi and Narayan at Ballygunge.' },
+  { f: 'birlaMandir', x: 98, z: 3555.3, a: -101.6, n: 'Birla Mandir', h: 52, t: 'Temple of Lakshmi and Narayan at Ballygunge.' },
+  { f: 'parasnath', x: 1421, z: -3214, a: 17, n: 'Parasnath Temple', h: 28, t: 'Jain garden temple of 1867, set with mirrors and coloured glass.' },
+  { f: 'skywalk', x: -2000, z: 4655, a: 0, n: 'Kalighat Skywalk', h: 12, t: 'The covered way to the temple, over Kali Temple Road.' },
 ];
-export function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f] || C[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
+export function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f] || C[p.f] || D[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
 export const placeRot = (p) => { const a = (-p.a * Math.PI) / 180; return [0, Math.sin(a / 2), 0, Math.cos(a / 2)]; };

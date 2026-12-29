@@ -31,8 +31,8 @@ export class Riders {
     for (const s of f.seats) if (s.taken === true && s !== P.seat) { const r = this.inside(q, e, s.x, K.fl, s.z, s.yaw, 'seat', s); if (!r) s.taken = false; } let n = 0; for (const s of h.spots) { if (n >= ns) break; if (in0 && Math.hypot(in0[0] - s.x, in0[2] - s.z) < 0.55) continue; if (this.inside(q, e, s.x, K.fl, s.z, s.yaw, 'stand', s)) n++; }
   }
   inside(q, e, x, y, z, yaw, m, s) { const w = this.world(e, [x, y, z]), r = this.add(w[0], w[1], w[2], e.yaw + yaw, { m, e, q, l: [x, y, z], ly: yaw, hx: x, hz: z, hy: yaw, s }, q.w.kind === 'metro' ? 'metro' : 'train'); if (!r) return null; this.host.n++; if (m === 'seat') this.seat(r); else { s.r = r; this.stand(r); } return r; }
-  seat(r) { const p = r.p, k = rnd(); r.m = 'seat'; this.C.hold(p, ''); if (k < 0.34) this.C.hold(p, 'phone'); this.C.anim(p, 'sit', p.prop ? p.arm : k < 0.42 ? 'read' : k > 0.93 ? 'talk1' : ''); if (k >= 0.34 && k < 0.42) { this.C.hold(p, 'newspaper'); this.C.anim(p, 'sit', p.arm || 'read'); } }
-  stand(r) { const p = r.p; r.m = 'stand'; const h = r.s && r.s.hold; if (h && !p.load) { this.C.hold(p, ''); this.C.anim(p, 'stand_hold', ''); } else { if (rnd() < 0.4 && !p.load) this.C.hold(p, 'phone'); this.C.anim(p, 'idle'); } }
+  seat(r) { const p = r.p, k = rnd(); r.m = 'seat'; const st = /^student/.test(p.kind); this.C.hold(p, ''); if (k < 0.34) this.C.hold(p, 'phone'); this.C.anim(p, 'sit', p.prop ? p.arm : k < 0.42 ? 'read' : k > 0.93 ? 'talk1' : ''); if (k >= 0.34 && k < 0.42) { this.C.hold(p, st ? 'book' : 'newspaper'); this.C.anim(p, 'sit', p.arm || 'read'); } }
+  stand(r) { const p = r.p; r.m = 'stand'; const h = r.s && r.s.hold; if (h && !p.load) { if (!p.propName || !/^(bag|tiffin|briefcase|file|xray|veg_bag|jute_bag|shopping|plastic_bag|toolbag)$/.test(p.propName)) this.C.hold(p, ''); /* one hand for the strap, the other keeps the bag */ this.C.anim(p, 'stand_hold', ''); } else { if (rnd() < 0.4 && !p.load) this.C.hold(p, 'phone'); this.C.anim(p, 'idle'); } }
   world(e, l) { const w = qRot(e.q, l); return [e.p[0] + w[0], e.p[1] + w[1], e.p[2] + w[2]]; }
 
   // ---- the platform he is on or comes to

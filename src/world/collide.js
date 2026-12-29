@@ -87,8 +87,12 @@ export class CollisionWorld {
   static outline(c, i, x, z) { let bd = 1e9; for (let k = c.s[i], j = c.s[i + 1] - 1; k < c.s[i + 1]; j = k++) { const ax = c.v[j * 2], az = c.v[j * 2 + 1], dx = c.v[k * 2] - ax, dz = c.v[k * 2 + 1] - az, l = dx * dx + dz * dz || 1; let q = ((x - ax) * dx + (z - az) * dz) / l; q = q < 0 ? 0 : q > 1 ? 1 : q; const ex = x - ax - dx * q, ez = z - az - dz * q, d = Math.hypot(ex, ez); if (d < bd) { bd = d; E[1] = ex; E[2] = ez; } } E[0] = bd; return bd; }
 
   // ---- heights
+  // how deep in a pond or canal, smooth between the metre points: above 128 is water
+  wetAt(t, g, x, z) { const n = g.n, a = Math.max(0, Math.min(n - 1.001, x - t.x + TS / 2)), b = Math.max(0, Math.min(n - 1.001, z - t.z + TS / 2)), i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, q = j * n + i, w = g.w; return (w[q] * (1 - u) + w[q + 1] * u) * (1 - v) + (w[q + n] * (1 - u) + w[q + n + 1] * u) * v; }
+  // nearest dry spot to a point in the water, or null when it is dry already
+  shore(x, z) { if (this.groundY(x, z) > -2) return null; for (let r = 0.5; r < 160; r += 0.5) for (let k = 0, m = Math.max(8, Math.round(r * 5)); k < m; k++) { const a = (k / m) * Math.PI * 2, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; if (this.groundY(X, Z) > -2 && this.groundY(X + Math.cos(a) * 0.5, Z + Math.sin(a) * 0.5) > -2) return [X + Math.cos(a) * 0.4, Z + Math.sin(a) * 0.4]; } return null; }
   // street or pavement level (kerbs from the tile's height grid), river -3, NaN in a hole
-  groundY(x, z) { if (this.inArea(x, z, 'hole')) return NaN; if (this.city.sdf(x, z) > 0) return -3; const t = this.tileAt(x, z), g = t && t.gh; if (!g) return 0; const s = (g.n - 1) / TS, i = Math.round((x - t.x + TS / 2) * s), j = Math.round((z - t.z + TS / 2) * s); return g.d[j * g.n + i] / 100; }
+  groundY(x, z) { if (this.inArea(x, z, 'hole')) return NaN; if (this.city.sdf(x, z) > 0) return -3; const t = this.tileAt(x, z), g = t && t.gh; if (!g) return 0; if (g.w && this.wetAt(t, g, x, z) > 128) return -3; if (!g.d) return 0; const s = (g.n - 1) / TS, i = Math.round((x - t.x + TS / 2) * s), j = Math.round((z - t.z + TS / 2) * s); return g.d[j * g.n + i] / 100; }
   // highest surface at or below y. Sets this.on = 'ground'|'water'|'roof'|'deck'|'mark'|'none'
   floor(x, z, y = 1e9) {
     let h = -1e3; this.on = 'none'; const G = this.groundY(x, z); if (G <= y + 0.01) { h = G; this.on = G < -2.9 ? 'water' : 'ground'; }
@@ -110,6 +114,7 @@ export class CollisionWorld {
       if (b.on !== false && f < P[1] - drop) { // an edge: slide along it instead of stepping off
         const tx = P[0], tz = P[2]; P[0] = tx; P[2] = oz; f = this.floor(P[0], P[2], P[1] + step); if (f < P[1] - drop) { P[0] = ox; P[2] = tz; f = this.floor(P[0], P[2], P[1] + step); if (f < P[1] - drop) { P[0] = ox; P[2] = oz; f = this.floor(ox, oz, P[1] + step); } }
       }
+      if (b.on === false && f < -2 && !b.swim) { P[0] = ox; P[2] = oz; f = this.floor(ox, oz, P[1] + step); } // nobody leaps into a tank or the river
       b.floor = f; if (b.on !== false && f >= P[1] - drop) { P[1] = f; b.vy = 0; b.on = true; }
     }
     if (b.floor === undefined) b.floor = this.floor(P[0], P[2], P[1] + step);

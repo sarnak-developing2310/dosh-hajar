@@ -5,7 +5,7 @@ import { IH } from './surfaces_build.js';
 // ------------------------------------------------------------------ streets, parks, ponds
 export const GND_VS = FRAME + `layout(location=0) in ivec4 aP;layout(location=1) in float aV;layout(location=2) in uvec4 aC;layout(location=3) in uvec4 aD;uniform vec3 uOff;uniform float uScale;
 out vec3 vP;out vec2 vU;out float vJ;out float vH;flat out uvec4 vC;flat out uint vSd;flat out float vAn;
-float lift(uint c,uint s){float k=0.;if(c==20u||c==21u)return 0.;if(c==16u)return .054;if(c==13u)return .060;if(c==14u||c==15u)return .130;if(c>=32u){float o[12]=float[12](.026,.046,.050,.032,.024,.020,.044,.030,.023,.021,.042,.036);k=o[c-32u];}else if(c==22u||c==23u)k=.064;else{float r[13]=float[13](.118,.112,.106,.100,.090,.080,.070,.124,.138,.12,.095,.090,.056);k=r[min(c,12u)]+float(s&7u)*.0007;}return k;}
+float lift(uint c,uint s){float k=0.;if(c==20u||c==21u)return 0.;if(c==16u)return .054;if(c==13u)return .060;if(c==14u||c==15u)return .130;if(c>=32u){float o[12]=float[12](.026,.046,.055,.032,.024,.020,.044,.030,.023,.021,.042,.036);k=o[c-32u];}else if(c==22u||c==23u)k=.064;else{float r[13]=float[13](.118,.112,.106,.100,.090,.080,.070,.124,.138,.12,.095,.090,.056);k=r[min(c,12u)]+float(s&7u)*.0007;}return k;}
 void main(){vec3 p=vec3(aP.xyz)/uScale;vP=p+uOff;float d=length(vP);vP.y+=lift(aC.x,aD.x)*mix(.12,1.,smoothstep(25.,320.,d))*(1.+d*LIFTK);vU=vec2(float(aP.w)/64.,aV);vJ=float(aC.z)/4.;vC=aC;vSd=aD.x;vAn=float(aD.y)*.00613592;vH=float(aD.z)/8.;
 #ifdef DEPTH
   gl_Position=uLVP*vec4(vP,1.);
@@ -24,14 +24,14 @@ struct Mt{vec3 a;vec2 n;float r,ao;};
 Mt mt(vec2 p,float sc,float L){vec4 a=texture(tM0,vec3(p/sc,L),TB),b=texture(tM1,vec3(p/sc,L),TB);Mt m;m.a=a.rgb*a.rgb;m.n=b.xy*2.-1.;m.r=b.z;m.ao=a.a;return m;}
 Mt mx(Mt a,Mt b,float t){Mt m;m.a=mix(a.a,b.a,t);m.n=mix(a.n,b.n,t);m.r=mix(a.r,b.r,t);m.ao=mix(a.ao,b.ao,t);return m;}
 // two scales blended by slow noise hide repetition
-Mt mt2(vec2 p,float sc,float L,float k){Mt a=mt(p,sc,L),b=mt(mat2(.81,.59,-.59,.81)*p+13.,sc*2.7,L);return mx(a,b,k);}
+Mt mt2(vec2 p,float sc,float L,float k){float w=fwidth(p.x)+fwidth(p.y);Mt a=mt(p,sc,L),b=mt(mat2(.81,.59,-.59,.81)*p+13.,sc*2.7,L);a=mx(a,b,max(k,.62*smoothstep(.05,.35,w)));return mx(a,mt(mat2(.34,.94,-.94,.34)*p+71.,sc*11.3,L),.55*smoothstep(.06,.5,w));}
 float ln(float d,float w){float f=fwidth(d)*.75+1e-4;return (1.-smoothstep(w-f,w+f,abs(d)))*min(1.,w/f);}
 // painted edge: two flat areas meet in a crisp but soft-brushed line
 float pe(float x,float t){float w=.018+fwidth(x)*.7;return smoothstep(t-w,t+w,x);}
 float rim(float x,float t){return 1.-smoothstep(.0,.045+fwidth(x),abs(x-t));}
 Mt tint(Mt m,vec3 c){m.a*=c;return m;}
 // open land between houses: worn concrete where the quarter is dense, trodden earth, and grass where there is air
-Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g)),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
+Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g))*smoothstep(.03,.22,lc.r),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=.07+lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
   Mt e=tint(mt2(p,6.,9.,.35*k),vec3(.98,.95,.93)),g=mt2(p,6.,8.,.4*k),c=tint(mt(p,5.,2.),vec3(.80,.76,.74));float cg=pe(cs,.40);gr=pe(gs,.10);
   Mt m=mx(e,c,cg);m.a*=1.-.20*rim(cs,.40)*(1.-gr);m=mx(m,g,gr);m.a*=1.-.22*rim(gs,.085);m.a*=mix(vec3(.88,.86,.96),vec3(1.07,1.04,.98),smoothstep(.35,.6,n3));return m;}
 // distance between the two nearest cell borders: the net of cracks in tired asphalt
@@ -114,15 +114,15 @@ void main(){
   else if(c==16u){vec4 lc=texture(tLand,(p+16384.)/32768.);float gr;m=land(p,lc,nz,nz2,k,gr);float d=vU.x,n3=texture(tM0,vec3(p/2.9,12.),TB).r;m.a*=mix(vec3(1.),vec3(.68,.64,.72),smoothstep(.75,.05,d+(n3-.5)*.9));float we=n3*.7+.3*nz2-.30*smoothstep(.10,1.05,d);Mt g=mt(p,4.,8.);m=mx(m,g,pe(we,.40));m.a*=1.-.25*rim(we,.40);m.a*=mix(1.,.62,wet);m.r=mix(m.r,.5,wet*.7);}
   else if(c==22u){float s=step(.5,fract(vU.y/2.));bool mj=vC.y>=40u;m=mt(vec2(vU.y,vU.x),5.,2.);if(mj)m.a=mix(vec3(.06,.18,.40),vec3(.66,.65,.60),s)*(.55+.8*nz2);N=vec3(0,1,0);m.r=.8;}
   else if(c==23u){m=mt2(p,3.2,7.,k*.25);Mt d=mt(p,6.,9.);m=mx(m,d,smoothstep(.42,.62,nz2)*.55);m.a*=.92;m.a*=mix(1.,.55,wet);m.r=mix(m.r,.28,wet);}
-  else if(c==12u||c==34u){kind=2.;vec3 g=c==12u?vec3(.075,.078,.045):mix(vec3(.050,.075,.045),vec3(.10,.105,.06),nz);float hy=smoothstep(.55,.63,texture(tM0,vec3(p/33.+.7,14.),TB).r+.18*float(vSd)/255.);m.a=g;m.r=.05;m.ao=1.;N=waterN(p,dist,.16);m.n=vec2(0);if(c==34u&&hy>.5&&texture(tM0,vec3(p/6.,8.),TB).r>.26){Mt l=mt(p,3.,8.);m=l;m.a*=vec3(.85,1.25,.8);kind=0.;N=vec3(0,1,0);}}
+  else if(c==12u||c==34u){kind=2.;vec3 g=c==12u?vec3(.075,.078,.045):mix(vec3(.050,.075,.045),vec3(.10,.105,.06),nz);float hy=smoothstep(.55,.63,texture(tM0,vec3(p/33.+.7,14.),TB).r+.18*float(vSd)/255.);m.a=g;m.r=.05;m.ao=1.;N=waterN(p,dist,.16);m.n=vec2(0);if(c==34u&&vSd>9u&&hy>.5&&texture(tM0,vec3(p/6.,8.),TB).r>.26){Mt l=mt(p,3.,8.);m=l;float lf=fract(sin(dot(floor(p*5.3+.6*vec2(sin(p.y*4.1),cos(p.x*4.7))),vec2(12.99,78.23)))*4375.8);m.a=mix(vec3(.035,.10,.022),vec3(.11,.23,.045),lf)*(.7+.6*nz);if(lf>.965)m.a=vec3(.42,.32,.62);m.r=.7;kind=3.;N=vec3(0,1,0);}}
   else if(c==21u){float h=vU.y;Mt a=mt(vec2(p.x+p.y,h*1.4),4.,21.),b=mt2(p,7.,20.,.4);float t=smoothstep(.40,.62,nz+.2*nz2);m=mx(a,b,t);Mt g=mt(p,6.,8.);m=mx(m,g,smoothstep(2.2,.4,h)*t*.7);m.a*=mix(1.,.55,smoothstep(1.6,3.2,h));m.r=mix(m.r,.3,smoothstep(2.4,3.4,h));N=normalize(vec3(0,1,0)+.0);vec3 dx=dFdx(vP),dy=dFdy(vP);N=normalize(cross(dx,dy));if(N.y<0.)N=-N;}
   else{vec4 lc=texture(tLand,(p+16384.)/32768.);int t=int(c)-32;float gq=0.;if(c==20u){float bd=lc.r;m=land(p,lc,nz,nz2,k,gq);
       // distant quarters whose small houses are not drawn keep a rooftop mottling
       float far=smoothstep(3500.,6000.,dist)*smoothstep(.10,.4,bd);if(far>0.){vec2 q=p/13.;float h1=hash12(floor(q)),h2=hash12(floor(q)+37.);vec3 rf=mix(vec3(.40,.37,.32),mix(vec3(.50,.46,.38),vec3(.27,.24,.21),h2),h1);rf=mix(rf,vec3(.12,.16,.06),step(.74,h2));m.a=mix(m.a,rf*(.7+.4*nz),far);}}
-    else if(t==0||t==7||t==9){m=mt2(p,6.,8.,.5*k);Mt d=mt(p,6.,9.);float es=nz2+.2*nz;m=mx(m,d,pe(es,.62)*(t==7?.95:.85));m.a*=1.-.18*rim(es,.62);m.a*=t==9?vec3(1.15,1.05,.8):vec3(.95,1.05,.9);}
+    else if(t==0||t==7||t==9){m=mt2(p,6.,8.,.5*k);Mt d=mt(p,6.,9.);float es=.6*nz2+.7*texture(tM0,vec3(mat2(.79,.61,-.61,.79)*p/47.+.1,9.),TB).r+.3*nz-.31;m=mx(m,d,pe(es,.69)*(t==7?.95:.85));m.a*=1.-.18*rim(es,.69);m.a*=t==9?vec3(1.15,1.05,.8):vec3(.95,1.05,.9);}
     else if(t==1){m=mt2(p,6.,8.,.4*k);float mw=step(.5,fract(p.x/11.));m.a*=mix(.88,1.10,mw*(1.-smoothstep(500.,2000.,dist)));Mt d=mt(p,6.,9.);m=mx(m,d,pe(nz2,.62)*.9);m.a*=1.-.18*rim(nz2,.62);}
     else if(t==3){m=mt2(p,6.,8.,.4);Mt w=mt(p,7.,20.);m=mx(m,w,smoothstep(.45,.6,nz));m.a*=vec3(.8,.95,.7);}
-    else if(t==4){m=mt2(p,5.,30.,.4);Mt g=mt(p,6.,8.);m=mx(m,g,.5*k);}
+    else if(t==4){m=mt2(p,6.,8.,.5*k);Mt w=mt2(p,5.,30.,.4);float es=.6*nz2+.7*texture(tM0,vec3(mat2(.79,.61,-.61,.79)*p/47.+.1,9.),TB).r+.3*nz-.31;m=mx(m,w,pe(es,.68)*.9);m.a*=vec3(.86,.95,.82);}
     else if(t==5){m=mt2(p,6.,8.,.4);vec2 q=floor(p/vec2(46.,31.));float h=hash12(q);m.a*=mix(vec3(.9,1.05,.7),mix(vec3(1.35,1.15,.6),vec3(.75,.95,.7),step(.6,h)),step(.35,h));}
     else if(t==6)m=mt2(p,3.2,7.,k*.3);else if(t==8){m=mt(p,3.6,19.);Mt d=mt(p,6.,9.);m=mx(m,d,.5*k);}else if(t==10){m=mt2(p,5.,2.,.4*k);m.a*=.9;}else m=mt2(p,6.,31.,.4*k);
     m.a*=mix(1.,.62,wet);m.r=mix(m.r,.62,wet*.7);float pv=texture(tM0,vec3(p/23.+.21,12.),TB).r+.25*(nz2-.5),pd=pe(pv,c==20u?.55:.63)*wet*(1.-gq);m.a*=1.-.35*pd;m.r=mix(m.r,.04,pd);m.n*=1.-pd;}

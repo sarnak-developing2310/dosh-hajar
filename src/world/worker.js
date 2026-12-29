@@ -33,7 +33,7 @@ const xfer = (o, a = []) => { if (!o || typeof o !== 'object') return a; if (o i
 const send = (m) => postMessage(m, xfer(m));
 onmessage = async (e) => {
   const m = e.data; try {
-    if (m.t === 'init') { await decode(m.buf); const L = C.L; const lh = new Float32Array(L.length * 7); L.forEach((l, i) => lh.set([l.c, l.one, l.br, l.w, l.name, l.s, l.n], i * 7)); send({ t: 'ready', names: C.names, bn: C.meta.bn || {}, pois: C.meta.pois, buildings: C.meta.buildings, sdf: C.sdf.slice(), sn: C.sn, land: landcover(), lines: { lh, x: C.PX.slice(), z: C.PZ.slice(), y: C.ly.slice(), j: C.lj.slice(), c: C.lc.slice() }, counts: C.bStart.slice() }); }
+    if (m.t === 'init') { await decode(m.buf, m.infill, m.shrines); const L = C.L; const lh = new Float32Array(L.length * 7); L.forEach((l, i) => lh.set([l.c, l.one, l.br, l.w, l.name, l.s, l.n], i * 7)); send({ t: 'ready', names: C.names, bn: C.meta.bn || {}, pois: C.meta.pois, buildings: C.nv.length, sdf: C.sdf.slice(), sn: C.sn, land: landcover(), lines: { lh, x: C.PX.slice(), z: C.PZ.slice(), y: C.ly.slice(), j: C.lj.slice(), c: C.lc.slice() }, counts: C.bStart.slice() }); }
     else if (m.t === 'tile') { const r = tile(m.id, m.lod); r.ver = m.ver; send(r); }
     else if (m.t === 'landmark') { const r = buildLandmark(m.k); r.t = 'landmark'; r.k = m.k; const f = new Float32Array(r.vb), pos = new Float32Array(r.verts * 3); for (let i = 0; i < r.verts; i++) { pos[i * 3] = f[i * 6]; pos[i * 3 + 1] = f[i * 6 + 1]; pos[i * 3 + 2] = f[i * 6 + 2]; } r.bvh = buildBVH(pos, r.ib); send(r); }
     else if (m.t === 'job') { const mod = await import(m.url); const r = await mod[m.fn](C, m.args, TOOLS); const out = { t: 'job', id: m.id, r }; send(out); }

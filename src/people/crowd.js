@@ -5,7 +5,7 @@ import { STATE_N } from './shade.js';
 import { FACE_N, faceRow } from './faces.js';
 import { lookRow } from './looks.js';
 import { PROPS, propName } from './geo/props.js';
-import { dress, kindOf, known, CROWD } from './crowd_looks.js';
+import { dress, kindOf, known, CROWD, landWeight } from './crowd_looks.js';
 import { cleanAnim } from './clips.js';
 import { Lanes } from './lanes.js';
 import { Hubs } from './hubs.js';
@@ -42,7 +42,7 @@ export class Crowd {
     const r = this.rnd, type = o.type || this.type(l), K = kindOf(type.id), dir = r() < (l.bias ?? 0.5) ? 1 : -1, n = o.n || Math.min(4, type.group ? 1 + Math.floor(r() * type.group * (r() < 0.6 ? 1 : 0.4)) : r() < 0.10 ? 2 : 1), stand = type.job ? 0.03 : n > 1 ? 0.14 : 0.07, still = !!o.t || (!o.at && r() < stand); const w = l.w[i], j = r() * 1.7 - 0.85; let lead = null;
     for (let m = 0; m < n; m++) {
       const look = K.looks[(m && type.id !== 'student' ? m : Math.floor(r() * K.looks.length)) % K.looks.length], x = o.at ? o.at.x : l.x[i] + l.nx[i] * j * w, z = o.at ? o.at.z : l.z[i] + l.nz[i] * j * w, i2 = clamp(i + dir, 0, l.n - 1), a = i2 === i ? i - dir : i, b = i2 === i ? i : i2, yaw = Math.atan2(l.x[b] - l.x[a], l.z[b] - l.z[a]); let L = dress(look, r); for (let k = 0; k < 3 && lead && L.a && lead.L.a && L.a[0] === lead.L.a[0] && !L.school; k++) L = dress(look, r); /* friends do not wear the same cloth */ const p = this.add(L, r, x, o.at ? o.at.y : l.y[i], z, yaw); if (!p) return lead;
-      p.kind = type.id; p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); for (const [h, s] of K.hold) { if ((q -= s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
+      p.kind = type.id; p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); const X = this.air(); for (const [h, s, f] of K.hold) { if ((q -= f ? s * f(X.h, X) : s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
       if (m) { p.lead = lead; lead.members.push(p); p.side = m === 1 ? 0.62 : m === 2 ? -0.62 : 0.1; p.back = m === 3 ? 0.85 : 0.1 + r() * 0.2; p.v0 = lead.v0; const q = this.slotOf(p); p.x = q[0]; p.z = q[2]; if (this.lanes.blocked(p.x, p.y, p.z, 0.3)) { p.x = lead.x - Math.sin(yaw) * 0.8; p.z = lead.z - Math.cos(yaw) * 0.8; } } else lead = p;
       p.state = 'walk'; p.d = 0; this.umbrella(p); this.anim(p, 'walk'); p.v = p.v0;
     }
@@ -50,7 +50,10 @@ export class Crowd {
   }
   slotOf(p) { const L = p.lead, s = Math.sin(L.yaw), c = Math.cos(L.yaw); if (p.tuck) { const b = 0.75 + 0.55 * L.members.indexOf(p); SL[0] = L.x - s * b; SL[2] = L.z - c * b; } else { SL[0] = L.x + c * p.side - s * p.back; SL[2] = L.z - s * p.side - c * p.back; } SL[1] = L.y; return SL; }
   // side lanes keep their own people even beside a market
-  type(l) { const T = l && l.cls === 4 && this.small && this.rnd() < 0.6 ? this.small : this.types; let r = this.rnd(); for (const q of T) if ((r -= q.w) <= 0) return TYPE.get(q.id) || TYPE.get('office_man'); return TYPE.get('office_man'); }
+  // the hour and the weather, for what is worth carrying
+  air() { const c = this.g.clock, X = this.X || (this.X = { h: 12, day: 0, sun: 1, rain: 0 }); X.h = c.h ?? ((c.t / 3600) % 24); X.day = c.day ?? Math.floor(c.t / 86400); X.rain = this.rain; X.sun = 1 - Math.min(1, this.rain * 4); return X; }
+  // offices, stalls, wards and schools on the map around this very strip change who walks on it
+  type(l) { const T = l && l.cls === 4 && this.small && this.rnd() < 0.6 ? this.small : this.types, A = l && this.hubs.land(l); let sum = 1; if (A) { sum = 0; for (const q of T) sum += q.w * landWeight(A, q.id); } let r = this.rnd() * sum; for (const q of T) if ((r -= A ? q.w * landWeight(A, q.id) : q.w) <= 0) return TYPE.get(q.id) || TYPE.get('office_man'); return TYPE.get('office_man'); }
   // stop: alone with the phone or looking about, in company talking
   halt(p, t) {
     const r = this.rnd, all = [p, ...p.members], n = all.length; p.state = 'stand'; p.t = t; const ln = p.lane, off = r() < 0.65 ? 1 : -1; p.tx = null;
