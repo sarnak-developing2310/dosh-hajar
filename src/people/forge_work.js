@@ -1362,7 +1362,7 @@ const forge = $18.forge; const forgeProp = $18.forgeProp; const hairSurf = $5.ha
 function melt(d) {
   const src = new Uint8Array(d.vb), i16 = new Int16Array(d.vb), n = d.verts, S2 = STRIDE / 2, K = PSCALE / 32767, cell = new Map(), of = new Int32Array(n), sum = [];
   for (let i = 0; i < n; i++) {
-    const m = src[i * STRIDE + 28], p = src[i * STRIDE + 29], s = m === 1 || m === 2 ? 0.03 : 0.052, x = i16[i * S2] * K, y = i16[i * S2 + 1] * K, z = i16[i * S2 + 2] * K;
+    const m = src[i * STRIDE + 28], p = src[i * STRIDE + 29], s = m === 1 || m === 2 ? 0.05 : 0.092, x = i16[i * S2] * K, y = i16[i * S2 + 1] * K, z = i16[i * S2 + 2] * K;
     const key = `${m},${p},${Math.round(x / s)},${Math.round(y / s)},${Math.round(z / s)}`; let c = cell.get(key); if (c === undefined) { c = sum.length; cell.set(key, c); sum.push([0, 0, 0, 0, -1, 1e9]); } of[i] = c; const q = sum[c]; q[0] += x; q[1] += y; q[2] += z; q[3]++;
   }
   for (let i = 0; i < n; i++) { const q = sum[of[i]], e = (i16[i * S2] * K - q[0] / q[3]) ** 2 + (i16[i * S2 + 1] * K - q[1] / q[3]) ** 2 + (i16[i * S2 + 2] * K - q[2] / q[3]) ** 2; if (e < q[5]) { q[5] = e; q[4] = i; } }

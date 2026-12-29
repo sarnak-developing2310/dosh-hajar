@@ -241,7 +241,7 @@ layout(std140) uniform Frame{
   vec4 uMisc;      // exposure, lightning flash, hour, lamps on 0..1
   vec4 uHero;      // hero position relative to camera, radius
   vec4 uSH[9];     // light in the shade from six sides (+x -x +y -y +z -z), read it with shIrr()
-  vec4 uMisc2;     // rooms in use, ground holes in use, camera is underground 0..1, spare
+  vec4 uMisc2;     // rooms in use, ground holes in use, camera is underground 0..1, layer of the outermost shadow map
   vec4 uCut[24];   // ground holes: centre xz (camera-relative), half sizes | cos, sin of yaw, spare
   vec4 uRoom[72];  // rooms: centre (camera-relative), cos yaw | half sizes, sin yaw | ambient colour, share of real sky
   vec4 uPal[36];   // the colour script for this moment, see the names below (render/palette.js writes it)
@@ -386,7 +386,7 @@ float sunSoft(vec3 P,vec3 N,float nz,float pen){
     vec3 s=(uShadowMat[i]*vec4(q,1.)).xyz;vec2 e=abs(s.xy-.5);
     if(max(e.x,e.y)<.488&&s.z<1.&&s.z>0.){
       float a=nz*6.2831853,c=cos(a),n=sin(a);mat2 R=mat2(c,n,-n,c);float r=clamp(pen*.5/uCascade[i],(i==0?3.2:i==1?2.4:1.7)/2048.,(i==0?26.:i==1?8.:2.6)/2048.),v=0.,bz=(i<2?.00005:.00012)*(1.+r*2048.*.22);
-      for(int k=0;k<SHTAPS;k++)v+=texture(tShadow,vec4(s.xy+R*VOG[k]*r,float(i),s.z-bz));
+      for(int k=0;k<SHTAPS;k++)v+=texture(tShadow,vec4(s.xy+R*VOG[k]*r,i==3?uMisc2.w:float(i),s.z-bz));
       v/=float(SHTAPS);
       if(i==3){float f=smoothstep(.40,.488,max(e.x,e.y));v=mix(v,1.,f);}
       return v;}
@@ -396,7 +396,7 @@ float sunShadow(vec3 P,vec3 N,float nz){return sunSoft(P,N,nz,.08);}
 // x: light with a clean edge, y: how close the point is to that edge (1 on it), for the glowing border
 vec2 sunEdge(vec3 P,vec3 N,float nz,float pen){float v=sunSoft(P,N,nz,pen),s=smoothstep(.05,.42,pen);return vec2(smoothstep(mix(.22,.05,s),mix(.72,.95,s),v),4.*v*(1.-v)*smoothstep(.30,.70,v)*mix(1.5,.7,s));}
 // one tap anywhere in the air: 1 in the sun
-float sunTap(vec3 P){for(int i=0;i<4;i++){vec3 s=(uShadowMat[i]*vec4(P,1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)<.49&&s.z<1.&&s.z>0.)return texture(tShadow,vec4(s.xy,float(i),s.z-.0004));}return 1.;}
+float sunTap(vec3 P){for(int i=0;i<4;i++){vec3 s=(uShadowMat[i]*vec4(P,1.)).xyz;vec2 e=abs(s.xy-.5);if(max(e.x,e.y)<.49&&s.z<1.&&s.z>0.)return texture(tShadow,vec4(s.xy,i==3?uMisc2.w:float(i),s.z-.0004));}return 1.;}
 `;
 
 const BRDF = `
@@ -1510,8 +1510,13 @@ class SMesh extends Mesh {
   pack() { // 32-byte vertices
     const d = this.build(), n = d.verts, src = new Uint32Array(d.vb), out = new Uint32Array(n * 8), ex = new Uint32Array(new Uint8Array(this.x).buffer);
     for (let k = 0; k < n; k++) { for (let j = 0; j < 6; j++) out[k * 8 + j] = src[k * 6 + j]; out[k * 8 + 6] = ex[k * 2]; out[k * 8 + 7] = ex[k * 2 + 1]; }
-    return { vb: out.buffer, ib: d.ib, n: d.n, verts: n, min: d.min, max: d.max };
+    return { vb: out.buffer, ib: d.ib, n: d.n, verts: n, min: d.min, max: d.max, cells: cells(new Float32Array(out.buffer), 8, d.ib, 12) };
   }
+}
+// puts the triangles in order of the squares of `s` metres they lie in; list of [first, count, box] for drawing only the squares in view
+function cells(P, st, ib, s) {
+  const M = new Map(), nt = ib.length / 3, at = new Int32Array(nt); for (let t = 0; t < nt; t++) { const a = ib[t * 3] * st, b = ib[t * 3 + 1] * st, c = ib[t * 3 + 2] * st, k = (Math.floor((P[a] + P[b] + P[c]) / 3 / s) + 64) * 256 + Math.floor((P[a + 2] + P[b + 2] + P[c + 2]) / 3 / s) + 64; let m = M.get(k); if (!m) M.set(k, (m = { k, n: 0, o: 0, b: [1e9, 1e9, 1e9, -1e9, -1e9, -1e9] })); m.n++; at[t] = k; for (const v of [a, b, c]) for (let q = 0; q < 3; q++) { const w = P[v + q]; if (w < m.b[q]) m.b[q] = w; if (w > m.b[q + 3]) m.b[q + 3] = w; } }
+  const L = [...M.values()].sort((a, b) => a.k - b.k), src = ib.slice(), out = new Float32Array(L.length * 8); let o = 0; L.forEach((m, i) => { m.o = o; out[i * 8] = o * 3; out[i * 8 + 1] = m.n * 3; out.set(m.b, i * 8 + 2); o += m.n; }); for (let t = 0; t < nt; t++) { const m = M.get(at[t]), q = m.o++ * 3; ib[q] = src[t * 3]; ib[q + 1] = src[t * 3 + 1]; ib[q + 2] = src[t * 3 + 2]; } return out;
 }
 const pick = (a, r) => a[Math.min(a.length - 1, Math.floor(r * a.length))];
 const CLOTH = [0xD8432F, 0xF2B233, 0x2F6FB5, 0xF6EFE0, 0x3E9B6B, 0xE58AA0, 0x7A3F8C, 0xF08A3C, 0x9CC9DD, 0xC22F55];
@@ -1522,7 +1527,7 @@ const pot = (m, x, y, z, r, R) => { m.mat(M.TERRACOTTA, 0xC86B45); m.cyl(x, y, z
 const garland = (m, x0, x1, y, z, sag, col, n = 6) => { m.mat(M.FABRIC, col, { e: 0.12 }); let p = null; for (let k = 0; k <= n; k++) { const t = k / n, c = [x0 + (x1 - x0) * t, y - sag * 4 * t * (1 - t), z]; if (p) m.beam(p, c, 0.055, 0.055); p = c; } };
 const ball = (m, x, y, z, r) => m.sphere(x, y, z, r, 5, 3);
 
-$19 = { M: $3.MAT_IDS, PAT: $18.PAT, SMesh: SMesh, pick: pick, CLOTH: CLOTH, awning: awning, leaves: leaves, pot: pot, garland: garland, ball: ball }; __reg["src/street/kit.js"] = $19;
+$19 = { M: $3.MAT_IDS, PAT: $18.PAT, SMesh: SMesh, cells: cells, pick: pick, CLOTH: CLOTH, awning: awning, leaves: leaves, pot: pot, garland: garland, ball: ball }; __reg["src/street/kit.js"] = $19;
 }
 // ---- src/street/names.js
 {
@@ -3174,15 +3179,24 @@ const HALF = $17.HALF; const ihash = $17.ihash; const rnd = $17.rnd; const decod
 
 
 
+// Houses are laid down in an order that lets the picture leave out what cannot be seen: near tiles by squares of 128 m (parts: first index, count, box),
+// far ones from the tallest to the lowest (cut[k]: indices of all houses at least STEPS[k] metres high).
+const STEPS = [0, 4, 6, 8, 10, 12, 14, 17, 21, 30], N4 = 4;
+function lay(B, list, near, lay1) {
+  if (!near) { list.sort((a, b) => b[1] - a[1]); const cut = new Uint32Array(STEPS.length); let k = STEPS.length - 1; for (const q of list) { while (k >= 0 && q[1] < STEPS[k]) cut[k--] = B.ni; lay1(q); } while (k >= 0) cut[k--] = B.ni; return { cut }; }
+  const parts = new Float32Array(N4 * N4 * 7); list.sort((a, b) => a[2] - b[2] || b[1] - a[1]); let at = 0; for (let c = 0; c < N4 * N4; c++) { const o = c * 7; parts[o] = B.ni; let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, y = 0; for (; at < list.length && list[at][2] === c; at++) { const q = list[at]; y = Math.max(y, lay1(q)); x0 = Math.min(x0, q[3]); z0 = Math.min(z0, q[4]); x1 = Math.max(x1, q[5]); z1 = Math.max(z1, q[6]); } parts[o + 1] = B.ni - parts[o]; parts[o + 2] = x0 - 1.2; parts[o + 3] = z0 - 1.2; parts[o + 4] = x1 + 1.2; parts[o + 5] = z1 + 1.2; parts[o + 6] = y + 3.7; } return { parts };
+}
+// [number, height, square, box] of one house, corners from the middle of the tile
+function entry(bi, hx) { const s = $17.C.vs[bi], n = $17.C.nv[bi]; let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9; for (let k = s; k < s + n; k++) { const x = $17.C.vx[k] - hx, z = $17.C.vz[k] - hx; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; } const g = (v) => Math.max(0, Math.min(N4 - 1, Math.floor((v + hx) / (TS / N4)))); return [bi, heightOf($17.C.hq[bi]), g((z0 + z1) / 2) * N4 + g((x0 + x1) / 2), x0, z0, x1, z1]; }
 function tile(ti, lod) {
   const i = ti % NT, j = Math.floor(ti / NT), hx = TS / 2; const B = new Buf(16, 16384), props = { tank: [], roof: [] }; const X0 = i * TS - HALF, Z0 = j * TS - HALF; let top = 0; const b0 = $17.C.bStart[ti], b1 = $17.C.bStart[ti + 1];
-  for (let bi = b0; bi < b1; bi++) top = Math.max(top, building(B, bi, hx, hx, lod, props)); // vertices are tile-local (0..512) so subtract half
+  const list = []; for (let bi = b0; bi < b1; bi++) list.push(entry(bi, hx)); const cull = lay(B, list, lod === 0 || lod === 3, (q) => { const h = building(B, q[0], hx, hx, lod, props); top = Math.max(top, h); return h; }); // vertices are tile-local (0..512) so subtract half
   const g = ground(ti, lod), tr = trees(ti, lod === 3 ? 0 : lod); const o = B.out(); for (const k of ['tank', 'roof']) { const a = props[k], st = k === 'tank' ? 4 : 5; for (let q = 0; q < a.length; q += st) { a[q] += X0; a[q + 2] += Z0; } props[k] = new Float32Array(a); }
   const nb = b1 - b0, s0 = $17.C.vs[b0], s1 = $17.C.vs[b1]; const cs = new Uint32Array(nb + 1), ch = new Float32Array(nb), cv = new Float32Array((s1 - s0) * 2), cst = new Uint8Array(nb); for (let k = 0; k < nb; k++) { cs[k] = $17.C.vs[b0 + k] - s0; ch[k] = heightOf($17.C.hq[b0 + k]); cst[k] = $17.C.st[b0 + k]; } cs[nb] = s1 - s0; for (let k = s0; k < s1; k++) { cv[(k - s0) * 2] = $17.C.vx[k] + X0; cv[(k - s0) * 2 + 1] = $17.C.vz[k] + Z0; }
-  return { t: 'tile', id: ti, lod, b: o, g, trees: tr, props, top, coll: { s: cs, h: ch, v: cv, st: cst } };
+  return { t: 'tile', id: ti, lod, cull, b: o, g, trees: tr, props, top, coll: { s: cs, h: ch, v: cv, st: cst } };
 }
 // whole-city silhouette: larger buildings only, grouped in 4x4 tiles
-function region(ri, rj) { const B = new Buf(16, 16384), cx = (ri * 4 + 2) * TS - HALF, cz = (rj * 4 + 2) * TS - HALF; let top = 0; const gs = []; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) { const ti = (rj * 4 + b) * NT + ri * 4 + a, n = $17.C.bStart[ti + 1] - $17.C.bStart[ti]; const X0 = (ri * 4 + a) * TS - HALF, Z0 = (rj * 4 + b) * TS - HALF; const keep = Math.max(Math.ceil(n * 0.34), Math.min(n, 60)); let c = 0; for (let bi = $17.C.bStart[ti]; bi < $17.C.bStart[ti + 1] && c < keep; bi++, c++) top = Math.max(top, building(B, bi, cx - X0, cz - Z0, 2, null)); gs.push(ti); } return { t: 'region', id: rj * (NT / 4) + ri, b: B.out(), top }; }
+function region(ri, rj) { const B = new Buf(16, 16384), cx = (ri * 4 + 2) * TS - HALF, cz = (rj * 4 + 2) * TS - HALF; let top = 0; const gs = [], list = []; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) { const ti = (rj * 4 + b) * NT + ri * 4 + a, n = $17.C.bStart[ti + 1] - $17.C.bStart[ti]; const X0 = (ri * 4 + a) * TS - HALF, Z0 = (rj * 4 + b) * TS - HALF; const keep = Math.max(Math.ceil(n * 0.34), Math.min(n, 60)); let c = 0; for (let bi = $17.C.bStart[ti]; bi < $17.C.bStart[ti + 1] && c < keep; bi++, c++) list.push([bi, heightOf($17.C.hq[bi]), 0, cx - X0, cz - Z0]); gs.push(ti); } const cull = lay(B, list, false, (q) => { top = Math.max(top, building(B, q[0], q[3], q[4], 2, null)); }); return { t: 'region', id: rj * (NT / 4) + ri, b: B.out(), top, cull }; }
 // far ground: one coarse mesh per region
 function regionGround(ri, rj) { const parts = []; for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) { const ti = (rj * 4 + b) * NT + ri * 4 + a; parts.push(ground(ti, 2)); } let nv = 0, ni = 0, fv = 0, fi = 0; for (const p of parts) { nv += p.vb.byteLength / 20; ni += p.n; if (p.fly) { fv += p.fly.verts; fi += p.fly.n; } } const vb = new Uint8Array(nv * 20), i16 = new Int16Array(vb.buffer), ib = new Uint32Array(ni), fb = new Uint8Array(fv * STRIDE), ff = new Float32Array(fb.buffer), fx = new Uint32Array(fi); let o = 0, q = 0, fo = 0, fq = 0, wt = 0; parts.forEach((p, k) => { const a = k % 4, b = k >> 2, dx = (a - 1.5) * TS, dz = (b - 1.5) * TS; const src = new Uint8Array(p.vb); vb.set(src, o * 20); const n = src.length / 20; for (let v = 0; v < n; v++) { const w = (o + v) * 10; i16[w] = Math.round((i16[w] / 32 + dx) * 16); i16[w + 1] = Math.round(i16[w + 1] / 2); i16[w + 2] = Math.round((i16[w + 2] / 32 + dz) * 16); } for (let v = 0; v < p.n; v++) ib[q++] = p.ib[v] + o; o += n; wt |= p.water; if (p.fly) { fb.set(new Uint8Array(p.fly.vb), fo * STRIDE); for (let v = 0; v < p.fly.verts; v++) { ff[(fo + v) * 6] += dx; ff[(fo + v) * 6 + 2] += dz; } for (let v = 0; v < p.fly.n; v++) fx[fq++] = p.fly.ib[v] + fo; fo += p.fly.verts; } }); return { vb: vb.buffer, ib, n: ni, water: wt, fly: fv ? { vb: fb.buffer, ib: fx, n: fi } : null }; }
 
