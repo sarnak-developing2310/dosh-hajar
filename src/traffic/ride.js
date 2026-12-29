@@ -95,7 +95,7 @@ export class Wheel {
   }
   mins() { const m = Math.max(0, (this.until - this.g.clock.t) / 60); return m > 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)} min` : `${Math.round(m)} min`; }
   get eye() { return this.q && this.K.eye; }
-  get lean() { return this.sr * (this.K.two ? 0.42 : 0.8); }
+  get lean() { return -this.sr * (this.K.two ? 0.42 : 0.8); }
   get kmh() { return Math.abs(this.v) * 3.6; }
   // the stand's owner lets out whatever stands in his yard
   async hire(at) {

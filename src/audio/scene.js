@@ -34,6 +34,7 @@ export class Scene {
     if (S.river > 0.15 && !ride) set('river', S.river * 0.9);
     if (S.rain > 0.03 && open) { const r = Math.sqrt(S.rain); if (S.indoor) set('rain_window', r); else if (S.under || ride) set('rain_tin', r * 0.75); set('rain', r * (S.under ? 0.7 : 1)); if (pl === 'park' || pl === 'lane') set('rain_leaves', r * 0.5); if (S.rain > 0.35) set('gutter', S.rain * 0.7); }
     else if (S.wet > 0.4 && open && !ride) set('drips', S.wet * 0.7);
+    const rb = this.g.player && this.g.player.bike; if (rb && open) set('air', ramp(3.5, 13, Math.abs(rb.v || 0)) * (rb.K && !rb.K.two && !rb.K.open ? 0.3 : 0.85));
     if (open && !ride) { set('wind', ramp(0.42, 1, S.wind) * (pl === 'roof' ? 1.1 : 0.8)); if (pl === 'park') set('leaves', 0.25 + S.wind * 0.6); if (S.rain < 0.3) { set('crickets', span(h, 18.8, 20.5, 28.3, 29.4) * (pl === 'park' ? 1 : 0.55) * (1 - 0.7 * S.traffic)); set('cicadas', span(h, 17.3, 18.1, 18.9, 19.6) * (pl === 'park' ? 0.9 : 0.35)); } }
     if (S.festival > 0.1 && open) { set('dhak_far', S.festival < 0.8 ? S.festival * 1.6 : 0); if (S.festival > 0.8) { set('pandal', 0.8); set('dhak', 0.55); } }
     return o;
