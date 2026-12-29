@@ -1,6 +1,6 @@
-// Dosh Hajar, packed by tools/pack.mjs from 236 modules
+// Dosh Hajar, packed by tools/pack.mjs from 239 modules
 const __root = new URL("./", document.baseURI), __reg = {}, __url = (p) => new URL(p, __root).href, __imp = (u, from) => { const id = new URL(u, 'file:///' + from).pathname.slice(1); return __reg[id] ? Promise.resolve(__reg[id]) : Promise.reject(new Error('Failed to fetch dynamically imported module: ' + id)); };
-let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212, $213, $214, $215, $216, $217, $218, $219, $220, $221, $222, $223, $224, $225, $226, $227, $228, $229, $230, $231, $232, $233, $234, $235;
+let $0, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106, $107, $108, $109, $110, $111, $112, $113, $114, $115, $116, $117, $118, $119, $120, $121, $122, $123, $124, $125, $126, $127, $128, $129, $130, $131, $132, $133, $134, $135, $136, $137, $138, $139, $140, $141, $142, $143, $144, $145, $146, $147, $148, $149, $150, $151, $152, $153, $154, $155, $156, $157, $158, $159, $160, $161, $162, $163, $164, $165, $166, $167, $168, $169, $170, $171, $172, $173, $174, $175, $176, $177, $178, $179, $180, $181, $182, $183, $184, $185, $186, $187, $188, $189, $190, $191, $192, $193, $194, $195, $196, $197, $198, $199, $200, $201, $202, $203, $204, $205, $206, $207, $208, $209, $210, $211, $212, $213, $214, $215, $216, $217, $218, $219, $220, $221, $222, $223, $224, $225, $226, $227, $228, $229, $230, $231, $232, $233, $234, $235, $236, $237, $238;
 // ---- src/ui/dom.js
 {
 
@@ -2727,7 +2727,7 @@ const FRAME = $29.FRAME; const UTIL = $29.UTIL; const GOUT = $29.GOUT; const CUT
 // ------------------------------------------------------------------ streets, parks, ponds
 const GND_VS = FRAME + `layout(location=0) in ivec4 aP;layout(location=1) in float aV;layout(location=2) in uvec4 aC;layout(location=3) in uvec4 aD;uniform vec3 uOff;uniform float uScale;
 out vec3 vP;out vec2 vU;out float vJ;out float vH;flat out uvec4 vC;flat out uint vSd;flat out float vAn;
-float lift(uint c,uint s){float k=0.;if(c==20u||c==21u)return 0.;if(c==16u)return .054;if(c==13u)return .060;if(c==14u||c==15u)return .130;if(c>=32u){float o[12]=float[12](.026,.046,.050,.032,.024,.020,.044,.030,.023,.021,.042,.036);k=o[c-32u];}else if(c==22u||c==23u)k=.064;else{float r[13]=float[13](.118,.112,.106,.100,.090,.080,.070,.124,.138,.12,.095,.090,.056);k=r[min(c,12u)]+float(s&7u)*.0007;}return k;}
+float lift(uint c,uint s){float k=0.;if(c==20u||c==21u)return 0.;if(c==16u)return .054;if(c==13u)return .060;if(c==14u||c==15u)return .130;if(c>=32u){float o[12]=float[12](.026,.046,.055,.032,.024,.020,.044,.030,.023,.021,.042,.036);k=o[c-32u];}else if(c==22u||c==23u)k=.064;else{float r[13]=float[13](.118,.112,.106,.100,.090,.080,.070,.124,.138,.12,.095,.090,.056);k=r[min(c,12u)]+float(s&7u)*.0007;}return k;}
 void main(){vec3 p=vec3(aP.xyz)/uScale;vP=p+uOff;float d=length(vP);vP.y+=lift(aC.x,aD.x)*mix(.12,1.,smoothstep(25.,320.,d))*(1.+d*LIFTK);vU=vec2(float(aP.w)/64.,aV);vJ=float(aC.z)/4.;vC=aC;vSd=aD.x;vAn=float(aD.y)*.00613592;vH=float(aD.z)/8.;
 #ifdef DEPTH
   gl_Position=uLVP*vec4(vP,1.);
@@ -2746,14 +2746,14 @@ struct Mt{vec3 a;vec2 n;float r,ao;};
 Mt mt(vec2 p,float sc,float L){vec4 a=texture(tM0,vec3(p/sc,L),TB),b=texture(tM1,vec3(p/sc,L),TB);Mt m;m.a=a.rgb*a.rgb;m.n=b.xy*2.-1.;m.r=b.z;m.ao=a.a;return m;}
 Mt mx(Mt a,Mt b,float t){Mt m;m.a=mix(a.a,b.a,t);m.n=mix(a.n,b.n,t);m.r=mix(a.r,b.r,t);m.ao=mix(a.ao,b.ao,t);return m;}
 // two scales blended by slow noise hide repetition
-Mt mt2(vec2 p,float sc,float L,float k){Mt a=mt(p,sc,L),b=mt(mat2(.81,.59,-.59,.81)*p+13.,sc*2.7,L);return mx(a,b,k);}
+Mt mt2(vec2 p,float sc,float L,float k){float w=fwidth(p.x)+fwidth(p.y);Mt a=mt(p,sc,L),b=mt(mat2(.81,.59,-.59,.81)*p+13.,sc*2.7,L);a=mx(a,b,max(k,.62*smoothstep(.05,.35,w)));return mx(a,mt(mat2(.34,.94,-.94,.34)*p+71.,sc*11.3,L),.55*smoothstep(.06,.5,w));}
 float ln(float d,float w){float f=fwidth(d)*.75+1e-4;return (1.-smoothstep(w-f,w+f,abs(d)))*min(1.,w/f);}
 // painted edge: two flat areas meet in a crisp but soft-brushed line
 float pe(float x,float t){float w=.018+fwidth(x)*.7;return smoothstep(t-w,t+w,x);}
 float rim(float x,float t){return 1.-smoothstep(.0,.045+fwidth(x),abs(x-t));}
 Mt tint(Mt m,vec3 c){m.a*=c;return m;}
 // open land between houses: worn concrete where the quarter is dense, trodden earth, and grass where there is air
-Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g)),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
+Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g))*smoothstep(.03,.22,lc.r),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=.07+lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
   Mt e=tint(mt2(p,6.,9.,.35*k),vec3(.98,.95,.93)),g=mt2(p,6.,8.,.4*k),c=tint(mt(p,5.,2.),vec3(.80,.76,.74));float cg=pe(cs,.40);gr=pe(gs,.10);
   Mt m=mx(e,c,cg);m.a*=1.-.20*rim(cs,.40)*(1.-gr);m=mx(m,g,gr);m.a*=1.-.22*rim(gs,.085);m.a*=mix(vec3(.88,.86,.96),vec3(1.07,1.04,.98),smoothstep(.35,.6,n3));return m;}
 // distance between the two nearest cell borders: the net of cracks in tired asphalt
@@ -2836,15 +2836,15 @@ void main(){
   else if(c==16u){vec4 lc=texture(tLand,(p+16384.)/32768.);float gr;m=land(p,lc,nz,nz2,k,gr);float d=vU.x,n3=texture(tM0,vec3(p/2.9,12.),TB).r;m.a*=mix(vec3(1.),vec3(.68,.64,.72),smoothstep(.75,.05,d+(n3-.5)*.9));float we=n3*.7+.3*nz2-.30*smoothstep(.10,1.05,d);Mt g=mt(p,4.,8.);m=mx(m,g,pe(we,.40));m.a*=1.-.25*rim(we,.40);m.a*=mix(1.,.62,wet);m.r=mix(m.r,.5,wet*.7);}
   else if(c==22u){float s=step(.5,fract(vU.y/2.));bool mj=vC.y>=40u;m=mt(vec2(vU.y,vU.x),5.,2.);if(mj)m.a=mix(vec3(.06,.18,.40),vec3(.66,.65,.60),s)*(.55+.8*nz2);N=vec3(0,1,0);m.r=.8;}
   else if(c==23u){m=mt2(p,3.2,7.,k*.25);Mt d=mt(p,6.,9.);m=mx(m,d,smoothstep(.42,.62,nz2)*.55);m.a*=.92;m.a*=mix(1.,.55,wet);m.r=mix(m.r,.28,wet);}
-  else if(c==12u||c==34u){kind=2.;vec3 g=c==12u?vec3(.075,.078,.045):mix(vec3(.050,.075,.045),vec3(.10,.105,.06),nz);float hy=smoothstep(.55,.63,texture(tM0,vec3(p/33.+.7,14.),TB).r+.18*float(vSd)/255.);m.a=g;m.r=.05;m.ao=1.;N=waterN(p,dist,.16);m.n=vec2(0);if(c==34u&&hy>.5&&texture(tM0,vec3(p/6.,8.),TB).r>.26){Mt l=mt(p,3.,8.);m=l;m.a*=vec3(.85,1.25,.8);kind=0.;N=vec3(0,1,0);}}
+  else if(c==12u||c==34u){kind=2.;vec3 g=c==12u?vec3(.075,.078,.045):mix(vec3(.050,.075,.045),vec3(.10,.105,.06),nz);float hy=smoothstep(.55,.63,texture(tM0,vec3(p/33.+.7,14.),TB).r+.18*float(vSd)/255.);m.a=g;m.r=.05;m.ao=1.;N=waterN(p,dist,.16);m.n=vec2(0);if(c==34u&&vSd>9u&&hy>.5&&texture(tM0,vec3(p/6.,8.),TB).r>.26){Mt l=mt(p,3.,8.);m=l;float lf=fract(sin(dot(floor(p*5.3+.6*vec2(sin(p.y*4.1),cos(p.x*4.7))),vec2(12.99,78.23)))*4375.8);m.a=mix(vec3(.035,.10,.022),vec3(.11,.23,.045),lf)*(.7+.6*nz);if(lf>.965)m.a=vec3(.42,.32,.62);m.r=.7;kind=3.;N=vec3(0,1,0);}}
   else if(c==21u){float h=vU.y;Mt a=mt(vec2(p.x+p.y,h*1.4),4.,21.),b=mt2(p,7.,20.,.4);float t=smoothstep(.40,.62,nz+.2*nz2);m=mx(a,b,t);Mt g=mt(p,6.,8.);m=mx(m,g,smoothstep(2.2,.4,h)*t*.7);m.a*=mix(1.,.55,smoothstep(1.6,3.2,h));m.r=mix(m.r,.3,smoothstep(2.4,3.4,h));N=normalize(vec3(0,1,0)+.0);vec3 dx=dFdx(vP),dy=dFdy(vP);N=normalize(cross(dx,dy));if(N.y<0.)N=-N;}
   else{vec4 lc=texture(tLand,(p+16384.)/32768.);int t=int(c)-32;float gq=0.;if(c==20u){float bd=lc.r;m=land(p,lc,nz,nz2,k,gq);
       // distant quarters whose small houses are not drawn keep a rooftop mottling
       float far=smoothstep(3500.,6000.,dist)*smoothstep(.10,.4,bd);if(far>0.){vec2 q=p/13.;float h1=hash12(floor(q)),h2=hash12(floor(q)+37.);vec3 rf=mix(vec3(.40,.37,.32),mix(vec3(.50,.46,.38),vec3(.27,.24,.21),h2),h1);rf=mix(rf,vec3(.12,.16,.06),step(.74,h2));m.a=mix(m.a,rf*(.7+.4*nz),far);}}
-    else if(t==0||t==7||t==9){m=mt2(p,6.,8.,.5*k);Mt d=mt(p,6.,9.);float es=nz2+.2*nz;m=mx(m,d,pe(es,.62)*(t==7?.95:.85));m.a*=1.-.18*rim(es,.62);m.a*=t==9?vec3(1.15,1.05,.8):vec3(.95,1.05,.9);}
+    else if(t==0||t==7||t==9){m=mt2(p,6.,8.,.5*k);Mt d=mt(p,6.,9.);float es=.6*nz2+.7*texture(tM0,vec3(mat2(.79,.61,-.61,.79)*p/47.+.1,9.),TB).r+.3*nz-.31;m=mx(m,d,pe(es,.69)*(t==7?.95:.85));m.a*=1.-.18*rim(es,.69);m.a*=t==9?vec3(1.15,1.05,.8):vec3(.95,1.05,.9);}
     else if(t==1){m=mt2(p,6.,8.,.4*k);float mw=step(.5,fract(p.x/11.));m.a*=mix(.88,1.10,mw*(1.-smoothstep(500.,2000.,dist)));Mt d=mt(p,6.,9.);m=mx(m,d,pe(nz2,.62)*.9);m.a*=1.-.18*rim(nz2,.62);}
     else if(t==3){m=mt2(p,6.,8.,.4);Mt w=mt(p,7.,20.);m=mx(m,w,smoothstep(.45,.6,nz));m.a*=vec3(.8,.95,.7);}
-    else if(t==4){m=mt2(p,5.,30.,.4);Mt g=mt(p,6.,8.);m=mx(m,g,.5*k);}
+    else if(t==4){m=mt2(p,6.,8.,.5*k);Mt w=mt2(p,5.,30.,.4);float es=.6*nz2+.7*texture(tM0,vec3(mat2(.79,.61,-.61,.79)*p/47.+.1,9.),TB).r+.3*nz-.31;m=mx(m,w,pe(es,.68)*.9);m.a*=vec3(.86,.95,.82);}
     else if(t==5){m=mt2(p,6.,8.,.4);vec2 q=floor(p/vec2(46.,31.));float h=hash12(q);m.a*=mix(vec3(.9,1.05,.7),mix(vec3(1.35,1.15,.6),vec3(.75,.95,.7),step(.6,h)),step(.35,h));}
     else if(t==6)m=mt2(p,3.2,7.,k*.3);else if(t==8){m=mt(p,3.6,19.);Mt d=mt(p,6.,9.);m=mx(m,d,.5*k);}else if(t==10){m=mt2(p,5.,2.,.4*k);m.a*=.9;}else m=mt2(p,6.,31.,.4*k);
     m.a*=mix(1.,.62,wet);m.r=mix(m.r,.62,wet*.7);float pv=texture(tM0,vec3(p/23.+.21,12.),TB).r+.25*(nz2-.5),pd=pe(pv,c==20u?.55:.63)*wet*(1.-gq);m.a*=1.-.35*pd;m.r=mix(m.r,.04,pd);m.n*=1.-pd;}
@@ -4592,9 +4592,10 @@ const DISTRICT = {
   college_street: { student: 5, student_f: 5, shopkeeper: 1.6, patient_family: 1.6, grandfather: 1.4, porter: 1.3, shopper: 0.5 }, gariahat: { shopper: 3, shopper_m: 1.4, housewife: 1.8, householder: 1.6, vendor: 1.6, young_woman: 1.6, family: 1.4 }, burrabazar: { porter: 6, handcart: 7, shopkeeper: 3, office_man: 0.7, student: 0.2, shopper: 0.7, young_woman: 0.5 },
   sector5: { it_staff: 9, it_staff_f: 8, night_worker: 9, office_man: 0.6, vendor: 1.1, housewife: 0.1, householder: 0.1, grandfather: 0.1, grandmother: 0.1, school_boy: 0.1, school_girl: 0.1, delivery_rider: 0.8 }, new_market: { shopper: 3.4, visitor: 4, vendor: 2, family: 1.6, young_woman: 1.4, porter: 1.4 }, maidan: { footballer: 14, walker: 3, couple: 3, family: 2, vendor: 1.4, child: 2, office_man: 0.3 },
   park_street: { young_man: 1.8, young_woman: 2, couple: 2, visitor: 2, office_man: 1.2, porter: 0.3, housewife: 0.5 }, shyambazar: { housewife: 1.4, householder: 1.4, office_man: 1.2, student: 1, grandfather: 1.4 }, kalighat: { worshipper: 12, priest: 8, vendor_f: 1.8, family: 2, visitor: 1.4, it_staff: 0.3 }, dakshineswar: { worshipper: 12, priest: 6, family: 2.4, visitor: 1.3 }, sarobar: { walker: 8, walker_f: 8, couple: 4, child: 2, office_man: 0.4, grandfather: 2 },
+  office_para: { office_man: 4.5, office_woman: 4, traffic_police: 3, vendor: 1.7, labourer: 0.8, housewife: 0.12, householder: 0.25, domestic_worker: 0.3, grandfather: 0.3, grandmother: 0.1, child: 0.08, school_boy: 0.2, school_girl: 0.2, parent: 0.2, family: 0.4, shopper: 0.4, walker: 0.2, walker_f: 0.2, patient_family: 0.4 },
   lane: { householder: 1.8, housewife: 1.8, child: 3, grandfather: 1.8, grandmother: 2, domestic_worker: 1.6, office_man: 0.7, shopper: 0.4, vendor: 1.3, delivery_rider: 1.4 }, kumartuli: { labourer: 4, visitor: 2.4, porter: 2, child: 2, student: 1.2 },
 };
-const districtOf = (place) => (DISTRICT[place] ? place : { koley_market: 'burrabazar', mullick_ghat: 'howrah_bridge', howrah: 'howrah_bridge', bbd_bag: 'esplanade', hatibagan: 'gariahat', jadavpur: 'college_street', garia: 'shyambazar', dum_dum: 'shyambazar', salt_lake: 'lane', princep: 'sarobar', ghat: 'sarobar' }[place] || 'street');
+const districtOf = (place) => (DISTRICT[place] ? place : { koley_market: 'burrabazar', mullick_ghat: 'howrah_bridge', howrah: 'howrah_bridge', bbd_bag: 'office_para', hatibagan: 'gariahat', jadavpur: 'college_street', garia: 'shyambazar', dum_dum: 'shyambazar', salt_lake: 'lane', princep: 'sarobar', ghat: 'sarobar' }[place] || 'street');
 
 function who(place, t) {
   const d = dayAt(t), h = hourAt(t), c = calDay(d), work = c.dow === 0 ? 0 : c.dow === 6 ? 0.55 : c.office, sch = c.school, D = DISTRICT[districtOf(place)] || {}, puja = pujaAt(t).open || 0;
@@ -8640,6 +8641,19 @@ const PROPS = {
   saris: { on: 'two', arm: 'carry', f(x) { const k = x.k; ['red', 'marigold', 'green', 'pink', 'violet'].forEach((q, i) => x.cage((c) => box(c, [0.006 * (i % 2) * k, (1.085 + i * 0.030) * k, 0.385 * k], [0.15 * k, 0.0155 * k, 0.10 * k], { chest: 1 }, P(q), null, 0.35), Math.min(1, x.lod))); } },
   ball: { on: 'two', arm: 'carry', f(x) { ball(x, [0, 1.10 * x.k, 0.36 * x.k], 0.105, P('white'), { chest: 1 }); } },
   // ---- on the head
+  // what one really sees carried in Kolkata: office files with red tape, X-ray envelopes, greens sticking out of the market bag, a flask for the ward, a bat, a kite
+  file: { on: 'L', arm: 'bag', f(x, G) { x.cage((c) => { box(c, G(0.105, 0.006, 0), [0.165, 0.118, 0.011], G.w, P('khaki'), [G.f, G.d, G.u], 0.04); box(c, G(0.105, 0.006, 0.02), [0.007, 0.1195, 0.0125], G.w, P('red'), [G.f, G.d, G.u], 0.05); box(c, G(0.105, 0.004, 0.004), [0.158, 0.121, 0.006], G.w, P('paper'), [G.f, G.d, G.u], 0.02); }, 0); } },
+  xray: { on: 'L', arm: 'bag', f(x, G) { x.cage((c) => { box(c, G(0.185, 0, 0), [0.152, 0.19, 0.004], G.w, P('cream'), [G.f, G.d, G.u], 0.03); box(c, G(0.10, 0, 0), [0.12, 0.022, 0.0052], G.w, P('blue'), [G.f, G.d, G.u], 0.03); box(c, G(0.27, 0, -0.03), [0.07, 0.03, 0.0052], G.w, P('grey'), [G.f, G.d, G.u], 0.03); }, 0); } },
+  veg_bag: { on: 'L', arm: 'bag', f(x, G) { bagIn(x, G, OWN2, { h: 0.31, w: 0.17, d: 0.075, loop: 0.14 }); const L = []; for (let i = 0; i < (x.lod > 1 ? 16 : 9); i++) L.push(G(0.13 - 0.03 * ((i * 7) % 3), 0.05 * Math.sin(i * 2.4), 0.12 * Math.cos(i * 1.7))); beads(x, L, 0.032, [P('leaf'), P('green'), P('leaf')], G.w, { jit: 1 }); for (const [z, q] of [[0.06, 0.02], [-0.07, -0.02]]) rod(x, [G(0.24, q, z), G(0.06, q * 1.6, z * 1.5)], (t) => 0.020 - 0.008 * t, P(z > 0 ? 'leaf' : 'cream'), G.w, { raw: true, sides: 6 }); } },
+  flask: { on: 'L', arm: 'bag', f(x, G) { rod(x, [G(0.06, 0, 0.045), G(0, 0, 0.03), G(0, 0, -0.03), G(0.06, 0, -0.045)], 0.005, P('dark'), G.w, { raw: true, sides: 5 }); lathe(x, G(0.32, 0, 0), V.mul(G.d, -1), [[0, 0], [0, 0.052], [0.21, 0.052], [0.225, 0.038], [0.226, 0.04, 1, P('cream')], [0.275, 0.038, 1, P('cream')], [0.276, 0, 1, P('cream')]], P('red'), G.w); } },
+  baton: { on: 'R', arm: 'hang', f(x, G) { rod(x, [G(-0.05, 0, -0.02), G(0.60, 0, 0.10)], 0.0125, P('brown'), G.w, { raw: true, sides: 7 }); } },
+  roll_paper: { on: 'L', arm: 'bag', f(x, G) { lathe(x, G(0.012, -0.004, -0.17), G.f, [[0, 0], [0, 0.021], [0.36, 0.023], [0.361, 0.008, 0.7]], P('paper'), G.w, { n: 9 }); } },
+  bat: { on: 'R', arm: 'hang', f(x, G) { rod(x, [G(-0.05, 0, 0), G(0.20, 0, 0)], 0.015, P('dark'), G.w, { raw: true, sides: 7 }); x.cage((c) => box(c, G(0.40, 0, 0), [0.05, 0.205, 0.018], G.w, P('cream'), [G.f, G.d, G.u], 0.18), 0); } },
+  kite: { on: 'R', arm: 'hang', f(x, G) { lathe(x, G(0.13, 0.03, 0), G.u, [[0, 0], [0, 0.23], [0.003, 0.23], [0.003, 0]], OWN, G.w, { n: 4 }); rod(x, [G(0.36, 0.034, 0), G(-0.10, 0.034, 0)], 0.003, P('jute'), G.w, { raw: true, sides: 4 }); rod(x, [G(0.36, 0.03, 0), G(0.45, 0.02, 0.03), G(0.53, 0.03, 0.0)], 0.006, OWN2, G.w, { raw: true, sides: 4 }); } },
+  icecream: { on: 'R', arm: 'cup', f(x, G) { lathe(x, G(0.012, -0.006, -0.06), G.f, [[0, 0.004], [0.10, 0.026], [0.102, 0.030, 1, P('pink')], [0.13, 0.031, 1, P('pink')], [0.155, 0.018, 1, P('pink')], [0.162, 0, 1, P('pink')]], P('tan'), G.w, { n: 9 }); } },
+  roll: { on: 'R', arm: 'cup', f(x, G) { lathe(x, G(0.012, -0.006, -0.05), G.f, [[0, 0], [0, 0.022], [0.10, 0.027], [0.101, 0.024, 1, P('tan')], [0.145, 0.025, 1, P('marigold')], [0.15, 0, 1, P('marigold')]], P('white'), G.w, { n: 9 }); } },
+  books: { on: 'two', arm: 'carry', f(x) { const k = x.k; ['blue', 'red', 'cream'].forEach((q, i) => x.cage((c) => box(c, [0.008 * (i % 2) * k, (1.075 + i * 0.036) * k, 0.33 * k], [0.12 * k, 0.017 * k, 0.088 * k], { chest: 1 }, P(q), null, 0.06), 0)); } },
+  toolbag: { on: 'L', arm: 'bag', f(x, G) { bagIn(x, G, P('khaki'), { h: 0.22, w: 0.19, d: 0.08, loop: 0.10 }); rod(x, [G(0.22, 0.01, 0.07), G(0.02, 0.02, 0.14)], 0.013, P('wood'), G.w, { raw: true, sides: 6 }); rod(x, [G(0.22, -0.01, -0.06), G(0.05, -0.02, -0.16)], 0.010, Me(), G.w, { raw: true, sides: 6 }); } },
   sack_head: { on: 'head', arm: 'load', f(x) { const { b, k } = x, y = HEADTOP(b); sack(x, [0, y + 0.13 * k, -0.02 * k], 0.36 * k, 0.15 * k, 0.21 * k, P('jute'), HW); } },
   basket_head: { on: 'head', arm: 'load', f(x) { const { b, k } = x, y = HEADTOP(b); basket(x, y, -0.02, 0.27 * k, HW, 0.15 * k); goods(x, y + 0.15 * k, -0.02, 0.22 * k, ['leaf', 'green', 'red', 'leaf', 'yellow'], HW, 22, 0.052 * k); } },
   trunk_head: { on: 'head', arm: 'load', f(x) { const { b, k } = x; trunkBox(x, [0, HEADTOP(b) + 0.13 * k, -0.02 * k], k * 1.15, HW); } },
@@ -8655,7 +8669,7 @@ const PROPS = {
   clay: { on: 'R', f(x, G) { ball(x, G(0.01, -0.03, 0), 0.036, P('grey'), G.w, 0.8); } },
   basket: { on: 'two', arm: 'carry', f(x) { const k = x.k, W = { chest: 1 }; basket(x, 1.02 * k, 0.40 * k, 0.19 * k, W, 0.11 * k); goods(x, 1.13 * k, 0.40 * k, 0.15 * k, ['leaf', 'red', 'yellow', 'green'], W, 15, 0.038 * k); } },
 };
-const ALIAS = { tea: 'cup', bhar: 'cup', mug: 'steelcup', water: 'glass', umbrella_open: 'umbrella', chhata: 'umbrella', paper: 'newspaper', notebook: 'book', books: 'book', cloth_bag: 'bag', handbag: 'bag', polythene: 'plastic_bag', load: 'sack_head', headload: 'sack_head', sack: 'sack_head', basketload: 'basket_head', suitcase: 'trunk', plate: 'thali', puja: 'thali', cane: 'stick', lathi: 'stick', mobile: 'phone', register: 'ledger', sweets: 'parcel', gift: 'parcel', football: 'ball', saristack: 'saris', paintbrush: 'brush', drum: 'dhak' };
+const ALIAS = { tea: 'cup', bhar: 'cup', mug: 'steelcup', water: 'glass', umbrella_open: 'umbrella', chhata: 'umbrella', paper: 'newspaper', notebook: 'book', cloth_bag: 'bag', handbag: 'bag', polythene: 'plastic_bag', load: 'sack_head', headload: 'sack_head', sack: 'sack_head', basketload: 'basket_head', suitcase: 'trunk', plate: 'thali', puja: 'thali', cane: 'stick', lathi: 'stick', mobile: 'phone', register: 'ledger', sweets: 'parcel', gift: 'parcel', football: 'ball', saristack: 'saris', paintbrush: 'brush', drum: 'dhak' };
 const propName = (n) => (!n || n === 'none' ? null : PROPS[n] ? n : ALIAS[n] || null);
 // Sheet of paper held open in both hands, folded down the middle. columns: draw rows of print
 function paper(x, w, h, fold, c0, tilt, mat, print) {
@@ -8860,14 +8874,27 @@ const CROWD = {
   police: { ...CAST.guard, a: q(0xf4f4f0), b: q(0xf0efe8) },
 };
 // kinds from sim/street_types.js -> recipes, and what may be in their hands: [prop, share]
-const T = (looks, hold = []) => ({ looks, hold }), PH = ['phone', 0.16];
+// A share may have a third part: how likely the thing is at this hour, h; x.sun and x.rain 0..1, x.dow weekday, x.day the day of the story.
+const T = (looks, hold = []) => ({ looks, hold }), PH = ['phone', 0.16], bump = (a, b, c, d) => (h) => Math.max(0, Math.min(1, Math.min((h - a) / (b - a), (d - h) / (d - c))));
+const AM = bump(6, 7.5, 11, 12.5), PM = bump(16, 17, 21, 22.5), EVE = bump(15.5, 17, 21.5, 23), MORN = bump(5, 6.5, 11, 13), COMMUTE = (h) => Math.max(AM(h), PM(h)), WORK = bump(8, 10, 17.5, 19.5), SHADE = (h, x) => Math.max(0.35 * bump(10, 12, 15, 17)(h) * x.sun, x.rain > 0.02 ? 1 : 0.25);
+const KITES = (h, x) => (x.day <= 3 ? 1 : 0.12) * bump(7, 9, 17.5, 18.5)(h), PUJO = (h) => Math.max(bump(5, 6.5, 11.5, 13)(h), bump(16.5, 17.5, 20.5, 21.5)(h));
+// How much more or less often a kind is met where the map has offices, markets, a hospital, a college, a school or a temple close by, and among plain houses
+const LAND = {
+  office: { office_man: 3.2, office_woman: 3, shopkeeper: 0.7, housewife: 0.35, householder: 0.45, grandfather: 0.4, grandmother: 0.25, child: 0.15, domestic_worker: 0.4, shopper: 0.55, walker: 0.4, walker_f: 0.4, family: 0.5, traffic_police: 2.2, vendor: 1.3 },
+  market: { shopper: 2.4, shopper_m: 2, housewife: 2.2, householder: 2, vendor: 2.4, vendor_f: 2.8, porter: 2.6, handcart: 1.8, shopkeeper: 2.8, domestic_worker: 1.3, it_staff: 0.5, it_staff_f: 0.5, office_man: 0.75, office_woman: 0.75 },
+  care: { patient_family: 9, nurse: 7, vendor: 1.3, child: 0.4, couple: 0.4, footballer: 0.1, shopper: 0.6 },
+  college: { student: 3.6, student_f: 3.6, grandfather: 0.6, housewife: 0.6, porter: 0.6, child: 0.4 }, school: { school_boy: 3, school_girl: 3, parent: 3.4 }, temple: { worshipper: 9, priest: 6, grandmother: 2, vendor_f: 1.5 },
+  home: { householder: 1.5, housewife: 1.5, child: 1.7, grandfather: 1.5, grandmother: 1.7, domestic_worker: 1.5, delivery_rider: 1.3, office_man: 0.8, office_woman: 0.8, porter: 0.35, handcart: 0.4, shopper: 0.5, visitor: 0.3, patient_family: 0.4 },
+};
+// A: how much of each there is around, 0..1 -> weight for one kind of person
+const landWeight = (A, id) => { let w = 1; for (const k in A) { const m = LAND[k][id]; if (m !== undefined && A[k]) w *= 1 + (m - 1) * A[k]; } return w; };
 const KIND = {
-  office_man: T(['office1', 'office2', 'office3', 'office1', 'office4'], [['tiffin', 0.12], ['briefcase', 0.12], PH]), office_woman: T(['sari2', 'sari1', 'salwar', 'kurti1'], [['tiffin', 0.08], PH]), it_staff: T(['it', 'lad1'], [PH]), it_staff_f: T(['kurti2', 'kurti1', 'girl3'], [PH]), student: T(['lad1', 'lad2', 'lad3', 'lad1'], [['book', 0.1], PH]), student_f: T(['kurti2', 'kurti1', 'salwar', 'girl3', 'hijab'], [['book', 0.12], PH]),
-  school_boy: T(['boy']), school_girl: T(['girl']), parent: T(['sari1', 'salwar', 'office3']), householder: T(['house1', 'lungi1', 'kurta1', 'old2'], [['jute_bag', 0.4], ['fish', 0.06], ['newspaper', 0.05]]), housewife: T(['sari3', 'sari1', 'sari5'], [['bag', 0.4]]), grandfather: T(['old1', 'old2', 'kurta2'], [['stick', 0.35], ['umbrella_closed', 0.3], ['newspaper', 0.06]]), grandmother: T(['granny'], [['stick', 0.4]]),
-  domestic_worker: T(['sari4'], [['plastic_bag', 0.5]]), porter: T(['porter', 'redporter', 'porter', 'labour'], [['sack_head', 0.34], ['basket_head', 0.3], ['bundle_head', 0.18], ['trunk_head', 0.08]]), handcart: T(['labour', 'porter']), labourer: T(['labour', 'lungi1'], [['tiffin', 0.2]]), vendor: T(['lungi1', 'labour', 'office3'], [['tray', 0.12], ['basket_head', 0.2], ['balloons', 0.05]]), vendor_f: T(['sari4'], [['basket_head', 0.35]]),
-  shopkeeper: T(['kurta1', 'house1', 'office3']), shopper: T(['sari1', 'salwar', 'kurti1', 'sari3', 'hijab'], [['shopping', 0.45]]), shopper_m: T(['office3', 'lad3', 'kurta1'], [['shopping', 0.4], PH]), young_man: T(['lad3', 'lad2', 'lad1', 'it'], [PH]), young_woman: T(['kurti1', 'girl3', 'kurti2', 'salwar'], [PH]), couple: T(['lad3', 'kurti1']), family: T(['sari1', 'office3', 'kid', 'sari3']), child: T(['kid']),
-  walker: T(['old2', 'house1'], [['stick', 0.3]]), walker_f: T(['salwar', 'sari3'], [['bottle', 0.3]]), footballer: T(['lad3', 'kid'], [['ball', 0.2]]), worshipper: T(['sari5', 'granny'], [['thali', 0.4], ['flowers', 0.2]]), priest: T(['=priest']), traffic_police: T(['police']), delivery_rider: T(['lad1'], [PH]), sweeper: T(['sari4', 'labour'], [['broom', 0.8]]), patient_family: T(['lungi1', 'sari4', 'hijab'], [['plastic_bag', 0.5]]),
-  puja_girl: T(['sari2', 'kurti1', 'sari1'], [PH]), puja_boy: T(['kurta1', 'lad3'], [PH]), puja_family: T(['sari1', 'kurta1', 'kid', 'sari5']), puja_child: T(['kid', 'girl'], [['balloons', 0.3]]), dhaki: T(['=dhaki'], [['dhak', 1]]), volunteer: T(['lad2']), visitor: T(['salwar', 'office3', 'lad2'], [['bag', 0.2]]), nurse: T(['sari2']),
+  office_man: T(['office1', 'office2', 'office3', 'office1', 'office4'], [['tiffin', 0.2, COMMUTE], ['briefcase', 0.14, COMMUTE], ['file', 0.16, WORK], ['umbrella_closed', 0.14, SHADE], ['roll_paper', 0.1, AM], PH]), office_woman: T(['sari2', 'sari1', 'salwar', 'kurti1'], [['tiffin', 0.14, COMMUTE], ['file', 0.1, WORK], ['umbrella_closed', 0.12, SHADE], PH]), it_staff: T(['it', 'lad1'], [PH]), it_staff_f: T(['kurti2', 'kurti1', 'girl3'], [PH]), student: T(['lad1', 'lad2', 'lad3', 'lad1'], [['book', 0.06], ['books', 0.1, WORK], ['roll', 0.08, EVE], PH]), student_f: T(['kurti2', 'kurti1', 'salwar', 'girl3', 'hijab'], [['books', 0.2, WORK], ['book', 0.05], ['umbrella_closed', 0.1, SHADE], PH]),
+  school_boy: T(['boy'], [['bottle', 0.3], ['icecream', 0.15, PM]]), school_girl: T(['girl'], [['bottle', 0.3], ['icecream', 0.15, PM]]), parent: T(['sari1', 'salwar', 'office3'], [['bottle', 0.2], ['umbrella_closed', 0.3, SHADE]]), householder: T(['house1', 'lungi1', 'kurta1', 'old2'], [['veg_bag', 0.5, MORN], ['fish', 0.1, MORN], ['roll_paper', 0.12, AM], ['jute_bag', 0.2], ['parcel', 0.1, EVE]]), housewife: T(['sari3', 'sari1', 'sari5'], [['veg_bag', 0.42, MORN], ['bag', 0.22], ['shopping', 0.14, EVE]]), grandfather: T(['old1', 'old2', 'kurta2'], [['stick', 0.35], ['umbrella_closed', 0.3], ['newspaper', 0.06]]), grandmother: T(['granny'], [['stick', 0.4]]),
+  domestic_worker: T(['sari4'], [['plastic_bag', 0.5]]), porter: T(['porter', 'redporter', 'porter', 'labour'], [['sack_head', 0.34], ['basket_head', 0.3], ['bundle_head', 0.18], ['trunk_head', 0.08]]), handcart: T(['labour', 'porter']), labourer: T(['labour', 'lungi1'], [['toolbag', 0.45, COMMUTE], ['tiffin', 0.25, COMMUTE], ['bricks_head', 0.08, WORK]]), vendor: T(['lungi1', 'labour', 'office3'], [['tray', 0.12], ['basket_head', 0.2], ['balloons', 0.05]]), vendor_f: T(['sari4'], [['basket_head', 0.35]]),
+  shopkeeper: T(['kurta1', 'house1', 'office3'], [['ledger', 0.1, WORK], ['tiffin', 0.2, AM], ['parcel', 0.1]]), shopper: T(['sari1', 'salwar', 'kurti1', 'sari3', 'hijab'], [['shopping', 0.45]]), shopper_m: T(['office3', 'lad3', 'kurta1'], [['shopping', 0.4], PH]), young_man: T(['lad3', 'lad2', 'lad1', 'it'], [PH]), young_woman: T(['kurti1', 'girl3', 'kurti2', 'salwar'], [PH]), couple: T(['lad3', 'kurti1'], [['icecream', 0.16, EVE], ['roll', 0.12, EVE]]), family: T(['sari1', 'office3', 'kid', 'sari3'], [['shopping', 0.25, EVE], ['bag', 0.15], ['balloons', 0.03, EVE]]), child: T(['kid'], [['kite', 0.3, KITES], ['bat', 0.2, EVE], ['ball', 0.12], ['icecream', 0.08]]),
+  walker: T(['old2', 'house1'], [['stick', 0.3]]), walker_f: T(['salwar', 'sari3'], [['bottle', 0.3]]), footballer: T(['lad3', 'kid'], [['ball', 0.2], ['bat', 0.22]]), worshipper: T(['sari5', 'granny', 'sari3', 'kurta1'], [['thali', 0.42, PUJO], ['flowers', 0.24, PUJO], ['garland', 0.14, PUJO]]), priest: T(['=priest']), traffic_police: T(['police'], [['baton', 0.6]]), delivery_rider: T(['lad1'], [['parcel', 0.35], PH]), sweeper: T(['sari4', 'labour'], [['broom', 0.8]]), patient_family: T(['lungi1', 'sari4', 'hijab', 'office3', 'sari1'], [['xray', 0.3, WORK], ['file', 0.12], ['flask', 0.18], ['plastic_bag', 0.26]]),
+  puja_girl: T(['sari2', 'kurti1', 'sari1'], [PH]), puja_boy: T(['kurta1', 'lad3'], [PH]), puja_family: T(['sari1', 'kurta1', 'kid', 'sari5']), puja_child: T(['kid', 'girl'], [['balloons', 0.3]]), dhaki: T(['=dhaki'], [['dhak', 1]]), volunteer: T(['lad2']), visitor: T(['salwar', 'office3', 'lad2'], [['bag', 0.2]]), nurse: T(['sari2'], [['tiffin', 0.25, COMMUTE]]), night_worker: T(['it', 'lad3'], [['tiffin', 0.2], PH]), newspaper_man: T(['lungi1', 'office3'], [['roll_paper', 0.7]]),
 };
 const ANY = T(['office3', 'lungi1', 'sari1', 'lad2', 'kurta1']); const kindOf = (id) => KIND[id] || ANY;
 const pickOf = (A, r) => A[Math.min(A.length - 1, Math.floor(r() * A.length))];
@@ -8879,7 +8906,7 @@ function dress(name, r) {
   L.scale = (R.scale || 1) * (R.body === 'child' ? 0.92 + 0.24 * r() : 0.95 + 0.09 * r()); L.own = pickOf([0x7a4a2c, 0x2f3340, 0xb0413e, 0x3a6a8a, 0xc99a4a, 0x4a6a4a], r); L.held = r() < 0.62 ? [0x23262e, 0x3a3e48] : pickOf([[0xc2305a, 0xf6d8e0], [0x2f5a9a, 0xdfe8f4], [0x2f7a5a, 0xe8f0c8], [0xe0a030, 0xfbeec0], [0x7a3a8a, 0xe8d0f0], [0xd9483b, 0xf6e2c8]], r); return L;
 }
 
-$117 = { CROWD: CROWD, KIND: KIND, kindOf: kindOf, known: known, dress: dress }; __reg["src/people/crowd_looks.js"] = $117;
+$117 = { CROWD: CROWD, LAND: LAND, landWeight: landWeight, KIND: KIND, kindOf: kindOf, known: known, dress: dress }; __reg["src/people/crowd_looks.js"] = $117;
 }
 // ---- src/people/lanes.js
 {
@@ -9015,6 +9042,12 @@ class Hubs {
     return true;
   }
   at(x, z, r) { const out = []; if (!this.cells) return out; for (let i = Math.floor((x - r) / 128); i <= Math.floor((x + r) / 128); i++) for (let j = Math.floor((z - r) / 128); j <= Math.floor((z + r) / 128); j++) { const c = this.cells.get((i + 4096) * 8192 + j + 4096); if (c) for (const h of c) if (Math.hypot(h.x - x, h.z - z) < r) out.push(h); } return out; }
+  // ---- what the map has around the middle of a strip of pavement: offices, shops, wards, colleges, schools, temples, 0..1 each, and plain houses where there is none of it
+  land(l) {
+    if (l.land !== undefined) return l.land; const S = this.g.data && this.g.data.streets; if (!S || !S.poi || !l.n) return null; if (!this.lots) { this.lots = new Map(); const W = { office: ['office', 1], government: ['office', 1.3], bank: ['office', 0.6], post_office: ['office', 0.5], courier: ['office', 0.3], market: ['market', 2.2], mall: ['market', 1.4], supermarket: ['market', 0.7], clothes: ['market', 0.45], shoes: ['market', 0.4], jewellery: ['market', 0.4], grocery: ['market', 0.5], electronics: ['market', 0.35], mobile: ['market', 0.3], hardware: ['market', 0.35], furniture: ['market', 0.3], stationery: ['market', 0.3], books: ['college', 0.35], shop: ['market', 0.4], sweets: ['market', 0.25], hospital: ['care', 1.5], clinic: ['care', 0.5], pharmacy: ['care', 0.2], college: ['college', 1.4], university: ['college', 1.6], library: ['college', 0.5], school: ['school', 1.1], temple: ['temple', 0.5], mosque: ['temple', 0], worship: ['temple', 0.3] }; for (const [x, z, c] of S.poi) { const w = W[S.cats[c]]; if (!w || !w[1]) continue; const k = (Math.floor(x / 128) + 4096) * 8192 + Math.floor(z / 128) + 4096; (this.lots.get(k) || this.lots.set(k, []).get(k)).push([x, z, w[0], w[1]]); } }
+    const m = l.n >> 1, x = l.x[m], z = l.z[m], A = { office: 0, market: 0, care: 0, college: 0, school: 0, temple: 0, home: 0 }; for (let i = Math.floor(x / 128) - 1; i <= Math.floor(x / 128) + 1; i++) for (let j = Math.floor(z / 128) - 1; j <= Math.floor(z / 128) + 1; j++) for (const [a, b, k, w] of this.lots.get((i + 4096) * 8192 + j + 4096) || []) { const d = Math.hypot(a - x, b - z), r = k === 'temple' ? 45 : k === 'school' ? 80 : 120; if (d < r) A[k] += w * (1 - (d / r) ** 2); }
+    let s = 0; for (const k in A) { A[k] = clamp(A[k] / (k === 'office' || k === 'market' ? 2.2 : 1.2)); s += A[k]; } A.home = l.cls >= 3 ? clamp(1 - s * 1.4) : 0; return (l.land = A);
+  }
   // ---- what sort of place this is, for who() in sim/street_types.js, and how full it is
   where(x, z, list) {
     let b = null, bq = 1.15; for (const p of PLACES) { const q = Math.hypot(x - p.x, z - p.z) / p.r; if (q < bq) { bq = q; b = p.id; } } for (const p of this.big || MORE) { const q = Math.hypot(x - p.x, z - p.z) / p.r; if (q < Math.min(1.05, bq + 0.1)) { bq = q; b = p.who || p.id; } } if (b) return b;
@@ -9100,7 +9133,7 @@ $119 = { Hubs: Hubs }; __reg["src/people/hubs.js"] = $119;
 }
 // ---- src/people/crowd.js
 {
-const TYPE = $58.TYPE; const STATE_N = $87.STATE_N; const FACE_N = $91.FACE_N; const faceRow = $91.faceRow; const lookRow = $100.lookRow; const PROPS = $112.PROPS; const propName = $112.propName; const dress = $117.dress; const kindOf = $117.kindOf; const known = $117.known; const CROWD = $117.CROWD; const cleanAnim = $116.cleanAnim; const Lanes = $118.Lanes; const Hubs = $119.Hubs; const wrapPi = $37.wrapPi; const clamp = $37.clamp;
+const TYPE = $58.TYPE; const STATE_N = $87.STATE_N; const FACE_N = $91.FACE_N; const faceRow = $91.faceRow; const lookRow = $100.lookRow; const PROPS = $112.PROPS; const propName = $112.propName; const dress = $117.dress; const kindOf = $117.kindOf; const known = $117.known; const CROWD = $117.CROWD; const landWeight = $117.landWeight; const cleanAnim = $116.cleanAnim; const Lanes = $118.Lanes; const Hubs = $119.Hubs; const wrapPi = $37.wrapPi; const clamp = $37.clamp;
 // The people in the street around the player: who they are, where they go, what they do. Poses are baked (clips.js), so one person costs a few numbers a frame.
 // Everybody lives in a numbered slot; slot + base is the row in the data textures. Staff of stalls (g.street.posts) use the same slots.
 
@@ -9145,7 +9178,7 @@ class Crowd {
     const r = this.rnd, type = o.type || this.type(l), K = kindOf(type.id), dir = r() < (l.bias ?? 0.5) ? 1 : -1, n = o.n || Math.min(4, type.group ? 1 + Math.floor(r() * type.group * (r() < 0.6 ? 1 : 0.4)) : r() < 0.10 ? 2 : 1), stand = type.job ? 0.03 : n > 1 ? 0.14 : 0.07, still = !!o.t || (!o.at && r() < stand); const w = l.w[i], j = r() * 1.7 - 0.85; let lead = null;
     for (let m = 0; m < n; m++) {
       const look = K.looks[(m && type.id !== 'student' ? m : Math.floor(r() * K.looks.length)) % K.looks.length], x = o.at ? o.at.x : l.x[i] + l.nx[i] * j * w, z = o.at ? o.at.z : l.z[i] + l.nz[i] * j * w, i2 = clamp(i + dir, 0, l.n - 1), a = i2 === i ? i - dir : i, b = i2 === i ? i : i2, yaw = Math.atan2(l.x[b] - l.x[a], l.z[b] - l.z[a]); let L = dress(look, r); for (let k = 0; k < 3 && lead && L.a && lead.L.a && L.a[0] === lead.L.a[0] && !L.school; k++) L = dress(look, r); /* friends do not wear the same cloth */ const p = this.add(L, r, x, o.at ? o.at.y : l.y[i], z, yaw); if (!p) return lead;
-      p.kind = type.id; p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); for (const [h, s] of K.hold) { if ((q -= s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
+      p.kind = type.id; p.lane = l; p.dir = dir; p.i = clamp(i + dir, 0, l.n - 1); p.j = j; p.v0 = (type.pace || 1.3) * (0.9 + 0.2 * r()) * (p.body === 'child' ? 0.95 : 1); let q = r(); const X = this.air(); for (const [h, s, f] of K.hold) { if ((q -= f ? s * f(X.h, X) : s) < 0) { if (h !== 'phone' || !m) this.hold(p, h); break; } } p.t = 8 + r() * 60;
       if (m) { p.lead = lead; lead.members.push(p); p.side = m === 1 ? 0.62 : m === 2 ? -0.62 : 0.1; p.back = m === 3 ? 0.85 : 0.1 + r() * 0.2; p.v0 = lead.v0; const q = this.slotOf(p); p.x = q[0]; p.z = q[2]; if (this.lanes.blocked(p.x, p.y, p.z, 0.3)) { p.x = lead.x - Math.sin(yaw) * 0.8; p.z = lead.z - Math.cos(yaw) * 0.8; } } else lead = p;
       p.state = 'walk'; p.d = 0; this.umbrella(p); this.anim(p, 'walk'); p.v = p.v0;
     }
@@ -9153,7 +9186,10 @@ class Crowd {
   }
   slotOf(p) { const L = p.lead, s = Math.sin(L.yaw), c = Math.cos(L.yaw); if (p.tuck) { const b = 0.75 + 0.55 * L.members.indexOf(p); SL[0] = L.x - s * b; SL[2] = L.z - c * b; } else { SL[0] = L.x + c * p.side - s * p.back; SL[2] = L.z - s * p.side - c * p.back; } SL[1] = L.y; return SL; }
   // side lanes keep their own people even beside a market
-  type(l) { const T = l && l.cls === 4 && this.small && this.rnd() < 0.6 ? this.small : this.types; let r = this.rnd(); for (const q of T) if ((r -= q.w) <= 0) return TYPE.get(q.id) || TYPE.get('office_man'); return TYPE.get('office_man'); }
+  // the hour and the weather, for what is worth carrying
+  air() { const c = this.g.clock, X = this.X || (this.X = { h: 12, day: 0, sun: 1, rain: 0 }); X.h = c.h ?? ((c.t / 3600) % 24); X.day = c.day ?? Math.floor(c.t / 86400); X.rain = this.rain; X.sun = 1 - Math.min(1, this.rain * 4); return X; }
+  // offices, stalls, wards and schools on the map around this very strip change who walks on it
+  type(l) { const T = l && l.cls === 4 && this.small && this.rnd() < 0.6 ? this.small : this.types, A = l && this.hubs.land(l); let sum = 1; if (A) { sum = 0; for (const q of T) sum += q.w * landWeight(A, q.id); } let r = this.rnd() * sum; for (const q of T) if ((r -= A ? q.w * landWeight(A, q.id) : q.w) <= 0) return TYPE.get(q.id) || TYPE.get('office_man'); return TYPE.get('office_man'); }
   // stop: alone with the phone or looking about, in company talking
   halt(p, t) {
     const r = this.rnd, all = [p, ...p.members], n = all.length; p.state = 'stand'; p.t = t; const ln = p.lane, off = r() < 0.65 ? 1 : -1; p.tx = null;
@@ -10026,10 +10062,14 @@ $123 = { NEAR_MAX: NEAR_MAX, default: __def }; __reg["src/people/index.js"] = $1
 const PLANS = {museum:{x:-1330.1,z:551.6,b:[263163],p:[[[-28.3,-84.5],[-26.3,-47.1],[-33.3,-47.7],[-35,-30.9],[-28.2,-30.1],[-35.5,34.1],[-44.5,33.3],[-46.3,51],[-37.5,51.9],[-41,82.6],[-29.3,83.9],[-28.9,80],[14.5,84.4],[16.3,65],[-26.9,60.6],[-21.9,11.3],[45.5,18],[46.2,-71]]]},grand:{x:-1260.1,z:129.1,b:[259568],p:[[[-67.9,25.4],[-54.2,27.5],[-52.4,16.4],[-21.7,21.3],[-25.4,44.8],[-37,43],[-38.7,53.7],[-33.3,54.5],[-36.4,74.8],[-4.3,79.8],[3.3,31.2],[30.5,35.4],[36.6,-2.8],[58.1,0.5],[67.8,-61.2],[-51.3,-79.8]]]},tipu:{x:-1209.7,z:-319.6,b:[255545],p:[[[16.5,14],[19.1,-10.3],[-16.5,-14],[-19.2,10.1]]]},medical:{x:-198,z:-1212.9,b:[240788],p:[[[-39.8,-35.3],[-50,1.5],[31.9,35.4],[50,-10.8],[12.1,-20.3],[15.3,-31.8],[-3.5,-35.1],[-7.8,-22.5]]]},presidency:{x:-59.1,z:-1539.7,b:[230618],p:[[[29.7,-40.5],[23.4,-23.8],[20.4,-24.9],[16.1,-13.8],[18.7,-12.9],[6.9,17.8],[4.2,17],[6.1,12.2],[1.1,10.3],[-0.4,14.2],[-22.5,5.8],[-13.5,-17.5],[-16.4,-18.7],[-14.9,-22.5],[-25,-26.4],[-26.5,-22.7],[-29.9,-23.9],[-32.5,-17.2],[-29.3,-15.9],[-38.4,7.8],[-41.6,6.6],[-44.3,13.3],[-41.9,14.2],[-43.5,18.6],[13.5,40.5],[14.6,37.6],[16.9,38.5],[19.9,30.7],[17.4,29.7],[26.1,7.1],[29.6,8.3],[34.2,-3.7],[31.5,-4.8],[38.7,-23.4],[41.5,-22.4],[44.4,-29.9],[41.5,-31],[43.2,-35.4]]]},sanskrit:{x:29.9,z:-1425.7,b:[240983],p:[[[-29.1,1.2],[-27.8,-2.7],[27.4,18.5],[26,22.2],[38.6,27],[45.1,10],[29.9,4.2],[35.2,-9.8],[-9.5,-26.9],[-13.5,-16.7],[-37,-25.7],[-45,-4.9]]]},marble:{x:-379.1,z:-2162.4,b:[219792],p:[[[-12.9,-12.1],[-15.9,6.9],[12,12.2],[15.9,-7.1]]]},jorasanko:{x:-500.9,z:-2493.7,b:[219378,219773,219782],p:[[[-18.2,-37.6],[-23,-19.8],[-37.7,-23.8],[-44.4,1.3],[-19,8.1],[-7.6,-34.8]],[[-7.1,5.7],[-6,2.7],[11.9,8.7],[14.4,1.1],[19.5,2.8],[23.6,-8.9],[14.4,-12.1],[12,-5.3],[-9.7,-12.7],[-15.1,2.9]],[[22.5,-1.8],[11.6,29.9],[33.5,37.4],[44.4,5.6]]]},andrew:{x:-1335.7,z:-1165.2,b:[240308],p:[[[0.6,-20.3],[-4.5,-22],[-17.8,17.5],[-13.2,19],[-14.8,23.7],[-1,28.3],[0.5,23.6],[4.1,24.8],[17.7,-15.7],[13.5,-17.2],[15.8,-24.3],[3.3,-28.4]]]},john:{x:-1851.8,z:-812.7,b:[249264],p:[[[-30.7,-5.8],[-18.3,-1.9],[-20.8,6.1],[-14.5,8.1],[-15.8,12.6],[8.2,20.1],[9.7,15.3],[23.5,19.7],[30.7,-2.9],[16.3,-7.4],[18,-12.8],[-5,-20],[-6.5,-15.2],[-12.8,-17.2],[-15,-10.7],[-27.8,-14.8]]]},townhall:{x:-1941.2,z:-603.9,b:[249250],p:[[[-0.5,-30],[-3.9,-20.5],[-8.8,-22.2],[-9.5,-20.1],[-19.3,-23.6],[-31,9.5],[-17.5,14.3],[-20,21.4],[4.2,29.9],[6.7,22.5],[19.2,26.9],[31,-6.5],[20.1,-10.4],[20.6,-11.6],[16.7,-13],[20.2,-22.6]]]},library:{x:-3208.7,z:3392.7,b:[282424],p:[[[-55.6,-70.8],[-56.2,-62.8],[-59.7,-63.1],[-61.1,-12.3],[-54.2,-11.8],[-53.7,38.9],[-57.8,38.2],[-58.1,63.9],[-35.2,65.1],[-35.7,61.3],[15.3,63.1],[15.6,69.7],[54.2,71.1],[53.7,50.1],[59.1,49.7],[60.9,34.9],[50.3,26.1],[43.4,31.6],[22.8,8.1],[22.7,2.8],[17.8,2.6],[17.8,-10.1],[5.1,-11.6],[4.6,-16.7],[-0.7,-16.4],[-2.4,-19.2],[-3.2,-45.6],[-23.2,-46.6],[-22.9,-61.3],[-32.7,-62.3],[-32.7,-71.1]]]}};
 // Ground to keep free of trees: [building, part, wall, width, depth] of every porch, and the two buildings that stand on no plain house: [x, z, radius].
 const PORCHES = [['museum', 0, 2, 16, 6], ['grand', 0, 15, 107, 5], ['medical', 0, 5, 20, 13], ['presidency', 0, 30, 14, 8], ['sanskrit', 0, 1, 24, 7], ['marble', 0, 1, 21, 9], ['jorasanko', 2, 1, 12, 5], ['andrew', 0, 4, 15, 8], ['john', 0, 4, 22, 6], ['john', 0, 10, 22, 6], ['john', 0, 7, 19, 7], ['townhall', 0, 7, 26, 13], ['townhall', 0, 15, 20, 7], ['library', 0, 9, 25, 17]];
-const FREE = [[-1296, -62, 19], [-1284, -30, 19], [-1290, -20, 17], [108, 3556, 29]];
+// mapped houses that stand where a temple does
+const SITES = [198364];
+const FREE = [[-1296, -62, 19], [-1284, -30, 19], [-1290, -20, 17], [98, 3555, 38], [1421, -3214, 25], [1391, -3226, 16], [1433, -3239, 13], [1428, -3192, 12], [-2249, 4668, 16], [-2249, 4708, 16], [-769, -7700, 20], [-769, -7756, 20]];
 for (const [k, j, i, w, d] of PORCHES) { const L = PLANS[k], p = L.p[j], a = p[i], b = p[(i + 1) % p.length], dx = b[0] - a[0], dz = b[1] - a[1], q = Math.hypot(dx, dz), ux = dx / q, uz = dz / q, r = d / 2 + 2.5, n = Math.max(1, Math.ceil(w / r)); for (let s = 0; s < n; s++) { const t = q / 2 - w / 2 + ((s + 0.5) * w) / n; FREE.push([L.x + a[0] + ux * t - (-uz) * (-d / 2), L.z + a[1] + uz * t - ux * (-d / 2), r]); } }
 
-$124 = { PLANS: PLANS, FREE: FREE }; __reg["src/world/landmarks/plans.js"] = $124;
+for (let i = 0; i <= 48; i++) { const W = [[-2190, 4645.3], [-2067, 4640.5], [-2008, 4648.3], [-1898, 4662.8], [-1804, 4680.4]], s = (i / 48) * 4, k = Math.min(3, Math.floor(s)), f = s - k; FREE.push([W[k][0] + (W[k + 1][0] - W[k][0]) * f, W[k][1] + (W[k + 1][1] - W[k][1]) * f, 7]); } // under the walkway to Kalighat
+
+$124 = { PLANS: PLANS, SITES: SITES, FREE: FREE }; __reg["src/world/landmarks/plans.js"] = $124;
 }
 // ---- src/world/landmarks/stations.js
 {
@@ -10042,11 +10082,22 @@ const AWAY = [9824,9825,9826,9897,19928,22373,22374,22375,22815,24382,24383,2438
 
 $125 = { GONE: GONE, BARE: BARE, AWAY: AWAY }; __reg["src/world/landmarks/stations.js"] = $125;
 }
+// ---- src/world/shrines_h.js
+{
+
+// How tall the plain body of a neighbourhood shrine is: the models and the collision world must agree.
+const ihash = (a, b) => { let h = (Math.imul(a, 1664525) + Math.imul(b, 1013904223) + 12345) | 0; h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39); return (h ^ (h >>> 15)) >>> 0; };
+// height of the solid body, shared with the collision world: [kind, front, depth, seed] -> metres
+const bodyH = (k, w, d, n) => { const A = w * d, r = (ihash(n, 3) & 255) / 255; return k === 0 ? (A < 14 ? 2.5 : A < 45 ? 3.1 + r * 0.5 : 3.8 + r * 1.2) : k === 1 ? (A < 90 ? 4.4 : A < 300 ? 7.6 + r : 10.8 + r) : k === 2 ? Math.min(9.5, 5 + Math.min(w, d) * 0.28) : A < 60 ? 3.6 : 6.4; };
+
+$126 = { bodyH: bodyH }; __reg["src/world/shrines_h.js"] = $126;
+}
 // ---- src/world/citydata.js
 {
-const PLANS = $124.PLANS; const FREE = $124.FREE; const ST = $125;
+const PLANS = $124.PLANS; const FREE = $124.FREE; const SITES = $124.SITES; const ST = $125; const bodyH = $126.bodyH;
 // The unpacked city and the small helpers every worker file shares. Lives in the city worker (and in Node tests).
 // C holds the map: lines, buildings, land polygons, river distance. See DESIGN.md section 10 for its fields.
+
 
 
 
@@ -10061,7 +10112,27 @@ const un32 = (b, n = b.length / 4) => { const o = new Int32Array(n); for (let i 
 const ihash = (a, b) => { let h = (Math.imul(a, 1664525) + Math.imul(b, 1013904223) + 12345) | 0; h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39); return (h ^ (h >>> 15)) >>> 0; };
 const rnd = (a, b) => ihash(a, b) / 4294967296;
 
-async function decode(buf) {
+// data/infill.json -> per tile a list of plots in columns
+async function unpackInfill(j) {
+  const z = new Blob(j.d.map((s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)))), b = new Uint8Array(await new Response(z.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()), T = NT * NT, n = j.n, at = new Uint32Array(T + 1); for (let t = 0; t < T; t++) at[t + 1] = at[t] + (b[t * 2] | (b[t * 2 + 1] << 8));
+  const c = (k) => b.subarray(T * 2 + k * n, T * 2 + (k + 1) * n), w16 = (k, i) => c(k)[i] | (c(k + 1)[i] << 8), x = new Float32Array(n * 4), zz = new Float32Array(n * 4), X = [c(0), c(1), c(2), c(3), c(4), c(5), c(6), c(7), c(8), c(9), c(10)];
+  for (let i = 0; i < n; i++) { const px = (((X[0][i] | (X[1][i] << 8)) << 16) >> 16) / 8, pz = (((X[2][i] | (X[3][i] << 8)) << 16) >> 16) / 8, w = X[4][i] / 20, d = X[5][i] / 20, a = ((X[6][i] | (X[7][i] << 8)) / 65535) * Math.PI, co = Math.cos(a), si = Math.sin(a); for (let k = 0; k < 4; k++) { const u = k === 0 || k === 3 ? -w : w, v = k < 2 ? -d : d; x[i * 4 + k] = px + u * co - v * si; zz[i * 4 + k] = pz + u * si + v * co; } }
+  return { n, at, x, z: zz, hq: X[8], st: X[9], bits: X[10] };
+}
+function merge(o, m, base = 1000000) {
+  const T = NT * NT, n0 = o.nv.length, n = n0 + m.n, bStart = new Uint32Array(T + 1), vs = new Uint32Array(n + 1), nv = new Uint8Array(n), st = new Uint8Array(n), hq = new Uint8Array(n), bits = new Uint8Array((o.vx.length + m.n * 4 + 7) >> 2), put = (k, f) => { bits[k >> 2] |= f << ((k & 3) * 2); }, id = new Uint32Array(n), vx = new Float32Array(o.vx.length + m.n * 4), vz = new Float32Array(vx.length); let q = 0, v = 0;
+  for (let t = 0; t < T; t++) { let a = o.bStart[t], b = m.at[t]; const a1 = o.bStart[t + 1], b1 = m.at[t + 1], na = a1 - a, nb = b1 - b; bStart[t] = q; while (a < a1 || b < b1) { const old = b >= b1 || (a < a1 && (a - o.bStart[t]) * nb <= (b - m.at[t]) * na); if (old) { const s = o.vs[a], k = o.nv[a]; nv[q] = k; st[q] = o.st[a]; hq[q] = o.hq[a]; id[q] = a; vs[q] = v; for (let e = 0; e < k; e++) put(v + e, (o.bits[(s + e) >> 2] >> (((s + e) & 3) * 2)) & 3); vx.set(o.vx.subarray(s, s + k), v); vz.set(o.vz.subarray(s, s + k), v); v += k; a++; } else { nv[q] = 4; st[q] = m.st[b]; hq[q] = m.hq[b]; id[q] = base + b; vs[q] = v; for (let e = 0; e < 4; e++) put(v + e, (m.bits[b] >> (e * 2)) & 3); vx.set(m.x.subarray(b * 4, b * 4 + 4), v); vz.set(m.z.subarray(b * 4, b * 4 + 4), v); v += 4; b++; } q++; } }
+  bStart[T] = q; vs[n] = v; return { bStart, vs, nv, st, hq, bits, id, vx, vz };
+}
+
+// shrines: the houses they replace shrink to a post, and each gets a plain body of its own for the collision world; bit 64 of st says "drawn by shrines.js"
+function shrineHouses(o, j) {
+  const T = NT * NT, gone = new Set(j.gone), n = j.s.length, by = Array.from({ length: T }, () => []), m = { n, at: new Uint32Array(T + 1), x: new Float32Array(n * 4), z: new Float32Array(n * 4), hq: new Uint8Array(n), st: new Uint8Array(n).fill(66), bits: new Uint8Array(n) };
+  for (let b = 0; b < o.nv.length; b++) if (gone.has(o.id[b])) { const s = o.vs[b], k = o.nv[b]; let x = 0, z = 0; for (let i = s; i < s + k; i++) { x += o.vx[i] / k; z += o.vz[i] / k; } for (let i = s; i < s + k; i++) { o.vx[i] = x + (o.vx[i] - x) * 0.004; o.vz[i] = z + (o.vz[i] - z) * 0.004; } o.hq[b] = 2; o.st[b] |= 64; }
+  for (const s of j.s) { const t = Math.floor((s[1] + HALF) / TS) * NT + Math.floor((s[0] + HALF) / TS); by[t].push(s); } let q = 0; for (let t = 0; t < T; t++) { m.at[t] = q; const X = (t % NT) * TS - HALF, Z = Math.floor(t / NT) * TS - HALF; for (const [x, z, w, d, yaw, k, seed] of by[t]) { const c = Math.cos(yaw), s = Math.sin(yaw); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b], i) => { m.x[q * 4 + i] = x - X + (a * w * c) / 2 + (b * d * s) / 2; m.z[q * 4 + i] = z - Z - (a * w * s) / 2 + (b * d * c) / 2; }); m.hq[q] = Math.round(bodyH(k, w, d, seed) * 2); q++; } } m.at[T] = q; o.by = by; return m;
+}
+
+async function decode(buf, extra = null, holy = null) {
   let u8 = new Uint8Array(buf); const raw = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
   const jl = new DataView(raw.buffer).getUint32(4, true), meta = JSON.parse(new TextDecoder().decode(raw.subarray(8, 8 + jl))), base = 8 + jl; const S = (k) => raw.subarray(base + meta.sec[k][0], base + meta.sec[k][0] + meta.sec[k][1]);
   const cnt = un32(S('cnt')), nv = S('nv'), n = nv.length; const bStart = new Uint32Array(cnt.length + 1); for (let i = 0; i < cnt.length; i++) bStart[i + 1] = bStart[i] + cnt[i]; const vs = new Uint32Array(n + 1); for (let i = 0; i < n; i++) vs[i + 1] = vs[i] + nv[i];
@@ -10069,18 +10140,26 @@ async function decode(buf) {
   // lines
   const lh = unu16(S('lh')), lx = un32(S('lx')), lz = un32(S('lz')), lj = S('lj'), ly = S('ly'), lc = S('lc'); const nl = lh.length / 5, L = []; const PX = new Float32Array(lx.length), PZ = new Float32Array(lx.length); let o = 0;
   for (let i = 0; i < nl; i++) { const f = lh[i * 5], np = lh[i * 5 + 3]; let x = 0, z = 0; for (let k = 0; k < np; k++) { x += lx[o + k]; z += lz[o + k]; PX[o + k] = x / 4 - HALF; PZ[o + k] = z / 4 - HALF; } L.push({ c: f & 15, one: (f >> 4) & 1, br: (f >> 5) & 1, w: lh[i * 5 + 1] / 8, name: lh[i * 5 + 2], s: o, n: np, H: lh[i * 5 + 4] / 8 }); o += np; }
+  for (const [i, w] of CANALS) if (L[i] && L[i].c === 12) L[i].w = w;
   for (const i of AWAY || []) L[i].n = 0; // a station of ours stands there with its own footbridge
   const ph = unu16(S('ph')), ppx = un32(S('ppx')), ppz = un32(S('ppz')), P = []; o = 0; for (let i = 0; i < ph.length;) { const type = ph[i], nr = ph[i + 1]; i += 2; const rs = []; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let r = 0; r < nr; r++) { const np = ph[i]; i += 2; let x = 0, z = 0; const q = []; for (let k = 0; k < np; k++) { x += ppx[o]; z += ppz[o]; o++; const a = x / 4 - HALF, b = z / 4 - HALF; q.push([a, b]); if (r === 0) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); z0 = Math.min(z0, b); z1 = Math.max(z1, b); } } rs.push(q); } P.push({ type, rs, bb: [x0, z0, x1, z1] }); }
   const tx = un32(S('tx')), tz = un32(S('tz')); const clear = [...meta.clear, ...FREE, ...BARE], corr = meta.corr;
   // plain houses that make way for a landmark on the same plan shrink to a post inside it, so that every other house keeps its number and its looks
-  for (const b of [...Object.values(PLANS).flatMap((q) => q.b), ...GONE]) { let x = 0, z = 0; for (let i = vs[b]; i < vs[b + 1]; i++) { x += vx[i] / nv[b]; z += vz[i] / nv[b]; } for (let i = vs[b]; i < vs[b + 1]; i++) { vx[i] = x + (vx[i] - x) * 0.004; vz[i] = z + (vz[i] - z) * 0.004; } }
-  C = { meta, clear, corr, bStart, vs, nv, vx, vz, hq: S('hq'), st: S('st'), bits: S('bits'), L, PX, PZ, lj, ly, lc, P, sdf: S('sdf').slice(), sn: meta.sdfN, names: meta.names, tx, tz };
+  for (const b of [...Object.values(PLANS).flatMap((q) => q.b), ...GONE, ...SITES]) { let x = 0, z = 0; for (let i = vs[b]; i < vs[b + 1]; i++) { x += vx[i] / nv[b]; z += vz[i] / nv[b]; } for (let i = vs[b]; i < vs[b + 1]; i++) { vx[i] = x + (vx[i] - x) * 0.004; vz[i] = z + (vz[i] - z) * 0.004; } }
+  // houses measured from above that the street map does not have (data/infill.json): they join their tile, tall ones first; id keeps every mapped house on its old number, for its looks
+  let st = S('st'), hq = S('hq'), bits = S('bits'), id = Uint32Array.from({ length: n }, (_, i) => i), Bs = bStart, V = vs, Nv = nv, VX = vx, VZ = vz; const more = globalThis.NOINFILL ? null : extra && (await unpackInfill(extra));
+  if (more) ({ st, hq, bits, id, bStart: Bs, vs: V, nv: Nv, vx: VX, vz: VZ } = merge({ st, hq, bits, id, bStart, vs, nv, vx, vz }, more));
+  let shr = null; if (holy && !globalThis.NOSHRINES && !globalThis.NOINFILL) { const o = { st: st.slice(), hq: hq.slice(), bits, id, bStart: Bs, vs: V, nv: Nv, vx: VX, vz: VZ }, m = shrineHouses(o, holy); shr = o.by; ({ st, hq, bits, id, bStart: Bs, vs: V, nv: Nv, vx: VX, vz: VZ } = merge(o, m, 2000000)); }
+  C = { meta, shr, clear, corr, bStart: Bs, vs: V, nv: Nv, vx: VX, vz: VZ, hq, st, bits, id, L, PX, PZ, lj, ly, lc, P, sdf: S('sdf').slice(), sn: meta.sdfN, names: meta.names, tx, tz };
   // indexes: line segments and polygons per tile
   const T = NT * NT; C.segs = Array.from({ length: T }, () => []); C.polyT = Array.from({ length: T }, () => []); const tid = (x, z) => { const i = Math.floor((x + HALF) / TS), j = Math.floor((z + HALF) / TS); return i < 0 || j < 0 || i >= NT || j >= NT ? -1 : j * NT + i; };
   L.forEach((l, li) => { let last = -2; for (let k = 0; k < l.n - 1; k++) { const a = l.s + k, t = tid((PX[a] + PX[a + 1]) / 2, (PZ[a] + PZ[a + 1]) / 2); if (t < 0) { last = -2; continue; } if (t === last) C.segs[t][C.segs[t].length - 1] = k + 1; else C.segs[t].push(li, k, k + 1); last = t; } });
   P.forEach((p, pi) => { const i0 = Math.max(0, Math.floor((p.bb[0] + HALF) / TS)), i1 = Math.min(NT - 1, Math.floor((p.bb[2] + HALF) / TS)), j0 = Math.max(0, Math.floor((p.bb[1] + HALF) / TS)), j1 = Math.min(NT - 1, Math.floor((p.bb[3] + HALF) / TS)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) C.polyT[j * NT + i].push(pi); });
   return C;
 }
+
+// Tolly Canal is a "river" without a width in the map; these are measured on satellite pictures (line number, metres)
+const CANALS = [[77946, 21], [78069, 12], [78050, 11], [79315, 9]];
 
 const sdfAt = (x, z) => { const n = C.sn, s = n / (2 * HALF); const fx = (x + HALF) * s - 0.5, fz = (z + HALF) * s - 0.5; const i = Math.max(0, Math.min(n - 2, Math.floor(fx))), j = Math.max(0, Math.min(n - 2, Math.floor(fz))); const u = Math.min(1, Math.max(0, fx - i)), v = Math.min(1, Math.max(0, fz - j)), k = j * n + i, d = C.sdf; return ((d[k] * (1 - u) + d[k + 1] * u) * (1 - v) + (d[k + n] * (1 - u) + d[k + n + 1] * u) * v - 128) * 0.75; };
 
@@ -10106,7 +10185,7 @@ function lineGeo(l) {
   const map = []; { let q = 0; for (let k = 0; k < n; k++) { while (Math.abs(x[q] - C.PX[s + k]) > 1e-4 || Math.abs(z[q] - C.PZ[s + k]) > 1e-4) q++; map.push(q); q++; } } return (l.g = { x, z, y, j, c, v, jd, nx, nz, m, map, len: d });
 }
 
-$126 = { get C() { return C; }, HALF: HALF, TS: TS, NT: NT, un16: un16, unu16: unu16, un32: un32, ihash: ihash, rnd: rnd, decode: decode, sdfAt: sdfAt, Buf: Buf, FLOOR_H: FLOOR_H, BAY_W: BAY_W, heightOf: heightOf, inPoly: inPoly, clip: clip, lineGeo: lineGeo }; __reg["src/world/citydata.js"] = $126;
+$127 = { get C() { return C; }, HALF: HALF, TS: TS, NT: NT, un16: un16, unu16: unu16, un32: un32, ihash: ihash, rnd: rnd, decode: decode, sdfAt: sdfAt, Buf: Buf, FLOOR_H: FLOOR_H, BAY_W: BAY_W, heightOf: heightOf, inPoly: inPoly, clip: clip, lineGeo: lineGeo }; __reg["src/world/citydata.js"] = $127;
 }
 // ---- src/street/shader_ids.js
 {
@@ -10114,7 +10193,7 @@ $126 = { get C() { return C; }, HALF: HALF, TS: TS, NT: NT, un16: un16, unu16: u
 // Pattern numbers understood by shader.js. In their own file because the worker must not load any GL code.
 const PAT = { LOUVRE: 1, ROLL: 2, TIN: 3, BOOKS: 4, PACKS: 5, FOLDS: 6, CHECK: 7, TILE: 8, STRIPE: 9 };
 
-$127 = { PAT: PAT }; __reg["src/street/shader_ids.js"] = $127;
+$128 = { PAT: PAT }; __reg["src/street/shader_ids.js"] = $128;
 }
 // ---- src/street/shader.js
 {
@@ -10173,7 +10252,7 @@ void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 wp=vP+uCam.xyz;boo
 let P = null;
 function programs() { return P || (P = { g: new Program('street', VS(''), FS), s: new Program('streetshadow', VS(DEPTH_HEAD), DEPTH_FS, { DEPTH: 1, SHADOWP: 1 }) }); }
 
-$128 = { PAT: $127.PAT, programs: programs }; __reg["src/street/shader.js"] = $128;
+$129 = { PAT: $128.PAT, programs: programs }; __reg["src/street/shader.js"] = $129;
 }
 // ---- src/street/names.js
 {
@@ -10266,11 +10345,11 @@ const POSTERS = POST.length;
 const posterArt = (i) => { const [a, b, bg, fg] = POST[i % POST.length]; return { key: 'poster|' + i, px: 128, bg, fg, style: 'paint', lines: [{ t: a, s: 0.17, w: 800, c: fg, y: 0.16, max: 0.86 }, { t: b, s: 0.085, w: 700, c: fg, y: 0.88, max: 0.86 }],
   draw: (x, W, H) => { const c = W / 2, y = H * 0.52; x.fillStyle = fg; x.globalAlpha = 0.92; x.beginPath(); if (i % 4 === 0) { x.arc(c, y, H * 0.17, 0, 7); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(c, y + H * 0.05, H * 0.09, 0, 7); } else if (i % 4 === 1) { x.roundRect(c - W * 0.3, y - H * 0.12, W * 0.6, H * 0.2, 8); x.fill(); x.fillStyle = bg; x.beginPath(); for (let k = 0; k < 4; k++) x.rect(c - W * 0.25 + k * W * 0.13, y - H * 0.08, W * 0.1, H * 0.07); } else if (i % 4 === 2) { x.moveTo(c - W * 0.32, y); x.lineTo(c, y - H * 0.18); x.lineTo(c + W * 0.32, y); x.lineTo(c + W * 0.24, y); x.lineTo(c + W * 0.24, y + H * 0.17); x.lineTo(c - W * 0.24, y + H * 0.17); x.lineTo(c - W * 0.24, y); } else for (let k = 0; k < 10; k++) { const a = k * 0.6283; x.moveTo(c, y); x.arc(c, y, H * 0.19, a, a + 0.32); } x.fill(); x.globalAlpha = 1; } }; };
 
-$129 = { TRADES: TRADES, TRADE_LIST: TRADE_LIST, KINDS: KINDS, groupOf: groupOf, AREAS: AREAS, areaOf: areaOf, pickW: pickW, boardArt: boardArt, POSTERS: POSTERS, posterArt: posterArt }; __reg["src/street/names.js"] = $129;
+$130 = { TRADES: TRADES, TRADE_LIST: TRADE_LIST, KINDS: KINDS, groupOf: groupOf, AREAS: AREAS, areaOf: areaOf, pickW: pickW, boardArt: boardArt, POSTERS: POSTERS, posterArt: posterArt }; __reg["src/street/names.js"] = $130;
 }
 // ---- src/street/index.js
 {
-const buffer = $31.buffer; const freeBuffer = $31.freeBuffer; const vao = $31.vao; const state = $31.state; const STRIDE = $28.STRIDE; const TS = $126.TS; const NT = $126.NT; const HALF = $126.HALF; const matTextures = $36.matTextures; const isOpen = $59.isOpen; const programs = $128.programs; const KINDS = $129.KINDS; const boardArt = $129.boardArt; const posterArt = $129.posterArt;
+const buffer = $31.buffer; const freeBuffer = $31.freeBuffer; const vao = $31.vao; const state = $31.state; const STRIDE = $28.STRIDE; const TS = $127.TS; const NT = $127.NT; const HALF = $127.HALF; const matTextures = $36.matTextures; const isOpen = $59.isOpen; const programs = $129.programs; const KINDS = $130.KINDS; const boardArt = $130.boardArt; const posterArt = $130.posterArt;
 // STREET: detailed street walls, shops and pavement stalls round the player, one 64 m block at a time.
 // Blocks are built in the city worker (block.js); here they are uploaded (one a frame), drawn, lit, opened and closed by the hour.
 
@@ -10331,7 +10410,7 @@ class Street {
 }
 const __def = Street;
 
-$130 = { default: __def }; __reg["src/street/index.js"] = $130;
+$131 = { default: __def }; __reg["src/street/index.js"] = $131;
 }
 // ---- src/story/cast.js
 {
@@ -10414,7 +10493,7 @@ const RESIDENTS = [
   { id: 'titir', at: 'workshop', dx: 1.2, dz: -1.4, h: [15, 21], days: [39, 99], anim: 'paint', if: 'met & !end_b' }, { id: 'titir', at: 'farhad', dx: 0.6, dz: -1.7, h: [11, 14], days: [39, 99], off: [0], anim: 'stand_hold', if: 'met & !end_b' },
 ];
 
-$131 = { CAST: CAST, RESIDENTS: RESIDENTS }; __reg["src/story/cast.js"] = $131;
+$132 = { CAST: CAST, RESIDENTS: RESIDENTS }; __reg["src/story/cast.js"] = $132;
 }
 // ---- src/story/where.js
 {
@@ -10463,14 +10542,14 @@ const WHERE = {
   flowers:     { x: -1532, z: -2315, yaw: W, name: 'Mullick Ghat flower market', bn: 'মল্লিকঘাট ফুলবাজার' },
   // The old office quarter
   bablu:       { x: -1366, z: -1046, yaw: W, name: 'Bablu-da’s tea stall, by Mahakaran', bn: 'বাবলুর চা' },
-  laldighi:    { x: -1460, z: -1015, yaw: W, name: 'Lal Dighi', bn: 'লালদিঘি' },
+  laldighi:    { x: -1435, z: -1008, yaw: W, name: 'Lal Dighi', bn: 'লালদিঘি' },
   esplanade:   { x: -1430, z: -60, yaw: N, name: 'Esplanade tram depot', bn: 'এসপ্ল্যানেড' },
   maidan:      { x: -1994, z: 731, yaw: S, name: 'The Maidan', bn: 'ময়দান' },
   // South
   gariahat:    { x: 250, z: 4697, yaw: N, in: 'cloth_shop', name: 'Saha Brothers, Gariahat', bn: 'গড়িয়াহাট' },
   gariahat_x:  { x: 175.9, z: 4753.8, yaw: S, name: 'Gariahat crossing', bn: 'গড়িয়াহাট মোড়' },
   gari_tram:   { x: 179, z: 4213, yaw: N, name: 'Gariahat tram depot', bn: 'গড়িয়াহাট ডিপো' },
-  lakes:       { x: -483, z: 5700, yaw: S, name: 'Rabindra Sarobar', bn: 'রবীন্দ্র সরোবর' },
+  lakes:       { x: -507, z: 5643, yaw: S, name: 'Rabindra Sarobar', bn: 'রবীন্দ্র সরোবর' },
   tutor:       { x: -1109, z: 6069, yaw: W, in: 'tutor', name: 'Bubai’s house, Lake Gardens', bn: 'লেক গার্ডেন্স' },
   maddox:      { x: -956, z: 4020, yaw: S, name: 'Maddox Square', bn: 'ম্যাডক্স স্কোয়ার' },
   // Workplaces not named above
@@ -10484,7 +10563,7 @@ const WHERE = {
   newmarket:   { x: -1230, z: 230, yaw: E, name: 'New Market', bn: 'নিউ মার্কেট' },
   queensway:   { x: -2160, z: 1690, yaw: S, name: 'Queensway, by the Victoria', bn: 'কুইনসওয়ে' },
   midmaidan:   { x: -1900, z: 1200, yaw: N, name: 'The middle of the Maidan', bn: 'ময়দান' },
-  nandan:      { x: -2124, z: 2275, yaw: S, name: 'Nandan', bn: 'নন্দন' },
+  nandan:      { x: -2115, z: 2284, yaw: S, name: 'Nandan', bn: 'নন্দন' },
   secondb:     { x: -3400, z: 820, yaw: W, name: 'Under the second bridge', bn: 'দ্বিতীয় সেতুর নীচে' },
   kidderpore:  { x: -4830, z: 2640, yaw: N, name: 'Kidderpore dock', bn: 'খিদিরপুর ডক' },
   bowbazar:    { x: -259, z: -744, yaw: E, name: 'Bowbazar', bn: 'বউবাজার' },
@@ -10495,7 +10574,7 @@ const WHERE = {
   circular_bb: { x: 168, z: -4740, yaw: N, name: 'The river railway at Bagbazar', bn: 'বাগবাজার চক্ররেল' },
   dakshin:     { x: -640, z: -10110, yaw: W, name: 'The river at Dakshineswar', bn: 'দক্ষিণেশ্বর' },
   airport:     { x: 7032, z: -8678, yaw: E, name: 'The airport wall', bn: 'বিমানবন্দর' },
-  fdpark:      { x: 4941, z: -2395, yaw: S, name: 'A park in Salt Lake', bn: 'সল্ট লেক' },
+  fdpark:      { x: 4977, z: -2422, yaw: S, name: 'A park in Salt Lake', bn: 'সল্ট লেক' },
   bheri:       { x: 4800, z: 900, yaw: E, name: 'The fish lakes by the bypass', bn: 'চিংড়িঘাটার ভেড়ি' },
   kalighat:    { x: -2205, z: 4652, yaw: S, name: 'Kalighat', bn: 'কালীঘাট' },
   chess:       { x: 123, z: 4773, yaw: E, name: 'Under the Gariahat flyover', bn: 'গড়িয়াহাট উড়ালপুলের নীচে' },
@@ -10507,11 +10586,11 @@ const WHERE = {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[a.length - 1] - b[b.length - 1]);
 const at = (id) => { const w = WHERE[id]; return w ? [w.x, w.y || 0, w.z] : null; };
 
-$132 = { WHERE: WHERE, dist: dist, at: at }; __reg["src/story/where.js"] = $132;
+$133 = { WHERE: WHERE, dist: dist, at: at }; __reg["src/story/where.js"] = $133;
 }
 // ---- src/bazaar/pass.js
 {
-const HOUR = $50.HOUR; const DAY = $50.DAY; const dayAt = $50.dayAt; const hourAt = $50.hourAt; const dayName = $50.dayName; const sayHour = $59.sayHour; const RESIDENTS = $131.RESIDENTS; const CAST = $131.CAST; const WHERE = $132.WHERE;
+const HOUR = $50.HOUR; const DAY = $50.DAY; const dayAt = $50.dayAt; const hourAt = $50.hourAt; const dayName = $50.dayName; const sayHour = $59.sayHour; const RESIDENTS = $132.RESIDENTS; const CAST = $132.CAST; const WHERE = $133.WHERE;
 // Letting time go by. A tap on T (on a touch screen the clock button) opens a small board: a quarter of an hour, an hour, till noon,
 // or until the person he is looking for comes. Holding T still lets the day run while he walks. Where somebody is expected later
 // a spot says so and offers to wait, and the stalls do the same at a shut shutter (see index.js).
@@ -10567,11 +10646,11 @@ class Pass {
   }
 }
 
-$133 = { LONG: LONG, when: when, spell: spell, due: due, Pass: Pass }; __reg["src/bazaar/pass.js"] = $133;
+$134 = { LONG: LONG, when: when, spell: spell, due: due, Pass: Pass }; __reg["src/bazaar/pass.js"] = $134;
 }
 // ---- src/bazaar/index.js
 {
-const foodsAt = $62.foodsAt; const servedAt = $62.servedAt; const foodPrice = $62.foodPrice; const GOODS = $63.GOODS; const goodsAt = $63.goodsAt; const goodsPrice = $63.goodsPrice; const inSeason = $63.inSeason; const isOpen = $59.isOpen; const nextOpen = $59.nextOpen; const nextOpenLine = $59.nextOpenLine; const Pass = $133.Pass; const LONG = $133.LONG; const spell = $133.spell; const when = $133.when;
+const foodsAt = $62.foodsAt; const servedAt = $62.servedAt; const foodPrice = $62.foodPrice; const GOODS = $63.GOODS; const goodsAt = $63.goodsAt; const goodsPrice = $63.goodsPrice; const inSeason = $63.inSeason; const isOpen = $59.isOpen; const nextOpen = $59.nextOpen; const nextOpenLine = $59.nextOpenLine; const Pass = $134.Pass; const LONG = $134.LONG; const spell = $134.spell; const when = $134.when;
 // Buying in the street: every open stall and shop near the player can be used. STREET says who sells where (g.street.posts),
 // SIM knows prices, hours and what it does to him, UI shows the painted price board, PEOPLE lets him eat it.
 //   await g.bazaar.trade('tea')            the board of one trade -> what was bought, or null
@@ -10644,7 +10723,7 @@ class Bazaar {
 }
 const __def = Bazaar;
 
-$134 = { TRADES: TRADES, default: __def }; __reg["src/bazaar/index.js"] = $134;
+$135 = { TRADES: TRADES, default: __def }; __reg["src/bazaar/index.js"] = $135;
 }
 // ---- src/traffic/base.js
 {
@@ -10671,11 +10750,11 @@ function auto() { const m = new Mesh(); m.mat(M.PAINT, 0x1c7a57, { r: 0.8 }); lo
 function truck() { const m = new Mesh(); m.mat(M.PAINT, 0xe05a20, { r: 0.8 }); loft(m, [[1.7, 1.05, 0.6, 2.45, 9], [1.85, 1.08, 0.55, 2.5, 9], [3.0, 1.08, 0.55, 2.42, 8], [3.35, 1.0, 0.6, 1.7, 6]], 20); GLASS(m); m.poly([[-0.92, 1.62, 3.30], [0.92, 1.62, 3.30], [0.9, 2.28, 3.10], [-0.9, 2.28, 3.10]]); for (const s of [-1, 1]) m.box(s * 1.085, 1.55, 2.5, 0.02, 0.6, 0.8); PAINT(m); m.box(0, 1.0, -0.95, 2.3, 1.35, 5.0, { skip: 't' }); m.mat(M.DIRT, 0xc8b08a); m.box(0, 2.0, -0.95, 2.2, 0.2, 4.9); m.mat(M.PAINT, 0xf2c21a); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) m.box(s * 1.16, 1.0, -3.3 + i * 0.78, 0.05, 1.35, 0.1); m.mat(M.STEEL, 0x3a3a3a); m.box(0, 0.62, -0.6, 0.9, 0.3, 6.2); lights(m, 0.78, 0.95, 3.34, -3.45, 0.12); for (const s of [-1, 1]) for (const z of [2.5, -1.9]) wheel(m, s * 0.95, z, 0.46, 0.3); return m; }
 
 
-$135 = { taxiSign: taxiSign, hatch: hatch, suv: suv, auto: auto, truck: truck, loft: loft, wheel: wheel, GLASS: GLASS, CHROME: CHROME, PAINT: PAINT, lights: lights }; __reg["src/traffic/base.js"] = $135;
+$136 = { taxiSign: taxiSign, hatch: hatch, suv: suv, auto: auto, truck: truck, loft: loft, wheel: wheel, GLASS: GLASS, CHROME: CHROME, PAINT: PAINT, lights: lights }; __reg["src/traffic/base.js"] = $136;
 }
 // ---- src/traffic/models.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const loft = $135.loft; const wheel = $135.wheel; const CHROME = $135.CHROME; const PAINT = $135.PAINT; const lights = $135.lights; const GLASS = $135.GLASS; const taxiSign = $135.taxiSign; const hatchBody = $135.hatch; const suvBody = $135.suv; const autoBody = $135.auto; const truck = $135.truck;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const loft = $136.loft; const wheel = $136.wheel; const CHROME = $136.CHROME; const PAINT = $136.PAINT; const lights = $136.lights; const GLASS = $136.GLASS; const taxiSign = $136.taxiSign; const hatchBody = $136.hatch; const suvBody = $136.suv; const autoBody = $136.auto; const truck = $136.truck;
 // Kolkata's vehicles as clean painted shapes. +z = front, +x = left (kerb side), y = 0 on the road.
 // tint A = body paint or shirt.
 
@@ -10833,7 +10912,7 @@ function stallMesh() {
   m.mat(M.BRUSHED, 0xd9dde0, { r: 0.6 }); m.cyl(0.62, 0, 0.5, 0.17, 0.22, 0.11, 16, { open: 1 }); m.mat(M.PAINT, 0x5b8fa8, { r: 0.3 }); m.cyl(0.62, 0.07, 0.5, 0.19, 0.19, 0.008, 16); m.mat(M.PAINT, 0xc3392b, { r: 0.6 }); m.cyl(-0.82, 0, 0.42, 0.03, 0.03, 0.52, 10); m.beam([-0.92, 0.72, 0.42], [-0.72, 0.72, 0.42], 0.026); m.beam([-0.82, 0.5, 0.42], [-0.82, 0.72, 0.42], 0.014); return m;
 }
 
-$136 = { pane: pane, person: person, taxiSign: $135.taxiSign, truck: $135.truck, hatch: hatch, suv: suv, sedan: sedan, cabBand: cabBand, taxiMarks: taxiMarks, auto: auto, bus: bus, mini: mini, stateBus: stateBus, bike: bike, scooter: scooter, rider: rider, cycle: cycle, van: van, rickshaw: rickshaw, handcart: handcart, lens: lens, post: post, BIKE: BIKE, bicycleParts: bicycleParts, stallMesh: stallMesh }; __reg["src/traffic/models.js"] = $136;
+$137 = { pane: pane, person: person, taxiSign: $136.taxiSign, truck: $136.truck, hatch: hatch, suv: suv, sedan: sedan, cabBand: cabBand, taxiMarks: taxiMarks, auto: auto, bus: bus, mini: mini, stateBus: stateBus, bike: bike, scooter: scooter, rider: rider, cycle: cycle, van: van, rickshaw: rickshaw, handcart: handcart, lens: lens, post: post, BIKE: BIKE, bicycleParts: bicycleParts, stallMesh: stallMesh }; __reg["src/traffic/models.js"] = $137;
 }
 // ---- src/world/holes.js
 {
@@ -10848,11 +10927,11 @@ function holeAt(x, z, bad = 1) { const i = Math.floor(x / S), j = Math.floor(z /
 // how rough the ground is under a wheel: { amp 0..1, bad } from the kind of road
 function roughAt(g, x, z) { const n = g.roads && g.roads.near(x, z, { max: 20 }); if (!n || n.d > n.w / 2 + 0.3) return { amp: 0.8, bad: 0, on: false }; const c = n.c, w = n.e !== undefined && g.roads.wide ? g.roads.wide(n.e) : n.w; return { amp: c <= 2 ? 0.22 : c === 3 ? 0.42 : c === 4 ? 0.68 : 0.95, bad: c >= 4 ? 1 : c === 3 ? 0.6 : 0.15, on: n.d < w / 2 - 0.5 }; }
 
-$137 = { hash12: hash12, holeAt: holeAt, roughAt: roughAt }; __reg["src/world/holes.js"] = $137;
+$138 = { hash12: hash12, holeAt: holeAt, roughAt: roughAt }; __reg["src/world/holes.js"] = $138;
 }
 // ---- src/game/bicycle.js
 {
-const Batch = $36.Batch; const bicycleParts = $136.bicycleParts; const stallMesh = $136.stallMesh; const BIKE = $136.BIKE; const holeAt = $137.holeAt; const roughAt = $137.roughAt; const qRot = $37.qRot; const qMul = $37.qMul; const qAxis = $37.qAxis; const qEuler = $37.qEuler; const wrapPi = $37.wrapPi; const damp = $37.damp; const clamp = $37.clamp; const lerp = $37.lerp;
+const Batch = $36.Batch; const bicycleParts = $137.bicycleParts; const stallMesh = $137.stallMesh; const BIKE = $137.BIKE; const holeAt = $138.holeAt; const roughAt = $138.roughAt; const qRot = $37.qRot; const qMul = $37.qMul; const qAxis = $37.qAxis; const qEuler = $37.qEuler; const wrapPi = $37.wrapPi; const damp = $37.damp; const clamp = $37.clamp; const lerp = $37.lerp;
 // The bicycle he rides himself: his own, bought second-hand, or hired till midnight, both from the repair stall in Amherst Street.
 //   W pedals, Shift stands up on them, S brakes (and walks it back), A D turn the bars, Space rings the bell, C hops, E gets on and off
 // Legs give power, not speed: it pulls away hard, rolls on for a long time, and standing on the pedals costs breath. It leans before it turns.
@@ -10962,7 +11041,7 @@ class Bicycle {
   draw(ctx) { if (this.b && !this.g.under) for (const k in this.b) this.b[k].draw(ctx); }
 }
 
-$138 = { SHOP: SHOP, Bicycle: Bicycle }; __reg["src/game/bicycle.js"] = $138;
+$139 = { SHOP: SHOP, Bicycle: Bicycle }; __reg["src/game/bicycle.js"] = $139;
 }
 // ---- src/world/roads.js
 {
@@ -11253,11 +11332,11 @@ function curve(P, x0, y0, z0, dx0, dz0, x1, y1, z1, dx1, dz1, inner) { const l0 
 const BN = {};
 const __def = Roads;
 
-$139 = { CLASS: CLASS, WALK_SPEED: WALK_SPEED, CYCLE_SPEED: CYCLE_SPEED, TRAFFIC: TRAFFIC, trafficAt: trafficAt, Roads: Roads, greenAt: greenAt, default: __def }; __reg["src/world/roads.js"] = $139;
+$140 = { CLASS: CLASS, WALK_SPEED: WALK_SPEED, CYCLE_SPEED: CYCLE_SPEED, TRAFFIC: TRAFFIC, trafficAt: trafficAt, Roads: Roads, greenAt: greenAt, default: __def }; __reg["src/world/roads.js"] = $140;
 }
 // ---- src/traffic/drive.js
 {
-const trafficAt = $139.trafficAt;
+const trafficAt = $140.trafficAt;
 // Road traffic near the player: who drives where, how fast, and what they stop for. No drawing here.
 // Everyone keeps left on the lanes of g.roads, follows the one in front, waits at red lights and bus stops, and always brakes for people.
 // Positions: s = metres along the lane (or along the curve that joins two lanes), lat = metres to the right of it.
@@ -11380,7 +11459,7 @@ class Drive {
 // place and heading at metre s of a lane or curve; o.k remembers the piece
 function at(P, s, o) { const p = P.p, S = P.s, n = S.length; let k = o.k || 0; if (k > n - 2 || S[k] > s) k = 0; while (k < n - 2 && S[k + 1] < s) k++; o.k = k; const a = k * 3, l = S[k + 1] - S[k] || 1e-6, u = clamp((s - S[k]) / l, 0, 1), dx = p[a + 3] - p[a], dz = p[a + 5] - p[a + 2], h = Math.hypot(dx, dz) || 1; o.x = p[a] + dx * u; o.y = p[a + 1] + (p[a + 4] - p[a + 1]) * u; o.z = p[a + 2] + dz * u; if (h > 0.02) { o.dx = dx / h; o.dz = dz / h; } return o; }
 
-$140 = { lin: lin, KIND: KIND, Drive: Drive }; __reg["src/traffic/drive.js"] = $140;
+$141 = { lin: lin, KIND: KIND, Drive: Drive }; __reg["src/traffic/drive.js"] = $141;
 }
 // ---- src/world/rides.js
 {
@@ -11436,7 +11515,7 @@ class Rides {
   }
 }
 
-$141 = { RideFrame: RideFrame, Rides: Rides }; __reg["src/world/rides.js"] = $141;
+$142 = { RideFrame: RideFrame, Rides: Rides }; __reg["src/world/rides.js"] = $142;
 }
 // ---- src/traffic/tramline.js
 {
@@ -11475,11 +11554,11 @@ class TramTimes {
   stopName(T, i) { const l = T.line, st = l.st[T.d ? l.st.length - 1 - i : i]; return st || null; }
 }
 
-$142 = { CRUISE: CRUISE, ACC: ACC, DWELL: DWELL, LAYOVER: LAYOVER, Path: Path, TramTimes: TramTimes }; __reg["src/traffic/tramline.js"] = $142;
+$143 = { CRUISE: CRUISE, ACC: ACC, DWELL: DWELL, LAYOVER: LAYOVER, Path: Path, TramTimes: TramTimes }; __reg["src/traffic/tramline.js"] = $143;
 }
 // ---- src/traffic/tram_model.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const loft = $135.loft; const person = $136.person;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const loft = $136.loft; const person = $137.person;
 // One tram car, outside and inside in the same mesh, so that you can look in from the street and out from the seat.
 // +z front, +x left (doors). Floor at FLOOR above the rail. The front car has the driver, the lamp and the trolley pole.
 
@@ -11546,11 +11625,11 @@ const FANS = [-1.9, 1.35], POLE_TIP = [0, 5.32, -4.3];
 function fanBlades() { const m = new Mesh(); m.mat(M.PAINT, 0xbfd6cf, { r: 0.8 }); for (let k = 0; k < 4; k++) { m.push().rotY((k * Math.PI) / 2).move(0.13, 0, 0).rotX(0.35); m.box(0, 0, 0, 0.18, 0.008, 0.09, { c: true }); m.pop(); } return m; }
 function sitter() { const m = new Mesh(); person(m, { hip: [0, 0.54, 0], chest: [0, 0.93, -0.08], head: [0, 1.25, -0.03], hands: [[0.12, 0.62, 0.3], [-0.12, 0.62, 0.3]], knees: [[0.11, 0.52, 0.42], [-0.11, 0.52, 0.42]], feet: [[0.11, 0.09, 0.42], [-0.11, 0.09, 0.42]] }, { pant: 0x57504e }); return m; } // sits on a bench, seat 0.45 above y = 0
 
-$143 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $143;
+$144 = { FLOOR: FLOOR, HALF: HALF, W: W, SILL: SILL, HEAD: HEAD, CEIL: CEIL, DOORS: DOORS, DOOR_W: DOOR_W, ROWS: ROWS, SEATS: SEATS, frameSpec: frameSpec, tramCar: tramCar, FANS: FANS, POLE_TIP: POLE_TIP, fanBlades: fanBlades, sitter: sitter }; __reg["src/traffic/tram_model.js"] = $144;
 }
 // ---- src/traffic/trams.js
 {
-const Batch = $36.Batch; const RideFrame = $141.RideFrame; const Mesh = $28.Mesh; const TramTimes = $142.TramTimes; const tramCar = $143.tramCar; const fanBlades = $143.fanBlades; const sitter = $143.sitter; const frameSpec = $143.frameSpec; const FANS = $143.FANS; const SEATS = $143.SEATS; const POLE_TIP = $143.POLE_TIP; const FLOOR = $143.FLOOR; const HALF = $143.HALF; const CEIL = $143.CEIL; const W = $143.W; const person = $136.person; const lin = $140.lin;
+const Batch = $36.Batch; const RideFrame = $142.RideFrame; const Mesh = $28.Mesh; const TramTimes = $143.TramTimes; const tramCar = $144.tramCar; const fanBlades = $144.fanBlades; const sitter = $144.sitter; const frameSpec = $144.frameSpec; const FANS = $144.FANS; const SEATS = $144.SEATS; const POLE_TIP = $144.POLE_TIP; const FLOOR = $144.FLOOR; const HALF = $144.HALF; const CEIL = $144.CEIL; const W = $144.W; const person = $137.person; const lin = $141.lin;
 // The trams you see, hear and ride. Where they are comes from tramline.js (clock only); here they get wheels, people, bells and rooms.
 
 
@@ -11628,11 +11707,11 @@ class Trams {
   }
 }
 
-$144 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $144;
+$145 = { Trams: Trams }; __reg["src/traffic/trams.js"] = $145;
 }
 // ---- src/traffic/cab.js
 {
-const taxiAsk = $60.taxiAsk; const fareFor = $60.fareFor; const WHERE = $132.WHERE;
+const taxiAsk = $60.taxiAsk; const fareFor = $60.fareFor; const WHERE = $133.WHERE;
 // A yellow taxi hailed from the pavement: any one that stands or crawls within reach. The driver says a price; you pay it, ask for the
 // real one, or ask for the meter. Then he sits in the back and is driven there through the traffic (ride.js); E skips the rest of the way.
 // Autos and hand-pulled rickshaws can be stopped the same way. At a stand he can also hire something to drive himself.
@@ -11681,11 +11760,11 @@ class Cab {
   }
 }
 
-$145 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $145;
+$146 = { Cab: Cab }; __reg["src/traffic/cab.js"] = $146;
 }
 // ---- src/traffic/cabin.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const person = $136.person;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const person = $137.person;
 // What you see from inside a vehicle: seats, dashboard, driver, roof lining. Drawn only for the one the player sits in.
 // Same axes as models.js: +z = front, +x = left, y = 0 on the road. The driver sits on the right.
 
@@ -11728,11 +11807,11 @@ const BUS_SEAT = (L) => { const h = L / 2; let b = 0; for (let z = -h + 0.9; z <
 // the round-topped enamel sign of a taxi or auto stand: post, plate, and a small bench with a water pot
 function standPost() { const m = new Mesh(); m.mat(M.STEEL, 0x59636b); m.cyl(0, 0, 0, 0.035, 0.035, 2.72, 10); m.cyl(0, 0, 0, 0.13, 0.1, 0.12, 12); flat(m, 0xf4c21c, { r: 0.6 }); m.bbox(0, 2.02, 0, 1.0, 0.67, 0.074, 0.012); flat(m, 0x17181c); m.box(0, 2.0, 0, 1.02, 0.035, 0.08, { c: true }); m.box(0, 2.71, 0, 1.02, 0.035, 0.08, { c: true }); return m; }
 
-$146 = { opened: opened, clearAuto: clearAuto, cabin: cabin, steering: steering, busCabin: busCabin, BUS_SEAT: BUS_SEAT, standPost: standPost }; __reg["src/traffic/cabin.js"] = $146;
+$147 = { opened: opened, clearAuto: clearAuto, cabin: cabin, steering: steering, busCabin: busCabin, BUS_SEAT: BUS_SEAT, standPost: standPost }; __reg["src/traffic/cabin.js"] = $147;
 }
 // ---- src/traffic/ride.js
 {
-const RideFrame = $141.RideFrame; const fareFor = $60.fareFor; const taxiAsk = $60.taxiAsk; const KIND = $140.KIND; const lin = $140.lin; const BUS_SEAT = $146.BUS_SEAT; const qEuler = $37.qEuler; const qRot = $37.qRot; const qMul = $37.qMul; const qAxis = $37.qAxis; const wrapPi = $37.wrapPi; const damp = $37.damp; const clamp = $37.clamp;
+const RideFrame = $142.RideFrame; const fareFor = $60.fareFor; const taxiAsk = $60.taxiAsk; const KIND = $141.KIND; const lin = $141.lin; const BUS_SEAT = $147.BUS_SEAT; const qEuler = $37.qEuler; const qRot = $37.qRot; const qMul = $37.qMul; const qAxis = $37.qAxis; const wrapPi = $37.wrapPi; const damp = $37.damp; const clamp = $37.clamp;
 // Vehicles with him inside.
 //   Ride   he is a passenger: the taxi, auto, rickshaw or bus stays a real vehicle of the traffic (it waits at lights, brakes for people),
 //          only its way is no longer left to chance but follows the road graph to the place he named.
@@ -11849,7 +11928,7 @@ class Wheel {
   }
   off(quiet) {
     const g = this.g, P = g.player, c = this.car; if (!this.on) return; this.on = false; P.bike = null; P.speed = 0; P.vel.fill(0); this.v = 0; this.vel = [0, 0]; c.v = c.vx = c.vz = 0; c.brake = false; const h = g.people && g.people.hero; if (h) { h.tilt = null; h.bars = null; h.visible = true; } P.body.on = true; P.body.vy = 0; if (this.fare) this.lose(); g.emit('drive', { on: false });
-    if (!quiet) { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), C = g.people && g.people.crowd && g.people.crowd.lanes, W = g.world; let q = null; for (const e of [-1, 1, -1.5, 1.5]) { const d = e * (c.wid / 2 + 0.5), p = [c.x + d * k, c.y, c.z - d * s]; p[1] = W.floor(p[0], p[2], c.y + 0.6); if (!q) q = p; if (!C || !C.blocked(p[0], p[1], p[2], 0.3)) { q = p; break; } } for (let i = 0; i < 3; i++) P.p[i] = q[i]; P.vis = P.p.slice(); g.cam.snap(c.yaw); if (g.audio && g.audio.play && this.K.closed) g.audio.play('car_door', { p: P.p }); }
+    if (!quiet) { const s = Math.sin(c.yaw), k = Math.cos(c.yaw), C = g.people && g.people.crowd && g.people.crowd.lanes, W = g.world; let q = null; for (const e of [-1, 1, -1.5, 1.5]) { const d = e * (c.wid / 2 + 0.5), p = [c.x + d * k, c.y, c.z - d * s]; p[1] = W.floor(p[0], p[2], c.y + 0.6); if (p[1] < c.y - 1.5) continue; if (!q) q = p; if (!C || !C.blocked(p[0], p[1], p[2], 0.3)) { q = p; break; } } if (!q) { const d = W.shore(c.x, c.z) || [c.x, c.z]; q = [d[0], c.y, d[1]]; } for (let i = 0; i < 3; i++) P.p[i] = q[i]; P.vis = P.p.slice(); g.cam.snap(c.yaw); if (g.audio && g.audio.play && this.K.closed) g.audio.play('car_door', { p: P.p }); }
   }
   end() { if (this.on) this.off(); this.car = null; }
   // the hire is paid for: it is kept with the life, where it stands, and he is back at the wheel if he was driving
@@ -11906,11 +11985,11 @@ class Wheel {
 }
 void qRot; void qMul; void qAxis;
 
-$147 = { near: near, Ride: Ride, HIRE: HIRE, Wheel: Wheel }; __reg["src/traffic/ride.js"] = $147;
+$148 = { near: near, Ride: Ride, HIRE: HIRE, Wheel: Wheel }; __reg["src/traffic/ride.js"] = $148;
 }
 // ---- src/traffic/index.js
 {
-const Bicycle = $138.Bicycle; const Batch = $36.Batch; const V = $136; const Drive = $140.Drive; const KIND = $140.KIND; const lin = $140.lin; const Trams = $144.Trams; const Cab = $145.Cab; const Ride = $147.Ride; const Wheel = $147.Wheel; const cabin = $146.cabin; const steering = $146.steering; const busCabin = $146.busCabin; const standPost = $146.standPost; const opened = $146.opened; const clearAuto = $146.clearAuto; const qEuler = $37.qEuler; const qMul = $37.qMul; const qAxis = $37.qAxis; const qRot = $37.qRot;
+const Bicycle = $139.Bicycle; const Batch = $36.Batch; const V = $137; const Drive = $141.Drive; const KIND = $141.KIND; const lin = $141.lin; const Trams = $145.Trams; const Cab = $146.Cab; const Ride = $148.Ride; const Wheel = $148.Wheel; const cabin = $147.cabin; const steering = $147.steering; const busCabin = $147.busCabin; const standPost = $147.standPost; const opened = $147.opened; const clearAuto = $147.clearAuto; const qEuler = $37.qEuler; const qMul = $37.qMul; const qAxis = $37.qAxis; const qRot = $37.qRot;
 // Traffic: everything on wheels in the streets. drive.js moves it, trams.js runs the trams, models.js shapes it; this file draws and lights it.
 //   g.traffic.near(x, z, r) -> the nearest moving vehicle or null     g.traffic.drive.list / .parked     g.traffic.trams.T (tram times)
 
@@ -11998,7 +12077,7 @@ class Traffic {
 }
 const __def = Traffic;
 
-$148 = { default: __def }; __reg["src/traffic/index.js"] = $148;
+$149 = { default: __def }; __reg["src/traffic/index.js"] = $149;
 }
 // ---- src/world/cells.js
 {
@@ -12081,7 +12160,7 @@ class CellSet {
   free() { for (const [id, v] of [...this.live]) this.close(id, v); }
 }
 
-$149 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $149;
+$150 = { CellView: CellView, CellSet: CellSet }; __reg["src/world/cells.js"] = $150;
 }
 // ---- src/sim/timetable_math.js
 {
@@ -12134,11 +12213,11 @@ const MOVE = {
   metro: { a: 0.62, b: 0.62, door: 5 }, rail: { a: 0.38, b: 0.42, door: 0 }, tram: { a: 0.42, b: 0.6, door: 0, len: 17.6, cars: 2 }, bus: { a: 0.65, b: 0.8, door: 3, len: 10.4 }, auto: { a: 0.9, b: 1.1, door: 0, len: 2.8 }, ferry: { a: 0.09, b: 0.05, door: 0, len: 22 },
 };
 
-$150 = { Track: Track, ramp: ramp, runTime: runTime, runSpeed: runSpeed, runAt: runAt, runWhen: runWhen, rnd: rnd, seedOf: seedOf, smooth: smooth, sec: sec, slab: slab, lower: lower, HOLD: HOLD, LIGHT: LIGHT, YARD: YARD, MOVE: MOVE }; __reg["src/sim/timetable_math.js"] = $150;
+$151 = { Track: Track, ramp: ramp, runTime: runTime, runSpeed: runSpeed, runAt: runAt, runWhen: runWhen, rnd: rnd, seedOf: seedOf, smooth: smooth, sec: sec, slab: slab, lower: lower, HOLD: HOLD, LIGHT: LIGHT, YARD: YARD, MOVE: MOVE }; __reg["src/sim/timetable_math.js"] = $151;
 }
 // ---- src/sim/timetable_metro.js
 {
-const ramp = $150.ramp; const runTime = $150.runTime; const MOVE = $150.MOVE; const YARD = $150.YARD; const sec = $150.sec; const rnd = $150.rnd;
+const ramp = $151.ramp; const runTime = $151.runTime; const MOVE = $151.MOVE; const YARD = $151.YARD; const sec = $151.sec; const rnd = $151.rnd;
 // One service day of a metro line: when trains leave both ends, which platform each uses there, which arriving train becomes which departing train,
 // and where trains go that are not needed. Times are seconds from midnight of the service day (26:30 is half past two the next morning). Owner: routes.
 //
@@ -12222,11 +12301,11 @@ function sheet(L, q, P) {
   q.S = Float64Array.from(S); q.A = Float64Array.from(A); q.D = Float64Array.from(D); q.I = Int16Array.from(I); q.segs = segs; q.t0 = A[0]; q.t1 = D[D.length - 1]; q.p0 = q.start ? q.start.p : -1; q.p1 = q.end ? q.end.p : -1; q.rake = 0; void rnd;
 }
 
-$151 = { spread: spread, profile: profile, metroDay: metroDay }; __reg["src/sim/timetable_metro.js"] = $151;
+$152 = { spread: spread, profile: profile, metroDay: metroDay }; __reg["src/sim/timetable_metro.js"] = $152;
 }
 // ---- src/sim/timetable_rail.js
 {
-const ramp = $150.ramp; const runTime = $150.runTime; const runWhen = $150.runWhen; const MOVE = $150.MOVE; const HOLD = $150.HOLD; const YARD = $150.YARD; const sec = $150.sec; const rnd = $150.rnd; const seedOf = $150.seedOf;
+const ramp = $151.ramp; const runTime = $151.runTime; const runWhen = $151.runWhen; const MOVE = $151.MOVE; const HOLD = $151.HOLD; const YARD = $151.YARD; const sec = $151.sec; const rnd = $151.rnd; const seedOf = $151.seedOf;
 // One service day of the local trains: when they leave and reach Sealdah and Howrah, at which platform each one stands, which arriving train
 // goes out again as which, and which ones run empty to or from the car shed. Trains per hour, first and last trains and the exact times of the
 // thin lines are the real ones (research/rail.json); the minutes inside an hour are ours. Times are seconds from midnight of the service day
@@ -12372,11 +12451,11 @@ function loose(L, out, type) {
   for (const q of all) { const p = P[q.d], w = build(L, q.d); for (let j = q.from; j <= q.end; j++) w.halt(p.s[j], q.A[j], q.D[j], p.order[j]); out[q.d].push(close(w, { dep: q.D[q.from], arr: q.A[q.end], no: q.no, to: q.to, rake: 900000 + out[0].length + out[1].length })); }
 }
 
-$152 = { railProfile: railProfile, railDay: railDay }; __reg["src/sim/timetable_rail.js"] = $152;
+$153 = { railProfile: railProfile, railDay: railDay }; __reg["src/sim/timetable_rail.js"] = $153;
 }
 // ---- src/sim/timetable.js
 {
-const calDay = $51.calDay; const Track = $150.Track; const runAt = $150.runAt; const lower = $150.lower; const slab = $150.slab; const smooth = $150.smooth; const HOLD = $150.HOLD; const YARD = $150.YARD; const MOVE = $150.MOVE; const metroDay = $151.metroDay; const railDay = $152.railDay;
+const calDay = $51.calDay; const Track = $151.Track; const runAt = $151.runAt; const lower = $151.lower; const slab = $151.slab; const smooth = $151.smooth; const HOLD = $151.HOLD; const YARD = $151.YARD; const MOVE = $151.MOVE; const metroDay = $152.metroDay; const railDay = $153.railDay;
 // The timetable of metro and local trains: which train is where at any second of any day. Pure functions; call init(transit.json) once. Owner: routes.
 //   lines() -> [{ id, kind, n, bn, col, cars, carL, len, st }]        line(id)
 //   trips(id, t0, t1) -> [trip] on the way between two moments (t: seconds since 00:00 of day 0). trip = { id, line, dir, no, dest: { n, bn, hi }, from, empty, rake, t0, t1 }
@@ -12461,7 +12540,7 @@ function crowd(id, dir, t) { const l = L.get(id), k = kindOf(Math.floor(t / DAY)
 // trains with any part within r metres of a place now
 const N = {}; function active(t, p, r = 1500, kind) { const o = []; for (const l of L.values()) if (!kind || l.kind === kind) for (const w of trips(l.id, t)) if (pos(w, t, N) && Math.hypot(N.x - p[0], N.z - p[1]) < r + l.len / 2) o.push(w); return o; }
 
-$153 = { init: init, ready: ready, lines: lines, line: line, kindOf: kindOf, trips: trips, spot: spot, pos: pos, platform: platform, next: next, fare: fare, crowd: crowd, active: active }; __reg["src/sim/timetable.js"] = $153;
+$154 = { init: init, ready: ready, lines: lines, line: line, kindOf: kindOf, trips: trips, spot: spot, pos: pos, platform: platform, next: next, fare: fare, crowd: crowd, active: active }; __reg["src/sim/timetable.js"] = $154;
 }
 // ---- src/world/bvh.js
 {
@@ -12490,11 +12569,11 @@ function sphereBVH(B, p, r, out) {
 const cp = [0, 0, 0];
 function closest(T, v, p) { const ax = T[v], ay = T[v + 1], az = T[v + 2], abx = T[v + 3] - ax, aby = T[v + 4] - ay, abz = T[v + 5] - az, acx = T[v + 6] - ax, acy = T[v + 7] - ay, acz = T[v + 8] - az, apx = p[0] - ax, apy = p[1] - ay, apz = p[2] - az; const d1 = abx * apx + aby * apy + abz * apz, d2 = acx * apx + acy * apy + acz * apz; const S = (x, y, z) => { cp[0] = x; cp[1] = y; cp[2] = z; }; if (d1 <= 0 && d2 <= 0) return S(ax, ay, az); const bpx = apx - abx, bpy = apy - aby, bpz = apz - abz, d3 = abx * bpx + aby * bpy + abz * bpz, d4 = acx * bpx + acy * bpy + acz * bpz; if (d3 >= 0 && d4 <= d3) return S(ax + abx, ay + aby, az + abz); const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) { const t = d1 / (d1 - d3); return S(ax + abx * t, ay + aby * t, az + abz * t); } const cx = apx - acx, cy = apy - acy, cz = apz - acz, d5 = abx * cx + aby * cy + abz * cz, d6 = acx * cx + acy * cy + acz * cz; if (d6 >= 0 && d5 <= d6) return S(ax + acx, ay + acy, az + acz); const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) { const t = d2 / (d2 - d6); return S(ax + acx * t, ay + acy * t, az + acz * t); } const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const t = (d4 - d3) / (d4 - d3 + (d5 - d6)); return S(ax + abx + (acx - abx) * t, ay + aby + (acy - aby) * t, az + abz + (acz - abz) * t); } const k = 1 / (va + vb + vc), u = vb * k, w = vc * k; S(ax + abx * u + acx * w, ay + aby * u + acy * w, az + abz * u + acz * w); }
 
-$154 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $154;
+$155 = { buildBVH: buildBVH, rayBVH: rayBVH, sphereBVH: sphereBVH }; __reg["src/world/bvh.js"] = $155;
 }
 // ---- src/world/cell.js
 {
-const Mesh = $28.Mesh; const buildBVH = $154.buildBVH; const M = $30.MAT_IDS;
+const Mesh = $28.Mesh; const buildBVH = $155.buildBVH; const M = $30.MAT_IDS;
 // Kit for spaces people walk through: homes, shops, workplaces, stations, stairs, footbridges, pandals.
 //
 // A Cell is a Mesh (core/mesh.js: mat, box, cyl, lathe, beam, tube, push/move/rotY/pop ...) that also remembers what is
@@ -12670,11 +12749,11 @@ const DOORS = {
 // Rolling shop shutter, `up` 0 closed .. 1 rolled away
 function rollShutter(m, w, h, hex, up = 0) { m.mat(M.TIN, hex, { r: 0.9 }); const y0 = (h - 0.3) * up, n = Math.max(1, Math.round((h - 0.3 - y0) / 0.09)); for (let k = 0; k < n; k++) { const y = y0 + (k * (h - 0.3 - y0)) / n, d = (h - 0.3 - y0) / n; m.poly([[-w / 2, y, 0.012], [w / 2, y, 0.012], [w / 2, y + d * 0.55, 0.03], [-w / 2, y + d * 0.55, 0.03]]); m.poly([[-w / 2, y + d * 0.55, 0.03], [w / 2, y + d * 0.55, 0.03], [w / 2, y + d, 0.012], [-w / 2, y + d, 0.012]]); } m.mat(M.STEEL, 0x767b80); m.box(0, h - 0.3, 0.02, w + 0.1, 0.3, 0.3); if (y0 < h - 0.4) m.box(0, y0, 0.02, w, 0.05, 0.04); for (const s of [-1, 1]) m.box(s * (w / 2 + 0.03), 0, 0.02, 0.06, h - 0.3, 0.07); }
 
-$155 = { Mesh: $28.Mesh, M: $30.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $155;
+$156 = { Mesh: $28.Mesh, M: $30.MAT_IDS, Cell: Cell, solidOf: solidOf, frame: frame, louvre: louvre, grille: grille, DOORS: DOORS, rollShutter: rollShutter }; __reg["src/world/cell.js"] = $156;
 }
 // ---- src/transit/kit.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS;
+const Cell = $156.Cell; const M = $30.MAT_IDS;
 // Shared pieces of all stations. Runs in the city worker. Station frame: x to the left of direction 0, z along it (data/stations.json).
 
 
@@ -12740,11 +12819,11 @@ function route(P, block, from, to, st = 0.6) {
   const o = [from]; let a = 0; while (a < W.length - 1) { let b = Math.min(W.length - 1, a + 160); while (b > a + 1 && !see(W[a], W[b])) b = b - a > 12 ? a + Math.floor((b - a) * 0.8) : b - 1; o.push(C(W[b])); a = b; } o.push(to); return o;
 }
 
-$156 = { Cell: $155.Cell, M: $30.MAT_IDS, hash: hash, TUBE: TUBE, TUBE_N: TUBE_N, STEEL: STEEL, DARK: DARK, YELLOW: YELLOW, CONC: CONC, WHITE: WHITE, GLASS: GLASS, face: face, up: up, down: down, level: level, Plan: Plan, flight: flight, stepsOf: stepsOf, nameArt: nameArt, wayArt: wayArt, LED: LED, bench: bench, bin: bin, tubes: tubes, clock: clock, holed: holed, route: route }; __reg["src/transit/kit.js"] = $156;
+$157 = { Cell: $156.Cell, M: $30.MAT_IDS, hash: hash, TUBE: TUBE, TUBE_N: TUBE_N, STEEL: STEEL, DARK: DARK, YELLOW: YELLOW, CONC: CONC, WHITE: WHITE, GLASS: GLASS, face: face, up: up, down: down, level: level, Plan: Plan, flight: flight, stepsOf: stepsOf, nameArt: nameArt, wayArt: wayArt, LED: LED, bench: bench, bin: bin, tubes: tubes, clock: clock, holed: holed, route: route }; __reg["src/transit/kit.js"] = $157;
 }
 // ---- src/transit/local.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const flight = $156.flight; const stepsOf = $156.stepsOf; const face = $156.face; const level = $156.level; const up = $156.up; const down = $156.down; const hash = $156.hash; const TUBE_N = $156.TUBE_N; const STEEL = $156.STEEL; const DARK = $156.DARK; const YELLOW = $156.YELLOW; const CONC = $156.CONC; const WHITE = $156.WHITE; const GLASS = $156.GLASS; const bench = $156.bench; const bin = $156.bin; const clock = $156.clock; const wayArt = $156.wayArt;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const flight = $157.flight; const stepsOf = $157.stepsOf; const face = $157.face; const level = $157.level; const up = $157.up; const down = $157.down; const hash = $157.hash; const TUBE_N = $157.TUBE_N; const STEEL = $157.STEEL; const DARK = $157.DARK; const YELLOW = $157.YELLOW; const CONC = $157.CONC; const WHITE = $157.WHITE; const GLASS = $157.GLASS; const bench = $157.bench; const bin = $157.bin; const clock = $157.clock; const wayArt = $157.wayArt;
 // Local stations: platforms that follow the track, sheds, yellow name boards in three scripts, a footbridge, steps where the railway runs on a bank,
 // a booking office. `st` is one entry of data/stations.json (rail). Local frame: x = v (left of the way out), z = u. Built in the city worker.
 
@@ -12841,11 +12920,11 @@ function hall(c, st, G, iron, roof) { // behind the buffers of a terminus: one f
 const zoneOf = (c, x0, z0, x1, z1, y0, y1) => c.zone({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, amb: [0.3, 0.29, 0.27], sky: 0.55 });
 void level;
 
-$157 = { EDGE: EDGE, RISE: RISE, BW: BW, NR: NR, NG: NG, at: at, strip: strip, span: span, layoutLocal: layoutLocal, waysLocal: waysLocal, stArt: stArt, buildLocal: buildLocal }; __reg["src/transit/local.js"] = $157;
+$158 = { EDGE: EDGE, RISE: RISE, BW: BW, NR: NR, NG: NG, at: at, strip: strip, span: span, layoutLocal: layoutLocal, waysLocal: waysLocal, stArt: stArt, buildLocal: buildLocal }; __reg["src/transit/local.js"] = $158;
 }
 // ---- src/transit/metro.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const Plan = $156.Plan; const holed = $156.holed; const route = $156.route; const flight = $156.flight; const stepsOf = $156.stepsOf; const face = $156.face; const level = $156.level; const up = $156.up; const down = $156.down; const hash = $156.hash; const TUBE = $156.TUBE; const TUBE_N = $156.TUBE_N; const STEEL = $156.STEEL; const DARK = $156.DARK; const YELLOW = $156.YELLOW; const CONC = $156.CONC; const WHITE = $156.WHITE; const GLASS = $156.GLASS; const nameArt = $156.nameArt; const wayArt = $156.wayArt; const bench = $156.bench; const bin = $156.bin; const tubes = $156.tubes; const clock = $156.clock;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const Plan = $157.Plan; const holed = $157.holed; const route = $157.route; const flight = $157.flight; const stepsOf = $157.stepsOf; const face = $157.face; const level = $157.level; const up = $157.up; const down = $157.down; const hash = $157.hash; const TUBE = $157.TUBE; const TUBE_N = $157.TUBE_N; const STEEL = $157.STEEL; const DARK = $157.DARK; const YELLOW = $157.YELLOW; const CONC = $157.CONC; const WHITE = $157.WHITE; const GLASS = $157.GLASS; const nameArt = $157.nameArt; const wayArt = $157.wayArt; const bench = $157.bench; const bin = $157.bin; const tubes = $157.tubes; const clock = $157.clock;
 // Metro stations: underground (hall five and a half metres down, platform as deep as the real one), raised (hall over the road, platforms above it) and on the ground.
 // `st` is one entry of data/stations.json; col is the colour of the line. Built in the city worker.
 
@@ -13026,11 +13105,11 @@ function buildTop(st) {
     c.pop(); }); return c.data();
 }
 
-$158 = { CAR: CAR, BED: BED, LANES: LANES, LW: LW, layout: layout, blocks: blocks, mouth: mouth, ways: ways, trackX: trackX, furnish: furnish, buildLow: buildLow, buildHigh: buildHigh, PSD: PSD, buildTop: buildTop }; __reg["src/transit/metro.js"] = $158;
+$159 = { CAR: CAR, BED: BED, LANES: LANES, LW: LW, layout: layout, blocks: blocks, mouth: mouth, ways: ways, trackX: trackX, furnish: furnish, buildLow: buildLow, buildHigh: buildHigh, PSD: PSD, buildTop: buildTop }; __reg["src/transit/metro.js"] = $159;
 }
 // ---- src/transit/tickets.js
 {
-const LANES = $158.LANES; const LW = $158.LW; const METRO_CARD = $60.METRO_CARD; const PLATFORM_TICKET = $60.PLATFORM_TICKET; const seasonFare = $60.seasonFare; const fmt = $50.fmt; const DAY = $50.DAY;
+const LANES = $159.LANES; const LW = $159.LW; const METRO_CARD = $60.METRO_CARD; const PLATFORM_TICKET = $60.PLATFORM_TICKET; const seasonFare = $60.seasonFare; const fmt = $50.fmt; const DAY = $50.DAY;
 // Tickets: paper and smart card for the metro, card tickets and the month's season for the local trains, the gates and the inspector.
 // All of it lives in g.s.rail = { card: rupees|null, metro: ticket|null, inn: where he went in|null, local: ticket|null, season: {...}|null }.
 
@@ -13087,11 +13166,11 @@ class Tickets {
   describe() { const s = this.s, o = []; if (s.metro) o.push(`Metro to ${s.metro.n}`); if (s.local && s.local.until > this.g.clock.t) o.push(`Local: ${s.local.from} to ${s.local.to}${s.local.back ? ' and back' : ''}, until ${fmt(s.local.until)}`); if (s.season) o.push(`Season: ${s.season.from} and ${s.season.to}`); if (s.card !== null) o.push(`Metro card, ₹${Math.round(s.card)}`); return o; }
 }
 
-$159 = { Tickets: Tickets }; __reg["src/transit/tickets.js"] = $159;
+$160 = { Tickets: Tickets }; __reg["src/transit/tickets.js"] = $160;
 }
 // ---- src/transit/index.js
 {
-const CellSet = $149.CellSet; const TT = $153; const fmt = $50.fmt; const strip = $157.strip; const span = $157.span; const LANES = $158.LANES; const LW = $158.LW; const LED = $156.LED; const Tickets = $159.Tickets;
+const CellSet = $150.CellSet; const TT = $154; const fmt = $50.fmt; const strip = $158.strip; const span = $158.span; const LANES = $159.LANES; const LW = $159.LW; const LED = $157.LED; const Tickets = $160.Tickets;
 // Stations: loads the metro and local stations of data/stations.json around the player with the viaducts and tunnels between them, keeps their
 // clocks and boards on the timetable, opens ticket gates, and knows at every moment which platform he stands on.
 //   g.transit.here  -> { st, kind, v, l:[x,y,z], zone: 'street'|'hall'|'paid'|'platform', pf } or null        g.transit.nextAt(here, n) -> departures
@@ -13199,11 +13278,11 @@ class Transit {
 const __def = Transit;
 void LANES; void LW;
 
-$160 = { default: __def }; __reg["src/transit/index.js"] = $160;
+$161 = { default: __def }; __reg["src/transit/index.js"] = $161;
 }
 // ---- src/places/train.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS;
+const Cell = $156.Cell; const M = $30.MAT_IDS;
 // A standing Eastern Railway local (EMU): cream body, yellow-ochre front mask with a thin maroon edge. The cars near
 // the buffers can be walked through; the far ones are painted sides only.
 
@@ -13248,11 +13327,11 @@ function buildTrain(o) {
   return c;
 }
 
-$161 = { shell: shell, face: face, buildTrain: buildTrain }; __reg["src/places/train.js"] = $161;
+$162 = { shell: shell, face: face, buildTrain: buildTrain }; __reg["src/places/train.js"] = $162;
 }
 // ---- src/rail/models.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const shell = $161.shell; const face = $161.face;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const shell = $162.shell; const face = $162.face;
 // The trains: metro car (near with an inside, far painted), its door leaf and driver's end, the local train's cars, and simple people to fill them.
 // Everything stands with the middle of the car at 0, rail level at y = 0, front towards +z. Built once in the city worker by build().
 
@@ -13309,11 +13388,11 @@ function people(kind, lvl) { // lvl 0..3: a third of the seats, most seats, full
 }
 const build = () => ({ metro: { near: metroCar(true), far: metroCar(false), nose: metroNose(), leaf: leaf(), cab: metroCab(), pp: [0, 1, 2, 3].map((k) => people('metro', k)) }, rail: { near: localCar(true), far: localCar(false), nose: localNose(), pp: [0, 1, 2, 3].map((k) => people('rail', k)) } });
 
-$162 = { METRO: METRO, LOCAL: LOCAL, seatsOf: seatsOf, standsOf: standsOf, build: build }; __reg["src/rail/models.js"] = $162;
+$163 = { METRO: METRO, LOCAL: LOCAL, seatsOf: seatsOf, standsOf: standsOf, build: build }; __reg["src/rail/models.js"] = $163;
 }
 // ---- src/rail/riders.js
 {
-const qRot = $37.qRot; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const METRO = $162.METRO; const LOCAL = $162.LOCAL; const standsOf = $162.standsOf;
+const qRot = $37.qRot; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const METRO = $163.METRO; const LOCAL = $163.LOCAL; const standsOf = $163.standsOf;
 // Passengers: they wait along the platform, let people off, get in, look for a seat, hold on, and walk out through the gates.
 // They are people of the street crowd (people/crowd.js) with p.r set; here is what they do. The car the player rides in, or stands beside, is filled with them;
 // the cars further off have the simple figures of models.js.
@@ -13347,8 +13426,8 @@ class Riders {
     for (const s of f.seats) if (s.taken === true && s !== P.seat) { const r = this.inside(q, e, s.x, K.fl, s.z, s.yaw, 'seat', s); if (!r) s.taken = false; } let n = 0; for (const s of h.spots) { if (n >= ns) break; if (in0 && Math.hypot(in0[0] - s.x, in0[2] - s.z) < 0.55) continue; if (this.inside(q, e, s.x, K.fl, s.z, s.yaw, 'stand', s)) n++; }
   }
   inside(q, e, x, y, z, yaw, m, s) { const w = this.world(e, [x, y, z]), r = this.add(w[0], w[1], w[2], e.yaw + yaw, { m, e, q, l: [x, y, z], ly: yaw, hx: x, hz: z, hy: yaw, s }, q.w.kind === 'metro' ? 'metro' : 'train'); if (!r) return null; this.host.n++; if (m === 'seat') this.seat(r); else { s.r = r; this.stand(r); } return r; }
-  seat(r) { const p = r.p, k = rnd(); r.m = 'seat'; this.C.hold(p, ''); if (k < 0.34) this.C.hold(p, 'phone'); this.C.anim(p, 'sit', p.prop ? p.arm : k < 0.42 ? 'read' : k > 0.93 ? 'talk1' : ''); if (k >= 0.34 && k < 0.42) { this.C.hold(p, 'newspaper'); this.C.anim(p, 'sit', p.arm || 'read'); } }
-  stand(r) { const p = r.p; r.m = 'stand'; const h = r.s && r.s.hold; if (h && !p.load) { this.C.hold(p, ''); this.C.anim(p, 'stand_hold', ''); } else { if (rnd() < 0.4 && !p.load) this.C.hold(p, 'phone'); this.C.anim(p, 'idle'); } }
+  seat(r) { const p = r.p, k = rnd(); r.m = 'seat'; const st = /^student/.test(p.kind); this.C.hold(p, ''); if (k < 0.34) this.C.hold(p, 'phone'); this.C.anim(p, 'sit', p.prop ? p.arm : k < 0.42 ? 'read' : k > 0.93 ? 'talk1' : ''); if (k >= 0.34 && k < 0.42) { this.C.hold(p, st ? 'book' : 'newspaper'); this.C.anim(p, 'sit', p.arm || 'read'); } }
+  stand(r) { const p = r.p; r.m = 'stand'; const h = r.s && r.s.hold; if (h && !p.load) { if (!p.propName || !/^(bag|tiffin|briefcase|file|xray|veg_bag|jute_bag|shopping|plastic_bag|toolbag)$/.test(p.propName)) this.C.hold(p, ''); /* one hand for the strap, the other keeps the bag */ this.C.anim(p, 'stand_hold', ''); } else { if (rnd() < 0.4 && !p.load) this.C.hold(p, 'phone'); this.C.anim(p, 'idle'); } }
   world(e, l) { const w = qRot(e.q, l); return [e.p[0] + w[0], e.p[1] + w[1], e.p[2] + w[2]]; }
 
   // ---- the platform he is on or comes to
@@ -13435,11 +13514,11 @@ class Riders {
 }
 const p0 = (r) => r.p;
 
-$163 = { Riders: Riders }; __reg["src/rail/riders.js"] = $163;
+$164 = { Riders: Riders }; __reg["src/rail/riders.js"] = $164;
 }
 // ---- src/rail/index.js
 {
-const Batch = $36.Batch; const RideFrame = $141.RideFrame; const qRot = $37.qRot; const qMul = $37.qMul; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const fmt = $50.fmt; const METRO = $162.METRO; const LOCAL = $162.LOCAL; const seatsOf = $162.seatsOf; const Riders = $163.Riders; const LED = $156.LED;
+const Batch = $36.Batch; const RideFrame = $142.RideFrame; const qRot = $37.qRot; const qMul = $37.qMul; const clamp = $37.clamp; const wrapPi = $37.wrapPi; const fmt = $50.fmt; const METRO = $163.METRO; const LOCAL = $163.LOCAL; const seatsOf = $163.seatsOf; const Riders = $164.Riders; const LED = $157.LED;
 // Every metro and local train of the city. Where a train is comes from the timetable and the clock alone, so any jump in time is harmless;
 // here it gets cars, doors, light, people and, close to the player, rooms he can step into.
 //   g.rail.now   trips drawn at the moment       g.rail.mine   the trip he sits in       g.rail.rideOn()   "Ride on to ..."       g.rail.till()   "Till the 09:14"
@@ -13559,7 +13638,7 @@ class Rail {
 const __def = Rail;
 void wrapPi;
 
-$164 = { default: __def }; __reg["src/rail/index.js"] = $164;
+$165 = { default: __def }; __reg["src/rail/index.js"] = $165;
 }
 // ---- src/places/props.js
 {
@@ -13628,11 +13707,11 @@ function lampPost(m, h = 7) { m.mat(M.PAINT, 0x4f6f7a, { r: 0.8, metal: 0.3 }); 
 function waterTank(m, hex = 0x23262b) { m.mat(M.BRICK, 0xffffff); m.box(0, 0, 0, 1.5, 0.5, 1.5); m.mat(M.PAINT, hex, { r: 0.8 }); const p = [[0, 0.5], [0.62, 0.5]]; for (let k = 0; k < 4; k++) p.push([0.65, 0.56 + k * 0.24], [0.65, 0.7 + k * 0.24], [0.62, 0.74 + k * 0.24]); p.push([0.5, 1.62], [0.22, 1.76], [0.22, 1.84], [0, 1.84]); m.lathe(p, { seg: 20, crease: 40 }); }
 function newspaper(m) { m.mat(M.PAINT, 0xe9e3d2, { r: 1.5 }); m.box(0, 0, 0, 0.36, 0.012, 0.27); m.mat(M.PAINT, 0x8a8a88, { r: 1.5 }); m.box(-0.05, 0.012, -0.07, 0.2, 0.001, 0.05); m.box(0.08, 0.012, 0.05, 0.15, 0.001, 0.1); }
 
-$165 = { M: $30.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $165;
+$166 = { M: $30.MAT_IDS, cloth: cloth, bench: bench, stool: stool, claycup: claycup, cupStack: cupStack, kettle: kettle, jar: jar, stove: stove, bucket: bucket, trunk: trunk, suitcase: suitcase, sack: sack, bundle: bundle, cover: cover, bookPile: bookPile, bookRow: bookRow, cot: cot, net: net, tinShelf: tinShelf, hooks: hooks, tube: tube, bulb: bulb, fanBlades: fanBlades, pot: pot, trolley: trolley, lampPost: lampPost, waterTank: waterTank, newspaper: newspaper }; __reg["src/places/props.js"] = $166;
 }
 // ---- src/places/sealdah.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const P = $165;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const P = $166;
 // Sealdah station: forecourt, front, entrance hall, green-roofed concourse (one cell) and the platforms (another).
 // Both cells share one frame that lies along the real platforms: +z runs from the buffers out to the forecourt,
 // +x is south, 0 is the middle of platform 4/5. Platform and track places come from data/transit.json.
@@ -13813,11 +13892,11 @@ function buildPlatforms() {
   footbridge(c); c.anchor('spawn', 2.0, PH, -94, 0); c.anchor('platform4', -1.6, PH, -70, 0); return c.data();
 }
 
-$166 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $166;
+$167 = { SEAL: SEAL, seal: seal, CABS: CABS, WAYS: WAYS, clockArt: clockArt, departures: departures, buildSealdah: buildSealdah, buildPlatforms: buildPlatforms }; __reg["src/places/sealdah.js"] = $167;
 }
 // ---- src/places/mess.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const frame = $155.frame; const louvre = $155.louvre; const P = $165;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const frame = $156.frame; const louvre = $156.louvre; const P = $166;
 // Dutta Mess, Sitaram Ghosh Street: a rose-and-green three-storey house of about 1935. Local frame: +z is the street (north),
 // +x is west, 0 the street door. Ground: passage with Mashima's stool, stairs, washing place. First floor: Arko's room
 // at the sunny east end, where a later partition cuts the window in two. Top: the roof.
@@ -13913,11 +13992,11 @@ function top(c) { // roof: head room over the stairs with an open doorway on the
   c.anchor('roof', 4.2, y, -1.0, 0); c.anchor('roof_bench', 5.6, y, -3.0, 0); c.anchor('roof_edge', -5.6, y, -0.5, 0);
 }
 
-$167 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $167;
+$168 = { MESS: MESS, buildMess: buildMess }; __reg["src/places/mess.js"] = $168;
 }
 // ---- src/places/stalls.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const P = $165;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const P = $166;
 // The two stalls of the first days: Bablu's tea by Mahakaran and Farhad-chacha's second-hand books on College Street.
 // Local frame: +z looks at the road, 0 is where the seller stands or sits.
 
@@ -13966,11 +14045,11 @@ function buildFarhad() {
   c.push().move(-0.62, G, 0.0); P.stool(c, 0.42, 0x5e3a22); c.soft(() => c.at(0, 0.42, 0, () => { c.mat(M.FABRIC, 0x8a5aa0); c.bbox(0, 0, 0, 0.36, 0.04, 0.26, 0.015); })); c.pop(); c.anchor('stool', -0.62, G, 0, 0); return c.data();
 }
 
-$168 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $168;
+$169 = { BABLU: BABLU, FARHAD: FARHAD, buildBablu: buildBablu, buildFarhad: buildFarhad }; __reg["src/places/stalls.js"] = $169;
 }
 // ---- src/places/hostel.js
 {
-const Cell = $155.Cell; const M = $30.MAT_IDS; const P = $165;
+const Cell = $156.Cell; const M = $30.MAT_IDS; const P = $166;
 // The front of the youth hostel at Moulali: porch, sign, the counter and the man who fills in the form. The rooms upstairs are
 // not built yet; the map's own house stands behind. Local frame: +z looks at the lane, z = 0 is the house wall.
 
@@ -14014,7 +14093,7 @@ function buildHostel() {
   return c.data();
 }
 
-$169 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $169;
+$170 = { HOSTEL: HOSTEL, buildHostel: buildHostel }; __reg["src/places/hostel.js"] = $170;
 }
 // ---- src/places/doors.js
 {
@@ -14050,11 +14129,11 @@ class HomeDoors {
   }
 }
 
-$170 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $170;
+$171 = { frontDoor: frontDoor, HomeDoors: HomeDoors }; __reg["src/places/doors.js"] = $171;
 }
 // ---- src/places/index.js
 {
-const CellSet = $149.CellSet; const SEAL = $166.SEAL; const CABS = $166.CABS; const WAYS = $166.WAYS; const MESS = $167.MESS; const BABLU = $168.BABLU; const FARHAD = $168.FARHAD; const HOSTEL = $169.HOSTEL; const HomeDoors = $170.HomeDoors; const clockArt = $166.clockArt; const departures = $166.departures;
+const CellSet = $150.CellSet; const SEAL = $167.SEAL; const CABS = $167.CABS; const WAYS = $167.WAYS; const MESS = $168.MESS; const BABLU = $169.BABLU; const FARHAD = $169.FARHAD; const HOSTEL = $170.HOSTEL; const HomeDoors = $171.HomeDoors; const clockArt = $167.clockArt; const departures = $167.departures;
 // Places you can walk into. See notes/places.md. Cells come from jobs.js through the city worker; this file decides when,
 // hangs the interactables on them and keeps g.s.in (the place the player is inside) up to date.
 
@@ -14127,11 +14206,11 @@ class Places {
 }
 const __def = Places;
 
-$171 = { default: __def }; __reg["src/places/index.js"] = $171;
+$172 = { default: __def }; __reg["src/places/index.js"] = $172;
 }
 // ---- src/jobs/index.js
 {
-const JOBS = $70.JOBS; const hourAt = $50.hourAt; const sayHour = $59.sayHour; const frontDoor = $170.frontDoor;
+const JOBS = $70.JOBS; const hourAt = $50.hourAt; const sayHour = $59.sayHour; const frontDoor = $171.frontDoor;
 // The doors of work. In front of every workplace there is a place to stand: ask for work there, and later begin your shift.
 // The talk with the employer and all rules are g.sim's (meetBoss, work.now, work.jump). A shift passes as a time-lapse until
 // that job has its own playable shift; a module that brings one registers it: g.jobs.play.set(id, async (job, part) => result).
@@ -14173,11 +14252,11 @@ class Jobs {
 }
 const __def = Jobs;
 
-$172 = { default: __def }; __reg["src/jobs/index.js"] = $172;
+$173 = { default: __def }; __reg["src/jobs/index.js"] = $173;
 }
 // ---- src/story/values.js
 {
-const WHERE = $132.WHERE; const dist = $132.dist;
+const WHERE = $133.WHERE; const dist = $133.dist;
 // Everything a condition or a {variable} in the script can ask about. One table, so the test can list what is allowed.
 
 
@@ -14227,11 +14306,11 @@ const TEXT = {
   greet: (c) => { const h = c.g.clock.h; return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; },
 };
 
-$173 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $173;
+$174 = { jobKey: jobKey, HOME_NAMES: HOME_NAMES, VARS: VARS, SPACES: SPACES, TEXT: TEXT }; __reg["src/story/values.js"] = $174;
 }
 // ---- src/story/run.js
 {
-const readSecs = $8.readSecs; const WHERE = $132.WHERE; const CAST = $131.CAST;
+const readSecs = $8.readSecs; const WHERE = $133.WHERE; const CAST = $132.CAST;
 // Plays one scene, step by step. Orders (@...) are the table below; everything the scene touches goes through the hub's own
 // interfaces, and a part that is missing is simply skipped, so the same scene runs in the game and in Node.
 
@@ -14332,11 +14411,11 @@ class Run {
 }
 const speaker = (id) => (CAST[id] ? CAST[id].name : id);
 
-$174 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $174;
+$175 = { ORDERS: ORDERS, Run: Run, speaker: speaker }; __reg["src/story/run.js"] = $175;
 }
 // ---- src/story/stage.js
 {
-const WHERE = $132.WHERE; const dist = $132.dist; const CAST = $131.CAST; const RESIDENTS = $131.RESIDENTS;
+const WHERE = $133.WHERE; const dist = $133.dist; const CAST = $132.CAST; const RESIDENTS = $132.RESIDENTS;
 // The people of the story in the street: who stands where at what hour, and the acting and camera work of a scene.
 // Everything is soft: without g.people the scene is only words, without g.cam it is only seen from where you stand.
 
@@ -14410,11 +14489,11 @@ class Stage {
   clear() { const cam = this.g.cam; if (this.g.player && this.g.player.faceTo) this.g.player.faceTo(null); if (this.shotOn && cam) { if (cam.talk) cam.talk(null); if (cam.release) cam.release(1.1); } this.shotOn = false; for (const [k, e] of [...this.A]) if (e.scene) this.leave(k); }
 }
 
-$175 = { Stage: Stage }; __reg["src/story/stage.js"] = $175;
+$176 = { Stage: Stage }; __reg["src/story/stage.js"] = $176;
 }
 // ---- src/story/phone.js
 {
-const CAST = $131.CAST; const compile = $8.compile;
+const CAST = $132.CAST; const compile = $8.compile;
 // The telephone as the story uses it: messages that arrive at their hour, quick answers, and calls that ring.
 // Threads live in the save (g.s.phone.threads) so the phone app can draw them without asking anybody.
 //   thread = { name, bn, msgs: [{ t, me, text, bn }], unread, ask: { id, opts: [text] } | null }
@@ -14461,11 +14540,11 @@ class Phone {
   }
 }
 
-$176 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $176;
+$177 = { parseMessages: parseMessages, Phone: Phone }; __reg["src/story/phone.js"] = $177;
 }
 // ---- src/story/book.js
 {
-const compile = $8.compile; const splitBar = $8.splitBar; const WHERE = $132.WHERE; const dist = $132.dist;
+const compile = $8.compile; const splitBar = $8.splitBar; const WHERE = $133.WHERE; const dist = $133.dist;
 // The notebook. Thakuma wrote numbers, places and hours down the left side; what is there had to be gone and found.
 //   g.story.book.pages()        everything the notebook screen needs, in order
 //   g.story.book.nearby()       the entry you are close to right now: { n, k: 0..1 } or null (k = how far you have noticed it)
@@ -14542,7 +14621,7 @@ class Book {
   get left() { return 10000 - 108 - 1; }
 }
 
-$177 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $177;
+$178 = { parseBook: parseBook, Book: Book }; __reg["src/story/book.js"] = $178;
 }
 // ---- src/story/ch1.js
 {
@@ -14865,7 +14944,7 @@ hostel: Dormitory. Two hundred and thirty-six, photo identity, out by ten. The f
 > Everybody on the ferry stood facing the front, not talking, like people about to be photographed.
 `;
 
-$178 = { default: __def }; __reg["src/story/ch1.js"] = $178;
+$179 = { default: __def }; __reg["src/story/ch1.js"] = $179;
 }
 // ---- src/story/ch2.js
 {
@@ -15232,7 +15311,7 @@ farhad: There is something in the boiler inspection for you. It is wet. I have p
 @need mood +8
 `;
 
-$179 = { default: __def }; __reg["src/story/ch2.js"] = $179;
+$180 = { default: __def }; __reg["src/story/ch2.js"] = $180;
 }
 // ---- src/story/ch3.js
 {
@@ -15612,7 +15691,7 @@ raja: What? No. Must be the lizard. He gets a bonus this month.
 @off raja
 `;
 
-$180 = { default: __def }; __reg["src/story/ch3.js"] = $180;
+$181 = { default: __def }; __reg["src/story/ch3.js"] = $181;
 }
 // ---- src/story/ch4.js
 {
@@ -15955,7 +16034,7 @@ raja: How do I say it? “Baba, I bring people their dinner”? He’ll say, for
 @need mood +3
 `;
 
-$181 = { default: __def }; __reg["src/story/ch4.js"] = $181;
+$182 = { default: __def }; __reg["src/story/ch4.js"] = $182;
 }
 // ---- src/story/ch5.js
 {
@@ -16297,7 +16376,7 @@ arko: I’m sorry. The road …
   @need energy -3
 `;
 
-$182 = { default: __def }; __reg["src/story/ch5.js"] = $182;
+$183 = { default: __def }; __reg["src/story/ch5.js"] = $183;
 }
 // ---- src/story/ch6.js
 {
@@ -16676,7 +16755,7 @@ mashima: Four o’clock. Whoever is late will hear it from the third stair.
 @off all
 `;
 
-$183 = { default: __def }; __reg["src/story/ch6.js"] = $183;
+$184 = { default: __def }; __reg["src/story/ch6.js"] = $184;
 }
 // ---- src/story/ch7.js
 {
@@ -17015,7 +17094,7 @@ if cup
 @goal Meet Ma at Sealdah | Friday the sixteenth, 5:50 in the evening | sealdah
 `;
 
-$184 = { default: __def }; __reg["src/story/ch7.js"] = $184;
+$185 = { default: __def }; __reg["src/story/ch7.js"] = $185;
 }
 // ---- src/story/ch8.js
 {
@@ -17442,7 +17521,7 @@ else
 @shot free 1.6
 `;
 
-$185 = { default: __def }; __reg["src/story/ch8.js"] = $185;
+$186 = { default: __def }; __reg["src/story/ch8.js"] = $186;
 }
 // ---- src/story/ch9.js
 {
@@ -18109,7 +18188,7 @@ titir: Have you eaten?
 @shot free
 `;
 
-$186 = { default: __def }; __reg["src/story/ch9.js"] = $186;
+$187 = { default: __def }; __reg["src/story/ch9.js"] = $187;
 }
 // ---- src/story/ch10.js
 {
@@ -18668,7 +18747,7 @@ ma: And what did you see today?
 @shot free
 `;
 
-$187 = { default: __def }; __reg["src/story/ch10.js"] = $187;
+$188 = { default: __def }; __reg["src/story/ch10.js"] = $188;
 }
 // ---- src/story/extra.js
 {
@@ -18994,7 +19073,7 @@ raja.sad: I have not had anybody’s mother’s pickle since Id. That is not a r
 > Marigolds by the arm’s length. A man was asleep on a heap of roses, with his mouth open. He looked as if he would have preferred a mattress.
 `;
 
-$188 = { default: __def }; __reg["src/story/extra.js"] = $188;
+$189 = { default: __def }; __reg["src/story/extra.js"] = $189;
 }
 // ---- src/story/calls.js
 {
@@ -19834,7 +19913,7 @@ arko: Next to it.
 @rel ma +1
 `;
 
-$189 = { default: __def }; __reg["src/story/calls.js"] = $189;
+$190 = { default: __def }; __reg["src/story/calls.js"] = $190;
 }
 // ---- src/story/chat_a.js
 {
@@ -20121,7 +20200,7 @@ On Dashami we stop in the afternoon. The goddess has right of way. She’s the o
 You wrote something on that ticket, once. I saw you. I didn’t punch it.
 `;
 
-$190 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $190;
+$191 = { SCENES_A: SCENES_A, LINES_A: LINES_A }; __reg["src/story/chat_a.js"] = $191;
 }
 // ---- src/story/chat_b.js
 {
@@ -20437,7 +20516,7 @@ You may hold the small brush. I haven’t said that you may use it.
 She has put herself on the signboard. In the same size as me! … I measured.
 `;
 
-$191 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $191;
+$192 = { SCENES_B: SCENES_B, LINES_B: LINES_B }; __reg["src/story/chat_b.js"] = $192;
 }
 // ---- src/story/chat_c.js
 {
@@ -20686,7 +20765,7 @@ I’ve written the hour. You write what it was. I want to see if we were in the 
 Yes, all right. I looked for you too. On the Navami. I looked at everybody’s sleeves.
 `;
 
-$192 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $192;
+$193 = { SCENES_C: SCENES_C, LINES_C: LINES_C }; __reg["src/story/chat_c.js"] = $193;
 }
 // ---- src/story/messages.js
 {
@@ -21011,7 +21090,7 @@ Dear Arko, Shubho Bijoya. Please accept my blessings in place of a visit; I am o
 Shubho Bijoya. Did it fit? A sari always fits. I only like to ask
 `;
 
-$193 = { default: __def }; __reg["src/story/messages.js"] = $193;
+$194 = { default: __def }; __reg["src/story/messages.js"] = $194;
 }
 // ---- src/story/things_1.js
 {
@@ -21424,7 +21503,7 @@ t There was a man with a mattress on his head. He couldn’t look up. His son wa
 + A: I was exactly like that.
 `;
 
-$194 = { default: __def }; __reg["src/story/things_1.js"] = $194;
+$195 = { default: __def }; __reg["src/story/things_1.js"] = $195;
 }
 // ---- src/story/things_2.js
 {
@@ -21849,7 +21928,7 @@ A Before the conch.
 N A man at the station who said he was somebody’s cousin. He wasn’t. 06:38.
 `;
 
-$195 = { default: __def }; __reg["src/story/things_2.js"] = $195;
+$196 = { default: __def }; __reg["src/story/things_2.js"] = $196;
 }
 // ---- src/story/papers.js
 {
@@ -21959,11 +22038,11 @@ const ADVERTS = [
   { id: 'rm_test', kind: 'room', days: [5, 60], title: 'Room for good boy near Park Street, ₹3,000 all inclusive', body: 'I am in the forces, I will not come personally. For my accounts please first send ₹1 and then ₹3,000 for gate pass, it will be refunded in the same second by system. I am sending photo of my identity card.', pay: '₹3,000', phone: 'Messages only', scam: true, tell: 'It is a very good photograph of somebody’s identity card.' },
 ];
 
-$196 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $196;
+$197 = { PAPERS: PAPERS, ADVERTS: ADVERTS }; __reg["src/story/papers.js"] = $197;
 }
 // ---- src/story/script.js
 {
-const ch1 = $178.default; const ch2 = $179.default; const ch3 = $180.default; const ch4 = $181.default; const ch5 = $182.default; const ch6 = $183.default; const ch7 = $184.default; const ch8 = $185.default; const ch9 = $186.default; const ch10 = $187.default; const extra = $188.default; const calls = $189.default; const SCENES_A = $190.SCENES_A; const LINES_A = $190.LINES_A; const SCENES_B = $191.SCENES_B; const LINES_B = $191.LINES_B; const SCENES_C = $192.SCENES_C; const LINES_C = $192.LINES_C; const messages = $193.default; const things1 = $194.default; const things2 = $195.default; const PAPERS = $196.PAPERS; const ADVERTS = $196.ADVERTS;
+const ch1 = $179.default; const ch2 = $180.default; const ch3 = $181.default; const ch4 = $182.default; const ch5 = $183.default; const ch6 = $184.default; const ch7 = $185.default; const ch8 = $186.default; const ch9 = $187.default; const ch10 = $188.default; const extra = $189.default; const calls = $190.default; const SCENES_A = $191.SCENES_A; const LINES_A = $191.LINES_A; const SCENES_B = $192.SCENES_B; const LINES_B = $192.LINES_B; const SCENES_C = $193.SCENES_C; const LINES_C = $193.LINES_C; const messages = $194.default; const things1 = $195.default; const things2 = $196.default; const PAPERS = $197.PAPERS; const ADVERTS = $197.ADVERTS;
 // The index of everything that is written. Each file holds one long string in the script format (see parse.js).
 //   SCENES    [file, text]   chapters, calls, small talk, work: all `== scene` files. Order does not matter; `prio` does.
 //   MESSAGES  the telephone     THINGS  the notebook     AMBIENT  overheard lines     QUIPS  lines in the middle of a shift
@@ -22006,11 +22085,11 @@ const AMBIENT = [['chat_a', LINES_A], ['chat_b', LINES_B], ['chat_c', LINES_C]];
 const QUIPS = [];
 
 
-$197 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $196.PAPERS, ADVERTS: $196.ADVERTS }; __reg["src/story/script.js"] = $197;
+$198 = { CHAPTERS: CHAPTERS, SCENES: SCENES, MESSAGES: MESSAGES, THINGS: THINGS, AMBIENT: AMBIENT, QUIPS: QUIPS, PAPERS: $197.PAPERS, ADVERTS: $197.ADVERTS }; __reg["src/story/script.js"] = $198;
 }
 // ---- src/story/engine.js
 {
-const WHERE = $132.WHERE; const CAST = $131.CAST; const RESIDENTS = $131.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $173.VARS; const SPACES = $173.SPACES; const TEXT = $173.TEXT; const jobKey = $173.jobKey; const Run = $174.Run; const ORDERS = $174.ORDERS; const Stage = $175.Stage; const Phone = $176.Phone; const parseMessages = $176.parseMessages; const Book = $177.Book; const parseBook = $177.parseBook; const SCENES = $197.SCENES; const MESSAGES = $197.MESSAGES; const THINGS = $197.THINGS; const AMBIENT = $197.AMBIENT; const QUIPS = $197.QUIPS; const PAPERS = $196.PAPERS; const ADVERTS = $196.ADVERTS; const CHAPTERS = $197.CHAPTERS;
+const WHERE = $133.WHERE; const CAST = $132.CAST; const RESIDENTS = $132.RESIDENTS; const parse = $8.parse; const pool = $8.pool; const compile = $8.compile; const VARS = $174.VARS; const SPACES = $174.SPACES; const TEXT = $174.TEXT; const jobKey = $174.jobKey; const Run = $175.Run; const ORDERS = $175.ORDERS; const Stage = $176.Stage; const Phone = $177.Phone; const parseMessages = $177.parseMessages; const Book = $178.Book; const parseBook = $178.parseBook; const SCENES = $198.SCENES; const MESSAGES = $198.MESSAGES; const THINGS = $198.THINGS; const AMBIENT = $198.AMBIENT; const QUIPS = $198.QUIPS; const PAPERS = $197.PAPERS; const ADVERTS = $197.ADVERTS; const CHAPTERS = $198.CHAPTERS;
 // The story engine: decides which scene is ready, plays it through the hub's own interfaces, and remembers what has been said.
 // It touches nothing but g (clock, s, ui, sim, people, places, spots, cam, audio), and every one of those may be missing, so the
 // same code lives the 45 days in Node (lab/story/test.mjs).
@@ -22323,7 +22402,7 @@ function softUi(st) {
   };
 }
 
-$198 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $198;
+$199 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $199;
 }
 // ---- src/story/index.js
 {
@@ -22331,7 +22410,7 @@ $198 = { blank: blank, default: __def }; __reg["src/story/engine.js"] = $198;
 // The hub imports this file.
 
 
-$199 = { default: $198.default }; __reg["src/story/index.js"] = $199;
+$200 = { default: $199.default }; __reg["src/story/index.js"] = $200;
 }
 // ---- src/audio/names.js
 {
@@ -22706,7 +22785,7 @@ function resolve(name) {
   memo.set(name, r); return r;
 }
 
-$200 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $200;
+$201 = { SOUNDS: SOUNDS, CUES: CUES, ALIAS: ALIAS, SETS: SETS, resolve: resolve }; __reg["src/audio/names.js"] = $201;
 }
 // ---- src/audio/bank.js
 {
@@ -22746,11 +22825,11 @@ class Bank {
 }
 const __def = Bank;
 
-$201 = { default: __def }; __reg["src/audio/bank.js"] = $201;
+$202 = { default: __def }; __reg["src/audio/bank.js"] = $202;
 }
 // ---- src/audio/music.js
 {
-const CUES = $200.CUES;
+const CUES = $201.CUES;
 // Plays the scores: struck notes one by one from small buffers, held voices as whole phrases, all through one hall.
 // Deck = one performance of one cue. Music = decks that hand over to each other, and the director who picks when nobody else does.
 
@@ -22830,7 +22909,7 @@ class Music {
 }
 const __def = Music;
 
-$202 = { default: __def }; __reg["src/audio/music.js"] = $202;
+$203 = { default: __def }; __reg["src/audio/music.js"] = $203;
 }
 // ---- src/audio/scene.js
 {
@@ -22891,7 +22970,7 @@ const EVENTS = [
   ['gust', 20, (S) => ramp(0.5, 1, S.wind), 5, 15, 3], ['thunder_far', 26, (S) => ramp(0.5, 0.9, S.rain), 60, 150, 60], ['ferry_horn', 90, (S) => S.river * span(S.hour, 6, 7, 20, 21), 80, 180, 3], ['oar', 12, (S) => (S.river > 0.8 ? 0.7 : 0) * span(S.hour, 5.5, 6.5, 18, 19), 12, 35, 0], ['announce', 55, (S) => (S.place === 'station' ? 1 : 0), 20, 60, 6], ['train_horn', 70, (S) => (S.place === 'station' ? 1 : 0.06), 80, 170, 3], ['firework_far', 12, (S) => (S.festival > 0.2 ? S.festival : 0) * span(S.hour, 18.5, 19.5, 24, 25.5), 120, 158, 60],
 ];
 
-$203 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $203;
+$204 = { ECHO: ECHO, Scene: Scene, EVENTS: EVENTS }; __reg["src/audio/scene.js"] = $204;
 }
 // ---- src/audio/dsp/core.js
 {
@@ -23023,11 +23102,11 @@ function loudness(chans, sr) {
   return { M, I, peak: pk };
 }
 
-$204 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $204;
+$205 = { TAU: TAU, clamp: clamp, lerp: lerp, smooth: smooth, db: db, mtof: mtof, hash: hash, rng: rng, buf: buf, add: add, gain: gain, peak: peak, normalize: normalize, fades: fades, dc: dc, env: env, perc: perc, mulEnv: mulEnv, white: white, pink: pink, brown: brown, drift: drift, coef: coef, biquad: biquad, filt: filt, lp: lp, hp: hp, bp: bp, lp1: lp1, hp1: hp1, sweep: sweep, sat: sat, ring: ring, resonate: resonate, thud: thud, harm: harm, saw: saw, pulse: pulse, sine: sine, flat: flat, glide: glide, comb: comb, allpass: allpass, room: room, pan: pan, loopify: loopify, speed: speed, decimate: decimate, fft: fft, convolve: convolve, kweight: kweight, loudness: loudness }; __reg["src/audio/dsp/core.js"] = $205;
 }
 // ---- src/audio/dsp/speech.js
 {
-const TAU = $204.TAU; const add = $204.add; const buf = $204.buf; const clamp = $204.clamp; const fades = $204.fades; const lerp = $204.lerp; const rng = $204.rng;
+const TAU = $205.TAU; const add = $205.add; const buf = $205.buf; const clamp = $205.clamp; const fades = $205.fades; const lerp = $205.lerp; const rng = $205.rng;
 // A small vocal tract. Glottal pulses and breath run through five moving resonances; consonants are closures, bursts, hiss and nasal hum.
 // It murmurs: Bengali rhythm, vowels and pitch, never words. People in dialogue, crowds, hawkers, children and loudspeakers all use it.
 
@@ -23102,11 +23181,11 @@ function cough(sr, r, q) { const n = Math.ceil(0.62 * sr), o = buf(0.62, sr); le
 // Many people on a circle of `sec` seconds. near: how much louder the closest are than the farthest.
 function babble(sr, r, sec, people, { kid = 0.05, woman = 0.4, talk = 0.55, near = 0.8, laughs = 0.04, pitchUp = 0 } = {}) { heard = true; if (quiet) return new Float32Array(Math.round(sec * sr)); const n = Math.round(sec * sr), o = new Float32Array(n), wr = (x, at, g) => { let p = Math.floor(at * sr) % n; for (let i = 0; i < x.length; i++) { o[p] += x[i] * g; if (++p >= n) p = 0; } }; for (let i = 0; i < people; i++) { const q = person(r, { kid, woman }), g = Math.pow(1 - near * r(), 1.6); q.f0 *= 1 + pitchUp; let t = r() * 1.5, e = 0; while (t < sec) { const x = r() < laughs ? laugh(sr, r, q, 3 + r.i(4)) : mumble(sr, r, { ...q, syl: 3 + r.i(9), end: r.pick(['.', '.', '?', ',', '!']) }); if (e + x.length / sr > sec) break; wr(x, t, g * r.r(0.7, 1.1)); const d = x.length / sr; e += d; t += d + r.r(0.15, 1) * (1 / talk - 1) * 2; } } return o; }
 
-$205 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $205;
+$206 = { speak: speak, phrase: phrase, syllable: syllable, words: words, mutePeople: mutePeople, peopleMuted: peopleMuted, peopleHeard: peopleHeard, mumble: mumble, person: person, laugh: laugh, call: call, cough: cough, babble: babble }; __reg["src/audio/dsp/speech.js"] = $206;
 }
 // ---- src/audio/voices.js
 {
-const hash = $204.hash; const rng = $204.rng; const person = $205.person; const phrase = $205.phrase; const words = $205.words;
+const hash = $205.hash; const rng = $205.rng; const person = $206.person; const phrase = $206.phrase; const words = $206.words;
 // Who sounds how, and how a written line becomes a murmur of the same length and shape.
 
 
@@ -23145,11 +23224,11 @@ function line(id, text, mood) {
   const z = parts[parts.length - 1]; return { q, parts, len: z ? z.at + z.dur + 0.05 : 0 };
 }
 
-$206 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $206;
+$207 = { VOX: VOX, vox: vox, line: line }; __reg["src/audio/voices.js"] = $207;
 }
 // ---- src/audio/index.js
 {
-const SOUNDS = $200.SOUNDS; const SETS = $200.SETS; const resolve = $200.resolve; const Bank = $201.default; const Music = $202.default; const Scene = $203.Scene; const ECHO = $203.ECHO; const EVENTS = $203.EVENTS; const line = $206.line;
+const SOUNDS = $201.SOUNDS; const SETS = $201.SETS; const resolve = $201.resolve; const Bank = $202.default; const Music = $203.default; const Scene = $204.Scene; const ECHO = $204.ECHO; const EVENTS = $204.EVENTS; const line = $207.line;
 // g.audio: everything that is heard. Names and use: notes/audio.md. Nothing here may throw or hold up a frame:
 // buffers are made in workers (bank.js), a 45 ms timer does the scheduling, update() only counts footsteps.
 
@@ -23307,7 +23386,75 @@ class Audio {
 }
 const __def = Audio;
 
-$207 = { default: __def }; __reg["src/audio/index.js"] = $207;
+$208 = { default: __def }; __reg["src/audio/index.js"] = $208;
+}
+// ---- src/world/meadow.js
+{
+const Program = $31.Program; const buffer = $31.buffer; const vao = $31.vao; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const GOUT = $29.GOUT;
+// Real blades of grass, weeds, kash plumes and fallen leaves round the camera. The worker says where soil lies open (tile.turf, one byte a metre);
+// the vertex shader asks the same noise as the painted ground, so blades stand exactly where the paint is green.
+
+
+
+const CS = 4, HALF = 16384, TS = 512; // patches of 4 m
+const h2 = (a, b) => { let h = (Math.imul(a, 374761393) + Math.imul(b, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return (h ^ (h >>> 16)) >>> 0; };
+const VS = FRAME + UTIL + `
+#define TB -.55
+layout(location=0) in vec4 aP;layout(location=1) in vec4 aQ;layout(location=2) in vec4 iP;layout(location=3) in float iK;uniform sampler2DArray tM0;uniform sampler2D tLand;uniform float uR;uniform vec3 uMe;
+out vec3 vC,vN;out vec3 vP;out float vA;
+float t0(vec2 q,float l){return textureLod(tM0,vec3(q,l),1.).r;}
+void main(){vec2 p=iP.xz;float kd=floor(iK),r=fract(iK),dist=length(iP.xyz-uCam.xyz);float nz=t0(p/61.,12.),nz2=t0(p/17.+.3,9.);float g=1.;
+  if(kd<1.5){vec4 lc=textureLod(tLand,(p+16384.)/32768.,0.);float n3=t0(p/7.3+.6,12.);float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g))*smoothstep(.03,.22,lc.r);
+    g=smoothstep(.085,.22,.07+lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-lc.r*.80-.52*old);}
+  else if(kd<2.5)g=smoothstep(.69,.62,.6*nz2+.7*t0(mat2(.79,.61,-.61,.79)*p/47.+.1,9.)+.3*nz-.31);else if(kd<3.5)g=smoothstep(.62,.56,nz2);
+  float s=iP.w*g*(1.-smoothstep(uR*.62,uR,dist));if(s<.012){gl_Position=vec4(2.,2.,2.,1.);return;}
+  float a=r*6.2832,c=cos(a),n=sin(a);vec3 q=aP.xyz*vec3(.55+.45*g,1.,.55+.45*g);q.xz=mat2(c,-n,n,c)*q.xz;float wd=kd>4.5?1.:mix(1.5,1.,smoothstep(.05,.3,iP.w));q*=vec3(s*wd,s,s*wd);
+  float t=uCam.w,h=aP.y;if(kd<4.5||kd>5.5){float w=(.30+uWind.z*2.6)*h*h*s*.55;q.x+=w*(sin(t*1.5+p.x*.35+p.y*.2)+.45*sin(t*4.1+p.x*2.1));q.z+=w*(cos(t*1.2+p.y*.35)+.45*sin(t*4.6+p.y*1.9));
+    vec2 d=p+q.xz-uMe.xz;float dl=length(d);float b=(1.-smoothstep(.16,.62,dl))*step(abs(iP.y-uMe.y),.6);q.xz+=d/max(dl,.05)*b*h*s*.8;q.y*=1.-.72*b;}
+  vP=iP.xyz+q-uCam.xyz;vN=normalize(mix(vec3(q.x,s*1.6,q.z),vec3(0,1,0),.55));
+  vec3 gr=textureLod(tM0,vec3(p/6.,8.),2.).rgb;gr*=gr;vec3 tip=mix(vec3(1.55,1.50,1.05),vec3(1.25,1.45,1.0),r);vec3 co=gr*mix(vec3(.78,.82,.80),tip,h);
+  if(r>.88&&kd<2.5)co=mix(co,vec3(.52,.44,.20)*(.7+.5*h),.65*h);if(kd>=3.5&&kd<4.5){co=mix(gr*vec3(.95,1.0,.8),vec3(.86,.83,.76),smoothstep(.55,.72,h));}
+  if(aQ.w>.5)co=mix(co,aQ.rgb*aQ.rgb,1.);
+  if(kd>4.5){float v=fract(r*37.);vec3 L=v<.42?vec3(.45,.29,.07):v<.68?vec3(.27,.15,.06):v<.88?vec3(.30,.33,.07):vec3(.60,.42,.08);if(kd>5.5)L=vec3(.70,.13,.05);co=L*(.75+.5*fract(r*91.));vN=vec3(0,1,0);}
+  vC=co;vA=kd>4.5?1.:mix(.55,1.,h);gl_Position=uViewProj*vec4(vP,1.);}`;
+const FS = FRAME + UTIL + GOUT + `in vec3 vC,vN,vP;in float vA;void main(){gCrisp=1.;putSurf(vC,normalize(vN),.8,0.,vA,0.,3.,.6,vec2(100.));}`;
+
+// one tuft of unit height: n bent blades of two pieces; k 0 grass, 1 broad weed with small flowers, 2 kash
+function tuft(k) {
+  const v = [], ix = []; let sd = k * 91 + 7; const R = () => h2(sd++, 17) / 4294967296; const put = (x, y, z, c) => { v.push(x, y, z, 0, ...(c || [0, 0, 0, 0])); return v.length / 8 - 1; };
+  const n = [8, 7, 6][k]; for (let i = 0; i < n; i++) { const a = (i / n) * 6.283 + R(), o = 0.10 + 0.55 * R(), l = [0.35, 0.8, 0.22][k] * (0.5 + R()), H = 0.62 + 0.38 * R(), w = [0.055, 0.17, 0.02][k], ca = Math.cos(a), sa = Math.sin(a), x = ca * o * (k === 2 ? 0.3 : 0.6), z = sa * o * (k === 2 ? 0.3 : 0.6), P = (t, e) => { const y = H * (1 - (1 - t) ** 1.5 * 1) * (k === 1 ? 0.7 : 1), d = l * t * t, ww = w * (k === 1 ? Math.sin(0.35 + t * 2.7) : 1 - t * 0.85); return [x + ca * d - sa * ww * e, y, z + sa * d + ca * ww * e]; };
+    const p = [put(...P(0, -1)), put(...P(0, 1)), put(...P(0.5, -1)), put(...P(0.5, 1)), put(...P(1, 0))]; ix.push(p[0], p[1], p[3], p[0], p[3], p[2], p[2], p[3], p[4]);
+    if (k === 2) { const T = P(1, 0); for (let e = 0; e < 9; e++) { const u = e / 9, f = e * 2.4, C = [0.86 + 0.06 * (e & 1), 0.83 + 0.05 * (e & 1), 0.76, 1], bx = T[0] + ca * 0.10 * u * u, by = T[1] - 0.03 + 0.17 * u, bz = T[2] + sa * 0.10 * u * u, r = 0.030 * (1 - u * 0.5), q = [put(bx - Math.sin(f) * 0.004, by, bz + Math.cos(f) * 0.004, C), put(bx + Math.sin(f) * 0.004, by + 0.01, bz - Math.cos(f) * 0.004, C), put(bx + Math.cos(f) * r + ca * 0.03, by + 0.055, bz + Math.sin(f) * r + sa * 0.03, C)]; ix.push(q[0], q[1], q[2]); } }
+    if (k === 1 && i < 3) { const T = P(0.8, 0), C = i === 0 ? [0.98, 0.95, 0.9, 1] : i === 1 ? [0.95, 0.8, 0.25, 1] : [0.75, 0.55, 0.9, 1], u = 0.075; const q = [put(T[0] - u, T[1] + 0.12, T[2], C), put(T[0], T[1] + 0.12, T[2] - u, C), put(T[0] + u, T[1] + 0.12, T[2], C), put(T[0], T[1] + 0.12, T[2] + u, C)]; ix.push(q[0], q[2], q[1], q[0], q[3], q[2]); } }
+  return [new Float32Array(v), new Uint16Array(ix)];
+}
+// a fallen leaf: a curled lozenge of four faces, a few centimetres long
+const LEAFM = [new Float32Array([-0.5, 0.10, 0, 0, 0, 0, 0, 0, 0, 0.02, -0.21, 0, 0, 0, 0, 0, 0.55, 0.16, 0.04, 0, 0, 0, 0, 0, 0, 0.06, 0.22, 0, 0, 0, 0, 0, 0.02, 0.09, 0, 0, 0, 0, 0, 0]), new Uint16Array([0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4])];
+
+class Meadow {
+  constructor() { this.prog = new Program('meadow', VS, FS); this.max = 30000; this.kinds = [tuft(0), tuft(1), tuft(2), LEAFM].map(([v, i], k) => { const vb = buffer(v), ib = buffer(i, $31.gl.ELEMENT_ARRAY_BUFFER), cap = k === 0 ? this.max : k === 3 ? 5000 : 2600, data = new Float32Array(cap * 5), b = buffer(data, $31.gl.ARRAY_BUFFER, $31.gl.DYNAMIC_DRAW); return { va: vao([{ b: vb, loc: 0, n: 4, stride: 32, off: 0 }, { b: vb, loc: 1, n: 4, stride: 32, off: 16 }, { b, loc: 2, n: 4, stride: 20, off: 0, div: 1 }, { b, loc: 3, n: 1, stride: 20, off: 16, div: 1 }], ib), b, data, cap, ni: i.length, n: 0 }; }); this.cells = new Map(); this.dirty = true; this.c = [1e9, 0]; }
+  // open soil at a point: 0 none, 1 land between houses, 2 park or field, 3 mown pitch, 4 tall wild growth
+  turf(g, x, z) { const t = g.world.tileAt(x, z); if (!t || !t.turf) return -1; const i = Math.floor(x - t.x + TS / 2), j = Math.floor(z - t.z + TS / 2); return t.turf[Math.min(512, Math.max(0, j)) * 513 + Math.min(512, Math.max(0, i))]; }
+  patch(g, a, b, dens) {
+    const out = [[], [], [], []], x0 = a * CS, z0 = b * CS, m = this.turf(g, x0 + 2, z0 + 2); if (m < 0) return null; let any = 0; for (const [u, v] of [[0, 0], [4, 0], [0, 4], [4, 4], [2, 2]]) if (this.turf(g, x0 + u, z0 + v) > 0) any = 1;
+    const W = g.world; if (any) { const n = Math.round(CS * CS * dens); for (let k = 0; k < n; k++) { const h = h2(a * 7919 + k, b * 104729 + k * 31), x = x0 + ((h & 1023) / 1024) * CS, z = z0 + (((h >>> 10) & 1023) / 1024) * CS, r = ((h >>> 20) & 1023) / 1024, t = this.turf(g, x, z); if (t <= 0) continue; const y = W.floor(x, z, 2.4); if (!(y > -0.5) || y > 0.35) continue; const r2 = (h2(h, 5) & 1023) / 1024;
+      if (t === 4 && r2 < 0.03) { out[2].push(x, y, z, 1.35 + 0.8 * r, 4 + r * 0.999); continue; }
+      const wild = t === 4 ? 1.9 : t === 3 ? 0.45 : t === 2 ? 0.8 : 1, big = r2 > 0.93 ? 1.7 : 1; if (r2 < 0.045 && t !== 3) out[1].push(x, y, z, (0.13 + 0.15 * r) * Math.min(1.3, wild), t + r * 0.999); else out[0].push(x, y, z, (0.085 + 0.105 * r2) * wild * big, Math.min(t, 3) + r * 0.999); } }
+    // leaves under the trees of this patch, on soil and pavement alike
+    const tl = W.tileAt(x0 + 2, z0 + 2); if (tl && tl.trees) for (const T of [tl.trees.arr]) for (let q = 0; q < T.length; q += 4) { const dx = T[q] - x0 - 2, dz = T[q + 1] - z0 - 2, ty = T[q + 2], R = [5.2, 3.6, 4.4, 1.2, 2.6, 0.9][ty] * T[q + 3]; if (Math.abs(dx) > R + 2 || Math.abs(dz) > R + 2) continue; const n = Math.round(CS * CS * [0.9, 0.7, 1.5, 0.15, 0.6, 0.4][ty]); for (let k = 0; k < n; k++) { const h = h2(a * 31 + k * 977 + q, b * 131 + k), x = x0 + ((h & 1023) / 1024) * CS, z = z0 + (((h >>> 10) & 1023) / 1024) * CS, d = Math.hypot(x - T[q], z - T[q + 1]); if (d > R * (0.55 + 0.5 * ((h >>> 20) & 255) / 255) || d < 0.3) continue; const y = W.floor(x, z, 2.4); if (!(y > -0.5) || y > 0.6) continue; out[3].push(x, y + 0.012 + (this.turf(g, x, z) > 0 ? 0.03 : 0), z, 0.10 + 0.08 * ((h >>> 24) & 127) / 127, (ty === 2 && h & 0x40000000 ? 6 : 5) + (((h >>> 6) & 1023) / 1024) * 0.999); } }
+    return out.map((q) => new Float32Array(q));
+  }
+  update(g, q, p) {
+    const R = (this.R = q.detail >= 1.2 ? 32 : q.detail >= 0.8 ? 25 : 16), dens = q.detail >= 1.2 ? 19 : q.detail >= 0.8 ? 14 : 7, ca = Math.floor(p[0] / CS), cb = Math.floor(p[2] / CS), n = Math.ceil(R / CS); if (dens !== this.dens) { this.cells.clear(); this.dens = dens; }
+    let made = 0; const t0 = performance.now(); outer: for (let r = 0; r <= n; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; const k = (ca + i) * 65536 + cb + j; if (this.cells.has(k) || Math.hypot(i * CS, j * CS) > R + CS) continue; const c = this.patch(g, ca + i, cb + j, dens); if (!c) continue; this.cells.set(k, { a: ca + i, b: cb + j, c }); this.dirty = true; if (++made && performance.now() - t0 > (this.cells.size < 60 ? 5 : 1.4)) break outer; }
+    if (this.cells.size > 700) for (const [k, c] of this.cells) if (Math.abs(c.a - ca) > n + 3 || Math.abs(c.b - cb) > n + 3) { this.cells.delete(k); }
+    if (this.dirty || Math.hypot(p[0] - this.c[0], p[2] - this.c[1]) > 5) { this.dirty = false; this.c = [p[0], p[2]]; for (let e = 0; e < 4; e++) { const K = this.kinds[e]; let o = 0; for (const c of this.cells.values()) { const d = c.c[e]; if (!d.length || Math.hypot((c.a + 0.5) * CS - p[0], (c.b + 0.5) * CS - p[2]) > R + 8 || o + d.length > K.data.length) continue; K.data.set(d, o); o += d.length; } K.n = o / 5; if (o) { $31.gl.bindBuffer($31.gl.ARRAY_BUFFER, K.b); $31.gl.bufferSubData($31.gl.ARRAY_BUFFER, 0, K.data.subarray(0, o)); } } }
+  }
+  forget(x, z) { for (const [k, c] of this.cells) if (Math.abs((c.a + 0.5) * CS - x) < TS / 2 + 4 && Math.abs((c.b + 0.5) * CS - z) < TS / 2 + 4) this.cells.delete(k); this.dirty = true; }
+  draw(ctx, m0, land, me) { if (ctx.cam.p[1] > 45) return 0; this.prog.use({ tM0: m0, tLand: land }); this.prog.set({ uR: this.R, uMe: me }); let tri = 0; for (const K of this.kinds) if (K.n) { $31.gl.bindVertexArray(K.va); $31.gl.drawElementsInstanced($31.gl.TRIANGLES, K.ni, $31.gl.UNSIGNED_SHORT, 0, K.n); tri += (K.n * K.ni) / 3; } return tri; }
+}
+
+$209 = { Meadow: Meadow }; __reg["src/world/meadow.js"] = $209;
 }
 // ---- src/render/clouds.js
 {
@@ -23512,11 +23659,11 @@ class Clouds {
 }
 const T0 = (o) => o.time || 0;
 
-$208 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $208;
+$210 = { ATLAS: ATLAS, CELLS: CELLS, KIND: KIND, Clouds: Clouds }; __reg["src/render/clouds.js"] = $210;
 }
 // ---- src/render/sky.js
 {
-const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const SKYLOOK = $29.SKYLOOK; const SHLOOK = $29.SHLOOK; const Clouds = $208.Clouds;
+const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const SKYLOOK = $29.SKYLOOK; const SHLOOK = $29.SHLOOK; const Clouds = $210.Clouds;
 // The painted sky: colour-script gradient, glow, twilight arch, high cloud, closed cloud, sun, moon, stars, and the
 // reflection cube made from all of it. Cumulus clouds live in clouds.js and are drawn on top of this.
 
@@ -23646,11 +23793,11 @@ class Sky {
   }
 }
 
-$209 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $209;
+$211 = { SKYPAINT: SKYPAINT, SKYALL: SKYALL, Sky: Sky }; __reg["src/render/sky.js"] = $211;
 }
 // ---- src/glsl/passes.js
 {
-const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const SKYLOOK = $29.SKYLOOK; const SHADOW = $29.SHADOW; const BRDF = $29.BRDF; const CLOUDSHADOW = $29.CLOUDSHADOW; const SHLOOK = $29.SHLOOK; const ROOMS = $29.ROOMS; const SKYPAINT = $209.SKYPAINT;
+const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const SKYLOOK = $29.SKYLOOK; const SHADOW = $29.SHADOW; const BRDF = $29.BRDF; const CLOUDSHADOW = $29.CLOUDSHADOW; const SHLOOK = $29.SHLOOK; const ROOMS = $29.ROOMS; const SKYPAINT = $211.SKYPAINT;
 // Full-screen passes: ambient occlusion, reflections, lighting, temporal AA, bloom, grading.
 
 
@@ -23827,7 +23974,7 @@ void main(){float ex=texelFetch(tExpo,ivec2(0),0).r;vec2 rr=uRes.xy;vec2 p=vUv*r
 
 const COPY_FS = `in vec2 vUv;out vec4 o;uniform sampler2D tA;void main(){o=texture(tA,vUv);}`;
 
-$210 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $210;
+$212 = { AO_FS: AO_FS, AOBLUR_FS: AOBLUR_FS, SSR_FS: SSR_FS, REFBLUR_FS: REFBLUR_FS, SHAFT_FS: SHAFT_FS, LIGHT_FS: LIGHT_FS, LAMP_VS: LAMP_VS, LAMP_FS: LAMP_FS, REPROJ: REPROJ, TAA_FS: TAA_FS, COPY_FS: COPY_FS }; __reg["src/glsl/passes.js"] = $212;
 }
 // ---- src/render/palette.js
 {
@@ -24011,11 +24158,11 @@ class Palette {
 }
 
 
-$211 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $211;
+$213 = { SKIES: SKIES, lin: lin, css: css, KNEE: KNEE, invTone: invTone, Palette: Palette, PALETTE_NAMES: NAMES, PALETTE_KEYS: KEYS }; __reg["src/render/palette.js"] = $213;
 }
 // ---- src/render/post.js
 {
-const Program = $31.Program; const target = $31.target; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const REPROJ = $210.REPROJ; const COPY_FS = $210.COPY_FS; const smooth = $37.smooth;
+const Program = $31.Program; const target = $31.target; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const FRAME = $29.FRAME; const UTIL = $29.UTIL; const VIEW = $29.VIEW; const REPROJ = $212.REPROJ; const COPY_FS = $212.COPY_FS; const smooth = $37.smooth;
 // The finish: painterly grouping, eye adaptation, motion blur, glow, sun rays, lens flare, film grade.
 
 
@@ -24109,7 +24256,7 @@ class Post {
   }
 }
 
-$212 = { Post: Post }; __reg["src/render/post.js"] = $212;
+$214 = { Post: Post }; __reg["src/render/post.js"] = $214;
 }
 // ---- src/render/fx.js
 {
@@ -24358,11 +24505,11 @@ class FX {
 const o0 = (p) => Math.min(p[1], 0) + 0.015; // petals come to rest on the street
 
 
-$213 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $213;
+$215 = { FX: FX, AIR_KINDS: KINDS }; __reg["src/render/fx.js"] = $215;
 }
 // ---- src/render/renderer.js
 {
-const caps = $31.caps; const initGL = $31.initGL; const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const UBO = $31.UBO; const bindBlocks = $31.bindBlocks; const buffer = $31.buffer; const vao = $31.vao; const rawDepth = $31.rawDepth; const FRAME_FIELDS = $29.FRAME_FIELDS; const P = $210; const Sky = $209.Sky; const Palette = $211.Palette; const Post = $212.Post; const FX = $213.FX; const m4Mul = $37.m4Mul; const m4Invert = $37.m4Invert; const viewFromBasis = $37.viewFromBasis; const cross = $37.cross; const norm = $37.norm; const dot = $37.dot; const clamp = $37.clamp; const DEG = $37.DEG; const sat = $37.sat; const smooth = $37.smooth;
+const caps = $31.caps; const initGL = $31.initGL; const Program = $31.Program; const texture = $31.texture; const target = $31.target; const framebuffer = $31.framebuffer; const bindTarget = $31.bindTarget; const fullscreen = $31.fullscreen; const FS_VS = $31.FS_VS; const genMips = $31.genMips; const state = $31.state; const UBO = $31.UBO; const bindBlocks = $31.bindBlocks; const buffer = $31.buffer; const vao = $31.vao; const rawDepth = $31.rawDepth; const FRAME_FIELDS = $29.FRAME_FIELDS; const P = $212; const Sky = $211.Sky; const Palette = $213.Palette; const Post = $214.Post; const FX = $215.FX; const m4Mul = $37.m4Mul; const m4Invert = $37.m4Invert; const viewFromBasis = $37.viewFromBasis; const cross = $37.cross; const norm = $37.norm; const dot = $37.dot; const clamp = $37.clamp; const DEG = $37.DEG; const sat = $37.sat; const smooth = $37.smooth;
 // Frame pipeline: shadows -> G-buffer -> AO -> reflections -> clouds -> lighting -> lamps -> effects -> TAA -> post.
 
 
@@ -24510,7 +24657,7 @@ class Renderer {
   }
 }
 
-$214 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $214;
+$216 = { QUALITY: QUALITY, sunTransmittance: sunTransmittance, Renderer: Renderer }; __reg["src/render/renderer.js"] = $216;
 }
 // ---- src/render/materials.js
 {
@@ -24532,11 +24679,11 @@ class Materials {
   }
 }
 
-$215 = { Materials: Materials }; __reg["src/render/materials.js"] = $215;
+$217 = { Materials: Materials }; __reg["src/render/materials.js"] = $217;
 }
 // ---- src/render/signs.js
 {
-const texture = $31.texture; const TRADES = $129.TRADES; const TRADE_LIST = $129.TRADE_LIST; const boardArt = $129.boardArt;
+const texture = $31.texture; const TRADES = $130.TRADES; const TRADE_LIST = $130.TRADE_LIST; const boardArt = $130.boardArt;
 // Far shop signs: forty of the same invented shops that src/street letters up close, in one 4 x 10 picture for the painted walls.
 
 
@@ -24551,7 +24698,7 @@ function signTexture() {
   return texture({ w: 2048, h: 1024, fmt: 'srgb8', data: c, mips: true, aniso: 8 });
 }
 
-$216 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $216;
+$218 = { signTexture: signTexture }; __reg["src/render/signs.js"] = $218;
 }
 // ---- src/render/boards.js
 {
@@ -24610,11 +24757,11 @@ class Boards {
   }
 }
 
-$217 = { Boards: Boards }; __reg["src/render/boards.js"] = $217;
+$219 = { Boards: Boards }; __reg["src/render/boards.js"] = $219;
 }
 // ---- src/game/environment.js
 {
-const sunTransmittance = $214.sunTransmittance; const DEG = $37.DEG; const damp = $37.damp; const norm = $37.norm; const smooth = $37.smooth; const sat = $37.sat;
+const sunTransmittance = $216.sunTransmittance; const DEG = $37.DEG; const damp = $37.damp; const norm = $37.norm; const smooth = $37.smooth; const sat = $37.sat;
 // Sun, moon, weather and light levels for the renderer. Real sky positions for Kolkata on the game's date.
 
 
@@ -24664,7 +24811,7 @@ class Environment {
   }
 }
 
-$218 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $218;
+$220 = { WEATHERS: WEATHERS, sunMoon: sunMoon, Environment: Environment }; __reg["src/game/environment.js"] = $220;
 }
 // ---- src/world/city.js
 {
@@ -24682,7 +24829,7 @@ const bldVAO = (d) => { const vb = buffer(new Uint8Array(d.vb)), i = ix(d), s = 
 const gndVAO = (d) => { const vb = buffer(new Uint8Array(d.vb)), i = ix(d), s = 20; return { ...i, vb, va: vao([{ b: vb, loc: 0, n: 4, type: $31.gl.SHORT, int: true, stride: s, off: 0 }, { b: vb, loc: 1, n: 1, type: $31.gl.FLOAT, stride: s, off: 8 }, { b: vb, loc: 2, n: 4, type: $31.gl.UNSIGNED_BYTE, int: true, stride: s, off: 12 }, { b: vb, loc: 3, n: 4, type: $31.gl.UNSIGNED_BYTE, int: true, stride: s, off: 16 }], i.ib) }; };
 const free = (g) => { if (!g) return; $31.gl.deleteVertexArray(g.va); freeBuffer(g.vb); freeBuffer(g.ib); };
 
-const NONE = [0, 0];
+const NONE = [0, 0], NOBODY = [1e6, 0, 0];
 class City {
   constructor(trees) {
     const dv = (vs) => FRAME + DEPTH_HEAD + vs.slice(FRAME.length); const lk = { LIFTK: LK };
@@ -24690,9 +24837,9 @@ class City {
     this.pG = new Program('ground', GND_VS, GND_FS, lk); this.pGc = new Program('groundcut', GND_VS, GND_FS, { ...lk, CUT: 1 }); this.pGf = new Program('groundfade', GND_VS, GND_FS, { ...lk, FADE: 1 }); this.pR = new Program('river', RIV_VS, RIV_FS); this.trees = trees; this.rVAO = $31.gl.createVertexArray();
     this.tiles = new Map(); this.regions = new Map(); this.pending = new Map(); this.regPending = new Set(); this.ver = 1; this.r0 = 1250; this.r1 = 3600; this.wakes = new Float32Array(96); this.fine = true; this.jobs = []; this.jobCb = new Map(); this.jobId = 0; this.onTile = null; this.onDrop = null; this.stats = {};
   }
-  start(buf, onReady) {
+  start(buf, onReady, infill = null, shrines = null) {
     this.workers = []; const nW = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 2)); let ready = 0;
-    for (let k = 0; k < nW; k++) { const w = new Worker(new URL('./worker.js', __url("src/world/city.js")), { type: 'module' }); w.busy = 0; w.onmessage = (e) => { const m = e.data; if (m.t === 'ready') { ready++; w.ok = true; if (k === 0) { this.info = m; this.land = texture({ w: m.land.N, h: m.land.N, data: m.land.d, mips: true }); this.sdfTex = texture({ w: m.sn, h: m.sn, fmt: 'r8', data: m.sdf }); } if (ready === nW) onReady(this.info); } else if (m.t === 'tile') { w.busy--; this.gotTile(m); } else if (m.t === 'region') { w.busy--; this.gotRegion(m); } else if (m.t === 'landmark') { w.busy--; this.onLandmark && this.onLandmark(m); } else if (m.t === 'job') { w.busy--; const cb = this.jobCb.get(m.id); this.jobCb.delete(m.id); cb && cb[0](m.r); } else if (m.t === 'error') { w.busy--; console.error('worker', m.msg); if (m.job) { const cb = this.jobCb.get(m.id); this.jobCb.delete(m.id); cb && cb[1](new Error(m.msg)); } } this.pumpJobs(); }; w.onerror = (e) => console.error('worker failed', e.message, e.filename, e.lineno); w.postMessage({ t: 'init', buf: buf.slice(0) }); this.workers.push(w); }
+    for (let k = 0; k < nW; k++) { const w = new Worker(new URL('./worker.js', __url("src/world/city.js")), { type: 'module' }); w.busy = 0; w.onmessage = (e) => { const m = e.data; if (m.t === 'ready') { ready++; w.ok = true; if (k === 0) { this.info = m; this.land = texture({ w: m.land.N, h: m.land.N, data: m.land.d, mips: true }); this.sdfTex = texture({ w: m.sn, h: m.sn, fmt: 'r8', data: m.sdf }); } if (ready === nW) onReady(this.info); } else if (m.t === 'tile') { w.busy--; this.gotTile(m); } else if (m.t === 'region') { w.busy--; this.gotRegion(m); } else if (m.t === 'landmark') { w.busy--; this.onLandmark && this.onLandmark(m); } else if (m.t === 'job') { w.busy--; const cb = this.jobCb.get(m.id); this.jobCb.delete(m.id); cb && cb[0](m.r); } else if (m.t === 'error') { w.busy--; console.error('worker', m.msg); if (m.job) { const cb = this.jobCb.get(m.id); this.jobCb.delete(m.id); cb && cb[1](new Error(m.msg)); } } this.pumpJobs(); }; w.onerror = (e) => console.error('worker failed', e.message, e.filename, e.lineno); w.postMessage({ t: 'init', buf: buf.slice(0), infill, shrines }); this.workers.push(w); }
   }
   sdf(x, z) { const n = this.info.sn, s = n / (2 * HALF), d = this.info.sdf; const fx = (x + HALF) * s - 0.5, fz = (z + HALF) * s - 0.5, i = Math.max(0, Math.min(n - 2, Math.floor(fx))), j = Math.max(0, Math.min(n - 2, Math.floor(fz))), u = fx - i, v = fz - j, k = j * n + i; return ((d[k] * (1 - u) + d[k + 1] * u) * (1 - v) + (d[k + n] * (1 - u) + d[k + n + 1] * u) * v - 128) * 0.75; }
   // Runs export `fn` of a module (URL relative to world/worker.js) in a worker: fn(C, args, tools) -> plain data. Low prio runs last.
@@ -24700,7 +24847,7 @@ class City {
   pumpJobs() { while (this.jobs.length && this.post(this.jobs[0])) this.jobs.shift(); }
   post(msg) { let w = null; for (const q of this.workers) if (q.ok && (!w || q.busy < w.busy)) w = q; if (!w || w.busy > 2) return false; w.busy++; w.postMessage(msg); return true; }
   gotTile(m) {
-    this.pending.delete(m.id); const old = this.tiles.get(m.id), keep = old && old.near; const i = m.id % NT, j = Math.floor(m.id / NT); const t = { id: m.id, gh: m.g.gh || null, lod: m.lod, x: i * TS - HALF + TS / 2, z: j * TS - HALF + TS / 2, b: m.b.n ? bldVAO(m.b) : null, g: gndVAO(m.g), top: m.top, water: m.g.water, lamps: m.g.lamps, stalls: m.g.stalls, coll: m.coll, props: m.props, born: old ? -10 : this.time, trees: this.trees.tileVAO(m.trees), tri: (m.b.n + m.g.n) / 3 };
+    this.pending.delete(m.id); const old = this.tiles.get(m.id), keep = old && old.near; const i = m.id % NT, j = Math.floor(m.id / NT); const t = { id: m.id, gh: m.g.gh || null, turf: m.g.turf || null, lod: m.lod, x: i * TS - HALF + TS / 2, z: j * TS - HALF + TS / 2, b: m.b.n ? bldVAO(m.b) : null, g: gndVAO(m.g), top: m.top, water: m.g.water, lamps: m.g.lamps, stalls: m.g.stalls, coll: m.coll, props: m.props, born: old ? -10 : this.time, trees: this.trees.tileVAO(m.trees), tri: (m.b.n + m.g.n) / 3 };
     if (m.g.fly) { t.fly = new StaticMesh(m.g.fly, [t.x, 0, t.z]); t.flyData = m.g.fly; } t.near = keep || [0, 0]; if (old) this.drop(old, true); this.tiles.set(m.id, t); this.onTile && this.onTile(t);
   }
   // Marks a 64 m block (0..63) of a tile as drawn by the near-street module, so its flat walls are skipped.
@@ -24732,6 +24879,7 @@ class City {
     if (!ht) { for (const t of T) if (t.fly && (!sh || ctx.cascade > 0)) { t.fly.draw(ctx); dc++; } for (const r of R) if (r.fly) { r.fly.draw(ctx); dc++; } }
     // trees
     if (!ht && this.trees.c0) { state.cull(null); if (g) { this.trees.gather(T.filter((t) => t.d < 110), c); } this.trees.drawNear(ctx, M.m0, M.m1); if (!sh || ctx.cascade > 0) { this.trees.begin(ctx); for (const t of T) { if (sh && ctx.cascade === 3 && t.d > 2200) continue; const fr = (t.d > 2600 ? 0.55 : t.d > 1700 ? 0.8 : 1) * Math.min(1, ctx.q.trees); this.trees.drawTile(t.trees, fr); dc++; } } state.cull(sh ? null : 'back'); }
+    if (g && this.meadow) { state.cull(null); tri += this.meadow.draw(ctx, M.m0, this.land, this.me || NOBODY); state.cull('back'); }
     if (g) {
       const Ug = { tM0: M.m0, tM1: M.m1, tLand: this.land }; const gd = (p, L, sc) => { if (!L.length) return; p.use(Ug); for (const t of L) { p.set({ uOff: [t.x - c[0], -c[1], t.z - c[2]], uScale: sc, uFade: 1 }); $31.gl.bindVertexArray(t.g.va); $31.gl.drawElements($31.gl.TRIANGLES, t.g.n, t.g.it, 0); dc++; tri += t.g.n / 3; } }; state.cull(null); const cuts = ctx.r ? ctx.r.cuts : [], over = (t) => cuts.some((k) => Math.abs(k.x - t.x) < 256 + k.hx + k.hz && Math.abs(k.z - t.z) < 256 + k.hx + k.hz); gd(this.pG, cuts.length ? T.filter((t) => !over(t)) : T, 32); if (cuts.length) gd(this.pGc, T.filter(over), 32); gd(this.pG, R, 16);
       this.pR.use({ tM0: M.m0, tM1: M.m1, tSdf: this.sdfTex, uWake: this.wakes }); $31.gl.bindVertexArray(this.rVAO); for (const r of [...T, ...R]) if (r.water) { const s = r.g && this.regions.get(r.id) === r ? 1024 : 256; this.pR.set({ uY: -3, uRect: [r.x - s, r.z - s, r.x + s, r.z + s], uOuter: 0 }); $31.gl.drawArrays($31.gl.TRIANGLE_STRIP, 0, 4); dc++; } this.pR.set({ uY: -0.6, uRect: [-90000, -90000, 90000, 90000], uOuter: 1 }); $31.gl.drawArrays($31.gl.TRIANGLE_STRIP, 0, 4); state.cull('back'); this.stats = { dc, tri: Math.round(tri), T: T.length, R: R.length };
@@ -24739,7 +24887,7 @@ class City {
   }
 }
 
-$219 = { City: City }; __reg["src/world/city.js"] = $219;
+$221 = { City: City }; __reg["src/world/city.js"] = $221;
 }
 // ---- src/world/trees.js
 {
@@ -24856,7 +25004,7 @@ class Trees {
   drawTile(t, frac = 1) { if (!t.n) return; $31.gl.bindVertexArray(t.va); $31.gl.drawArraysInstanced($31.gl.TRIANGLE_STRIP, 0, 4, Math.ceil(t.n * frac)); }
 }
 
-$220 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $220;
+$222 = { TREE_TYPES: TREE_TYPES, Trees: Trees }; __reg["src/world/trees.js"] = $222;
 }
 // ---- src/world/landmarks/kit.js
 {
@@ -24883,11 +25031,11 @@ const steps = (m, w, n, rise, run, z) => { for (let i = 0; i < n; i++) m.box(0, 
 function arcBlock(m, w, d, y0, y1, o) { const back = o.back || [M.GLASS, 0x30383c, { r: 1 }]; sides(m, w, d, (L, i) => { if (o.only && !o.only.includes(i)) { m.poly([[-L / 2, y0, 0], [L / 2, y0, 0], [L / 2, y1, 0], [-L / 2, y1, 0]]); return; } const n = Math.max(1, Math.round(L / o.bay)); m.arcade(-L / 2, L / 2, y0, y1, { n, w: o.w, h: o.h, sill: o.sill || 0, arch: o.arch !== false, depth: o.depth || 0.5, back, seg: o.seg || 7 }); }); if (o.top !== false) m.box(0, y1 - 0.02, 0, w, 0.02, d, { skip: 'bnsew' }); }
 const figure = (m, x, y, z, s) => { m.lathe([[0.34 * s, 0], [0.30 * s, 0.35 * s], [0.20 * s, 0.85 * s], [0.24 * s, 1.15 * s], [0.20 * s, 1.35 * s], [0.07 * s, 1.45 * s]], { x, y, z, seg: 8, crease: 80 }); m.sphere(x, y + 1.60 * s, z, 0.13 * s, 8, 6); m.beam([x - 0.2 * s, y + 1.3 * s, z], [x - 0.42 * s, y + 0.85 * s, z + 0.1 * s], 0.1 * s); m.beam([x + 0.2 * s, y + 1.3 * s, z], [x + 0.45 * s, y + 1.62 * s, z + 0.1 * s], 0.1 * s); };
 
-$221 = { Mesh: $28.Mesh, M: $30.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $221;
+$223 = { Mesh: $28.Mesh, M: $30.MAT_IDS, TAU: TAU, D2R: D2R, sides: sides, cornice: cornice, column: column, balustrade: balustrade, balRect: balRect, finial: finial, onion: onion, dome: dome, chhatri: chhatri, pediment: pediment, steps: steps, arcBlock: arcBlock, figure: figure }; __reg["src/world/landmarks/kit.js"] = $223;
 }
 // ---- src/world/landmarks/monuments.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $221.TAU; const D2R = $221.D2R; const sides = $221.sides; const cornice = $221.cornice; const column = $221.column; const balustrade = $221.balustrade; const balRect = $221.balRect; const finial = $221.finial; const onion = $221.onion; const dome = $221.dome; const chhatri = $221.chhatri; const pediment = $221.pediment; const steps = $221.steps; const arcBlock = $221.arcBlock; const figure = $221.figure;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $223.TAU; const D2R = $223.D2R; const sides = $223.sides; const cornice = $223.cornice; const column = $223.column; const balustrade = $223.balustrade; const balRect = $223.balRect; const finial = $223.finial; const onion = $223.onion; const dome = $223.dome; const chhatri = $223.chhatri; const pediment = $223.pediment; const steps = $223.steps; const arcBlock = $223.arcBlock; const figure = $223.figure;
 // Monuments and public buildings, modelled from their real plans and proportions.
 
 const GL = [M.GLASS, 0x3a4348, { r: 1 }], DARK = [M.PAINT, 0x1c1a18, { r: 1.8 }];
@@ -24924,20 +25072,19 @@ function gpo() { const m = new Mesh(), w = () => m.mat(M.PLASTER, 0xf1ece0); w()
 
 function highCourtTower() { const m = new Mesh(), b = () => m.mat(M.BRICK, 0xffdccb), s = () => m.mat(M.SANDSTONE, 0xeadcbc); b(); arcBlock(m, 11, 11, 0, 26, { bay: 11, w: 3.4, h: 7, sill: 14, depth: 0.7, back: GL }); arcBlock(m, 10.4, 10.4, 26, 43, { bay: 5.2, w: 1.7, h: 9.5, sill: 3, depth: 0.9, back: DARK }); s(); cornice(m, 11, 11, 25.6, 0.9, 0.5); cornice(m, 10.4, 10.4, 43, 1.2, 0.8); balRect(m, 11.4, 11.4, 44.2, 1.3); for (const x of [-1, 1]) for (const z of [-1, 1]) { m.lathe([[1.15, 0], [1.15, 44], [1.5, 44.6], [1.5, 45.4], [0.95, 45.6], [0.95, 48.6], [1.25, 48.9], [0.1, 56]], { x: x * 5.4, z: z * 5.4, seg: 8, crease: 20 }); } m.push().move(0, 0, 7); b(); m.arcade(-26, 26, 0, 9, { n: 9, w: 3.6, h: 6.4, arch: 1, depth: 3, z: 3, back: DARK }); s(); m.box(0, 9, 1.4, 53, 1.1, 4); m.pop(); return m; }
 
-function stPauls() { const m = new Mesh(), s = (c = 0xf0eadb) => m.mat(M.PLASTER, c); s(); const nave = (w, d, h, bay) => { arcBlock(m, w, d, 0, h, { bay, w: 1.9, h: h * 0.66, sill: h * 0.16, depth: 0.6, back: GL }); cornice(m, w, d, h, 0.8, 0.5); sides(m, w, d, (L) => { const n = Math.round(L / bay); for (let i = 0; i <= n; i++) { const x = -L / 2 + (i * L) / n; m.box(x, 0, 0.55, 0.85, h + 1.4, 1.1); m.lathe([[0.42, 0], [0.36, 0.5], [0.02, 2.4]], { x, y: h + 1.4, z: 0.55, seg: 6 }); } }); }; nave(72, 24, 13.5, 6); m.mat(M.ROOFGREY, 0xb8b4ac); m.push().move(0, 14.3, 0); m.poly([[-35, 0, 11], [35, 0, 11], [35, 5, 0], [-35, 5, 0]]); m.poly([[35, 0, -11], [-35, 0, -11], [-35, 5, 0], [35, 5, 0]]); m.poly([[35, 0, 11], [35, 0, -11], [35, 5, 0]]); m.poly([[-35, 0, -11], [-35, 0, 11], [-35, 5, 0]]); m.pop(); m.push().move(4, 0, 0); s(); nave(20, 38, 13.5, 6.4); m.push().move(0, 13.5, 0); arcBlock(m, 13, 13, 0, 11, { bay: 6.5, w: 1.8, h: 7, sill: 2, depth: 0.8, back: DARK }); cornice(m, 13, 13, 11, 0.9, 0.6); arcBlock(m, 12, 12, 11.9, 32, { bay: 4, w: 1.35, h: 14, sill: 3, depth: 0.9, back: DARK }); cornice(m, 12, 12, 32, 1.0, 0.7); balRect(m, 12.6, 12.6, 33, 1.4); for (const x of [-1, 1]) for (const z of [-1, 1]) m.lathe([[1.3, 0], [1.3, 33], [1.55, 33.4], [1.0, 34], [1.0, 38], [1.25, 38.4], [0.06, 47.5]], { x: x * 6, z: z * 6, seg: 8, crease: 20 }); for (const [x, z] of [[0, 6.2], [0, -6.2], [6.2, 0], [-6.2, 0]]) m.lathe([[0.6, 0], [0.5, 3], [0.03, 8]], { x, y: 33, z, seg: 6 }); m.pop(); m.pop(); return m; }
+function stPauls() { const m = new Mesh(), s = (c = 0xf0eadb) => m.mat(M.PLASTER, c); s(); const nave = (w, d, h, bay) => { arcBlock(m, w, d, 0, h, { bay, w: 1.9, h: h * 0.66, sill: h * 0.16, depth: 0.6, back: GL }); cornice(m, w, d, h, 0.8, 0.5); sides(m, w, d, (L) => { const n = Math.round(L / bay); for (let i = 0; i <= n; i++) { const x = -L / 2 + (i * L) / n; m.box(x, 0, 0.55, 0.85, h + 1.4, 1.1); m.lathe([[0.42, 0], [0.36, 0.5], [0.02, 2.4]], { x, y: h + 1.4, z: 0.55, seg: 6 }); } }); }; nave(72, 24, 13.5, 6); m.mat(M.ROOFGREY, 0x858688); m.push().move(0, 14.3, 0); m.poly([[-35, 0, 11], [35, 0, 11], [35, 5, 0], [-35, 5, 0]]); m.poly([[35, 0, -11], [-35, 0, -11], [-35, 5, 0], [35, 5, 0]]); m.poly([[35, 0, 11], [35, 0, -11], [35, 5, 0]]); m.poly([[-35, 0, -11], [-35, 0, 11], [-35, 5, 0]]); m.pop(); m.push().move(12, 0, 0); s(); nave(20, 38, 13.5, 6.4); m.push().move(0, 13.5, 0); arcBlock(m, 13, 13, 0, 11, { bay: 6.5, w: 1.8, h: 7, sill: 2, depth: 0.8, back: DARK }); cornice(m, 13, 13, 11, 0.9, 0.6); arcBlock(m, 12, 12, 11.9, 32, { bay: 4, w: 1.35, h: 14, sill: 3, depth: 0.9, back: DARK }); cornice(m, 12, 12, 32, 1.0, 0.7); balRect(m, 12.6, 12.6, 33, 1.4); for (const x of [-1, 1]) for (const z of [-1, 1]) m.lathe([[1.3, 0], [1.3, 33], [1.55, 33.4], [1.0, 34], [1.0, 38], [1.25, 38.4], [0.06, 47.5]], { x: x * 6, z: z * 6, seg: 8, crease: 20 }); for (const [x, z] of [[0, 6.2], [0, -6.2], [6.2, 0], [-6.2, 0]]) m.lathe([[0.6, 0], [0.5, 3], [0.03, 8]], { x, y: 33, z, seg: 6 }); m.pop(); m.pop(); return m; }
 
 function shaheedMinar() { const m = new Mesh(); m.mat(M.SANDSTONE, 0xf2e8d2); m.box(0, 0, 0, 13, 1.2, 13); m.box(0, 1.2, 0, 9.4, 6.4, 9.4); cornice(m, 9.4, 9.4, 7.6, 1.2, 0.7); m.mat(M.PAINT, 0x17130f); m.box(0, 1.2, 4.72, 1.5, 3, 0.1); m.mat(M.PLASTER, 0xf5eede); const pr = [[3.5, 8.8], [3.3, 9.6], [2.85, 10.2], [2.35, 36.6], [2.9, 37.2], [3.7, 38.0], [3.7, 38.4], [2.15, 38.6], [2.05, 43.0], [2.6, 43.5], [3.1, 44.1], [3.1, 44.4], [1.9, 44.6], [1.85, 45.8]]; const seg = 48; for (let k = 0; k < 1; k++) m.lathe(pr, { seg, crease: 25 }); for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; m.beam([Math.cos(a) * 2.82, 10.4, -Math.sin(a) * 2.82], [Math.cos(a) * 2.36, 36.4, -Math.sin(a) * 2.36], 0.34, 0.34); } m.mat(M.STEEL, 0x2c2c2a); for (const [y, r] of [[38.4, 3.55], [44.4, 2.95]]) { m.torus(0, y + 1.05, 0, r, 0.05, 32, 5); for (let i = 0; i < 28; i++) { const a = (i / 28) * TAU; m.cyl(Math.cos(a) * r, y, -Math.sin(a) * r, 0.03, 0.03, 1.05, 4, { open: true }); } } m.mat(M.STEEL, 0x4b5a48, { r: 0.8, metal: 0.3 }); onion(m, 0, 45.8, 0, 1.95, 2.9, 24); return m; }
 
 function planetarium() { const m = new Mesh(); m.mat(M.PLASTER, 0xf3efe4); m.lathe([[25.5, 0], [25.5, 1.0], [23.4, 1.1], [23.4, 6.2], [24.8, 6.5], [24.8, 7.4], [22.6, 7.6], [22.6, 9.4]], { seg: 64, crease: 25 }); for (let i = 0; i < 40; i++) { const a = (i / 40) * TAU; m.push().rotY(a); m.mat(...GL); m.box(23.45, 1.8, 0, 0.12, 3.2, 1.9); m.mat(M.PLASTER, 0xf3efe4); m.box(23.9, 1.1, 1.85, 1.0, 5.2, 0.5); m.pop(); } m.dome(0, 9.4, 0, 21.6, 17.2, 64, 18, { crease: 80 }); m.mat(M.PLASTER, 0xe6dcc4); for (const y of [10.4, 12.6]) m.torus(0, y, 0, 21.7 * Math.sqrt(1 - ((y - 9.4) / 17.2) ** 2) + 0.12, 0.28, 64, 6); m.box(0, 26.2, 0, 4.4, 1.7, 4.4); m.box(0, 27.9, 0, 5.2, 0.5, 5.2); for (let k = 0; k < 3; k++) m.lathe([[0.2, 0], [1.9 - k * 0.45, 0.15], [1.9 - k * 0.45, 0.4], [0.2, 0.7]], { y: 29 + k * 1.1, seg: 20 }); m.cyl(0, 28.3, 0, 0.18, 0.1, 5.4, 8); m.push().move(0, 0, 24); m.mat(M.SANDSTONE, 0xe6d6b4); for (const x of [-3.2, 3.2]) m.bbox(x, 0, 2.4, 1.1, 8.6, 1.1, 0.1); for (const y of [6.4, 7.6, 8.8]) m.bbox(0, y, 2.4, 10.4, 0.6, 0.8, 0.15); m.pop(); return m; }
 
 // curved-cornice Bengal temple forms
-function chala(m, w, y, h, over, seg = 8) { const N = seg, k = w / 2 + over; for (let q = 0; q < 4; q++) { m.push().rotY((q * Math.PI) / 2); const eave = (t) => y + 0.55 * w * 0.16 * (1 - (2 * t - 1) ** 2); let pr = null; for (let j = 0; j <= 5; j++) { const s = j / 5, row = []; for (let i = 0; i <= N; i++) { const t = i / N, x = (2 * t - 1) * k * (1 - s * 0.97), z = k * (1 - s * 0.97); const yy = eave(t) * (1 - s) + (y + h) * s + Math.sin(s * Math.PI) * h * 0.22; row.push([x, yy, z]); } if (pr) for (let i = 0; i < N; i++) m.poly([pr[i], pr[i + 1], row[i + 1], row[i]]); pr = row; } m.pop(); } }
+function chala(m, w, y, h, over, seg = 8) { const N = seg, k = w / 2 + over; for (let q = 0; q < 4; q++) { m.push().rotY((q * Math.PI) / 2); const eave = (t) => y + 0.55 * w * 0.16 * (1 - (2 * t - 1) ** 2); let pr = null; for (let j = 0; j <= 5; j++) { const s = j / 5, row = []; for (let i = 0; i <= N; i++) { const t = i / N, x = (2 * t - 1) * k * (1 - s * 0.97), z = k * (1 - s * 0.97); const yy = eave(t) * (1 - s) + (y + h) * s + Math.sin(s * Math.PI) * h * 0.22; row.push([x, yy, z]); } if (pr) for (let i = 0; i < N; i++) m.poly([pr[i], pr[i + 1], row[i + 1], row[i]]); pr = row; } { const s = (1 - w / 2 / k) / 0.97, z = w / 2, top = (u) => eave(u) * (1 - s) + (y + h) * s + Math.sin(s * Math.PI) * h * 0.22 - 0.03; for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N, xa = (2 * a - 1) * z, xb = (2 * b - 1) * z, ea = (2 * a - 1) * k, eb = (2 * b - 1) * k; m.poly([[xa, y - 0.02, z], [xb, y - 0.02, z], [xb, top(b), z], [xa, top(a), z]]); m.poly([[xa, top(a), z], [xb, top(b), z], [eb, eave(b) - 0.02, k], [ea, eave(a) - 0.02, k]]); } } m.pop(); } }
 function ratna(m, x, y, z, w, h) { m.push().move(x, y, z); arcBlock(m, w, w, 0, h * 0.42, { bay: w, w: w * 0.42, h: h * 0.32, sill: 0.02, depth: w * 0.12, back: DARK, seg: 6 }); cornice(m, w, w, h * 0.42, h * 0.05, w * 0.06); m.lathe([[w * 0.62, 0], [w * 0.60, h * 0.10], [w * 0.50, h * 0.24], [w * 0.32, h * 0.38], [w * 0.14, h * 0.47], [w * 0.16, h * 0.50], [0.03, h * 0.62]], { y: h * 0.46, seg: 12, crease: 24 }); m.pop(); }
 function dakshineswar() { const m = new Mesh(), w = () => m.mat(M.PLASTER, 0xf6f0de), r = () => m.mat(M.PLASTER, 0xb5553a); m.mat(M.GHAT, 0xd8d0c4); m.box(0, 0, 0, 74, 0.7, 118); m.push().move(12, 0.7, -14); w(); m.box(0, 0, 0, 19, 2.6, 19); r(); m.box(0, 2.5, 0, 19.3, 0.22, 19.3); steps(m, 7, 8, 0.32, 0.4, 9.5); w(); arcBlock(m, 14.4, 14.4, 2.6, 10.4, { bay: 4.8, w: 2.6, h: 5.2, sill: 0.1, depth: 1.2, back: DARK }); r(); m.box(0, 9.0, 0, 14.8, 0.28, 14.8); w(); chala(m, 14.4, 10.4, 2.6, 0.7); for (const a of [-1, 1]) for (const b of [-1, 1]) ratna(m, a * 5.6, 11.4, b * 5.6, 2.5, 9.2); arcBlock(m, 9.2, 9.2, 11.2, 16.6, { bay: 3.1, w: 1.5, h: 3.6, sill: 0.2, depth: 0.7, back: DARK }); r(); m.box(0, 15.7, 0, 9.5, 0.22, 9.5); w(); chala(m, 9.2, 16.6, 1.8, 0.5); for (const a of [-1, 1]) for (const b of [-1, 1]) ratna(m, a * 3.5, 17.2, b * 3.5, 2.0, 7.6); ratna(m, 0, 17.4, 0, 4.4, 14.2); m.pop(); // twelve river-side shrines
-  for (let i = 0; i < 12; i++) { m.push().move(-30, 0.7, -52 + i * 9.2 + (i > 5 ? 5 : 0)); w(); m.box(0, 0, 0, 6.8, 1.0, 6.8); arcBlock(m, 5.4, 5.4, 1.0, 5.0, { bay: 5.4, w: 1.5, h: 2.7, sill: 0, depth: 0.5, back: DARK }); r(); m.box(0, 4.4, 0, 5.6, 0.18, 5.6); w(); chala(m, 5.4, 5.0, 2.2, 0.5); m.box(0, 6.2, 0, 3.0, 1.2, 3.0); chala(m, 3.0, 7.4, 1.7, 0.35); finial(m, 0, 9.0, 0, 0.5); m.pop(); } w(); m.push().move(12, 0.7, 24); arcBlock(m, 16, 24, 0, 6.6, { bay: 4, w: 2.5, h: 4.8, sill: 0, depth: 0.9, back: DARK }); cornice(m, 16, 24, 6.6, 0.8, 0.5); balRect(m, 16.4, 24.4, 7.4, 0.9); m.pop(); m.push().move(12, 0.7, -44); arcBlock(m, 14, 14, 0, 7, { bay: 3.5, w: 2, h: 5, sill: 0, depth: 0.7, back: DARK }); chala(m, 14, 7, 2, 0.5); for (const a of [-1, 1]) for (const b of [-1, 1]) ratna(m, a * 5, 7.4, b * 5, 1.7, 5.4); ratna(m, 0, 8.6, 0, 2.4, 7.6); m.pop(); return m; }
-function kalighat() { const m = new Mesh(); m.mat(M.PLASTER, 0xe9e2cd); m.box(0, 0, 0, 26, 1.0, 26); arcBlock(m, 16.5, 16.5, 1.0, 13, { bay: 5.5, w: 2.0, h: 5, sill: 0.4, depth: 0.6, back: DARK }); m.mat(M.PLASTER, 0x8e3a30); m.box(0, 11.8, 0, 16.9, 0.5, 16.9); m.mat(M.STEEL, 0x9fb0a6, { r: 0.9 }); chala(m, 16.5, 13, 6.4, 1.1, 12); m.mat(M.PLASTER, 0xe9e2cd); m.box(0, 16.4, 0, 9.4, 3.6, 9.4); m.mat(M.STEEL, 0x9fb0a6, { r: 0.9 }); chala(m, 9.4, 20, 5.0, 0.8, 12); m.mat(M.STEEL, 0xd8b040, { r: 0.5, metal: 0.8 }); for (const x of [-1.2, 0, 1.2]) finial(m, x, 24.4 - Math.abs(x) * 0.3, 0, 0.8); m.push().move(0, 0, 19); m.mat(M.PLASTER, 0xe9e2cd); arcBlock(m, 12, 9, 0, 6, { bay: 4, w: 2.6, h: 4.4, sill: 0, depth: 0.7, back: DARK }); cornice(m, 12, 9, 6, 0.7, 0.5); m.pop(); return m; }
-function belurMath() { const m = new Mesh(), s = () => m.mat(M.SANDSTONE, 0xf0cfa4), g = () => m.mat(M.STEEL, 0xd9b24a, { r: 0.5, metal: 0.8 }); s(); m.box(0, 0, 0, 30, 1.6, 72); steps(m, 14, 8, 0.2, 0.42, 36); m.push().move(0, 1.6, 8); arcBlock(m, 21, 46, 0, 12, { bay: 4.6, w: 2.1, h: 7.4, sill: 0.8, depth: 0.9, back: GL }); cornice(m, 21, 46, 12, 1.2, 0.9); balRect(m, 21.8, 46.8, 13.2, 1.1); m.mat(M.SANDSTONE, 0xe8c090); m.dome(0, 13.2, -4, 7.4, 4.6, 32, 8, { crease: 80 }); s(); m.pop(); m.push().move(0, 1.6, -22); arcBlock(m, 25, 25, 0, 16, { bay: 5, w: 2.4, h: 9.4, sill: 1, depth: 1, back: GL }); cornice(m, 25, 25, 16, 1.4, 1.0); for (const a of [-1, 1]) for (const b of [-1, 1]) { chhatri(m, a * 10, 17.4, b * 10, 2.2, 8.2, 8, 14); g(); finial(m, a * 10, 25.4, b * 10, 0.8); s(); } m.lathe([[8.6, 0], [8.6, 5.6], [9.4, 6.0], [9.4, 6.8]], { y: 17.4, seg: 32, crease: 25 }); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; column(m, Math.cos(a) * 9, 17.4, -Math.sin(a) * 9, 0.4, 5.6, 8, 1); } onion(m, 0, 24.2, 0, 8.2, 9.6, 36); g(); finial(m, 0, 33.4, 0, 1.5); m.pop(); m.push().move(0, 1.6, 33.5); s(); m.arcade(-11, 11, 0, 15.5, { n: 1, w: 5.6, h: 10.6, arch: 1, depth: 2.4, z: 2.6, seg: 14, back: DARK }); m.box(0, 0, -0.4, 22, 15.5, 5.6, { skip: 's' }); cornice(m, 22, 6.4, 15.5, 1.2, 0.8); for (let k = 0; k < 3; k++) { m.box(0, 16.7 + k * 2.5, 0, 13 - k * 3.4, 2.5, 5.2 - k * 0.9); } for (const x of [-8.4, 8.4]) { chhatri(m, x, 16.7, 0, 1.7, 6.4, 8, 12); } g(); finial(m, 0, 24.0, 0, 1.2); m.pop(); return m; }
-function nakhoda() { const m = new Mesh(), r = () => m.mat(M.SANDSTONE, 0xd98a68), g = () => m.mat(M.PAINT, 0x4f8f6a, { r: 0.9 }), w = () => m.mat(M.MARBLE, 0xf3eee2); r(); for (let k = 0; k < 4; k++) { arcBlock(m, 44 - k * 0.6, 30 - k * 0.6, k * 5.2, k * 5.2 + 5.2, { bay: 4.0, w: 2.0, h: 3.7, sill: 0.4, depth: 0.7, back: DARK }); w(); m.box(0, k * 5.2 + 5.0, 0, 44.6 - k * 0.6, 0.3, 30.6 - k * 0.6); r(); } cornice(m, 42, 28, 20.8, 1, 0.7); balRect(m, 43, 29, 21.8, 1.2); for (const s of [-1, 1]) { m.push().move(s * 15, 0, 14.4); r(); m.lathe([[2.4, 0], [2.3, 22], [3.1, 22.7], [3.1, 23.3], [2.1, 23.5], [1.95, 33], [2.7, 33.6], [2.7, 34.2], [1.7, 34.4], [1.6, 40], [2.2, 40.4], [2.2, 40.8]], { seg: 16, crease: 20 }); g(); onion(m, 0, 40.8, 0, 1.75, 3.6, 16); m.pop(); } for (let i = 0; i < 9; i++) for (const z of [-1, 1]) { const x = -20 + i * 5; if (z > 0 && Math.abs(Math.abs(x) - 15) < 2) continue; r(); m.cyl(x, 21.8, z * 13.8, 0.6, 0.5, 4.6, 8); g(); onion(m, x, 26.4, z * 13.8, 0.7, 1.4, 10); } r(); m.lathe([[7.4, 0], [7.4, 5.2], [8.0, 5.6], [8.0, 6.2]], { y: 21.8, seg: 24, crease: 25 }); g(); onion(m, 0, 28, 0, 7.4, 8.4, 32); for (const s of [-1, 1]) { r(); m.cyl(s * 12, 21.8, -2, 3.6, 3.6, 3, 16); g(); onion(m, s * 12, 24.8, -2, 3.8, 4.4, 20); } r(); m.arcade(-6.5, 6.5, 0, 19, { n: 1, w: 6, h: 13.4, arch: 1, depth: 2.4, z: 16.6, seg: 14, back: DARK }); m.box(0, 0, 15.2, 13, 19, 2.6, { skip: 's' }); w(); cornice(m, 13, 5, 0, 0.01, 0.01); return m; }
+  for (let i = 0; i < 12; i++) { m.push().move(-30, 0.7, -52 + i * 9.2 + (i > 5 ? 5 : 0)); w(); m.box(0, 0, 0, 6.8, 1.0, 6.8); arcBlock(m, 5.4, 5.4, 1.0, 5.0, { bay: 5.4, w: 1.5, h: 2.7, sill: 0, depth: 0.5, back: DARK }); r(); m.box(0, 4.4, 0, 5.6, 0.18, 5.6); w(); chala(m, 5.4, 5.0, 2.2, 0.5); m.box(0, 6.2, 0, 3.0, 1.2, 3.0); chala(m, 3.0, 7.4, 1.7, 0.35); finial(m, 0, 9.0, 0, 0.5); m.pop(); } w(); m.push().move(12, 0.7, 24); arcBlock(m, 16, 24, 0, 6.6, { bay: 4, w: 2.5, h: 4.8, sill: 0, depth: 0.9, back: DARK }); cornice(m, 16, 24, 6.6, 0.8, 0.5); balRect(m, 16.4, 24.4, 7.4, 0.9); m.pop(); m.push().move(12, 0.7, -42); m.box(0, 0, 0, 23, 1.0, 16); steps(m, 8, 5, 0.2, 0.36, 8); arcBlock(m, 15, 11, 1.0, 6.6, { bay: 3.6, w: 1.7, h: 3.8, sill: 0, depth: 0.7, back: DARK }); for (let i = 0; i < 8; i++) for (const z of [-7.2, 7.2]) column(m, -10.8 + i * 3.086, 1.0, z, 0.32, 4.8, 10); for (const x of [-10.8, 10.8]) for (const z of [-2.4, 2.4]) column(m, x, 1.0, z, 0.32, 4.8, 10); m.box(0, 5.8, 0, 22.6, 0.8, 15.6); r(); m.box(0, 6.0, 0, 22.8, 0.2, 15.8); w(); cornice(m, 22.4, 15.4, 6.6, 0.7, 0.5); balRect(m, 22.6, 15.6, 7.3, 0.9); m.pop(); // the open court is closed on three sides by rows of rooms
+  const rooms = (x, z, W, D, face) => { m.push().move(x, 0.7, z); w(); arcBlock(m, W, D, 0, 4.4, { bay: 3.4, w: 1.6, h: 2.9, sill: 0, depth: 0.6, back: DARK, only: face }); r(); m.box(0, 3.7, 0, W + 0.1, 0.2, D + 0.1); w(); cornice(m, W, D, 4.4, 0.5, 0.4); balRect(m, W, D, 4.9, 0.8); m.pop(); }; rooms(33.4, 0, 6, 114, [3]); rooms(3.8, -55.5, 53, 5.6, [0]); rooms(-9.7, 55.5, 26, 5.6, [2]); rooms(20.8, 55.5, 19, 5.6, [2]); return m; }
+function belurMath() { const m = new Mesh(), s = () => m.mat(M.SANDSTONE, 0xf0cfa4), g = () => m.mat(M.STEEL, 0xd9b24a, { r: 0.5, metal: 0.8 }); s(); m.box(0, 0, 0, 30, 1.6, 72); steps(m, 14, 8, 0.2, 0.42, 36); m.push().move(0, 1.6, 8); arcBlock(m, 21, 46, 0, 12, { bay: 4.6, w: 2.1, h: 7.4, sill: 0.8, depth: 0.9, back: GL }); cornice(m, 21, 46, 12, 1.2, 0.9); balRect(m, 21.8, 46.8, 13.2, 1.1); m.mat(M.SANDSTONE, 0xf3dfc0); { const R = 7.6, h = 5.2, n = 12, a0 = -22.4, a1 = 22.4, q = (k) => [Math.cos((k / n) * Math.PI) * R, 13.2 + Math.sin((k / n) * Math.PI) * h]; const e = []; for (let k = 0; k < n; k++) { const [x0, y0] = q(k), [x1, y1] = q(k + 1); m.poly([[x0, y0, a1], [x0, y0, a0], [x1, y1, a0], [x1, y1, a1]]); } for (let k = 0; k <= n; k++) e.push(q(k)); m.poly(e.map(([x, y]) => [x, y, a1])); m.poly(e.slice().reverse().map(([x, y]) => [x, y, a0])); for (let i = 0; i < 9; i++) { const z = a0 + 2.8 + i * 4.9; for (const o of [-1, 1]) m.box(o * 8.6, 13.2, z, 1.2, 1.7, 1.5); } } s(); m.pop(); m.push().move(0, 1.6, -22); arcBlock(m, 25, 25, 0, 16, { bay: 5, w: 2.4, h: 9.4, sill: 1, depth: 1, back: GL }); cornice(m, 25, 25, 16, 1.4, 1.0); for (const a of [-1, 1]) for (const b of [-1, 1]) { chhatri(m, a * 10, 17.4, b * 10, 2.2, 8.2, 8, 14); g(); finial(m, a * 10, 25.4, b * 10, 0.8); s(); } m.lathe([[8.6, 0], [8.6, 5.6], [9.4, 6.0], [9.4, 6.8]], { y: 17.4, seg: 32, crease: 25 }); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; column(m, Math.cos(a) * 9, 17.4, -Math.sin(a) * 9, 0.4, 5.6, 8, 1); } onion(m, 0, 24.2, 0, 8.2, 9.6, 36); g(); finial(m, 0, 33.4, 0, 1.5); m.pop(); m.push().move(0, 1.6, 33.5); s(); m.arcade(-11, 11, 0, 15.5, { n: 1, w: 5.6, h: 10.6, arch: 1, depth: 2.4, z: 2.6, seg: 14, back: DARK }); m.box(0, 0, -0.4, 22, 15.5, 5.6, { skip: 's' }); cornice(m, 22, 6.4, 15.5, 1.2, 0.8); { m.mat(M.SANDSTONE, 0xf6dfba); for (const o of [-1, 1]) { for (const x of [4.1, 10.4]) { m.box(o * x, 0, 2.75, 0.9, 15.5, 0.5); column(m, o * x, 0, 3.2, 0.42, 9.8, 12); } m.box(o * 7.25, 9.9, 2.85, 7.2, 0.5, 0.7); for (const y of [1.6, 11.0]) { m.mat(...DARK); m.box(o * 7.25, y, 2.62, 2.2, y > 5 ? 2.4 : 5.2, 0.1); m.mat(M.SANDSTONE, 0xf6dfba); m.box(o * 7.25, y - 0.35, 2.8, 3.4, 0.35, 0.9); m.lathe([[1.7, 0], [1.5, 0.5], [0.5, 1.1], [0.05, 1.7]], { x: o * 7.25, y: y + (y > 5 ? 2.4 : 5.2), z: 2.7, seg: 10, crease: 60 }); for (const q of [-1.35, 1.35]) m.box(o * 7.25 + q, y, 2.8, 0.3, y > 5 ? 2.4 : 5.2, 0.5); } } m.box(0, 13.4, 2.85, 21.6, 0.5, 0.7); for (let i = 0; i < 11; i++) m.box(-10 + i * 2, 14.2, 2.75, 0.9, 0.7, 0.5); s(); } for (let k = 0; k < 3; k++) { m.box(0, 16.7 + k * 2.5, 0, 13 - k * 3.4, 2.5, 5.2 - k * 0.9); } for (const x of [-8.4, 8.4]) { chhatri(m, x, 16.7, 0, 1.7, 6.4, 8, 12); } g(); finial(m, 0, 24.0, 0, 1.2); m.pop(); return m; }
 
 function edenGardens() { const m = new Mesh(); const N = 56; const ring = (r0, y0, r1, y1, mt, seats) => { for (let i = 0; i < N; i++) { const a0 = (i / N) * TAU, a1 = ((i + 1) / N) * TAU; if (seats) { const T = 11; m.mat(...(i % 7 < 1 ? [M.CONCRETE, 0xc9c5ba] : mt)); for (let k = 0; k < T; k++) { const u0 = k / T, u1 = (k + 1) / T, ra = r0 + (r1 - r0) * u0, rb = r0 + (r1 - r0) * u1, yb = y0 + (y1 - y0) * u1, ya = y0 + (y1 - y0) * u0; const P = (r, y, a) => [Math.cos(a) * r * 1.02, y, -Math.sin(a) * r]; m.poly([P(ra, ya, a1), P(ra, ya, a0), P(ra, yb, a0), P(ra, yb, a1)], 0.8); m.poly([P(ra, yb, a1), P(ra, yb, a0), P(rb, yb, a0), P(rb, yb, a1)]); } } else { m.mat(...mt); const P = (r, y, a) => [Math.cos(a) * r * 1.02, y, -Math.sin(a) * r]; m.poly([P(r0, y0, a1), P(r0, y0, a0), P(r1, y1, a0), P(r1, y1, a1)]); m.poly([P(r1, y1, a1), P(r1, y1, a0), P(r0, y0, a0), P(r0, y0, a1)]); } } };
   m.mat(M.GRASS, 0xd8ffd0); m.push().scale(1.02, 1, 1); m.lathe([[0.01, 0.14], [74, 0.12]], { seg: 64 }); m.pop(); m.mat(M.SAND, 0xffffff); m.box(0, 0.13, 0, 3.6, 0.06, 24); m.mat(M.PAINT, 0xf5f5f5); m.torus(0, 0.2, 0, 70, 0.14, 72, 5); ring(76, 1.2, 97, 11.5, [M.PAINT, 0x3d6fa8, { r: 1.4 }], 1); ring(75.4, 0, 75.6, 2.2, [M.PAINT, 0x20407a]); ring(97, 11.5, 97, 14.6, [M.CONCRETE, 0xb5b0a4]); ring(95, 15.2, 118, 30, [M.PAINT, 0xc9a23c, { r: 1.4 }], 1); ring(95, 14.2, 95, 16.4, [M.PAINT, 0xe8e4da]); ring(120, 0, 120, 31.5, [M.CONCRETE, 0xc9c3b4]); ring(97, 14.2, 120, 14.2, [M.CONCRETE, 0xa8a398]); m.mat(M.CONCRETE, 0xd0cabb); for (let i = 0; i < N; i++) { const a = (i / N) * TAU, c = Math.cos(a) * 1.02, s = -Math.sin(a); m.beam([c * 121.5, 0, s * 121.5], [c * 119.5, 33, s * 119.5], 0.9, 1.6); if (i % 14 > 1) { m.beam([c * 120, 32.6, s * 120], [c * 92, 37.5, s * 92], 0.4, 0.9); } } for (let i = 0; i < N; i++) if (i % 14 > 1 && (i + 1) % 14 !== 0 && (i + 1) % 14 !== 1) { const a0 = (i / N) * TAU, a1 = ((i + 1) / N) * TAU, P = (r, y, a) => [Math.cos(a) * r * 1.02, y, -Math.sin(a) * r]; m.mat(M.TIN, 0xf4f4f0, { r: 0.9 }); m.poly([P(121, 33.4, a0), P(121, 33.4, a1), P(91, 38.3, a1), P(91, 38.3, a0)]); m.poly([P(121, 33.3, a1), P(121, 33.3, a0), P(91, 38.2, a0), P(91, 38.2, a1)], 0.7); }
@@ -24955,11 +25102,11 @@ function scienceDome() { const m = new Mesh(); m.mat(M.CONCRETE, 0xd8d4c8); m.cy
 function talaTank() { const m = new Mesh(); m.mat(M.STEEL, 0x7d8f86, { r: 1.2 }); m.box(0, 28, 0, 97, 5.5, 97); m.mat(M.STEEL, 0x6d7f76); for (let i = 0; i < 24; i++) for (const s of [-1, 1]) { m.box(-47 + i * 4.1, 28, s * 48.7, 0.25, 5.5, 0.35); m.box(s * 48.7, 28, -47 + i * 4.1, 0.35, 5.5, 0.25); } for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) { const x = -46 + i * 7.67, z = -46 + j * 7.67; m.cyl(x, 0, z, 0.32, 0.32, 28, 6, { open: true }); if (i < 12 && (j === 0 || j === 12)) { m.beam([x, 1, z], [x + 7.67, 27, z], 0.16); m.beam([x + 7.67, 1, z], [x, 27, z], 0.16); } if (j < 12 && (i === 0 || i === 12)) { m.beam([x, 1, z], [x, 27, z + 7.67], 0.16); m.beam([x, 1, z + 7.67], [x, 27, z], 0.16); } } return m; }
 function rajBhavanDome() { const m = new Mesh(); m.mat(M.PLASTER, 0xf4efe2); m.lathe([[9, 0], [9, 5], [9.8, 5.4], [9.8, 6.2], [8.6, 6.4]], { seg: 32, crease: 25 }); for (let i = 0; i < 14; i++) { const a = (i / 14) * TAU; column(m, Math.cos(a) * 9.3, 0, -Math.sin(a) * 9.3, 0.38, 5.2, 8, 1); } m.mat(M.STEEL, 0x9aa49c, { r: 0.8 }); m.dome(0, 6.4, 0, 8.7, 6.2, 36, 10, { crease: 80 }); figure(m, 0, 12.5, 0, 1.6); return m; }
 
-$222 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, dakshineswar: dakshineswar, kalighat: kalighat, belurMath: belurMath, nakhoda: nakhoda, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $222;
+$224 = { victoriaMemorial: victoriaMemorial, howrahStation: howrahStation, writersBuilding: writersBuilding, gpo: gpo, highCourtTower: highCourtTower, stPauls: stPauls, shaheedMinar: shaheedMinar, planetarium: planetarium, chala: chala, ratna: ratna, dakshineswar: dakshineswar, belurMath: belurMath, edenGardens: edenGardens, saltLakeStadium: saltLakeStadium, biswaBanglaGate: biswaBanglaGate, tower42: tower42, clockTower: clockTower, prinsepGhat: prinsepGhat, scienceDome: scienceDome, talaTank: talaTank, rajBhavanDome: rajBhavanDome }; __reg["src/world/landmarks/monuments.js"] = $224;
 }
 // ---- src/world/landmarks/bridges.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $221.TAU;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $223.TAU;
 // The four great river crossings, modelled along their surveyed axes.
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -25017,11 +25164,11 @@ function niveditaSetu() {
   m.mat(M.PAINT, 0xe8e6dc); m.box(0, H, 0, L * 2, 0.7, 1.4); for (let k = 0; k <= n; k++) { const x = -L + k * sp; m.mat(M.CONCRETE, 0xc4c0b5); for (const z of [-4.2, 4.2]) m.bbox(x, -9, z, 4.4, H + 5.8, 3.4, 0.5); m.box(x, -9, 0, 9, 7.4, 18); if (k && k < n) { m.mat(M.CONCRETE, 0xe6e2d6); m.bbox(x, H, 0, 3.0, 14.5, 1.3, 0.3); m.mat(M.PAINT, 0xf0ede0, { r: 0.7 }); for (const d of [-1, 1]) for (let c = 1; c <= 8; c++) m.tube([[x + d * 0.8, H + 6.0 + c * 1.0, 0], [x + d * (12 + c * 5), H + 0.7, 0]], 0.12, 6); m.mat(M.PAINT, 0xffd28a, { e: 0.4, night: 1 }); m.box(x, H + 14.5, 0, 0.5, 0.4, 0.5); } } return m;
 }
 
-$223 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $223;
+$225 = { howrahBridge: howrahBridge, vidyasagarSetu: vidyasagarSetu, ballyBridge: ballyBridge, niveditaSetu: niveditaSetu }; __reg["src/world/landmarks/bridges.js"] = $225;
 }
 // ---- src/world/landmarks/civic.js
 {
-const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $221.TAU; const balustrade = $221.balustrade; const column = $221.column; const finial = $221.finial; const onion = $221.onion; const dome = $221.dome; const chhatri = $221.chhatri; const pediment = $221.pediment; const figure = $221.figure; const PLANS = $124.PLANS;
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $223.TAU; const balustrade = $223.balustrade; const column = $223.column; const finial = $223.finial; const onion = $223.onion; const dome = $223.dome; const chhatri = $223.chhatri; const pediment = $223.pediment; const figure = $223.figure; const PLANS = $124.PLANS;
 // Public buildings raised on their true ground plans: every wall stands where the real one stands, in the storeys, orders and colours the real ones have.
 
 
@@ -25126,18 +25273,84 @@ function nationalLibrary() {
   const m = new Mesh(), p = PLANS.library.p[0], W = [M.PLASTER, 0xf8f4e8]; block(m, p, { wall: W, plinth: 1, cornice: 1.2, par: 'bal', floors: [{ h: 5.6, bay: 4.8, w: 2.6, o: 4.4, sill: 0.3, arch: 1, d: 1.4, back: DARK }, { h: 7, bay: 4.8, w: 2.6, o: 5.6, sill: 0.2, arch: 1, d: 2.2, back: GREEN, rail: 1 }, { h: 4.4, bay: 4.8, w: 1.5, o: 2.4, sill: 1, back: GREEN }] }); porch(m, p, 9, { mat: W, w: 24, d: 6, n: 8, r: 0.55, h: 10.6, y0: 5.4, steps: 30, two: 1, bal: 1 }); return m;
 }
 // The temple of Lakshmi and Narayan at Ballygunge: three carved towers of cream stone and marble
-function birlaMandir() {
-  const m = new Mesh(), S = () => m.mat(M.MARBLE, 0xf0dfc0), Mb = () => m.mat(M.MARBLE, 0xf8f4ec), G = () => m.mat(M.STEEL, 0xd9b24a, { r: 0.5, metal: 0.8 }); Mb(); m.box(0, 0, 0, 46, 1.6, 40); for (let i = 0; i < 9; i++) m.box(0, 0, 20 + (8.5 - i) * 0.4, 24, (1.6 / 9) * (i + 1), 0.4); S(); m.box(0, 1.6, 0, 40, 0.8, 34);
-  const shikhar = (x, z, w, h) => { m.push().move(x, 2.4, z); S(); m.box(0, 0, 0, w, h * 0.26, w); m.box(0, h * 0.26, 0, w + 1, 0.6, w + 1); const N = 18, prof = (t) => (w / 2) * (0.98 - 0.72 * Math.pow(t, 1.9)); for (let k = 0; k < N; k++) { const t = k / N, y = h * 0.26 + 0.6 + t * h * 0.6, a = prof(t) * 2, d = (h * 0.6) / N; m.box(0, y, 0, a, d * 0.72, a * 0.82); m.box(0, y, 0, a * 0.82, d * 0.72, a); m.box(0, y, 0, a * 0.62, d, a * 1.08); m.box(0, y, 0, a * 1.08, d, a * 0.62); } const y = h * 0.86 + 0.6, r = prof(1) * 1.25; m.lathe([[r * 0.7, 0], [r * 1.15, r * 0.3], [r * 1.25, r * 0.6], [r * 1.1, r * 0.95], [r * 0.6, r * 1.2], [r * 0.4, r * 1.3]], { y, seg: 20, crease: 60 }); G(); finial(m, 0, y + r * 1.3, 0, r * 0.5); m.mat(M.PAINT, 0xe05a2a); m.box(0.9, y + r * 1.3 + r * 1.1, 0, 1.6, 0.7, 0.05); m.pop(); };
-  shikhar(0, -7, 13, 44); shikhar(-14.5, -6, 9, 29); shikhar(14.5, -6, 9, 29); S(); for (let q = 0; q < 1; q++) { m.push().move(0, 0, 0); m.box(0, 9.6, 8, 38, 1.1, 14); for (let i = 0; i < 8; i++) for (const z of [2.4, 14.2]) column(m, -17.5 + i * 5, 2.4, z, 0.5, 7.2, 10); m.pop(); } for (const x of [-13, 0, 13]) { Mb(); m.push().move(x, 10.7, 8); m.box(0, 0, 0, x ? 8 : 11, 0.6, x ? 8 : 11); dome(m, 0, 0.6, 0, x ? 3.6 : 5, x ? 3.2 : 4.6, 24, 1); m.pop(); S(); } m.mat(...DARK); for (const x of [-14.5, 0, 14.5]) m.box(x, 2.4, x ? -1.45 : -0.45, 2.6, 5, 0.1); return m;
+
+$226 = { indianMuseum: indianMuseum, grandHotel: grandHotel, METRO: METRO, metropolitan: metropolitan, tipuMosque: tipuMosque, medicalCollege: medicalCollege, presidency: presidency, sanskritCollege: sanskritCollege, marblePalace: marblePalace, jorasanko: jorasanko, stAndrews: stAndrews, stJohns: stJohns, townHall: townHall, nationalLibrary: nationalLibrary }; __reg["src/world/landmarks/civic.js"] = $226;
+}
+// ---- src/world/landmarks/sacred.js
+{
+const Mesh = $28.Mesh; const M = $30.MAT_IDS; const TAU = $223.TAU; const sides = $223.sides; const cornice = $223.cornice; const column = $223.column; const balRect = $223.balRect; const balustrade = $223.balustrade; const finial = $223.finial; const onion = $223.onion; const dome = $223.dome; const chhatri = $223.chhatri; const steps = $223.steps; const arcBlock = $223.arcBlock; const figure = $223.figure; const chala = $224.chala; const ratna = $224.ratna;
+// Places of worship set out from their plans as seen from above: which side the hall, the court, the gate and the garden are on. Local +x = east, +z = the front.
+
+
+const DARK = [M.PAINT, 0x1c1a18, { r: 1.8 }], GL = [M.GLASS, 0x3a4348, { r: 1 }], gold = (m) => m.mat(M.STEEL, 0xd9b24a, { r: 0.5, metal: 0.8 });
+// a flight of steps along +x from the ground up, solid underneath
+const flight = (m, x, z, w, H, dir, run = 0.3) => { const n = Math.ceil(H / 0.17), r = H / n; for (let i = 0; i < n; i++) m.box(x + dir * (i + 0.5) * run, r * i - (i ? 0.25 : 0), z, run, r + (i ? 0.25 : 0), w); return n * run; };
+
+// Three pale domes stand in a row from north to south over the prayer hall on Rabindra Sarani; the court lies east of it, the red wings beyond, and the great gate opens south on Zakaria Street.
+function nakhoda() {
+  const m = new Mesh(), r = () => m.mat(M.SANDSTONE, 0xd98a68), g = () => m.mat(M.PAINT, 0x4f8f6a, { r: 0.9 }), w = () => m.mat(M.MARBLE, 0xf3eee2), pale = () => m.mat(M.PLASTER, 0xe9e5d8);
+  const block = (x, z, W, D, n, only) => { m.push().move(x, 0, z); for (let k = 0; k < n; k++) { r(); arcBlock(m, W, D, k * 5.2, k * 5.2 + 5.2, { bay: 4.0, w: 2.0, h: 3.7, sill: 0.4, depth: 0.7, back: DARK, only }); w(); m.box(0, k * 5.2 + 5.0, 0, W + 0.6, 0.3, D + 0.6); } r(); cornice(m, W - 0.4, D - 0.4, n * 5.2, 1, 0.7); balRect(m, W - 0.6, D - 0.6, n * 5.2 + 1, 1.2); m.pop(); };
+  block(-14.6, -1.8, 13, 26, 4); block(12.5, -4.4, 19, 19, 3); block(-2.5, -11.6, 11, 5, 2); block(0, 10.4, 43, 9, 4); w(); m.box(-2.5, 0, -1.6, 11, 0.35, 15); // court
+  for (let i = 0; i < 4; i++) { r(); column(m, -7.2, 0.35, -7 + i * 4, 0.3, 4.6, 8, 1); } m.box(-7, 4.95, -1.2, 1.4, 0.5, 14); for (const z of [-7.5, -0.5]) { m.cyl(-7, 5.4, z, 1.1, 1.1, 1.2, 12); pale(); onion(m, -7, 6.6, z, 1.2, 1.6, 14); }
+  for (const s of [-1, 1]) { m.push().move(s * 15, 0, 14.2); r(); m.lathe([[2.4, 0], [2.3, 22], [3.1, 22.7], [3.1, 23.3], [2.1, 23.5], [1.95, 33], [2.7, 33.6], [2.7, 34.2], [1.7, 34.4], [1.6, 40], [2.2, 40.4], [2.2, 40.8]], { seg: 16, crease: 20 }); g(); onion(m, 0, 40.8, 0, 1.75, 3.6, 16); m.pop(); }
+  const pin = (x, z, y) => { r(); m.cyl(x, y, z, 0.6, 0.5, 4.6, 8); g(); onion(m, x, y + 4.6, z, 0.7, 1.4, 10); }; for (let i = 0; i < 9; i++) { const x = -20 + i * 5; if (Math.abs(Math.abs(x) - 15) > 2) pin(x, 14.2, 21.8); if (x > -6) pin(x, 6.6, 21.8); } for (let i = 0; i < 5; i++) { pin(-20.4, -14 + i * 4.6, 21.8); pin(-8.8, -14 + i * 4.6, 21.8); } for (const [x, z] of [[3.6, -13.2], [21.4, -13.2], [21.4, 4]]) pin(x, z, 16.6);
+  const D = (z, R) => { r(); m.lathe([[R, 0], [R, R * 0.7], [R * 1.08, R * 0.76], [R * 1.08, R * 0.84]], { x: -14.6, y: 21.8, z, seg: 24, crease: 25 }); pale(); onion(m, -14.6, 21.8 + R * 0.84, z, R, R * 1.14, 32); gold(m); finial(m, -14.6, 21.8 + R * 1.95, z, R * 0.16); }; D(-2, 5.4); D(-11.2, 3.5); D(6.6, 3.5);
+  r(); m.arcade(-6.5, 6.5, 0, 24, { n: 1, w: 6.4, h: 16.4, arch: 1, depth: 2.4, z: 17.0, seg: 14, back: DARK }); m.box(0, 0, 15.6, 13, 24, 2.6, { skip: 's' }); w(); m.box(0, 24, 16, 13.6, 0.5, 4); for (let i = 0; i < 5; i++) { r(); m.cyl(-5 + i * 2.5, 24.5, 16.2, 0.34, 0.34, 1.5, 8); g(); onion(m, -5 + i * 2.5, 26, 16.2, 0.6, 0.95, 10); } w(); for (let i = 0; i < 4; i++) m.box(0, 0, 17.4 + i * 0.36, 9, 0.6 - i * 0.15, 0.36); return m;
 }
 
-$224 = { indianMuseum: indianMuseum, grandHotel: grandHotel, METRO: METRO, metropolitan: metropolitan, tipuMosque: tipuMosque, medicalCollege: medicalCollege, presidency: presidency, sanskritCollege: sanskritCollege, marblePalace: marblePalace, jorasanko: jorasanko, stAndrews: stAndrews, stJohns: stJohns, townHall: townHall, nationalLibrary: nationalLibrary, birlaMandir: birlaMandir }; __reg["src/world/landmarks/civic.js"] = $224;
+// The chequered marble terrace, 53 m square, with the three-spired temple on its western half and the steps down to the avenue in the east (+z).
+function birlaMandir() {
+  const m = new Mesh(), S = () => m.mat(M.MARBLE, 0xf0dfc0), Mb = () => m.mat(M.MARBLE, 0xf8f4ec), T = 1.35; Mb(); m.box(0, 0, 0, 53, T, 53); steps(m, 15, 8, T / 8, 0.36, 26.5);
+  for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { const x = -24.2 + i * 4.4, z = -24.2 + j * 4.4; if (z < 4 && Math.abs(x) < 23) continue; m.mat(M.PAINT, 0xa89478, { r: 1.2 }); for (const [a, b, c, d] of [[0, -2.1, 4.0, 0.16], [-2.1, 0, 0.16, 4.0]]) m.box(x + a, T, z + b, c, 0.012, d); m.mat(M.PAINT, 0x5d5a52, { r: 1.2 }); m.push().move(x, T, z).rotY(Math.PI / 4); m.box(0, 0, 0, 1.5, 0.014, 0.5); m.box(0, 0, 0, 0.5, 0.015, 1.5); m.pop(); }
+  Mb(); for (const [a, b] of [[[-26.2, 26.2], [-8, 26.2]], [[8, 26.2], [26.2, 26.2]], [[26.2, 26.2], [26.2, -26.2]], [[26.2, -26.2], [-26.2, -26.2]], [[-26.2, -26.2], [-26.2, 26.2]]]) balustrade(m, a, b, T, 0.95);
+  m.push().move(0, T - 1.6, -8.4); S(); m.box(0, 1.6, 0, 45, 0.8, 34); m.box(0, 1.6, 17.4, 16, 0.53, 0.8); m.box(0, 1.6, 18.1, 17, 0.27, 0.8);
+  const shikhar = (x, z, w, h) => { m.push().move(x, 2.4, z); S(); m.box(0, 0, 0, w, h * 0.26, w); m.box(0, h * 0.26, 0, w + 1, 0.6, w + 1); const N = 18, prof = (t) => (w / 2) * (0.98 - 0.72 * Math.pow(t, 1.9)); for (let k = 0; k < N; k++) { const t = k / N, y = h * 0.26 + 0.6 + t * h * 0.6, a = prof(t) * 2, d = (h * 0.6) / N; m.box(0, y, 0, a, d * 0.72, a * 0.82); m.box(0, y, 0, a * 0.82, d * 0.72, a); m.box(0, y, 0, a * 0.62, d, a * 1.08); m.box(0, y, 0, a * 1.08, d, a * 0.62); } const y = h * 0.86 + 0.6, r = prof(1) * 1.25; m.lathe([[r * 0.7, 0], [r * 1.15, r * 0.3], [r * 1.25, r * 0.6], [r * 1.1, r * 0.95], [r * 0.6, r * 1.2], [r * 0.4, r * 1.3]], { y, seg: 20, crease: 60 }); gold(m); finial(m, 0, y + r * 1.3, 0, r * 0.5); m.mat(M.PAINT, 0xe05a2a); m.box(0.9, y + r * 1.3 + r * 1.1, 0, 1.6, 0.7, 0.05); m.pop(); };
+  shikhar(0, -7, 13, 46); shikhar(-15.8, -6, 9.4, 30); shikhar(15.8, -6, 9.4, 30); S(); m.box(0, 9.6, 8, 42, 1.1, 14); for (let i = 0; i < 9; i++) for (const z of [2.4, 14.2]) column(m, -20 + i * 5, 2.4, z, 0.5, 7.2, 10); for (const x of [-14.5, 0, 14.5]) { Mb(); m.push().move(x, 10.7, 8); m.box(0, 0, 0, x ? 8 : 11, 0.6, x ? 8 : 11); dome(m, 0, 0.6, 0, x ? 3.6 : 5, x ? 3.2 : 4.6, 24, 1); m.pop(); } m.mat(...DARK); for (const x of [-15.8, 0, 15.8]) m.box(x, 2.4, x ? -1.25 : -0.45, 2.6, 5, 0.1); m.pop(); return m;
+}
+
+// The temple in its walled yard: low rows of offering rooms along the walls, the hall for the crowd in the south, gates north, south and west.
+function kalighat() {
+  const m = new Mesh(), cr = () => m.mat(M.PLASTER, 0xf0e8d2), red = () => m.mat(M.PLASTER, 0xb2402f), tin = () => m.mat(M.STEEL, 0xaab9b2, { r: 0.9 }); m.mat(M.STONE || M.GHAT, 0xdcd4c4); m.box(0, 0, 0, 40, 0.16, 50); m.box(4, 0, -29.6, 50, 0.1, 9); cr(); m.box(0, 0, 0, 24, 1.0, 24); steps(m, 8, 5, 0.2, 0.36, 12); arcBlock(m, 16.5, 16.5, 1.0, 13, { bay: 5.5, w: 2.0, h: 5, sill: 0.4, depth: 0.6, back: DARK });
+  const band = (y, w) => { for (const [i, c] of [0xa93a2c, 0xe6dcc4, 0x3f7d62, 0xd9a93a].entries()) { m.mat(M.PAINT, c, { r: 1.3 }); m.box(0, y - i * 0.3, 0, w - i * 0.04, 0.28, w - i * 0.04); } }; band(12.5, 16.95); tin(); chala(m, 16.5, 13, 6.4, 1.1, 12); cr(); m.box(0, 16.4, 0, 9.4, 3.6, 9.4); band(19.6, 9.7); tin(); chala(m, 9.4, 20, 5.0, 0.8, 12); gold(m); for (const x of [-1.2, 0, 1.2]) finial(m, x, 24.4 - Math.abs(x) * 0.3, 0, 0.8); m.mat(M.PAINT, 0xc9231e, { r: 1.7 }); m.box(0.6, 26.4, 0, 1.2, 0.6, 0.04);
+  m.push().move(0, 0, 18.4); cr(); m.box(0, 0, 0, 12.6, 0.8, 8.6); for (let i = 0; i < 4; i++) for (const z of [-3.8, 3.8]) column(m, -5.4 + i * 3.6, 0.8, z, 0.32, 4.6, 10); for (const x of [-5.4, 5.4]) column(m, x, 0.8, 0, 0.32, 4.6, 10); m.box(0, 5.4, 0, 12.6, 0.5, 9); red(); m.box(0, 5.5, 0, 12.8, 0.2, 9.2); m.mat(M.PLASTER, 0xd9cfba); cornice(m, 12.4, 8.8, 5.9, 0.6, 0.5); m.pop(); // the hall in front of the image
+  m.push().move(-13.6, 0, 9); cr(); arcBlock(m, 6, 6, 0, 4.4, { bay: 6, w: 1.9, h: 3, sill: 0, depth: 0.5, back: DARK }); red(); chala(m, 6, 4.4, 2.6, 0.5); cr(); m.box(0, 5.6, 0, 3.2, 1.3, 3.2); red(); chala(m, 3.2, 6.9, 1.8, 0.35); gold(m); finial(m, 0, 8.5, 0, 0.5); m.pop(); // the small temple of Radha and Krishna in the west of the yard
+  const row = (x, z, W, D, face) => { m.push().move(x, 0, z); cr(); arcBlock(m, W, D, 0, 3.5, { bay: 3, w: 1.8, h: 2.5, sill: 0, depth: 0.5, back: DARK, only: face }); red(); m.box(0, 3.3, 0, W + 0.2, 0.2, D + 0.2); m.mat(M.PLASTER, 0xd9cfba); cornice(m, W, D, 3.5, 0.4, 0.3); m.pop(); }; row(18.2, 0, 3.6, 50, [3]); row(-18.2, -14.5, 3.6, 21, [1]); row(-18.2, 14.5, 3.6, 21, [1]); row(-10.4, -23.3, 12, 3.4, [0]); row(10.4, -23.3, 12, 3.4, [0]); row(-11.4, 23.6, 10, 2.8, [2]); row(11.4, 23.6, 10, 2.8, [2]);
+  for (const [x, z, a] of [[0, -23.3, 0], [0, 23.6, 0], [-18.2, 0, 1]]) { m.push().move(x, 0, z).rotY((a * Math.PI) / 2); for (const s of [-1, 1]) { red(); m.box(s * 3.6, 0, 0, 1.2, 5.2, 3); cr(); m.box(s * 3.6, 5.2, 0, 1.5, 0.3, 3.3); } red(); m.box(0, 4.5, 0, 8.4, 1.2, 2.6); cr(); chala(m, 4, 5.7, 1.6, 0.4); gold(m); finial(m, 0, 7.3, 0, 0.4); for (let i = 0; i < 12; i++) { m.mat(M.PAINT, i % 2 ? 0xf08a18 : 0xf5c020, { r: 1.8 }); const u = i / 11; for (const q of [-1.42, 1.42]) m.box((u - 0.5) * 5.8, 4.32 - 0.5 * (1 - (2 * u - 1) ** 2), q, 0.26, 0.26, 0.2); } m.pop(); } return m;
+}
+
+// The covered walkway over Kali Temple Road: a deck on posts beside the kerbs, stairs at both ends and in the middle. Points in metres from (-2000, 4655).
+const WAY = [[-190, -9.7], [-179, -10], [-136.3, -13.5], [-106.8, -14.2], [-67, -14.5], [-53, -12.2], [-8.3, -6.7], [24, -4.2], [64.7, 2], [101.7, 7.8], [121.2, 13.5], [154.5, 18.8], [177.2, 22.3], [196, 25.4]];
+function skywalk() {
+  const m = new Mesh(), Y = 5.75, W = 8.2; const at = []; let S = 0; for (let i = 0; i < WAY.length; i++) { const p = WAY[i], a = WAY[Math.max(0, i - 1)], b = WAY[Math.min(WAY.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (i) S += Math.hypot(p[0] - a[0], p[1] - a[1]); at.push({ x: p[0], z: p[1], nx: -(b[1] - a[1]) / L, nz: (b[0] - a[0]) / L, s: S }); }
+  const strip = (o0, y0, o1, y1) => { for (let i = 1; i < at.length; i++) { const a = at[i - 1], b = at[i], v = (q, o, y) => [q.x + q.nx * o, y, q.z + q.nz * o]; m.poly([v(a, o0, y0), v(b, o0, y0), v(b, o1, y1), v(a, o1, y1)]); } }, h = W / 2;
+  m.mat(M.CONCRETE, 0xe4ded2); strip(h, Y, -h, Y); strip(-h, Y - 0.6, h, Y - 0.6); strip(h, Y - 0.6, h, Y); strip(-h, Y, -h, Y - 0.6); m.mat(M.PAINT, 0xc79a92, { r: 1.2 }); strip(h + 0.4, Y + 3.5, 0, Y + 4.3); strip(0, Y + 4.3, -h - 0.4, Y + 3.5); m.mat(M.PAINT, 0xf0d0cf, { r: 1.4 }); strip(0, Y + 4.2, h + 0.4, Y + 3.4); strip(-h - 0.4, Y + 3.4, 0, Y + 4.2);
+  const gaps = [[0, 1, 4.2], [S, -1, 4.2], [166, 1, 4.2], [166, -1, 4.2]], P = (s) => { let i = 1; while (i < at.length - 1 && at[i].s < s) i++; const a = at[i - 1], b = at[i], t = Math.max(0, Math.min(1, (s - a.s) / (b.s - a.s || 1))), L = b.s - a.s || 1, ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, ux, uz, yaw: Math.atan2(-uz, ux) }; };
+  const open = (s, o) => gaps.some(([g, q]) => q === o && Math.abs(s - (g === 0 ? 2.1 : g === S ? S - 2.1 : g)) < 2.1); // where a stair joins the deck
+  for (let s = 0; s < S - 0.5; s += 2) { const p = P(s + 1); m.push().move(p.x, 0, p.z).rotY(p.yaw); for (const o of [-1, 1]) { if (open(s + 1, o)) continue; m.mat(M.PAINT, 0xf4efe4, { r: 1.2 }); m.box(0, Y, o * (h - 0.1), 2.02, 0.35, 0.16); m.mat(M.GLASS, 0x9fc4cc, { r: 0.8 }); m.box(0, Y + 0.35, o * (h - 0.1), 1.96, 0.65, 0.05); m.mat(M.STEEL, 0xc8ced2, { r: 0.7 }); m.box(0, Y + 1.0, o * (h - 0.1), 2.02, 0.07, 0.1); } m.pop(); }
+  for (const s of [0, S]) { const p = P(s); m.push().move(p.x, 0, p.z).rotY(p.yaw); m.mat(M.PAINT, 0xf4efe4, { r: 1.2 }); m.box(0, Y, 0, 0.14, 1.1, W); m.pop(); }
+  for (let s = 3; s < S; s += 12) { const p = P(s); m.push().move(p.x, 0, p.z).rotY(p.yaw); for (const o of [-1, 1]) { m.mat(M.CONCRETE, 0xe9e3d6); m.box(0, 0, o * (h - 0.55), 0.7, Y - 0.6, 0.6); m.mat(M.PAINT, 0xc79a92, { r: 1.2 }); m.box(0, 0.5, o * (h - 0.55), 0.76, 1.0, 0.66); } m.mat(M.CONCRETE, 0xd8d2c4); m.box(0, Y - 1.1, 0, 0.8, 0.5, W); m.pop(); }
+  for (let s = 3; s < S; s += 6) { const p = P(s); m.push().move(p.x, 0, p.z).rotY(p.yaw); m.mat(M.STEEL, 0xd8dde0, { r: 0.7 }); for (const o of [-1, 1]) if (!open(s, o)) m.box(0, Y, o * (h - 0.12), 0.14, 3.5, 0.14); m.box(0, Y + 3.42, 0, 0.12, 0.12, W); m.mat(M.PAINT, 0xffe2a8, { e: 0.5, night: 1 }); m.box(0, Y + 3.3, 0, 0.18, 0.1, 1.4); m.pop(); }
+  for (const [g, o] of gaps) { const s = g === 0 ? 2.1 : g === S ? S - 2.1 : g, p = P(s), dir = g === S ? 1 : g === 0 ? -1 : 1, off = o * (h + 1.25), n = Math.ceil(Y / 0.17) * 0.3; m.push().move(p.x, 0, p.z).rotY(p.yaw); m.mat(M.CONCRETE, 0xe4ded2); m.box(0, Y - 0.45, off, 4.2, 0.45, 2.5); m.box(0, 0, off + o * 0.9, 0.5, Y - 0.45, 0.5); flight(m, dir * (2.1 + n), off, 2.3, Y, -dir); m.mat(M.STEEL, 0xc8ced2, { r: 0.7 }); for (const q of [-1.18, 1.18]) { for (let i = 0; i <= 7; i++) { const t = i / 7; m.box(dir * (2.1 + n * (1 - t)), Y * t, off + q, 0.06, 1.0, 0.06); } const A = [dir * (2.1 + n), 1.0], B = [dir * 2.1, Y + 1.0]; m.push().move((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, off + q).rotZ(Math.atan2(B[1] - A[1], B[0] - A[0])); m.box(0, -0.03, 0, Math.hypot(B[0] - A[0], Y), 0.07, 0.07); m.pop(); } m.box(0, Y + 0.95, off + o * 1.2, 4.2, 0.07, 0.07); m.box(-dir * 2.07, Y + 0.95, off, 0.07, 0.07, 2.4); for (const x of [-2, -0.7, 0.7, 2]) m.box(x, Y, off + o * 1.2, 0.05, 1.0, 0.05); m.pop(); } return m;
+}
+
+// The Jain garden temple of Badridas: the mirrored temple in the west, looking east over a terrace garden with six round beds; the pool lies beyond, a guest house north, a pavilion south.
+function parasnath() {
+  const m = new Mesh(), Mb = () => m.mat(M.MARBLE, 0xf8f4ec), P = (c, o = {}) => m.mat(M.PAINT, c, { r: 1.0, ...o }); m.mat(M.MARBLE, 0xe9e0cc); m.box(-3, 0, 1, 72, 0.12, 40);
+  m.push().move(-29, 0.1, -6).rotY(Math.PI / 2); Mb(); m.box(0, 0, 0, 20, 2.0, 19); steps(m, 9, 11, 2.0 / 11, 0.36, 9.5); P(0xd9a93a); m.box(0, 1.8, 0, 20.3, 0.16, 19.3); Mb(); arcBlock(m, 13, 13, 2, 9.4, { bay: 4.3, w: 2.1, h: 4.8, sill: 0.1, depth: 0.7, back: [M.PAINT, 0x7fb6c4, { r: 0.5 }], seg: 9 });
+  for (const [i, c] of [0x2f8fa8, 0xd84a5a, 0xf0c040, 0x3a9a6a].entries()) { P(c, { r: 0.6 }); m.box(0, 8.0 + i * 0.32, 0, 13.24, 0.2, 13.24); } Mb(); cornice(m, 13, 13, 9.4, 1.0, 1.3); for (let i = 0; i < 4; i++) { const x = -6.6 + i * 4.4; column(m, x, 2, 8.6, 0.34, 5.6, 12); P(i % 2 ? 0xd84a5a : 0x2f8fa8, { r: 0.6 }); m.box(x, 3.0, 8.6, 0.8, 0.3, 0.8); Mb(); } m.box(0, 7.6, 7.9, 15.6, 0.7, 3.2); P(0xf0c040, { r: 0.6 }); m.box(0, 7.8, 9.55, 15.2, 0.26, 0.06); Mb(); cornice(m, 15, 3, 8.3, 0.6, 0.6); for (const x of [-6.4, 0, 6.4]) { chhatri(m, x, 8.9, 8, x ? 1.0 : 1.5, x ? 3 : 4.2, 8, 12); }
+  { const N = 14, H = 12, y0 = 10.4, prof = (t) => 3.9 * (1 - 0.74 * Math.pow(t, 1.8)); for (let k = 0; k < N; k++) { const t = k / N, a = prof(t) * 2, d = H / N, y = y0 + t * H; Mb(); m.box(0, y, -1.5, a, d * 0.72, a * 0.8); m.box(0, y, -1.5, a * 0.8, d * 0.72, a); P(k % 2 ? 0x8fc6cf : 0xe9b7b0, { r: 0.6 }); m.box(0, y, -1.5, a * 0.4, d, a * 1.07); m.box(0, y, -1.5, a * 1.07, d, a * 0.4); } Mb(); m.lathe([[0.9, 0], [1.35, 0.4], [1.35, 0.8], [0.7, 1.2]], { y: y0 + H, z: -1.5, seg: 16, crease: 60 }); gold(m); finial(m, 0, y0 + H + 1.2, -1.5, 0.8); } for (const a of [-1, 1]) for (const b of [-1, 1]) { Mb(); chhatri(m, a * 5, 10.4, -1.5 + b * 5 + (b > 0 ? 1.5 : 0), 1.2, 4.6, 8, 12); gold(m); finial(m, a * 5, 15, -1.5 + b * 5 + (b > 0 ? 1.5 : 0), 0.36); } P(0xffd9a0, { e: 0.35, night: 1 }); m.box(0, 2, 6.55, 2.0, 4.0, 0.08); m.pop();
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) { const x = -5 + i * 11.5, z = -7 + j * 9.2; Mb(); m.lathe([[3.5, 0], [3.5, 0.45], [3.2, 0.45], [3.2, 0.2]], { x, y: 0.12, z, seg: 28, crease: 30 }); m.mat(M.GRASS, 0x9fdc86); m.cyl(x, 0.12, z, 3.2, 3.2, 0.24, 28); for (let k = 0; k < 26; k++) { const a = (k / 26) * TAU; P([0xe8455a, 0xf5c020, 0xf08a18, 0xf3e9f2][(k + i + j) % 4], { r: 1.7 }); m.box(x + Math.cos(a) * 2.5, 0.36, z + Math.sin(a) * 2.5, 0.42, 0.34, 0.42); } if ((i + j) % 2) { Mb(); m.lathe([[1.3, 0], [1.2, 0.5], [0.3, 0.7], [0.25, 1.5], [1.0, 1.8], [0.9, 1.9], [0.12, 1.95], [0.1, 2.5]], { x, y: 0.36, z, seg: 16, crease: 40 }); } else { Mb(); m.box(x, 0.36, z, 0.9, 1.1, 0.9); figure(m, x, 1.46, z, 1.25); } }
+  for (let i = 0; i < 8; i++) for (const z of [-12.4, 16.4]) { const x = -12 + i * 4; if (z > 0 && i % 2) continue; Mb(); m.lathe([[0.42, 0], [0.5, 0.5], [0.34, 0.62], [0.55, 0.9]], { x, y: 0.12, z, seg: 10, crease: 40 }); m.mat(M.GRASS, 0x7ecb6a); m.dome(x, 0.95, z, 0.62, 0.8, 10, 5, { crease: 80 }); } Mb(); balustrade(m, [15.8, -12], [15.8, 17], 0.12, 0.9);
+  m.push().move(4, 0, -27); m.mat(M.PLASTER, 0xf4e9cf); for (let k = 0; k < 2; k++) arcBlock(m, 25, 10, k * 4.4, k * 4.4 + 4.4, { bay: 3.6, w: 1.7, h: 2.9, sill: 0.3, depth: 0.6, back: DARK }); cornice(m, 25, 10, 8.8, 0.8, 0.6); balRect(m, 25, 10, 9.6, 0.9); m.pop(); m.push().move(9, 0, 20); Mb(); m.box(0, 0, 0, 20, 0.7, 6.4); for (let i = 0; i < 7; i++) for (const z of [-2.8, 2.8]) column(m, -9 + i * 3, 0.7, z, 0.24, 3.4, 10); m.box(0, 4.1, 0, 20, 0.4, 6.8); cornice(m, 19.6, 6.4, 4.5, 0.6, 0.5); for (const x of [-7, 0, 7]) dome(m, x, 5.1, 0, 1.7, 1.3, 16, 1); m.pop(); return m;
+}
+
+$227 = { nakhoda: nakhoda, birlaMandir: birlaMandir, kalighat: kalighat, skywalk: skywalk, parasnath: parasnath }; __reg["src/world/landmarks/sacred.js"] = $227;
 }
 // ---- src/world/landmarks/index.js
 {
-const A = $222; const B = $223; const C = $224; const PLANS = $124.PLANS;
+const A = $224; const B = $225; const C = $226; const D = $227; const PLANS = $124.PLANS;
 // Where each landmark stands (metres from the origin, degrees clockwise from east) and what the suit's scanner says.
+
 
 
 
@@ -25166,7 +25379,7 @@ const PLACES = [
   { f: 'biswaBanglaGate', x: 11093, z: -1776, a: 27, n: 'Biswa Bangla Gate', h: 62, big: 1, t: 'A ring gallery hung from two crossing arches at the entrance to New Town.' },
   { f: 'talaTank', x: 1529, z: -5248, a: 14, n: 'Tala Tank', h: 40, t: 'Riveted steel, 1911. One of the largest overhead water tanks in the world.' },
   { f: 'dakshineswar', x: -648, z: -10217, a: -6, n: 'Dakshineswar', h: 42, big: 1, t: 'Nine-spired temple founded by Rani Rashmoni in 1855, with twelve Shiva shrines on the river.' },
-  { f: 'belurMath', x: -769, z: -7728, a: -17, s: 0.86, n: 'Belur Math', h: 44, t: 'Headquarters of the Ramakrishna Mission. Its temple of 1938 blends several faiths\' forms.' },
+  { f: 'belurMath', x: -769, z: -7728, a: -17, n: 'Belur Math', h: 44, t: 'Headquarters of the Ramakrishna Mission. Its temple of 1938 blends several faiths\' forms.' },
   { f: 'ballyBridge', x: -1030, z: -10007, a: -5.33, n: 'Vivekananda Setu', h: 34, big: 1, t: 'Road and rail bridge at Bally, opened 1931.' },
   { f: 'niveditaSetu', x: -1002, z: -9960, a: -5.26, n: 'Nivedita Setu', h: 36, big: 1, t: 'Opened 2007 beside its older neighbour.' },
   on('museum', 'indianMuseum', 'Indian Museum', 24, 'Built round a great court in 1875. The oldest museum in the country.'),
@@ -25182,16 +25395,18 @@ const PLACES = [
   on('john', 'stJohns', 'St John\'s Church', 54, 'The city\'s first cathedral, 1787.'),
   on('townhall', 'townHall', 'Town Hall', 25, 'Roman Doric, 1813.'),
   on('library', 'nationalLibrary', 'National Library', 20, 'Belvedere House, home of the largest library in the country.'),
-  { f: 'birlaMandir', x: 108, z: 3556, a: -75, n: 'Birla Mandir', h: 50, t: 'Temple of Lakshmi and Narayan at Ballygunge.' },
+  { f: 'birlaMandir', x: 98, z: 3555.3, a: -101.6, n: 'Birla Mandir', h: 52, t: 'Temple of Lakshmi and Narayan at Ballygunge.' },
+  { f: 'parasnath', x: 1421, z: -3214, a: 17, n: 'Parasnath Temple', h: 28, t: 'Jain garden temple of 1867, set with mirrors and coloured glass.' },
+  { f: 'skywalk', x: -2000, z: 4655, a: 0, n: 'Kalighat Skywalk', h: 12, t: 'The covered way to the temple, over Kali Temple Road.' },
 ];
-function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f] || C[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
+function buildLandmark(k) { const p = PLACES[k], m = (A[p.f] || B[p.f] || C[p.f] || D[p.f])(); if (p.s) { for (let i = 0; i < m.p.length; i++) m.p[i] *= p.s; } return m.build(); }
 const placeRot = (p) => { const a = (-p.a * Math.PI) / 180; return [0, Math.sin(a / 2), 0, Math.cos(a / 2)]; };
 
-$225 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $225;
+$228 = { PLACES: PLACES, buildLandmark: buildLandmark, placeRot: placeRot }; __reg["src/world/landmarks/index.js"] = $228;
 }
 // ---- src/world/landmarks/manager.js
 {
-const StaticMesh = $36.StaticMesh; const PLACES = $225.PLACES; const placeRot = $225.placeRot;
+const StaticMesh = $36.StaticMesh; const PLACES = $228.PLACES; const placeRot = $228.placeRot;
 // Loads landmark models from the workers and draws those worth drawing.
 
 
@@ -25202,11 +25417,11 @@ class Landmarks {
   draw(ctx) { const c = ctx.cam.p; for (const s of this.items) { const d = Math.hypot(s.pos[0] - c[0], s.pos[2] - c[2]) - s.r; if (d > (s.place.big ? 15000 : 5200)) continue; if (ctx.pass === 'shadow' && d > ctx.R * 2.2) continue; if (!s.visible(ctx)) continue; s.draw(ctx); } }
 }
 
-$226 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $226;
+$229 = { Landmarks: Landmarks }; __reg["src/world/landmarks/manager.js"] = $229;
 }
 // ---- src/world/collide.js
 {
-const rayBVH = $154.rayBVH; const sphereBVH = $154.sphereBVH; const qRot = $37.qRot; const qConj = $37.qConj;
+const rayBVH = $155.rayBVH; const sphereBVH = $155.sphereBVH; const qRot = $37.qRot; const qConj = $37.qConj;
 // Collision world: loaded buildings, registered solid meshes ("marks"), decks (flyovers, raised railway, viaducts),
 // street level with its kerbs, holes in the street (stairs down), and the river.
 //
@@ -25296,8 +25511,12 @@ class CollisionWorld {
   static outline(c, i, x, z) { let bd = 1e9; for (let k = c.s[i], j = c.s[i + 1] - 1; k < c.s[i + 1]; j = k++) { const ax = c.v[j * 2], az = c.v[j * 2 + 1], dx = c.v[k * 2] - ax, dz = c.v[k * 2 + 1] - az, l = dx * dx + dz * dz || 1; let q = ((x - ax) * dx + (z - az) * dz) / l; q = q < 0 ? 0 : q > 1 ? 1 : q; const ex = x - ax - dx * q, ez = z - az - dz * q, d = Math.hypot(ex, ez); if (d < bd) { bd = d; E[1] = ex; E[2] = ez; } } E[0] = bd; return bd; }
 
   // ---- heights
+  // how deep in a pond or canal, smooth between the metre points: above 128 is water
+  wetAt(t, g, x, z) { const n = g.n, a = Math.max(0, Math.min(n - 1.001, x - t.x + TS / 2)), b = Math.max(0, Math.min(n - 1.001, z - t.z + TS / 2)), i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, q = j * n + i, w = g.w; return (w[q] * (1 - u) + w[q + 1] * u) * (1 - v) + (w[q + n] * (1 - u) + w[q + n + 1] * u) * v; }
+  // nearest dry spot to a point in the water, or null when it is dry already
+  shore(x, z) { if (this.groundY(x, z) > -2) return null; for (let r = 0.5; r < 160; r += 0.5) for (let k = 0, m = Math.max(8, Math.round(r * 5)); k < m; k++) { const a = (k / m) * Math.PI * 2, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r; if (this.groundY(X, Z) > -2 && this.groundY(X + Math.cos(a) * 0.5, Z + Math.sin(a) * 0.5) > -2) return [X + Math.cos(a) * 0.4, Z + Math.sin(a) * 0.4]; } return null; }
   // street or pavement level (kerbs from the tile's height grid), river -3, NaN in a hole
-  groundY(x, z) { if (this.inArea(x, z, 'hole')) return NaN; if (this.city.sdf(x, z) > 0) return -3; const t = this.tileAt(x, z), g = t && t.gh; if (!g) return 0; const s = (g.n - 1) / TS, i = Math.round((x - t.x + TS / 2) * s), j = Math.round((z - t.z + TS / 2) * s); return g.d[j * g.n + i] / 100; }
+  groundY(x, z) { if (this.inArea(x, z, 'hole')) return NaN; if (this.city.sdf(x, z) > 0) return -3; const t = this.tileAt(x, z), g = t && t.gh; if (!g) return 0; if (g.w && this.wetAt(t, g, x, z) > 128) return -3; if (!g.d) return 0; const s = (g.n - 1) / TS, i = Math.round((x - t.x + TS / 2) * s), j = Math.round((z - t.z + TS / 2) * s); return g.d[j * g.n + i] / 100; }
   // highest surface at or below y. Sets this.on = 'ground'|'water'|'roof'|'deck'|'mark'|'none'
   floor(x, z, y = 1e9) {
     let h = -1e3; this.on = 'none'; const G = this.groundY(x, z); if (G <= y + 0.01) { h = G; this.on = G < -2.9 ? 'water' : 'ground'; }
@@ -25319,6 +25538,7 @@ class CollisionWorld {
       if (b.on !== false && f < P[1] - drop) { // an edge: slide along it instead of stepping off
         const tx = P[0], tz = P[2]; P[0] = tx; P[2] = oz; f = this.floor(P[0], P[2], P[1] + step); if (f < P[1] - drop) { P[0] = ox; P[2] = tz; f = this.floor(P[0], P[2], P[1] + step); if (f < P[1] - drop) { P[0] = ox; P[2] = oz; f = this.floor(ox, oz, P[1] + step); } }
       }
+      if (b.on === false && f < -2 && !b.swim) { P[0] = ox; P[2] = oz; f = this.floor(ox, oz, P[1] + step); } // nobody leaps into a tank or the river
       b.floor = f; if (b.on !== false && f >= P[1] - drop) { P[1] = f; b.vy = 0; b.on = true; }
     }
     if (b.floor === undefined) b.floor = this.floor(P[0], P[2], P[1] + step);
@@ -25385,7 +25605,7 @@ class CollisionWorld {
 }
 const E = [0, 0, 0], UP = [0, 1, 0], DOWN = [0, -1, 0], SEEN = new Set(), FIVE = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
-$227 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $227;
+$230 = { CollisionWorld: CollisionWorld }; __reg["src/world/collide.js"] = $230;
 }
 // ---- src/game/input.js
 {
@@ -25431,7 +25651,7 @@ class Input {
   end() { this.hit.clear(); this.rel.clear(); this.touchHit.clear(); this.btnHit = [0, 0, 0]; this.wheel = 0; if (this.pad) this.padPrev = this.pad.buttons.map((b) => b.pressed); }
 }
 
-$228 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $228;
+$231 = { KEYS: KEYS, Input: Input }; __reg["src/game/input.js"] = $231;
 }
 // ---- src/game/player.js
 {
@@ -25451,7 +25671,7 @@ class Player {
   constructor(g) { this.g = g; this.p = [0, 0, 0]; this.vel = [0, 0, 0]; this.yaw = Math.PI; this.speed = 0; this.vis = [0, 0, 0]; this.body = { p: this.p, r: 0.27, h: 1.7, step: 0.42, vy: 0, on: true }; this.frame = null; this.lp = [0, 0, 0]; this.lyaw = 0; this.seat = null; this.free = true; this.auto = null; this.idle = 0; this.dist = 0; this.wade = 0; this.tired = 0; this.sup = 0; this.surface = 'street'; }
   get flat() { return [Math.sin(this.yaw), 0, Math.cos(this.yaw)]; }
   control(v) { this.free = v; }
-  teleport(p, yaw) { if (this.bike) this.bike.off(true); const w = this.g.world, q = p.length === 2 ? [p[0], 0, p[1]] : p; this.seat = null; this.frame = null; this.auto = null; this.p[0] = q[0]; this.p[2] = q[2]; this.p[1] = q[1]; const f = w.floor(q[0], q[2], q[1] + 0.8); if (f > q[1] - 3) this.p[1] = f; this.vel.fill(0); this.body.vy = 0; this.body.on = true; this.body.floor = undefined; this.body.drop = 0.6; this.dip = 0; if (yaw !== undefined) this.yaw = yaw; this.vis = this.p.slice(); this.g.cam && this.g.cam.snap(yaw); this.g.emit('teleport', { p: this.p }); }
+  teleport(p, yaw) { if (this.bike) this.bike.off(true); const w = this.g.world, q = p.length === 2 ? [p[0], 0, p[1]] : p; this.seat = null; this.frame = null; this.auto = null; this.p[0] = q[0]; this.p[2] = q[2]; this.p[1] = q[1]; let f = w.floor(q[0], q[2], q[1] + 0.8); if (f < -2 && q[1] > -1 && q[1] < 2.5 && w.shore) { const d = w.shore(q[0], q[2]); if (d) { this.p[0] = d[0]; this.p[2] = d[1]; f = w.floor(d[0], d[1], q[1] + 0.8); } } if (f > q[1] - 3) this.p[1] = f; this.vel.fill(0); this.body.vy = 0; this.body.on = true; this.body.floor = undefined; this.body.drop = 0.6; this.dip = 0; if (yaw !== undefined) this.yaw = yaw; this.vis = this.p.slice(); this.g.cam && this.g.cam.snap(yaw); this.g.emit('teleport', { p: this.p }); }
   goTo(p, o = {}) { if (this.bike) this.bike.off(true); return new Promise((ok) => { this.auto = { p, o, ok, t: 0, stuck: 0 }; }); }
   // turn towards a point or a person: faceTo(actor) until faceTo(null), or faceTo([x,y,z], 0.8) for that many seconds
   faceTo(q, sec) { this.facing = q ? (sec ? { p: q.p || q, once: true, t: sec } : q) : null; }
@@ -25506,7 +25726,7 @@ class Player {
   async perform(name, sec = 1.6, o = {}) { const h = this.g.people && this.g.people.hero, f = this.free; this.free = false; this.act = name; if (h && h.play) h.play(name, { loop: false, ...o }); await this.g.wait(sec); this.act = null; this.free = f; }
 }
 
-$229 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $229;
+$232 = { SPEED: SPEED, Player: Player }; __reg["src/game/player.js"] = $232;
 }
 // ---- src/game/camera.js
 {
@@ -25574,7 +25794,7 @@ class Camera {
   fly(dt) { const F = this.free, inp = this.g.input; if (!F.fixed) { const c = Math.cos(this.pitch), f = [Math.sin(this.yaw) * c, Math.sin(this.pitch), Math.cos(this.yaw) * c]; this.basis(norm(f), F.roll || 0); const [mx, my] = inp.move(), s = (inp.down('run') ? 14 : 3) * dt; F.p = add(F.p, add(mul(this.f, my * s), mul(this.r, mx * s))); F.p[1] += ((inp.down('hop') ? 1 : 0) - (inp.down('up') ? 1 : 0)) * s; if (F.reach) { const o = this.g.player.p, d = sub(F.p, o), L = len(d); if (L > F.reach) F.p = mad(o, d, F.reach / L); } if (inp.wheel) F.fov = clamp((F.fov || 50) + inp.wheel * 2.5, 12, 100); } this.p = F.p.slice(); this.fov = F.fov || 50; this.focus = F.focus || (this.g.player ? this.g.player.vis.slice() : this.p); this.near = 0.08; this.hero(true); }
 }
 
-$230 = { Camera: Camera }; __reg["src/game/camera.js"] = $230;
+$233 = { Camera: Camera }; __reg["src/game/camera.js"] = $233;
 }
 // ---- src/game/spots.js
 {
@@ -25596,7 +25816,7 @@ class Spots {
   async run(s) { if (this.busy) return; this.busy = true; this.show(null); this.g.audio && this.g.audio.play && this.g.audio.play('ui_ok', { gain: 0.5 }); try { await s.fn(this.g, s); } catch (e) { console.error('spot', s.id, e); } this.busy = false; this.t = 0.15; }
 }
 
-$231 = { Spots: Spots }; __reg["src/game/spots.js"] = $231;
+$234 = { Spots: Spots }; __reg["src/game/spots.js"] = $234;
 }
 // ---- src/core/packed.js
 {
@@ -25609,12 +25829,13 @@ async function loadPacked(name, parts, on) {
   const lane = async () => { while (next < parts) { const i = next++; out[i] = await get(i); done++; on && on(done / parts); } }; await Promise.all(Array.from({ length: Math.min(parts, 32) }, lane)); let n = 0; for (const p of out) n += p.length; const all = new Uint8Array(n); let k = 0; for (const p of out) { all.set(p, k); k += p.length; } return all.buffer;
 }
 
-$232 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $232;
+$235 = { bring: bring, loadPacked: loadPacked }; __reg["src/core/packed.js"] = $235;
 }
 // ---- src/game/hub.js
 {
-const Renderer = $214.Renderer; const Materials = $215.Materials; const signTexture = $216.signTexture; const Boards = $217.Boards; const Environment = $218.Environment; const City = $219.City; const Trees = $220.Trees; const Landmarks = $226.Landmarks; const PLACES = $225.PLACES; const placeRot = $225.placeRot; const CollisionWorld = $227.CollisionWorld; const matTextures = $36.matTextures; const meshPrograms = $36.meshPrograms; const Input = $228.Input; const Player = $229.Player; const Camera = $230.Camera; const Spots = $231.Spots; const Rides = $141.Rides; const loadPacked = $232.loadPacked; const bring = $232.bring; const pendingPrograms = $31.pendingPrograms; const caps = $31.caps; const mem = $31.mem; const rng = $37.rng; const clamp = $37.clamp; const smooth = $37.smooth; const damp = $37.damp;
+const Meadow = $209.Meadow; const Renderer = $216.Renderer; const Materials = $217.Materials; const signTexture = $218.signTexture; const Boards = $219.Boards; const Environment = $220.Environment; const City = $221.City; const Trees = $222.Trees; const Landmarks = $229.Landmarks; const PLACES = $228.PLACES; const placeRot = $228.placeRot; const CollisionWorld = $230.CollisionWorld; const matTextures = $36.matTextures; const meshPrograms = $36.meshPrograms; const Input = $231.Input; const Player = $232.Player; const Camera = $233.Camera; const Spots = $234.Spots; const Rides = $142.Rides; const loadPacked = $235.loadPacked; const bring = $235.bring; const pendingPrograms = $31.pendingPrograms; const caps = $31.caps; const mem = $31.mem; const rng = $37.rng; const clamp = $37.clamp; const smooth = $37.smooth; const damp = $37.damp;
 // The hub: owns the world, loads every module, runs the frame, and is the one object ("g") all parts share.
+
 
 
 
@@ -25658,11 +25879,11 @@ class Hub {
   async boot() {
     const P = (f, t) => this.progress(f, t); P(0.01, ''); await this.module('ui'); if (this.ui && this.ui.load) await this.ui.load(() => {}); P(0.02, 'দাঁড়ান একটু'); await yieldFrame();
     const S = this.settings, R = (this.R = new Renderer(this.view, S.quality)); this.env = new Environment(); this.trees = new Trees(); this.city = new City(this.trees); this.world = new CollisionWorld(this.city); meshPrograms(); this.boards = new Boards(); this.lm = new Landmarks(this.city); const mats = (this.mats = new Materials(512, R.q.detail >= 1 ? 256 : 192)); this.cam = new Camera(this); this.player = new Player(this);
-    let got = 0; const map = loadPacked('city', 32, (f) => { got = f; P(0.02 + 0.2 * f, 'Unfolding the map'); }), json = Promise.all(['transit', 'streets', 'plots', 'stations'].map((n) => bring('data/' + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null))); const names = Object.keys(MODS).filter((n) => n !== 'ui'); const modP = Promise.all(names.map((n) => __imp(MODS[n], "src/game/hub.js").catch(() => null)));
+    let got = 0; const map = loadPacked('city', 32, (f) => { got = f; P(0.02 + 0.2 * f, 'Unfolding the map'); }), json = Promise.all(['transit', 'streets', 'plots', 'stations', 'infill', 'shrines'].map((n) => bring('data/' + n + '.json').then((r) => (r.ok ? r.json() : null)).catch(() => null))); const names = Object.keys(MODS).filter((n) => n !== 'ui'); const modP = Promise.all(names.map((n) => __imp(MODS[n], "src/game/hub.js").catch(() => null)));
     R.sky.bake && R.sky.bake(); for (const f of mats.bake()) { P(0.1 + 0.18 * f, 'Mixing the paints'); await yieldFrame(); } matTextures.m0 = mats.m0; matTextures.m1 = mats.m1; this.city.mats = mats; await Promise.race([document.fonts ? document.fonts.load('800 60px "Baloo Da 2"', 'চা Tea') : 0, new Promise((r) => setTimeout(r, 1800))]).catch(() => {});
     this.city.signs = signTexture(); this.city.fine = R.q.detail >= 0.8; this.trees.bake(mats.m0);
-    this.city.onLandmark = (m) => { this.lm.got(m); const p = PLACES[m.k]; if (m.bvh) this.world.addMark(p, m, placeRot(p)); R.hgt.stale = true; }; this.city.onTile = (t) => this.emit('tile', t); this.city.onDrop = (t) => this.emit('tiledrop', t);
-    const buf = await map; [this.data.transit, this.data.streets, this.data.plots, this.data.stations] = await json; P(0.3, 'Laying out the streets'); await new Promise((r) => this.city.start(buf, r)); this.world.setLines(this.city.info.lines);
+    this.city.onLandmark = (m) => { this.lm.got(m); const p = PLACES[m.k]; if (m.bvh) this.world.addMark(p, m, placeRot(p)); R.hgt.stale = true; }; this.city.meadow = new Meadow(); this.city.onTile = (t) => { if (t.turf) this.city.meadow.forget(t.x, t.z); this.emit('tile', t); }; this.city.onDrop = (t) => this.emit('tiledrop', t);
+    const buf = await map; [this.data.transit, this.data.streets, this.data.plots, this.data.stations, this.infill, this.data.shrines] = await json; P(0.3, 'Laying out the streets'); await new Promise((r) => this.city.start(buf, r, this.infill, this.data.shrines)); this.infill = null; this.world.setLines(this.city.info.lines);
     try { const { Roads } = await __imp('../world/roads.js', "src/game/hub.js"); this.roads = new Roads(this.city.info, this.data); } catch (e) { console.info('roads', String(e).slice(0, 200)); }
     await modP; for (const n of names) { await this.module(n); } this.clock = (this.sim && this.sim.clock) || this.clock || stubClock(this); let i = 0; for (const q of this.mods) { if (q.name !== 'ui' && q.m.load) try { await q.m.load((f) => P(0.36 + (0.24 * (i + clamp(f, 0, 1))) / this.mods.length, WORDS[q.name] || '')); } catch (e) { console.error('load', q.name, e); q.err += 2; } i++; P(0.36 + (0.24 * i) / this.mods.length, WORDS[q.name] || ''); await yieldFrame(); }
     // first view: stream what the opening shot needs, then warm every shader
@@ -25684,7 +25905,7 @@ class Hub {
     if (this.hold) this.holding(dt);
     this.world.movers.length = 0; if (!this.paused) { this.call('update', dt, this); if (this.mode !== 'title' && !this.hold) { P.update(dt); this.rides.update(dt); this.spots.update(dt); this.where(dt); } if (!(this.sim && this.sim.clock) && this.clock.stub) this.clock.update(dt); }
     C.update(dt); const E = this.env, K = this.clock; E.hour = K.h; E.day = K.day; let W = null; if (this.sim && this.sim.weather) try { W = this.sim.weather(K.t); } catch { W = null; } E.update(this.paused ? 0 : dt, C.p[1], W); this.under = P.p[1] < -2.4 && C.p[1] < -1.2 && !this.world.inArea(P.p[0], P.p[2], 'hole', 12) ? 1 : 0; // near a stair the street above still shows
-    this.lm.pump(); const V = P.frame ? P.frame.vel || P.vel : P.vel; this.city.update(C.p, this.mode === 'title' ? [0, 0, 0] : V, E.time); if (this.R.fx) this.R.fx.fade = Math.max(this.fade, this.hold ? 1 : 0); const t1 = performance.now(); this.R.render(C, E, this.scene, dt); this.cpu = [t1 - t0, performance.now() - t1]; this.call('late', dt, this); inp.end();
+    this.lm.pump(); if (C.p[1] < 45 && !this.under) { this.city.meadow.update(this, this.R.q, C.p); this.city.me = P.p; } const V = P.frame ? P.frame.vel || P.vel : P.vel; this.city.update(C.p, this.mode === 'title' ? [0, 0, 0] : V, E.time); if (this.R.fx) this.R.fx.fade = Math.max(this.fade, this.hold ? 1 : 0); const t1 = performance.now(); this.R.render(C, E, this.scene, dt); this.cpu = [t1 - t0, performance.now() - t1]; this.call('late', dt, this); inp.end();
   }
   // street and area names as the player moves
   where(dt) { this.tW = (this.tW || 0) - dt; if (this.tW > 0) return; this.tW = 0.5; const P = this.player, p = P.p; const v = Math.hypot(P.vel[0], P.vel[2]); if (!P.frame) this.s.stats.km = (this.s.stats.km || 0) + (v * 0.5) / 1000; this.s.p = [p[0], p[1], p[2]]; this.s.yaw = P.yaw; const S = this.transit && this.transit.here, I = this.city.info; if (P.frame && P.frame.rail) return; if (S && S.zone !== 'street') { const st = S.st; if (this.streetId !== st.id) { this.streetId = st.id; this.streetName = { name: st.n, bn: st.bn }; this.emit('street', this.streetName); } return; } const r = p[1] > -1 && this.world.road(p[0], p[2], 24); if (r && r.name !== this.streetId) { this.streetId = r.name; const en = I.names[r.name], bn = I.bn && I.bn[en]; this.streetName = { name: en, bn: bn || '' }; this.emit('street', this.streetName); } }
@@ -25703,7 +25924,7 @@ const TITLE = { p: [-1396, 24, -2226], yaw: Math.PI + 0.93, pitch: 0.06 };
 function stubClock(g) { const c = { stub: true, t: g.s.t, rate: 3, lapse: false, get day() { return Math.floor(c.t / 86400); }, get h() { return (c.t % 86400) / 3600; }, get dow() { return (1 + c.day) % 7; }, get str() { const m = Math.floor((c.t % 86400) / 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, set(d, h) { c.t = d * 86400 + h * 3600; }, update(dt) { c.t += dt * c.rate; }, skip(s) { c.t += s; return Promise.resolve(); } }; return c; }
 void damp;
 
-$233 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $233;
+$236 = { newState: newState, Hub: Hub }; __reg["src/game/hub.js"] = $236;
 }
 // ---- src/game/debug.js
 {
@@ -25727,11 +25948,11 @@ function debugApi(g) {
   return A;
 }
 
-$234 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $234;
+$237 = { debugApi: debugApi }; __reg["src/game/debug.js"] = $237;
 }
 // ---- src/game/main.js
 {
-const Hub = $233.Hub; const debugApi = $234.debugApi;
+const Hub = $236.Hub; const debugApi = $237.debugApi;
 // Entry point. URL options are listed in DESIGN.md section 11.
 
 
@@ -25746,5 +25967,5 @@ g.boot().then(async () => {
   if (skip) await window.dh.tp(num('x', -1120), num('z', -260), num('yaw', Math.PI), Q.has('y') ? num('y', 0) : undefined); else if (g.ui && g.ui.title) g.ui.title(); else g.setMode('title'); window.dhReady = true;
 }).catch((e) => { console.error(e); const m = /WebGL|graphics|float/i.test(e.message) ? e.message : 'Something went wrong while loading: ' + e.message; if (g.ui && g.ui.error) g.ui.error(m); else root.textContent = m; window.dhError = String(e.stack || e); });
 
-$235 = {  }; __reg["src/game/main.js"] = $235;
+$238 = {  }; __reg["src/game/main.js"] = $238;
 }
