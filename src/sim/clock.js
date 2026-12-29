@@ -78,7 +78,7 @@ export default class Clock {
     this.instant = false;                       // tests and the balance simulator: skip() jumps at once
     this.onStep = null;                         // (gameSeconds, t) for every slice of time, before the event at its end
     this.hooks = [];                            // (event, data) called before the hub's listeners: the rules act first
-    this._timers = []; this._skip = null; this._queue = []; this._pause = new Set(); this._hold = false; this._k = 0; this._gen = 0; this._ext = 0; this._inside = false;
+    this._timers = []; this._skip = null; this._queue = []; this._pause = new Set(); this._hold = false; this._k = 0; this._gen = 0; this._ext = 0; this._inside = false; this._slow = new Set();
   }
 
   get day() { return dayAt(this.t); }
@@ -97,6 +97,8 @@ export default class Clock {
   emit(ev, data) { for (const f of this.hooks) f(ev, data); if (this.g && this.g.emit) this.g.emit(ev, data); }
   pause(who, on) { if (on) this._pause.add(who); else this._pause.delete(who); }
   hold(on) { this._hold = !!on; }
+  // near a moving train a minute lasts a minute: slow('rail', true) lets the day ease from three to one
+  slow(who, on) { if (on) this._slow.add(who); else this._slow.delete(who); }
 
   // Jump without living through the time between: loading, debugging, chapter starts.
   set(day, h = 0) { this.t = at(day, h); this._gen++; this._k = 0; const s = this._skip; this._skip = null; const q = this._queue.splice(0); this.emit('clock:set', { t: this.t, day }); if (s) s.done(); for (const x of q) x.done(); }
@@ -127,6 +129,7 @@ export default class Clock {
       return;
     }
     if (this.paused) { this.rate = 0; return; }
+    const calm = this._slow.size ? 1 : BASE_RATE; this.base += clamp(calm - this.base, -dt * 4, dt * 4);
     const on = this._k > 0.02; this._k = clamp(this._k + (this._hold ? dt / 2.2 : -dt / 0.7), 0, 1);
     if (on !== this._k > 0.02) this.emit('lapse', { on: this._k > 0.02, why: 'wait' });
     this.rate = this.base * (this.lapseMax / this.base) ** (this._k * this._k * (3 - 2 * this._k));       // speeds up like a camera, not like a switch

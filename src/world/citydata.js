@@ -3,6 +3,8 @@
 
 
 import { PLANS, FREE } from './landmarks/plans.js';
+import * as ST from './landmarks/stations.js';
+const { GONE, BARE, AWAY } = globalThis.RAWCITY ? { GONE: [], BARE: [], AWAY: [] } : ST; // the station builder reads the map as it was
 export let C = null; // set by decode()
 
 export const HALF = 16384, TS = 512, NT = 64;
@@ -20,10 +22,11 @@ export async function decode(buf) {
   // lines
   const lh = unu16(S('lh')), lx = un32(S('lx')), lz = un32(S('lz')), lj = S('lj'), ly = S('ly'), lc = S('lc'); const nl = lh.length / 5, L = []; const PX = new Float32Array(lx.length), PZ = new Float32Array(lx.length); let o = 0;
   for (let i = 0; i < nl; i++) { const f = lh[i * 5], np = lh[i * 5 + 3]; let x = 0, z = 0; for (let k = 0; k < np; k++) { x += lx[o + k]; z += lz[o + k]; PX[o + k] = x / 4 - HALF; PZ[o + k] = z / 4 - HALF; } L.push({ c: f & 15, one: (f >> 4) & 1, br: (f >> 5) & 1, w: lh[i * 5 + 1] / 8, name: lh[i * 5 + 2], s: o, n: np, H: lh[i * 5 + 4] / 8 }); o += np; }
+  for (const i of AWAY || []) L[i].n = 0; // a station of ours stands there with its own footbridge
   const ph = unu16(S('ph')), ppx = un32(S('ppx')), ppz = un32(S('ppz')), P = []; o = 0; for (let i = 0; i < ph.length;) { const type = ph[i], nr = ph[i + 1]; i += 2; const rs = []; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let r = 0; r < nr; r++) { const np = ph[i]; i += 2; let x = 0, z = 0; const q = []; for (let k = 0; k < np; k++) { x += ppx[o]; z += ppz[o]; o++; const a = x / 4 - HALF, b = z / 4 - HALF; q.push([a, b]); if (r === 0) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); z0 = Math.min(z0, b); z1 = Math.max(z1, b); } } rs.push(q); } P.push({ type, rs, bb: [x0, z0, x1, z1] }); }
-  const tx = un32(S('tx')), tz = un32(S('tz')); const clear = [...meta.clear, ...FREE], corr = meta.corr;
+  const tx = un32(S('tx')), tz = un32(S('tz')); const clear = [...meta.clear, ...FREE, ...BARE], corr = meta.corr;
   // plain houses that make way for a landmark on the same plan shrink to a post inside it, so that every other house keeps its number and its looks
-  for (const k in PLANS) for (const b of PLANS[k].b) { let x = 0, z = 0; for (let i = vs[b]; i < vs[b + 1]; i++) { x += vx[i] / nv[b]; z += vz[i] / nv[b]; } for (let i = vs[b]; i < vs[b + 1]; i++) { vx[i] = x + (vx[i] - x) * 0.004; vz[i] = z + (vz[i] - z) * 0.004; } }
+  for (const b of [...Object.values(PLANS).flatMap((q) => q.b), ...GONE]) { let x = 0, z = 0; for (let i = vs[b]; i < vs[b + 1]; i++) { x += vx[i] / nv[b]; z += vz[i] / nv[b]; } for (let i = vs[b]; i < vs[b + 1]; i++) { vx[i] = x + (vx[i] - x) * 0.004; vz[i] = z + (vz[i] - z) * 0.004; } }
   C = { meta, clear, corr, bStart, vs, nv, vx, vz, hq: S('hq'), st: S('st'), bits: S('bits'), L, PX, PZ, lj, ly, lc, P, sdf: S('sdf').slice(), sn: meta.sdfN, names: meta.names, tx, tz };
   // indexes: line segments and polygons per tile
   const T = NT * NT; C.segs = Array.from({ length: T }, () => []); C.polyT = Array.from({ length: T }, () => []); const tid = (x, z) => { const i = Math.floor((x + HALF) / TS), j = Math.floor((z + HALF) / TS); return i < 0 || j < 0 || i >= NT || j >= NT ? -1 : j * NT + i; };

@@ -35,7 +35,7 @@ export function metroDay(L, type) {
   const list = svc.d.map(([a, b, n]) => ({ first: sec(a), last: sec(b), n })), times = [null, null];
   if (W.master === undefined) for (const d of [0, 1]) times[d] = spread(list[d].first, list[d].last, list[d].n, svc.h, type);
   else {
-    const m = W.master === 0 ? 0 : 1, f = 1 - m, M = (times[m] = spread(list[m].first, list[m].last, list[m].n, svc.h, type)), F = list[f]; const back = M.map((t) => t + run + W.lay).filter((t) => t <= F.last + 200); if (back.length) back[back.length - 1] = Math.min(back[back.length - 1], F.last);
+    const m = W.master === 0 ? 0 : 1, f = 1 - m, M = (times[m] = spread(list[m].first, list[m].last, list[m].n, svc.h, type)), F = list[f]; const back = M.map((t) => t + run + W.lay).filter((t) => t <= F.last + 200); if (back.length) back[back.length - 1] = F.last - back[back.length - 1] < 1500 ? F.last : back[back.length - 1]; // the last train leaves when the notice says
     const need = Math.max(0, F.n - back.length), out = []; const gap = (back[0] - F.first) / Math.max(1, need); for (let k = 0; k < need; k++) out.push(Math.round((F.first + gap * k) / 15) * 15); times[f] = out.concat(back.slice(Math.max(0, back.length + need - F.n))); times[f][0] = F.first;
   }
   const trips = times.map((T, d) => T.map((t) => ({ d, dep: t, arr: t + run, empty: false }))), extra = [];
@@ -63,7 +63,7 @@ function terminal(L, W, k, ins, outs, extra, P) {
     const a = ins[i++]; let q = j; while (q < outs.length && (outs[q].from !== undefined || outs[q].dep < a.arr + TURN)) q++; const o = outs[q]; let away = !o; if (o && o.dep - a.arr > W.stand && (i < ins.length ? ins[i].arr + TURN + 10 <= o.dep : false)) away = true;
     if (!away) { const [p, t] = pick(a.arr); if (o.dep - t >= TURN - 75) { a.arr = t; a.end = { p, t, t1: t + ALIGHT }; a.to = o; o.from = a; o.start = { p, t: t + ALIGHT }; last = t; used = p; leave(o.dep, p); continue; } } // it turns round here
     if (tail) { const t = land(a.arr, 0), x = t + 70; a.arr = t; a.end = { p: 0, t, t1: x, yard: tail }; a.to = null; free[0] = x + CLEAR; last = t; used = 0; }
-    else if (depot >= 0) { const [p, t] = pick(a.arr), r = depotRun(dout); let x = t + 75; for (let g = 0; g < 8; g++) { const n = outs.find((v) => Math.abs(v.dep - x) < 110); if (!n) break; x = n.dep + 112; } a.arr = t; const e = { d: dout, dep: x, arr: x + r.T, empty: true, s1: r.s, from: a, to: null, start: { p, t: t + ALIGHT } }; a.to = e; a.end = { p, t, t1: t + ALIGHT }; extra.push(e); last = t; used = p; leave(x, p); }
+    else if (depot >= 0) { const [p, t] = pick(a.arr), r = depotRun(dout); const gap = (ahead) => { let x = t + 75; for (let g = 0; g < 8; g++) { const n = outs.find((v) => v.dep > x - 110 && v.dep < x + ahead); if (!n) return x; x = n.dep + 112; } return ahead > 110 ? null : x; }, x = gap(215) ?? gap(110); a.arr = t; const e = { d: dout, dep: x, arr: x + r.T, empty: true, s1: r.s, from: a, to: null, start: { p, t: t + ALIGHT } }; a.to = e; a.end = { p, t, t1: t + ALIGHT }; extra.push(e); last = t; used = p; leave(x, p); }
     else { const [p, t] = pick(a.arr); a.arr = t; a.to = null; a.end = { p, t, t1: t + 420 }; last = t; used = p; free[p] = t + 440; }
   }
 }

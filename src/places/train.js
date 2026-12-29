@@ -4,7 +4,7 @@ import { Cell, M } from '../world/cell.js';
 const BODY = [M.PAINT, 0xefdca6, { r: 1.1 }], LOW = [M.PAINT, 0xe0c078, { r: 1.1 }], RED = [M.PAINT, 0x8c4a40], MASK = [M.PAINT, 0xd6a03a, { r: 0.9 }], INN = [M.PAINT, 0xcfe0d4, { r: 1.1 }], DARK = [M.PAINT, 0x26262b], ROOF = [M.PAINT, 0x9a978c, { r: 1.2 }], STEEL = [M.BRUSHED, 0xc9ccc8], SEAT = [M.PAINT, 0x3d7d6a];
 const L = 20, HW = 1.62, FL = 1.02, TOP = 3.62, DOORS = [2.6, 7.6, 12.6, 17.6];
 
-function shell(c, z, full) { // one car from z back to z - L
+export function shell(c, z, full) { // one car from z back to z - L
   c.push().move(0, 0, z - L); const at = DOORS, win = [0.9, 4.3, 5.9, 9.3, 10.9, 14.3, 15.9, 19.1], U = (k) => c.use(k);
   for (const s of [-1, 1]) {
     const op = []; for (const d of at) op.push({ at: d, w: 1.3, y0: 0, y1: 2.0, reveal: STEEL }); for (const w of win) op.push({ at: w, w: 0.95, y0: 0.92, y1: 1.7, reveal: DARK });
@@ -27,7 +27,7 @@ function shell(c, z, full) { // one car from z back to z - L
   });
   c.pop();
 }
-function face(c, z) { // the driving end, looking to +z
+export function face(c, z) { // the driving end, looking to +z
   c.soft(() => { c.push().move(0, 0, z); c.use(MASK); c.bbox(0, 0.78, 0.02, 3.2, 2.62, 0.34, 0.14); c.use(RED); for (const s of [-1, 1]) c.box(s * 1.54, 0.85, 0.12, 0.07, 2.4, 0.16); c.box(0, 3.36, 0.12, 3.1, 0.06, 0.16);
     c.mat(M.GLASS, 0x2c3c46, { r: 0.4 }); for (const s of [-1, 1]) c.box(s * 0.68, 2.1, 0.19, 1.1, 0.82, 0.02); c.use([M.PAINT, 0xf4f0e4, { r: 0.8 }]); c.box(0, 1.98, 0.2, 2.7, 0.07, 0.04); for (const s of [-1, 1]) c.beam([s * 0.9, 2.12, 0.215], [s * 0.45, 2.66, 0.215], 0.02);
     c.use(DARK); c.box(0, 1.32, 0.195, 0.9, 0.24, 0.02); for (const s of [-1, 1]) { c.use([M.PAINT, 0xfff3cf, { e: 0.5 }]); c.push().move(s * 1.12, 1.42, 0.18).rotX(Math.PI / 2); c.cyl(0, 0, 0, 0.13, 0.13, 0.05, 12); c.pop(); c.use(DARK); c.push().move(s * 0.9, 0.95, 0.2).rotX(Math.PI / 2); c.cyl(0, 0, 0, 0.09, 0.09, 0.4, 10); c.use([M.PAINT, 0xf2eee2]); c.cyl(0, 0.4, 0, 0.23, 0.23, 0.05, 14); c.pop(); }

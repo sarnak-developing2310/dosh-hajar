@@ -69,7 +69,7 @@ export default class Sim {
   // ---------------------------------------------------------------- every frame
   update(dt, g = this.g) {
     const C = this.clock, m = g.mode, I = g.input; C.pause('mode', STILL.has(m)); if (m === 'walk' || m === 'ride') this.live = true;
-    C.hold(!!((m === 'walk' || m === 'ride') && I && I.down && I.down('lapse') && !this.feel.busy)); C.update(dt, this); this.voice.update(dt); if (g.env) g.env.lapse = clamp(C.rate / 3, 1, 60);
+    C.hold(!!((m === 'walk' || m === 'ride') && I && I.down && I.down('lapse') && !this.feel.busy && !g.noLapse)); C.update(dt, this); this.voice.update(dt); if (g.env) g.env.lapse = clamp(C.rate / 3, 1, 60);
     this.tS -= dt; if (this.tS > 0 && !C.lapse) return; this.tS = 0.4; const p = g.player && g.player.p, W = this.weather(C.t); if (W.kind !== this.kind) { const first = !this.kind; this.kind = W.kind; if (!first) this.emit('weather', { kind: W.kind, rain: W.rain0 }); }
     this.flood = p && !this.s.in && p[1] > -1 && !(g.player && g.player.frame) ? floodAt(p[0], p[2], C.t) : 0; g.flood = clamp(this.flood / 0.45); g.tired = this.feel.mods().tired;
   }

@@ -49,7 +49,7 @@ export default class People {
       if (a.propN) { const m = this.kits.pick(this.kits.prop(a.propN, a.body), d < 9 ? 3 : 1, 1); if (m) this.list.push({ ...q, mesh: m, shadow: m }); } n++;
     }
     for (const L of this.lists) { for (const q of L.use) q.n = 0; L.use.length = 0; if (L.map.size > 260) L.map.clear(); }
-    const under = g.under && g.player && g.player.p[1] < -2.4; let hi = NEAR_MAX; if (this.crowd.enabled && !under) { if (real > 0) this.crowd.step(dt, cam); hi = this.crowd.emit(cam, dt, this.pA || (this.pA = (m, w, l, f) => this.put(0, m, w, l, f)), this.pB || (this.pB = (m, w) => this.put(1, m, w))); }
+    const under = g.under && g.player && g.player.p[1] < -2.4; let hi = NEAR_MAX; if (this.crowd.enabled) { this.crowd.deep = under; if (real > 0) this.crowd.step(dt, cam); hi = this.crowd.emit(cam, dt, this.pA || (this.pA = (m, w, l, f) => this.put(0, m, w, l, f)), this.pB || (this.pB = (m, w) => this.put(1, m, w))); }
     this.flush(); this.rows = hi; this.bank.sendState(hi); this.bank.sendFace(0, hi); this.near.length = 0; for (const a of this.actors) if (a !== this.hero) this.near.push(a.wp); this.cpu = (this.cpu || 0) * 0.95 + (performance.now() - T0) * 0.05; void n;
   }
   draw(ctx) { if (!this.ready || ctx.pass === 'height') return; const L = this.list.filter((q) => ctx.sphere(q.x, q.y, q.z, 1.4)); if (ctx.pass === 'shadow') { if (ctx.cascade > 1) return; const G = this.lists[1].use; if (L.length || G.length) this.painter.shadow(ctx, L, G); return; } this.painter.g(L, this.lists[0].use); }

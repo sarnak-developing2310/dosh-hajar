@@ -63,7 +63,7 @@ export class Trams {
   }
   // the conductor comes round after about twenty seconds. ₹6 up to four kilometres, ₹7 beyond (transit.json fares.tram)
   fare(dt, mine) {
-    const R = this.ride; if (!mine || !mine.trip) { this.ride = null; return; } if (!R || R.id !== mine.trip.id) { this.ride = { id: mine.trip.id, t: 0, paid: false, stop: mine.at }; return; } if (R.paid) return; R.t += dt; if (R.t < 20 || this.g.mode === 'talk') return; R.paid = true;
+    const R = this.ride; if (!mine || !mine.trip || mine.kind !== 'tram') { this.ride = null; return; } if (!R || R.id !== mine.trip.id) { this.ride = { id: mine.trip.id, t: 0, paid: false, stop: mine.at }; return; } if (R.paid) return; R.t += dt; if (R.t < 20 || this.g.mode === 'talk') return; R.paid = true;
     const T = mine.trip, q = this.live.get(T.key), left = (T.H[T.H.length - 1].s - this.T.pos(T, this.g.clock.t, this.o).s) / 1000, tab = this.g.data.transit.fares.tram, rs = (tab.find(([km]) => left <= km) || tab[tab.length - 1])[1], g = this.g; if (g.audio && g.audio.play) g.audio.play('tram_cord'); const ok = g.sim && g.sim.pay ? g.sim.pay(rs, `Tram ${T.line.no} ticket`, { from: 'cash' }) : true; if (!ok && g.ui && g.ui.toast) g.ui.toast('“Next time,” says the conductor, and looks out of the window.', { icon: 'tram' }); if (q) q.fared = true;
   }
   begin(cam) { // the two nearest trams have rooms, so that inside is shaded and the lamps stay in
