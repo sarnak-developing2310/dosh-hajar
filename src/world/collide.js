@@ -20,7 +20,7 @@ const pull = (map, k, v) => { const g = map.get(k); if (!g) return; const i = g.
 const EMPTY = [];
 
 export class CollisionWorld {
-  constructor(city) { this.city = city; this.marks = new Set(); this.big = []; this.mg = new Map(); this.areas = new Map(); this.deck = new Map(); this.near = new Map(); this.movers = []; this.stamp = 0; this.edge = true; }
+  constructor(city) { this.city = city; this.marks = new Set(); this.big = []; this.mg = new Map(); this.areas = new Map(); this.deck = new Map(); this.near = new Map(); this.movers = []; this.stamp = 0; this.edge = true; this.fences = new Map(); this.fenced = new Map(); }
 
   // ---- lines from the city data: bridges and raised railway become decks, streets are indexed for names
   setLines(L) {
@@ -48,6 +48,8 @@ export class CollisionWorld {
     return b;
   }
 
+  // ---- railings: thin boxes {x,z,hx,hz,yaw,y0,y1} that stand still, one list for a tile; null takes them away
+  fence(id, L) { const at = (m, f) => { for (let a = cell(m.x - 2); a <= cell(m.x + 2); a++) for (let b = cell(m.z - 2); b <= cell(m.z + 2); b++) f(this.fences, key(a, b), m); }; const old = this.fenced.get(id); if (old) { for (const m of old) at(m, pull); this.fenced.delete(id); } if (L) { for (const m of L) at(m, put); this.fenced.set(id, L); } }
   // ---- registered solids and areas
   addMark(p, m, q = [0, 0, 0, 1]) {
     const r = Math.hypot(Math.max(-m.min[0], m.max[0]), Math.max(-m.min[2], m.max[2])) + 0.5, y = p.y || 0;
@@ -133,7 +135,8 @@ export class CollisionWorld {
       if (!inVoid) this.each(x - r, z - r, x + r, z + r, (t, i) => { const c = t.coll; if (c.h[i] < y || y < -0.4) return; const inn = CollisionWorld.inside(c, i, P[0], P[2]), d = CollisionWorld.outline(c, i, P[0], P[2]); if (!inn && d >= r) return; const k = d || 1, m = inn ? -(d + r) : r - d; P[0] += (E[1] / k) * m; P[2] += (E[2] / k) * m; moved = true; });
       const S = (m) => { if (y > m.y1 || P[1] + (b.h || 1.7) < m.y0 || Math.hypot(P[0] - m.p[0], P[2] - m.p[2]) > m.r + r) return; for (const h of [step + r, 1.05, (b.h || 1.7) - r]) { const l = qRot(m.iq, [P[0] - m.p[0], P[1] + h - m.p[1], P[2] - m.p[2]]), s = sphereBVH(m.B, l, r); if (!s) continue; const w = qRot(m.q, s), hl = Math.hypot(w[0], w[2]); if (hl < 1e-5 || Math.abs(w[1]) > hl * 2.2) continue; const k = Math.min(1.6, Math.hypot(w[0], w[1], w[2]) / hl); P[0] += w[0] * k; P[2] += w[2] * k; moved = true; } };
       for (const m of this.big) S(m); for (const m of this.marksAt(P[0], P[2])) S(m);
-      for (const m of this.movers) { if (Math.abs(m.x - P[0]) > 12 || Math.abs(m.z - P[2]) > 12 || y > m.y1 || P[1] + 1.6 < m.y0) continue; const s = Math.sin(m.yaw), c = Math.cos(m.yaw), ex = P[0] - m.x, ez = P[2] - m.z, lx = ex * c - ez * s, lz = ex * s + ez * c, qx = Math.max(-m.hx, Math.min(m.hx, lx)), qz = Math.max(-m.hz, Math.min(m.hz, lz)); let ux = lx - qx, uz = lz - qz, d = Math.hypot(ux, uz); if (d >= r) continue; if (d < 1e-4) { const a = m.hx - Math.abs(lx), g = m.hz - Math.abs(lz); if (a < g) { ux = Math.sign(lx) || 1; uz = 0; d = -a; } else { ux = 0; uz = Math.sign(lz) || 1; d = -g; } } else { ux /= d; uz /= d; } const k = r - d; P[0] += (ux * c + uz * s) * k; P[2] += (-ux * s + uz * c) * k; moved = true; b.hit = m; }
+      const X = (m) => { if (Math.abs(m.x - P[0]) > 12 || Math.abs(m.z - P[2]) > 12 || y > m.y1 || P[1] + 1.6 < m.y0) return; const s = Math.sin(m.yaw), c = Math.cos(m.yaw), ex = P[0] - m.x, ez = P[2] - m.z, lx = ex * c - ez * s, lz = ex * s + ez * c, qx = Math.max(-m.hx, Math.min(m.hx, lx)), qz = Math.max(-m.hz, Math.min(m.hz, lz)); let ux = lx - qx, uz = lz - qz, d = Math.hypot(ux, uz); if (d >= r) return; if (d < 1e-4) { const a = m.hx - Math.abs(lx), g = m.hz - Math.abs(lz); if (a < g) { ux = Math.sign(lx) || 1; uz = 0; d = -a; } else { ux = 0; uz = Math.sign(lz) || 1; d = -g; } } else { ux /= d; uz /= d; } const k = r - d; P[0] += (ux * c + uz * s) * k; P[2] += (-ux * s + uz * c) * k; moved = true; b.hit = m; };
+      for (const m of this.movers) X(m); if (this.fenced.size) for (const m of this.fences.get(key(cell(P[0]), cell(P[2]))) || EMPTY) X(m);
       if (!moved) break;
     }
   }

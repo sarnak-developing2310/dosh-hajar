@@ -30,9 +30,11 @@ float ln(float d,float w){float f=fwidth(d)*.75+1e-4;return (1.-smoothstep(w-f,w
 float pe(float x,float t){float w=.018+fwidth(x)*.7;return smoothstep(t-w,t+w,x);}
 float rim(float x,float t){return 1.-smoothstep(.0,.045+fwidth(x),abs(x-t));}
 Mt tint(Mt m,vec3 c){m.a*=c;return m;}
+// takes the orange out of a surface: footpaths, cement and trodden earth here are grey-brown, not sand
+Mt grey(Mt m,float t,float k){m.a=mix(m.a,vec3(dot(m.a,vec3(.34,.50,.16)))*vec3(1.03,1.,.95),t)*k;return m;}
 // open land between houses: worn concrete where the quarter is dense, trodden earth, and grass where there is air
 Mt land(vec2 p,vec4 lc,float nz,float nz2,float k,out float gr){float old=max(smoothstep(2500.,1700.,abs(p.x+350.))*smoothstep(3500.,2900.,abs(p.y+2350.)),.85*smoothstep(2300.,1700.,abs(p.x+700.))*smoothstep(4100.,3700.,abs(p.y-2900.)))*(1.-.75*smoothstep(.7,.95,lc.g))*smoothstep(.03,.22,lc.r),bd=lc.r,n3=texture(tM0,vec3(p/7.3+.6,12.),TB).r;float gs=.07+lc.g*1.05+.80*(nz-.5)+.50*(nz2-.5)+.10*(n3-.5)-bd*.80-.52*old,cs=.10*old+bd*1.05+.55*(nz2-.5)-.45*(nz-.5)+.08*(n3-.5);
-  Mt e=tint(mt2(p,6.,9.,.35*k),vec3(.98,.95,.93)),g=mt2(p,6.,8.,.4*k),c=tint(mt(p,5.,2.),vec3(.80,.76,.74));float cg=pe(cs,.40);gr=pe(gs,.10);
+  Mt e=grey(mt2(p,6.,9.,.35*k),.52,.88),g=mt2(p,6.,8.,.4*k),c=grey(mt(p,5.,2.),.60,.74);float cg=pe(cs,.40);gr=pe(gs,.10);
   Mt m=mx(e,c,cg);m.a*=1.-.20*rim(cs,.40)*(1.-gr);m=mx(m,g,gr);m.a*=1.-.22*rim(gs,.085);m.a*=mix(vec3(.88,.86,.96),vec3(1.07,1.04,.98),smoothstep(.35,.6,n3));return m;}
 // distance between the two nearest cell borders: the net of cracks in tired asphalt
 float vor(vec2 x){vec2 n=floor(x),f=fract(x);float a=8.,b=8.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(i,j),r=g+hash22(n+g)*.9-f;float d=dot(r,r);if(d<a){b=a;a=d;}else if(d<b)b=d;}return sqrt(b)-sqrt(a);}
@@ -99,10 +101,10 @@ void main(){
   else if(c==10u||c==11u){m=mt2(p,7.,6.,k*.5);m.a*=1.35;float u=vU.x,v=vU.y,hw=float(vC.y)/8.;float pt=0.;if(c==10u){pt=ln(u,.45)*step(fract(v/50.),.6);pt=max(pt,ln(abs(u)-hw+1.,.45));}else m.a=mix(m.a,vec3(.6,.42,.05),ln(u,.12));m.a=mix(m.a,vec3(.62),pt*.8);float rb=exp(-pow(abs(u)/9.,2.))*.5;m.a*=1.-rb*step(9.5,float(c));}
   else if(c==14u){float d=max(vU.x,0.),b=vU.y,sd=float(vSd)/255.;float ca=cos(vAn),sa=sin(vAn);vec2 q=mat2(ca,-sa,sa,ca)*p;float n3=texture(tM0,vec3(p/8.7+.4,12.),TB).r;
     // four real pavement kinds by street: grey cement squares, cream and red blocks, large cement slabs, worn brick-red tiles
-    if(sd<.42)m=mt(q,2.4,7.);else if(sd<.66){m=mt(q,2.4,7.);vec2 h=floor(q/1.2);m.a*=mod(h.x+h.y,2.)<.5?vec3(1.12,1.04,.90):vec3(1.02,.66,.54);}else if(sd<.88){m=tint(mt(q,5.,2.),vec3(.80,.76,.74));}else m=tint(mt(q,2.0,7.),vec3(1.06,.74,.62));
+    if(sd<.50)m=grey(mt(q,2.4,7.),.68,sd<.25?.84:.72);else if(sd<.68){m=grey(mt(q,2.4,7.),.62,.86);vec2 h=floor(q/1.2);m.a*=mod(h.x+h.y,2.)<.5?vec3(1.02,.99,.93):vec3(.90,.66,.58);}else if(sd<.90){m=grey(mt(q,5.,2.),.60,.76);}else m=tint(grey(mt(q,2.0,7.),.55,.86),vec3(1.02,.74,.64));
     if(vC.y==6u)m=tint(mt(q,sd<.5?3.:2.2,sd<.72?2.:9.),sd<.3?vec3(.86,.83,.82):sd<.6?vec3(.74,.72,.73):sd<.72?vec3(.86,.62,.52):vec3(.92,.89,.86)); // the low edge of a lane: cement, stone, or red oxide
     m.a*=mix(vec3(.90,.88,.96),vec3(1.09,1.05,.99),pe(n3,.49));
-    float br2=.6*nz2+.4*n3,bk=pe(br2,.60);Mt e=tint(mt(p,6.,9.),vec3(.92,.88,.88));m=mx(m,e,bk);m.a*=1.-.25*rim(br2,.60);
+    float br2=.6*nz2+.4*n3,bk=pe(br2,.60);Mt e=grey(mt(p,6.,9.),.50,.80);m=mx(m,e,bk);m.a*=1.-.25*rim(br2,.60);
     // damp, dust and moss at the foot of the wall, kerb stone at the other edge
     float w1=smoothstep(.95,.10,b+(n3-.5)*1.1)*step(b,3.);m.a*=mix(vec3(1.),vec3(.66,.63,.70),w1);m.a=mix(m.a,vec3(.095,.135,.050),pe(.55*nz2+.45*n3-.25*smoothstep(.05,.45,b),.44)*w1*.75);
     float f=fwidth(d)+.004,kb=1.-smoothstep(.15-f,.15+f,d);m.a=mix(m.a,vec3(.44,.42,.41)*(.82+.36*n3),kb);m.a*=1.-.45*(1.-smoothstep(.012,.012+f,abs(d-.17)))*min(1.,.02/f);
